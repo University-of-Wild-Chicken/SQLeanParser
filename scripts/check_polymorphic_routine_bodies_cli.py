@@ -6,10 +6,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from check_sql_polymorphic_projection_cli import check_projection
-from check_assurance_cli import EXIT_CODES, invoke
+from check_assurance_cli import EXE, EXIT_CODES, invoke
 from check_create_schema_cli import canonical, native
 from check_initial_creation_cli import direct, typed
 from check_plpgsql_body_corpus import SOURCE, statements
+from check_polymorphic_obligations_cli import earlier_control
 from check_postgresql_cli import connection
 from sql_family_context import invocation
 from plpgsql_body_context import symbolic_body
@@ -147,16 +148,16 @@ def main():
         # PostgreSQL parses these SQL bodies when validating the declaration.
         # A missing table and an incompatible final column surface only at invocation.
         path.write_text('{"tables":[]}')
-        for body, state, width in [
-            ("SELECT $1", None, 1),
-            ("SELECT x FROM absent_relation", "42P01", 1),
-            ("SELECT $1; SELECT true", "42P13", 2),
+        declaration = "CREATE FUNCTION deferred_body(x anyelement) RETURNS anyelement LANGUAGE sql AS $$"
+        for body, state in [
+            ("SELECT $1", None),
+            ("SELECT x FROM absent_relation", "42P01"),
         ]:
-            sql = "CREATE FUNCTION deferred_body(x anyelement) RETURNS anyelement LANGUAGE sql AS $$" + body + "$$"
+            sql = declaration + body + "$$"
             for form in (sql, canonical(sql)):
                 observed = typed(form)
                 assert observed["definitionBody"]["stage"] == "polymorphic-raw-body"
-                assert observed["definitionBody"]["statementCount"] == width
+                assert observed["definitionBody"]["statementCount"] == 1
                 creation = observed["static"].copy()
                 judgment = creation.pop("bodyAssurance")
                 assert ("familyContext" in judgment) == (state is None)
@@ -206,9 +207,28 @@ def main():
                 answer = native(pg, "BEGIN;" + form + ";SELECT deferred_body(12);ROLLBACK", state)
                 if state is None:
                     assert answer == "12"
-                if state == "42P13":
-                    # The very same stored body works at another signature.
-                    assert native(pg, "BEGIN;" + form + ";SELECT deferred_body(false);ROLLBACK") == "t"
+
+        # Only the final SELECT supplies the result. Check all seven stock
+        # bindings separately from the two calls with explicit argument types.
+        body = "SELECT $1; SELECT true"
+        sql = declaration + body + "$$"
+        for form in (sql, canonical(sql)):
+            observed = typed(form)
+            assert observed["definitionBody"]["stage"] == "polymorphic-raw-body"
+            assert observed["definitionBody"]["statementCount"] == 2
+            creation = observed["static"]
+            assert creation["outputRoutine"]["args"] == [2283] and creation["outputRoutine"]["result"] == 2283
+            compact = typed(form, ["--schema", str(path)])["static"]
+            assert all("familyContext" not in doc["bodyAssurance"] for doc in (creation, compact))
+            earlier_control(EXE, form, None, "final-boolean", creation)
+            pending = earlier_control(EXE, form, path, "final-boolean", compact)
+            assert pending["diagnostic"] == creation["bodyAssurance"]["priorDiagnostic"]
+            limited = ["--max-depth", "32"]
+            assert typed(form, limited)["static"] == direct(form, limited) == pending
+            native(pg, "BEGIN;" + form + ";ROLLBACK")
+        compare(sql, ["integer"], "SELECT deferred_body(12)", state="42P13")
+        compare(sql, ["boolean"], "SELECT deferred_body(false)", "t")
+
         for name in ("pg_temp.f", "pg_catalog.f", "abs", "_pg_index_position"):
             sql = f"CREATE FUNCTION {name}(anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'"
             for form in (sql, canonical(sql)):
