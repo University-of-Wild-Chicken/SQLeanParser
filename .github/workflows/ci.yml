@@ -642,6 +642,9 @@ jobs:
           python3 scripts/check_rule_policy_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_closed_drop_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_positioned_returning_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check polymorphic SQL calls, object dependencies and PL/pgSQL records
+        run: |
           python3 scripts/check_sql_polymorphic_frames_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_trigger_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_closed_alter_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -812,6 +815,9 @@ jobs:
           python3 scripts/check_polymorphic_positions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_relation_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_address_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Verify catalog prerequisites, routine bodies and query scopes
+        run: |
           python3 scripts/check_polymorphic_mixed_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_session_role_resolution_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_cursor_ordinals_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -962,6 +968,9 @@ jobs:
           python3 scripts/check_initial_query_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_scalar_boundaries_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_schema_details_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Replay initial database, extension, isolation and scalar contracts
+        run: |
           python3 scripts/check_initial_series_population_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_stock_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_utility_environment_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/initial-utility-environment.json
