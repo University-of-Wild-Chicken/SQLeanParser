@@ -11,7 +11,7 @@ from check_definition_prerequisites_cli import code, direct, paired
 from check_domain_production_pairs_cli import digest
 from check_index_maintenance_production_pairs_cli import IDS as INDEX_PAIRS
 from check_initial_database_transitions_cli import local_cluster
-from check_maintenance_production_pairs_cli import IDS as MAINT_PAIRS, observe
+from check_maintenance_production_pairs_cli import IDS as MAINT_PAIRS, conditional, observe
 from check_postgresql_grammar_cli import COMMIT, require
 from check_postgresql_production_pairs_cli import probes
 from check_vendored_postgresql_cli import collect
@@ -128,10 +128,12 @@ def replay(args, db, path, items, expected, pins):
 
 
 def controls(args, db, path):
-    def check(sql, context, issue=None, target=None, state=None, catalog=None, namespace=None):
+    def check(sql, context, issue=None, target=None, state=None, catalog=None, namespace=None, analyze=None):
         (form,), (result,) = paired(args.binary, path, context, [sql])
         if issue and not args.baseline:
             require(missing(result, issue) == target, (sql, result))
+        elif analyze and not args.baseline:
+            conditional(result, analyze, False, True)
         elif catalog and not args.baseline:
             from check_catalog_maintenance_cli import catalog_request, verdict
             catalog_request(result, verdict(catalog))
@@ -157,7 +159,7 @@ def controls(args, db, path):
     db.execute("CREATE TABLE t(a int); CREATE INDEX idx ON t(a)")
     check("ANALYZE t, absent", present, MAINT, ["absent"], "42P01")
     check("VACUUM (SKIP_LOCKED) absent, t", present, MAINT, ["absent"], "42P01")
-    check("ANALYZE t", present, state="00000")
+    check("ANALYZE t", present, state="00000", analyze="t")
     check("REINDEX TABLE CONCURRENTLY t", present, state="00000")
     check("CLUSTER t USING idx", present, state="00000")
     check("REINDEX INDEX idx", dict(tables=[dict(table, primaryKey=["a"], namedKeys={"idx": ["a"]})]))
@@ -169,7 +171,9 @@ def controls(args, db, path):
     check("REINDEX SCHEMA unknown_ns", EMPTY, catalog="3F000")
     check("ANALYZE otherdb.public.t", EMPTY, state="0A000", namespace=["otherdb", "public", "t"])
     db.execute("CREATE TEMP TABLE tmp_target(a int)")
-    check("VACUUM tmp_target", dict(tables=[dict(table, name="tmp_target")]), state="00000")
+    temp, = db.execute("SELECT nspname FROM pg_namespace WHERE oid=pg_my_temp_schema()").fetchone()
+    require(temp.startswith("pg_temp_"), temp)
+    check("VACUUM tmp_target", dict(tables=[dict(table, schema=temp, name="tmp_target")]), state="00000")
     db.execute("CREATE ROLE observer; SET ROLE observer")
     try:
         check("ANALYZE t(no_column)", present, state="00000")

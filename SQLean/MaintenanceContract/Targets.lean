@@ -160,3 +160,41 @@ theorem lookupRequired {s a session cmd} (cert : Certificate s a session cmd) :
     repeat' first | contradiction | split at h
 
 end SQLean.MaintenanceContract.Targets
+
+namespace SQLean.MaintenanceContract.Targets
+open Advanced
+
+/-- A single ordinary table with no column list has exactly two plans.
+An unsuccessful lookup cannot be masked by a permission warning. The
+permission test is the same one used by the full session scheduler. -/
+theorem singleTable {s : PrivilegeContract.State} {a : Access} {obj : PrivilegeContract.Object}
+    {cmd : Maintenance} {r : ConstraintRef} {settings : Settings}
+    (plain : (cmd.options.isEmpty || (cmd.vacuum && cmd.options == [⟨"analyze",.omitted⟩])) = true)
+    (single : cmd.targets = [⟨r,[]⟩]) (effective : interpret cmd = .ok settings)
+    (localDB : r.database = none) (ns : r.schema = none ∨ r.schema = some "public")
+    (ordinary : InitialCatalog.relationNames.contains r.name = false)
+    (closed : a.closedRelations.contains r.name = true)
+    (existsNS : s.namespaces.contains "public" = true)
+    (usable : s.usableSchemas.contains "public" = true)
+    (noSequence : s.objects.any (fun o => o.id.name == r.name && o.id.kind == .sequence) = false)
+    (found : PrivilegeContract.resolve s .table r = some obj) :
+    schedule s a .idle cmd = .ok (if eligible s a obj then
+      ⟨settings.analyze,[(obj.id,[])],[]⟩ else ⟨settings.analyze,[],[obj.id]⟩) := by
+  have looked : lookup s a ⟨r,[]⟩ = .ok (obj,[]) := by
+    rcases ns with unqualified | qualified
+    · simp only [lookup,localDB,closed,unqualified,ordinary,noSequence,found] <;> rfl
+    · have prefixOK : "public".startsWith "pg_" = false := by
+        rw [String.startsWith_string_eq_false_iff]
+        decide
+      have ordinaryNS : ("public" == "information_schema") = false := by decide
+      simp only [lookup,localDB,closed,qualified,existsNS,usable,noSequence,found,prefixOK,ordinaryNS] <;> rfl
+  have resolved : cmd.targets.mapM (lookup s a) = .ok [(obj,[])] := by
+    simp only [single,List.mapM_cons,looked] <;> rfl
+  have options : supportedOptions cmd = true := plain
+  have named : cmd.targets.isEmpty = false := by simp [single]
+  have live : ((.idle : Phase) == .failed) = false := rfl
+  have outside : ((.idle : Phase) != .idle) = false := rfl
+  cases h : eligible s a obj <;>
+    simp [schedule,live,outside,options,named,effective,resolved,h,bind,Except.bind,pure,Except.pure]
+
+end SQLean.MaintenanceContract.Targets

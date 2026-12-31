@@ -12,6 +12,7 @@ from check_address_production_pairs_cli import checked_report, digest
 from check_assurance_cli import EXE
 from check_domain_production_pairs_cli import typed
 from check_initial_database_transitions_cli import local_cluster
+from check_postgresql_grammar_cli import require
 from check_postgresql_production_pairs_cli import probes
 
 IDS = [4827, 4832, 4852, 4853, 4855, 4856]
@@ -108,8 +109,25 @@ def observe(db, sql):
     return code, notices
 
 
+def conditional(doc, table, vacuum, analyze):
+    """An ordinary relation may be processed or skipped, depending on authority."""
+    target = dict(kind="table", schema="public", name=table)
+    work = dict(relation=target, columns=[])
+    yes = dict(analyze=analyze, maintenanceWork=[work], skippedMaintenance=[])
+    no = dict(analyze=analyze, maintenanceWork=[], skippedMaintenance=[target], warning="01000")
+    require(doc["profile"] == "sqlean-pg16-supplied-maintenance-v0.1" and doc["status"] == "valid"
+            and doc["assurance"] == "declarative" and doc["evidence"] == "declarative-derivation"
+            and doc["outputColumns"] == doc["outputCollations"] == [] and doc["typePrecision"] == "exact"
+            and doc["externalConditions"] and doc["catalogUnchanged"] is True
+            and {"outputCatalog", "maintenanceWork", "skippedMaintenance", "diagnostic"}.isdisjoint(doc)
+            and doc["conditionalMaintenance"] == dict(vacuum=vacuum, ifEligible=yes, otherwise=no), doc)
+
+
 def compact(i, item, absent):
     doc = item["static"]
+    if not absent and i in (4827, 4832):
+        conditional(doc, "witness_1", i == 4827, i != 4827)
+        return
     contract = doc["staticContract"]
     assert contract["kind"] == "maintenance-target-prerequisites"
     assert contract["command"] == item["ast"]["maintenance"]["command"]
@@ -157,8 +175,13 @@ def run(path, db):
         compact(i, a, True)
         checked_report(EXE, path, s, a["static"])
     represented = {"tables": [{"name": "witness_1", "columns": [{"name": "witness_1", "type": "int"}]}]}
-    for i, item in zip(IDS * 2, typed(EXE, path, sql + canonical, represented), strict=True):
+    present = typed(EXE, path, sql + canonical, represented)
+    for i, text, item in zip(IDS * 2, sql + canonical, present, strict=True):
         compact(i, item, False)
+        if i in (4827, 4832):
+            checked_report(EXE, path, text, item["static"])
+    for n, (_, s, _) in enumerate(pairs):
+        assert present[n]["static"] == present[n+len(IDS)]["static"], s
     fresh = typed(EXE, path, sql + canonical, None)
     successes = set()
     for mode, conn in scenarios(db):

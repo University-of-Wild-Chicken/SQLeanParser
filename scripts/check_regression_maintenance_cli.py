@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from check_assurance_cli import EXE, EXIT_CODES, ROOT
 from check_initial_database_transitions_cli import local_cluster
 from check_installed_queries_cli import typed
-from check_maintenance_production_pairs_cli import observe
+from check_maintenance_production_pairs_cli import conditional, observe
 from check_object_privileges_cli import projection, sorted_state
 from check_postgresql_bootstrap_cli import fingerprint
 from check_postgresql_grammar_cli import COMMIT, require
@@ -26,6 +26,10 @@ FORMS = "4124b63f02d208b49e0755806fffaaac1260c8c8418747b1fb40578c3b7db408"
 BOUNDARIES = "e43791c129d07744da56a8672a584239af4f8da74c1b9f543d64f338c32fe4be"
 BEFORE = "afbd6f66078569c62d921e3a54328173cbb6177351ba4d05b1cf0d153fc8e35d"
 RETAINED = "287a64ee1a1119b4c49e60fe5ae8b78569c6ee9a1d8581780a2be4f15ef59be5"
+# After eligibility checks on explicitly supplied owners, before conditional work.
+ACCESS = "19a8c971e23536718ab0933862d823e88c09b7b817507f3b8d9f13ec36dbd26e"
+NATIVE = "6e0cb5d515b77ad25e158f29da6144adbbaa5d3231ece7029ad40cd91afb5bf9"
+SAMPLE = (425, 525, 539)  # ANALYZE, VACUUM, VACUUM ANALYZE
 CASES = [(425, 65), (525, 55), (528, 65), (531, 75), (534, 85), (537, 107),
          (539, 139), (541, 142), (543, 165), (545, 168)]
 ACTORS = {"owner": "admin_tester", "observer": "spectator"}
@@ -148,12 +152,19 @@ def reference(bins, schema, pairs):
                     before = after
                 answers[mode][str(label)] = target
             require(rich == inventory(db, schema, actor), ("metadata changed", mode))
-        db.execute("SET ROLE admin_tester")
-        for label, _ in CASES:
-            for sql in pairs[label]:
-                with db.transaction(force_rollback=True):
-                    obs = observe(db, sql)
-                    require(obs == ("00000" if label == 425 else "25001", []), ("transaction", sql, obs))
+        for mode, actor in ACTORS.items():
+            db.execute("SET ROLE " + actor)
+            for label, _ in CASES:
+                for sql in pairs[label]:
+                    with db.transaction(force_rollback=True):
+                        obs = observe(db, sql)
+                        wanted = answers[mode][str(label)][:2] if label == 425 else ("25001", [])
+                        require(obs == wanted, ("active transaction", mode, sql, obs))
+                    if label in SAMPLE:
+                        with db.transaction(force_rollback=True):
+                            require(observe(db, "SELECT 1/0") == ("22012", []), "abort transaction")
+                            require(observe(db, sql) == ("25P02", []), ("failed transaction", mode, sql))
+    require(fingerprint(answers) == NATIVE, "changed PostgreSQL maintenance outcomes")
     return snapshots, answers
 
 
@@ -213,7 +224,16 @@ def direct(binary, path, pair, expected_doc=None, active=None):
     return expected_doc
 
 
-def replay(binary, root, pairs, snapshots, answers, prior, assurances):
+def compare_branches(doc, label, answers):
+    state, warnings, delta = answers["owner"][str(label)]
+    require((state, warnings) == ("00000", []) and answers["observer"][str(label)] == ("00000", ["01000"], {}),
+            (label, answers))
+    (table, (vacuum, analyze)), = delta.items()
+    require(vacuum in (0, 1) and analyze in (0, 1), (label, delta))
+    conditional(doc, table, bool(vacuum), bool(analyze))
+
+
+def replay(binary, root, pairs, snapshots, answers, prior, assurances, *, compact=False):
     path = root / "schema.json"
     records = []
     for mode, schema in snapshots.items():
@@ -226,25 +246,94 @@ def replay(binary, root, pairs, snapshots, answers, prior, assurances):
                     ("typed round trip", mode, label))
             command = a["ast"]["maintenance"]["command"]
             require(command["vacuum"] == (label != 425) and command["targets"], (label, command))
-            if mode == "tables":
-                require(doc["staticContract"]["command"] == command, (mode, label, doc))
-            role = "observer" if mode.startswith("observer") else "owner"
-            verify(doc, mode, label, answers[role][str(label)], prior)
+            if compact and mode in ("tables", "closed"):
+                compare_branches(doc, label, answers)
+            else:
+                if mode == "tables":
+                    require(doc["staticContract"]["command"] == command, (mode, label, doc))
+                role = "observer" if mode.startswith("observer") else "owner"
+                verify(doc, mode, label, answers[role][str(label)], prior)
+                require("conditionalMaintenance" not in doc, (mode, label, doc))
             if assurances:
                 direct(binary, path, pair, doc)
             records.append((mode, label, doc))
     return records
 
 
-def transactions(binary, root, pairs, schema):
+def transactions(binary, root, pairs, snapshots):
     # --transaction-state is a direct assurance option, separate from typed scripts.
     path, tx = root / "schema.json", root / "tx.json"
-    path.write_text(json.dumps(schema))
-    tx.write_text(json.dumps(dict(phase="active")))
-    for label, _ in CASES:
-        doc = direct(binary, path, pairs[label], active=tx)
-        answer = ("00000", [], {"onek2": [0, 1]}) if label == 425 else ("25001", [], {})
-        verify(doc, "ownerAccess", label, answer)
+    results = []
+    for mode in ("ownerAccess", "observerAccess", "tables", "closed"):
+        path.write_text(json.dumps(snapshots[mode]))
+        for phase in ("active", "failed", "idle", "malformed"):
+            obj = dict(phase=phase) if phase != "malformed" else dict(phase="idle", snapshotTaken=True)
+            tx.write_text(json.dumps(obj))
+            for label in ([i for i, _ in CASES] if phase == "active" else SAMPLE):
+                doc = direct(binary, path, pairs[label], active=tx)
+                require("conditionalMaintenance" not in doc, (mode, phase, label, doc))
+                if phase == "malformed":
+                    require(doc["status"] == "invalid" and doc["diagnostic"]["code"] == "maintenance.session",
+                            (mode, phase, label, doc))
+                elif phase == "failed" or (phase == "active" and label != 425):
+                    code = "25P02" if phase == "failed" else "25001"
+                    verify(doc, "ownerAccess", label, (code, [], {}))
+                else:
+                    role = "observer" if mode == "observerAccess" else "owner"
+                    verify(doc, mode, label, expected(label, pairs[label][0], role))
+                results.append([mode, phase, label, doc])
+    return results
+
+
+def guards(binary, root, pairs, snapshots, answers, *, prior=False):
+    path = root / "controls.json"
+    basic, closed = snapshots["tables"], snapshots["closed"]
+    full = snapshots["ownerAccess"]
+    access = full["maintenanceAccess"]
+    reg = closed["routineRegistry"]
+    public = [dict(t, schema="public", exposeUnqualified=True) for t in basic["tables"]]
+    cases = [
+        ("tables", basic, EXTRA),
+        ("closed", closed, EXTRA),
+        ("public", dict(closed, tables=public), (*SAMPLE, "qualified")),
+        ("hidden", dict(closed, tables=[dict(t, exposeUnqualified=False) for t in public]), SAMPLE),
+        ("metadata", dict(closed, tables=[dict(public[0], extra=True), *public[1:]]), SAMPLE),
+        ("path", dict(basic, routineRegistry=dict(reg, searchPath=["other"])), SAMPLE),
+        ("routines", dict(basic, routineRegistry=dict(reg, definitions=[
+            "CREATE FUNCTION public.another() RETURNS int LANGUAGE sql AS $$SELECT 1$$"])), SAMPLE),
+        ("state", dict(basic, transactionState=dict(phase="active")), SAMPLE),
+        ("no-owner", dict(basic, maintenanceAccess=access), SAMPLE),
+        ("open", dict(full, maintenanceAccess=dict(access, closedRelations=[])), SAMPLE),
+        ("conflict", dict(full, maintenanceAccess=dict(access, ownedRoles=[])), SAMPLE),
+    ]
+    results, changes = [], []
+    for mode, env, labels in cases:
+        path.write_text(json.dumps(env))
+        a, b = [typed(binary, path, [pairs[k][j] for k in labels]) for j in range(2)]
+        for label, left, right in zip(labels, a, b, strict=True):
+            doc = left["static"]
+            detail = mode, label, doc
+            require(left["canonical"] == right["canonical"] == pairs[label][1] and left["ast"] == right["ast"]
+                    and doc == right["static"], detail)
+            if label == "qualified" or mode == "public":
+                changes.append([mode, label])
+                if not prior:
+                    compare_branches(doc, label, answers)
+            if prior or (label != "qualified" and mode != "public"):
+                code, status = "maintenance.catalog", "unsupported"
+                if mode == "tables" and label == "missing-relation":
+                    code, status = "maintenance.missing_relation", "invalid"
+                    require(doc["refutation"] == "closed-maintenance-target", detail)
+                elif mode == "conflict":
+                    code, status = "maintenance.access", "invalid"
+                elif mode == "open":
+                    code = "maintenance.target"
+                require(doc["status"] == status and doc["diagnostic"]["code"] == code
+                        and doc["profile"] == PROFILE and doc["evidence"] == "none"
+                        and {"maintenanceWork", "skippedMaintenance", "conditionalMaintenance"}.isdisjoint(doc), detail)
+            direct(binary, path, pairs[label], doc)
+            results.append([mode, label, doc])
+    return results, changes
 
 
 def run(args, root):
@@ -254,13 +343,42 @@ def run(args, root):
     pairs = reviewed(args.binary, root / "schema.json", schema)
     snapshots, answers = reference(args.local_bin, schema, pairs)
     if args.prior_binary:
+        old = digest(args.prior_binary)
         prior = replay(args.prior_binary, root, pairs, snapshots, answers, prior=True, assurances=False)
-        require(fingerprint(prior) == BEFORE, "Changed previous checkpoint")
-    now = replay(args.binary, root, pairs, snapshots, answers, prior=False, assurances=True)
-    transactions(args.binary, root, pairs, snapshots["ownerAccess"])
-    retained = [row for row in now if not extended(*row[:2])]
-    require(len(now) == 80 and len(retained) == 60 and fingerprint(retained) == RETAINED,
-            "Unrelated report changes")
+        require(fingerprint(prior) == BEFORE and digest(args.prior_binary) == old, "Changed previous checkpoint")
+    if args.compact_prior_binary:
+        prev = args.compact_prior_binary
+        previous = digest(prev)
+        before = replay(prev, root, pairs, snapshots, answers, prior=False, assurances=True)
+        require(fingerprint(before) == ACCESS, "Changed pre-compact checkpoint")
+        prior_guards, _ = guards(prev, root, pairs, snapshots, answers, prior=True)
+        prior_tx = transactions(prev, root, pairs, snapshots)
+        require(digest(prev) == previous, "Changed pre-compact binary")
+    now = replay(args.binary, root, pairs, snapshots, answers, prior=False, assurances=True, compact=True)
+    # Outside the exact two input shapes the old prerequisite paths remain
+    # observable. Replay them alongside the unmodified 60 rich-state rows.
+    outside = dict(tables=dict(schema, rawModeVariables=[]), closed=dict(snapshots["closed"], extra=True))
+    restored = replay(args.binary, root, pairs, outside, answers, prior=False, assurances=True)
+    restored += [row for row in now if row[0] not in ("tables", "closed")]
+    retained = [row for row in restored if not extended(*row[:2])]
+    require(len(now) == len(restored) == 80 and fingerprint(restored) == ACCESS
+            and len(retained) == 60 and fingerprint(retained) == RETAINED, "Unrelated report changes")
+    controls, changes = guards(args.binary, root, pairs, snapshots, answers)
+    phases = transactions(args.binary, root, pairs, snapshots)
+    if args.compact_prior_binary:
+        require(before == restored and prior_tx == phases, "Changed inventory or explicit phase behavior")
+        changed = [row[:2] for row, old in zip(controls, prior_guards, strict=True) if row != old]
+        require(changed == changes, ("unexpected changes", changed, changes))
+    # Both alternatives must agree with the independently checked full
+    # privilege snapshots, including the direct variables and target order.
+    docs = {(m, i): d for m, i, d in [*now, *controls]}
+    for mode, label, doc in [*now, *controls]:
+        if "conditionalMaintenance" in doc:
+            plan = doc["conditionalMaintenance"]
+            for branch, actor in [("ifEligible", "ownerAccess"), ("otherwise", "observerAccess")]:
+                actual = docs[actor, label]
+                require(all(plan[branch][k] == actual[k] for k in
+                            ("maintenanceWork", "skippedMaintenance", "analyze")), (mode, label, plan, actual))
     require(binary == digest(args.binary) and postgres == digest(args.local_bin / "postgres"), "Changed executable")
     counts = {mode: Counter(doc["status"] for key, label, doc in now if mode == key and label not in EXTRA)
               for mode in snapshots}
@@ -271,9 +389,14 @@ def run(args, root):
                 formsSha256=FORMS, boundariesSha256=BOUNDARIES, snapshotSha256=fingerprint(snapshots),
                 nativeSha256=fingerprint(answers), native=answers, staticSha256=fingerprint(now),
                 priorStaticSha256=BEFORE, priorBinarySha256=digest(args.prior_binary) if args.prior_binary else None,
+                compactPriorStaticSha256=ACCESS, compactPriorBinarySha256=previous if args.compact_prior_binary else None,
                 retainedSha256=RETAINED, counts=counts, boundaries=edges, typedContexts=len(now),
-                typedChecks=len(now)*2, directAssuranceChecks=(len(now)+len(CASES))*4,
-                topLevelCommands=4*len(pairs), activeTransactionCommands=2*len(CASES),
+                controls=len(controls), changedControls=changes, controlsSha256=fingerprint(controls),
+                transactionChecks=len(phases), transactionSha256=fingerprint(phases),
+                prerequisiteControls=20, typedChecks=(len(now)+20+len(controls))*2,
+                directAssuranceChecks=(len(now)+20+len(controls)+len(phases))*4,
+                topLevelCommands=4*len(pairs), activeTransactionCommands=4*len(CASES),
+                failedTransactionCommands=4*len(SAMPLE),
                 regressionObserverSkipsResolved=[539, 541, 543, 545])
 
 
@@ -281,6 +404,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--compact-prior-binary", type=Path)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()

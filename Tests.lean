@@ -128,6 +128,7 @@ import Tests.SuppliedTargets
 import Tests.SuppliedTempTable
 import Tests.SuppliedCompositeCreation
 import Tests.SuppliedIndexDefinition
+import Tests.SuppliedMaintenance
 import Tests.ClosedDrop
 import Tests.PLPositionedReturning
 import Tests.SQLPolymorphicFrames

@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [maintenance replay](2026-12-31-maintenance/README.md)
+raises static decisions from 458 to 468 of 572 upstream non-SELECT
+statements with nine supplied tables and from 501 to 511 with an
+explicitly empty public routine registry. The ten new decisions
+preserve the distinction between performing maintenance and skipping
+the table with a permission warning.
+
 The [index definition replay](2026-12-31-index-definitions/README.md)
 raises static decisions from 442 to 458 of 572 upstream non-SELECT
 statements with nine supplied tables. With an explicitly empty public

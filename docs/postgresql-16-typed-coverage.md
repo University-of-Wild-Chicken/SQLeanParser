@@ -15,6 +15,21 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 single-table maintenance
+
+The [maintenance replay](corpus/typed-coverage-v0.37/2026-12-31-maintenance/README.md) decides ten
+more VACUUM and ANALYZE statements in each nine-table catalog. Of
+572 non-SELECT inputs, 379 are valid, 89 invalid and 104 deferred.
+With the explicitly empty public routine registry, 392 are valid,
+119 invalid and 61 deferred.
+
+For a top-level command on a single visible ordinary public table,
+the [Lean certificate](../SQLean/SuppliedMaintenance.lean) records
+both possible plans. The role either performs the work or gets
+warning `01000` and skips the table. For any compatible privilege
+inventory, the two-branch report agrees with the full scheduler.
+Explicit transaction states retain their existing checks.
+
 ## December 31 supplied index definitions
 
 The [index replay](corpus/typed-coverage-v0.37/2026-12-31-index-definitions/README.md) adds 16 valid

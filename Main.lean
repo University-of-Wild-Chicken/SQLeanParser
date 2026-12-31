@@ -136,6 +136,7 @@ import SQLean.SuppliedTableAs
 import SQLean.SuppliedTempTable
 import SQLean.SuppliedCompositeCreation
 import SQLean.SuppliedIndexDefinition
+import SQLean.SuppliedMaintenance
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
@@ -2894,6 +2895,11 @@ private def reportMaintenance (level : Assurance.Level) (source : String) (path 
       (extraFields := [("maintenanceWork", targets), ("analyze", toJson c.settings.analyze)])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
+    if supplied && fuel == 1024 && path.isNone && state.isNone && d.code == "maintenance.catalog" then
+      if let some proof := SuppliedMaintenance.check? source cmd then
+        return ← report level (if level == .declarative then "valid" else "checked") (some []) none true
+          (some []) (some SuppliedMaintenance.profileName) SuppliedMaintenance.conditions
+          (extraFields := [("conditionalMaintenance",proof.report)])
     if supplied && fuel == 1024 && path.isNone && state.isNone && MaintenanceContract.Targets.compact source then
       if let some miss := MaintenanceContract.TargetLookup.absent? source cmd then
         let code := "maintenance.missing_relation"

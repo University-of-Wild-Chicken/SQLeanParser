@@ -15,6 +15,13 @@ The public CLI selects a statement-specific profile with `--assurance contract`.
 
 The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. The [adjacent rule audit](docs/production-pair-boundary.md) adds 93 accepted fragments. Across both generated sets, 20,985 positional pairs have grammar witnesses, including 19,624 seen on PostgreSQL-accepted inputs. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-23-sequences-and-roles/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,570 positive judgments and 27,815 rejections. The [body comparison](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) separates registration, first use and conditional judgments. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
+The [maintenance replay](docs/corpus/typed-coverage-v0.37/2026-12-31-maintenance/README.md)
+raises static decisions from 458 to 468 of 572 upstream non-SELECT
+statements with nine supplied tables and from 501 to 511 with an
+explicitly empty public routine registry. The ten new decisions
+preserve the distinction between performing maintenance and skipping
+the table with a permission warning.
+
 The [index definition replay](docs/corpus/typed-coverage-v0.37/2026-12-31-index-definitions/README.md)
 raises static decisions from 442 to 458 of 572 upstream non-SELECT
 statements with nine supplied tables. With an explicitly empty public

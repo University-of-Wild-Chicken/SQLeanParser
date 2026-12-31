@@ -1,0 +1,444 @@
+{
+  "activeTransactionCommands": 40,
+  "binarySha256": "bff14f3f771fa317e30d45ca455a26b0c8cff4032d94f80bbf66561f9f7c77e1",
+  "boundaries": {
+    "observerAccess": {
+      "invalid": 1,
+      "unsupported": 4,
+      "valid": 5
+    },
+    "ownerAccess": {
+      "invalid": 3,
+      "valid": 7
+    }
+  },
+  "boundariesSha256": "e43791c129d07744da56a8672a584239af4f8da74c1b9f543d64f338c32fe4be",
+  "changedControls": [
+    [
+      "tables",
+      "qualified"
+    ],
+    [
+      "closed",
+      "qualified"
+    ],
+    [
+      "public",
+      425
+    ],
+    [
+      "public",
+      525
+    ],
+    [
+      "public",
+      539
+    ],
+    [
+      "public",
+      "qualified"
+    ]
+  ],
+  "compactPriorBinarySha256": "6afa33086ccf61ccb10adf7dc49b1f47978959e274803e22457bddc89f274ea2",
+  "compactPriorStaticSha256": "19a8c971e23536718ab0933862d823e88c09b7b817507f3b8d9f13ec36dbd26e",
+  "controls": 48,
+  "controlsSha256": "b55c0fe42fa2ffb59b3efc921de03251f1a0d3f80714fc6a3bcbc98ee985324d",
+  "counts": {
+    "closed": {
+      "valid": 10
+    },
+    "observer": {
+      "unsupported": 10
+    },
+    "observerAccess": {
+      "valid": 10
+    },
+    "owner": {
+      "valid": 10
+    },
+    "ownerAccess": {
+      "valid": 10
+    },
+    "tables": {
+      "valid": 10
+    }
+  },
+  "directAssuranceChecks": 896,
+  "driverSha256": "abf079720c7f3431f7834a3a3b89588835695ccb788394f10c2716045b1c4387",
+  "failedTransactionCommands": 12,
+  "formsSha256": "4124b63f02d208b49e0755806fffaaac1260c8c8418747b1fb40578c3b7db408",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "native": {
+    "observer": {
+      "425": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "525": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "528": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "531": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "534": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "537": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "539": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "541": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "543": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "545": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "column": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "duplicate-column": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "explicit-off": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "explicit-on": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "extra-option": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "missing-column": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "missing-relation": [
+        "42P01",
+        [],
+        {}
+      ],
+      "qualified": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ],
+      "repeated": [
+        "00000",
+        [
+          "01000",
+          "01000"
+        ],
+        {}
+      ],
+      "repeated-option": [
+        "00000",
+        [
+          "01000"
+        ],
+        {}
+      ]
+    },
+    "owner": {
+      "425": [
+        "00000",
+        [],
+        {
+          "onek2": [
+            0,
+            1
+          ]
+        }
+      ],
+      "525": [
+        "00000",
+        [],
+        {
+          "float8_tbl": [
+            1,
+            0
+          ]
+        }
+      ],
+      "528": [
+        "00000",
+        [],
+        {
+          "int2_tbl": [
+            1,
+            0
+          ]
+        }
+      ],
+      "531": [
+        "00000",
+        [],
+        {
+          "int4_tbl": [
+            1,
+            0
+          ]
+        }
+      ],
+      "534": [
+        "00000",
+        [],
+        {
+          "int8_tbl": [
+            1,
+            0
+          ]
+        }
+      ],
+      "537": [
+        "00000",
+        [],
+        {
+          "text_tbl": [
+            1,
+            0
+          ]
+        }
+      ],
+      "539": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ],
+      "541": [
+        "00000",
+        [],
+        {
+          "onek2": [
+            1,
+            1
+          ]
+        }
+      ],
+      "543": [
+        "00000",
+        [],
+        {
+          "tenk1": [
+            1,
+            1
+          ]
+        }
+      ],
+      "545": [
+        "00000",
+        [],
+        {
+          "tenk2": [
+            1,
+            1
+          ]
+        }
+      ],
+      "column": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ],
+      "duplicate-column": [
+        "42701",
+        [],
+        {
+          "onek": [
+            1,
+            0
+          ]
+        }
+      ],
+      "explicit-off": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            0
+          ]
+        }
+      ],
+      "explicit-on": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ],
+      "extra-option": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ],
+      "missing-column": [
+        "42703",
+        [],
+        {
+          "onek": [
+            1,
+            0
+          ]
+        }
+      ],
+      "missing-relation": [
+        "42P01",
+        [],
+        {}
+      ],
+      "qualified": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ],
+      "repeated": [
+        "00000",
+        [],
+        {
+          "onek": [
+            2,
+            2
+          ]
+        }
+      ],
+      "repeated-option": [
+        "00000",
+        [],
+        {
+          "onek": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "nativeSha256": "6e0cb5d515b77ad25e158f29da6144adbbaa5d3231ece7029ad40cd91afb5bf9",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prerequisiteControls": 20,
+  "priorBinarySha256": "b79b05e1260e01bc0e82fcd9331b3e7540fb338421c3262ff7197a8f01afdc43",
+  "priorStaticSha256": "afbd6f66078569c62d921e3a54328173cbb6177351ba4d05b1cf0d153fc8e35d",
+  "regressionIndices": [
+    425,
+    525,
+    528,
+    531,
+    534,
+    537,
+    539,
+    541,
+    543,
+    545
+  ],
+  "regressionObserverSkipsResolved": [
+    539,
+    541,
+    543,
+    545
+  ],
+  "retainedSha256": "287a64ee1a1119b4c49e60fe5ae8b78569c6ee9a1d8581780a2be4f15ef59be5",
+  "serverVersion": 160015,
+  "snapshotSha256": "cba658d8d1cd594feb02305b19da87e5a2264ef396ef3a97bf935bbc7c0df9ba",
+  "staticSha256": "036b0ab0c547fe7fcb2aecdb99abd597233185fe1571020ac5f32d350956e0d3",
+  "topLevelCommands": 80,
+  "transactionChecks": 76,
+  "transactionSha256": "5993b38d47b363fe0aef581094138e68f91d4f0e104205829d413378d2a9d123",
+  "typedChecks": 296,
+  "typedContexts": 80
+}
