@@ -106,12 +106,44 @@ def check_views(binary, pg):
                 assert observed[1:] == [expected[n]], (n, observed)
 
 
+def check_supplied_xml(binary, empty, populated, sql, tier, row):
+    # An explicit empty inventory can discharge stock scalar, cast and
+    # type obligations. A nonempty inventory cannot assume those bindings.
+    if tier == "contract":
+        held = cli(binary, ["--assurance", tier, "--schema", str(populated)], sql, 3)
+        assert held["status"] == "unsupported" and held["evidence"] == "none", (sql, held)
+        assert held["diagnostic"]["code"] in {"pg_scalar_operands", "cast_type", "type_catalog_missing"}, held
+    bad = len(row) == 1
+    report = cli(binary, ["--assurance", tier, "--schema", str(empty)], sql, int(bad))
+    assert any("XML" in c and "CONTENT" in c for c in report["externalConditions"]), (sql, report)
+    if row[0].startswith("xmlconcat("):
+        plan = report["scalarOperands"]
+        assert report["profile"] == "sqlean-basic-select-v0.37" and plan["rule"] == "xml-input", report
+        assert plan["sqlstate"] == ("2200N" if bad else None), report
+        assert plan["fields"] == report.get("outputColumns", []), report
+        assert plan["collations"] == report.get("outputCollations", []), report
+    if bad:
+        assert report["status"] == ("invalid" if tier == "contract" else "rejected"), report
+        assert report["diagnostic"]["code"] == "postgresql.2200N" and report["evidence"] == "none", report
+        assert not {"outputColumns", "outputCollations"} & report.keys(), report
+    else:
+        _, label, typ, _, coll, _, _ = row
+        # Cast analysis conservatively marks cursor calls nullable. The
+        # absent portal fails only at execution in the native replay.
+        nullable = label in {"cursor_to_xml", "cursor_to_xmlschema"}
+        assert report["outputColumns"] == [dict(name=label, type=typ, nullable=nullable)], report
+        assert report["outputCollations"] == [coll] and report["catalogUnchanged"], report
+        expected = (("valid", "declarative-derivation", "exact") if tier == "contract" else
+                    ("checked", "checker-acceptance", "family"))
+        assert (report["status"], report["evidence"], report["typePrecision"]) == expected, report
+    return report
+
+
 def check_initial_xml(binary, pg):
-    # These use the default XML input convention or the unqualified stock
-    # XML type. Replaying a supplied schema must not assume either fact.
     profile = "sqlean-pg16-initial-xml-v0.1"
+    concat = "xmlconcat('abc', 'def')"
     content = [
-        ("xmlconcat('abc', 'def')", "xmlconcat", "xml", "xml", None, "00000", "abcdef"),
+        (concat, "xmlconcat", "xml", "xml", None, "00000", "abcdef"),
         ("xmlserialize(content 'x<a/>y' as text)", "xmlserialize", "text", "text", "default", "00000", "x<a/>y"),
         ("xmlserialize(document 'plain' as text)", "xmlserialize", "text", "text", "default", "2200L", None),
         ("xml '<a/><b/>' IS DOCUMENT", "?column?", "bool", "boolean", None, "00000", "false"),
@@ -131,12 +163,16 @@ def check_initial_xml(binary, pg):
     with tempfile.TemporaryDirectory() as directory:
         schema = Path(directory) / "catalog.json"
         schema.write_text('{"tables":[]}')
+        populated = Path(directory) / "populated.json"
+        populated.write_text(json.dumps({"tables": TABLES}))
         for row in content + [(sql,) for sql in invalid]:
             query = "SELECT " + row[0]
             canonical = cli(binary, ["--render-assurance", "postgres"], query, 0)["sql"]
+            supplied = {}
             for sql in (query, canonical):
-                cli(binary, ["--assurance", "contract", "--schema", str(schema)], sql, 3)
                 for tier in ("contract", "checked"):
+                    current = check_supplied_xml(binary, schema, populated, sql, tier, row)
+                    assert supplied.setdefault(tier, current) == current, (sql, tier, current)
                     result = cli(binary, ["--assurance", tier], sql, int(len(row) == 1))
                     assert result["profile"] == profile, (sql, result)
                     assert any("xmloption=CONTENT" in c for c in result["externalConditions"]), result
@@ -151,8 +187,11 @@ def check_initial_xml(binary, pg):
                 probes.append((sql, expected))
     batch = "SET xmloption TO CONTENT; " + OBSERVE + "\n".join(
         "SELECT pg_temp.observe(" + sql_literal(sql) + ");" for sql, _ in probes)
+    # The text nodes accepted by XMLCONCAT in CONTENT mode are not documents.
+    batch += "\nSET xmloption TO DOCUMENT; SELECT pg_temp.observe(" + sql_literal("SELECT " + concat) + ");"
     responses = run([*pg, "-XqAt", "-v", "ON_ERROR_STOP=1"], input=batch).stdout.splitlines()
-    for (sql, expected), line in zip(probes, responses, strict=True):
+    assert json.loads(responses[-1]) == ["2200M"], responses[-1]
+    for (sql, expected), line in zip(probes, responses[:-1], strict=True):
         assert json.loads(line) == expected, (sql, expected, line)
     return len(probes)
 

@@ -2,6 +2,7 @@
 """Check fixed pg_proc overloads on the Cartesian product of implicit pg_cast sources."""
 import argparse
 from collections import Counter
+from copy import deepcopy
 from itertools import product
 import json
 from pathlib import Path
@@ -99,9 +100,37 @@ BEFORE = {"fresh": "a130de9f87b97995dabfb8cf0fce4fda1aeae620afc38072561e873e0f9f
           "explicit": "277423607fa69518cde0ca82dd2d945bb0a24695528e53c7092d42ab251ab339"}
 SOURCES = "a2b0830db9d3810a8323f9b97f540e4258cdb4d6b729c40c75a847ca299314fe"
 SYNTAX = "35b81987741d9325438eeb4c17e0ab668b03436a233817f977a523e0b9a804ab"
+COMMA_SYNTAX = "e01587526832a4d76c6f20940a05edbd79e231c507960c62e4c1b008efc60650"
+REPORTS = {"fresh": "04fa30c60e3a263bc0a56870ef816a7e742d0b18325e662a74b372399cd3f3d0",
+           "explicit": "74768f610ebea98d886f90d7126d1db65f841068e13c03238ed9c9046757ea05"}
 CATALOG = "1102d1a8203a9b89b2db4339ff32e9e2018ba00795a61594dc8d1944128de0c0"
 SELECTIONS = "20c6cbcb8f037aa732175663c5850b7ccf267902740d8cafc6cd46bd636d75a3"
 DESCRIPTORS = "112a587cf34d3924895bc14680ec3fce541f02d6383b14218306ff8d98f7b342"
+
+
+def check_syntax(sources, rows):
+    # The two-relation probes used to normalize a FROM list to CROSS JOIN.
+    # Reconstruct only that historical representation for the original pin.
+    comma = ' FROM "pg_catalog"."pg_attrdef", "pg_catalog"."pg_statistic_ext_data";'
+    cross = ' FROM ("pg_catalog"."pg_attrdef" CROSS JOIN "pg_catalog"."pg_statistic_ext_data");'
+    historical = []
+    changed = 0
+    for sql, row in zip(sources, rows, strict=True):
+        ast, text = row["ast"], row["canonical"]
+        if sql.endswith(" FROM pg_catalog.pg_attrdef, pg_catalog.pg_statistic_ext_data"):
+            ast = deepcopy(ast)
+            join = ast["query"]["query"]["body"]["select"]["source"]
+            require(join["constructor"] == "join" and join["kind"] == "cross" and
+                    join["condition"] == {"constructor": "comma"} and text.endswith(comma),
+                    ("lost FROM-list separator", sql, text))
+            join["condition"] = {"constructor": "none"}
+            text = text.removesuffix(comma) + cross
+            changed += 1
+        historical.append((ast, text))
+    require(changed == 54 and fingerprint(historical) == SYNTAX, ("unexpected syntax change", changed))
+    require(fingerprint([(r["ast"], r["canonical"]) for r in rows]) == COMMA_SYNTAX,
+            "changed typed syntax or canonical SQL")
+    return changed
 
 
 def prior_counts(mode):
@@ -157,9 +186,9 @@ def run(args, path):
             profiles[mode] = {}
             for spelling in ("source", "canonical"):
                 rows = typed(binary, path, forms, schema)
-                require(fingerprint([(r["ast"], r["canonical"]) for r in rows]) == SYNTAX and
-                        [r["source"] for r in rows] == [q.removesuffix(";") for q in forms],
-                        ("syntax drift", mode, spelling))
+                require([r["source"] for r in rows] == [q.removesuffix(";") for q in forms],
+                        ("source drift", mode, spelling))
+                comma_lists = check_syntax(sources, rows)
                 if mode == "fresh":
                     observations = [native(db, sql) for sql in forms]
                     require(fingerprint(observations) == DESCRIPTORS and
@@ -171,15 +200,18 @@ def run(args, path):
                     require(fingerprint([(r["ast"], r["canonical"]) for r in earlier]) == SYNTAX and
                             fingerprint([r["static"] for r in earlier]) == BEFORE[mode], ("prior drift", mode))
                 counts = check(mode, items, observations, rows, earlier)
+                reports = fingerprint([r["static"] for r in rows])
+                require(reports == REPORTS[mode], ("changed cast decisions", mode, spelling, reports))
                 profiles[mode][spelling] = dict(counts=counts, priorCounts=prior_counts(mode),
                                                 priorReportsSha256=BEFORE[mode],
-                                                reportsSha256=fingerprint([r["static"] for r in rows]))
+                                                reportsSha256=reports)
                 forms = [r["canonical"] for r in rows]
     require(digest(binary) == h and (prior is None or digest(prior) == PRIOR), "changed parser")
     return dict(binarySha256=h, priorBinarySha256=PRIOR, driverSha256=digest(Path(__file__)), serverVersion=160015,
                 postgresSha256=digest(args.local_bin / "postgres"), signatures=len(signatures), names=len(NAMES),
                 argumentVectors=len(vectors), programs=len(items), implicitCasts=34, inventorySha256=CATALOG,
-                fixtureSha256=SELECTIONS, sourcesSha256=SOURCES, syntaxSha256=SYNTAX,
+                fixtureSha256=SELECTIONS, sourcesSha256=SOURCES, syntaxSha256=COMMA_SYNTAX,
+                priorSyntaxSha256=SYNTAX, commaLists=comma_lists,
                 nativeSha256=DESCRIPTORS, profiles=profiles)
 
 

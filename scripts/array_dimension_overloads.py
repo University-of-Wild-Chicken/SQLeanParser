@@ -23,6 +23,32 @@ SIGNATURES = (
 )
 
 
+# The public function can be nested inside an expression with a different
+# result or even a failed outer call. Record its identity independently.
+NESTED = (
+    ("coalesce(array_ndims(ARRAY[1,2]),NULL)", 25, "array_ndims", "integer[]", True),
+    ("cardinality(ARRAY[true])::text", 25, "cardinality", "boolean[]", False),
+    ("(SELECT array_ndims(ARRAY[1]))", 25, "array_ndims", "integer[]", False),
+    ("pg_catalog.abs(array_ndims(ARRAY[1]))", None, "array_ndims", "integer[]", False),
+    ("pg_catalog.cardinality(ARRAY[array_ndims(ARRAY[1,2])])", 23, "array_ndims", "integer[]", True),
+)
+
+
+def bindings():
+    declared, expected = {}, {}
+    for name, signature, args, _, oid in SIGNATURES:
+        call = dict(schema="public", name=name, kind="function", inputs=signature.split(","),
+                    result="text" if oid == 25 else "integer", searchPath=["pg_catalog", "public"],
+                    stockOid=None, variadicNotation=False)
+        declared[name, signature] = call
+        for spelling in (name, f'"{name}"'):
+            expected[f"SELECT {spelling}({args}) AS v"] = dict(visibleRoutine=call)
+    for expr, _, name, signature, compound in NESTED:
+        call = declared[name, signature]
+        expected[f"SELECT {expr} AS v"] = dict(visibleRoutines=[call]) if compound else dict(visibleRoutine=call)
+    return expected
+
+
 def batches():
     definitions, visible, stock = [], [], []
     for name, signature, args, builtin, override in SIGNATURES:
@@ -34,11 +60,7 @@ def batches():
         visible.append(("quoted", f'SELECT "{name}"({args}) AS v', override))
         visible.append(("qualified", f"SELECT pg_catalog.{name}({args}) AS v", builtin))
         visible.append(("qualified", f'SELECT "pg_catalog"."{name}"({args}) AS v', builtin))
-    for expr, oid in (("coalesce(array_ndims(ARRAY[1,2]),NULL)", 25),
-                      ("cardinality(ARRAY[true])::text", 25),
-                      ("(SELECT array_ndims(ARRAY[1]))", 25),
-                      ("pg_catalog.abs(array_ndims(ARRAY[1]))", None),
-                      ("pg_catalog.cardinality(ARRAY[array_ndims(ARRAY[1,2])])", 23)):
+    for expr, oid, *_ in NESTED:
         visible.append(("nested", f"SELECT {expr} AS v", oid))
     for expr in ("'cardinality(42)'", "'array_ndims(ARRAY[1])'::text", "pg_catalog.lower('ARRAY_DIMS(')"):
         visible.append(("literal", f"SELECT {expr} AS v", 25))
@@ -49,23 +71,31 @@ def batches():
     ], stock
 
 
-def verify(report, group, oid, checked, sql):
-    if group in ("visible", "quoted", "nested"):
-        require(report["status"] == "unsupported" and report["evidence"] == "none"
-                and report["diagnostic"]["code"] == "function_signature" and "outputColumns" not in report,
+def verify(report, binding, oid, checked, sql):
+    calls = {k: report[k] for k in ("visibleRoutine", "visibleRoutines") if k in report}
+    require(calls == binding, (sql, binding, report))
+    if binding:
+        require(report["profile"] == "sqlean-pg16-visible-scalar-v0.1" and report["externalConditions"]
+                and report["assurance"] == ("executable" if checked else "declarative"), (sql, report))
+    if oid is None:
+        require(report["status"] == ("rejected" if checked else "invalid") and report["evidence"] == "none"
+                and report["diagnostic"]["code"] == "postgresql.42883" and "outputColumns" not in report,
                 (sql, report))
-    elif oid is None:
-        require(report["status"] == ("rejected" if checked else "invalid")
-                and report["diagnostic"]["code"] == "postgresql.42883", (sql, report))
     else:
         require(report["status"] == ("checked" if checked else "valid")
                 and [(c["name"], c["type"]) for c in report["outputColumns"]] ==
                 [("v", "text" if oid == 25 else "int32")], (sql, report))
+        if binding:
+            require(report["evidence"] == ("checker-acceptance" if checked else "declarative-derivation")
+                    and report["typePrecision"] == ("family" if checked else "exact") and report["catalogUnchanged"]
+                    and report["outputColumns"][0]["nullable"] is True
+                    and report["outputCollations"] == ["default" if oid == 25 else None], (sql, report))
 
 
 def check(binary: Path, bins: Path, path: Path) -> dict:
     groups, native, reports = Counter(), [], []
     samples = list(batches())
+    expected_calls = bindings()
     with local_cluster(bins) as db:
         for label, namespace, definitions, entries in samples:
             schema = dict(tables=[], routineRegistry=dict(searchPath=[namespace], definitions=definitions))
@@ -78,7 +108,9 @@ def check(binary: Path, bins: Path, path: Path) -> dict:
                     db.execute(definition)
                 db.execute(f"SET LOCAL search_path = {namespace}")
                 for (group, sql, oid), a, b in zip(entries, rows, rendered, strict=True):
-                    require(a["source"] == sql and a["ast"] == b["ast"] and a["canonical"] == b["canonical"], sql)
+                    require(a["source"] == sql and a["ast"] == b["ast"] and a["canonical"] == b["canonical"]
+                            and a["static"] == b["static"], sql)
+                    binding = expected_calls[sql] if group in ("visible", "quoted", "nested") else {}
                     groups[label if group == "stock" else group] += 1
                     for text, row in ((sql, a), (a["canonical"], b)):
                         with db.transaction(force_rollback=True):
@@ -89,8 +121,8 @@ def check(binary: Path, bins: Path, path: Path) -> dict:
                         contract = direct(binary, path, text, "contract")
                         checked = direct(binary, path, text, "checked")
                         require(row["static"] == contract, (label, text, row["static"], contract))
-                        verify(contract, group, oid, False, text)
-                        verify(checked, group, oid, True, text)
+                        verify(contract, binding, oid, False, text)
+                        verify(checked, binding, oid, True, text)
                         reports.append((contract, checked))
     require(groups == dict(visible=7, quoted=7, qualified=14, nested=5, literal=3, hidden=7, unrelated=7), groups)
     return dict(helperSha256=digest(Path(__file__)), groups=groups, contexts=sum(groups.values()),
