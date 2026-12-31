@@ -392,35 +392,46 @@ def main():
                 probe(pg, text, key, digest(canonical), expected, contract)
                 counts[expected] += 1
         assert counts == {"00000": 40, "42704": 118, "42883": 2, "42601": 2, "58P01": 4}, counts
-        # The initial registration gate checks these four release- and
+        # The initial registration gate checks these release- and
         # package-specific outcomes, including passive C loader premises.
         for sql, code in [
             ("CREATE FUNCTION f(text) RETURNS new_shell[] LANGUAGE internal AS 'int4eq'", None),
             ("CREATE FUNCTION f(int) RETURNS int LANGUAGE internal AS 'unobserved_symbol'", "42883"),
             ("CREATE FUNCTION f(int) RETURNS int LANGUAGE c AS 'unobserved_library'", "58P01"),
             ("CREATE FUNCTION f(text) RETURNS SETOF record LANGUAGE c AS '$libdir/tablefunc','unknown_entry'", "42883"),
+            ("CREATE FUNCTION f(text) RETURNS internal LANGUAGE c AS '$libdir/hstore_plperl'", "42P13"),
         ]:
             actual = direct(sql)
             if code is None:
+                assert actual["status"] == "valid"
                 assert actual["outputRoutine"]["result"] == dict(
                     schema="public", name="new_shell", defined=False, allocation="fresh-shell")
             else:
+                assert actual["status"] == "invalid"
                 assert actual["diagnostic"]["code"] == "postgresql." + code
             projected = direct(sql, ["--schema", str(empty)])
             if code == "42883" and "LANGUAGE internal" in sql:
                 inspect(projected, actual)
+                continue
+            # The empty schema permits an independent initial registration
+            # after the supplied catalog lacks the language inventory.
+            assert "languageAction" not in projected and projected["externalConditions"]
+            assert projected["priorDiagnostic"]["code"] == "language_routine.catalog"
+            assert projected["stage"] == actual["stage"] == "language-creation"
+            assert projected["profile"] == actual["profile"] and projected["status"] == actual["status"]
+            if code is None:
+                assert projected["standaloneRoutine"] == dict(
+                    routine="f", rule="array-shell", shell=actual["outputRoutine"]["result"])
+                assert projected["outputRoutine"] == actual["outputRoutine"]
+                assert projected["arrayShellResolution"] == actual["arrayShellResolution"]
             else:
-                # These loader and array controls rely on the release-specific
-                # initial registration rules, outside the projected inventory.
-                assert projected["status"] == "unsupported" and "languageAction" not in projected
+                assert projected["standaloneRoutine"] == dict(routine="f", rule="registration", languages=["c"])
+                assert projected["diagnostic"] == actual["diagnostic"] and "outputRoutine" not in projected
         record = "CREATE FUNCTION f(text) RETURNS SETOF record LANGUAGE c AS '$libdir/tablefunc','crosstab'"
-        unsafe = "CREATE FUNCTION f(text) RETURNS internal LANGUAGE c AS '$libdir/hstore_plperl'"
         assert direct(record)["outputRoutine"]["result"] == 2249
-        assert direct(unsafe)["diagnostic"]["code"] == "postgresql.42P13"
         projected = direct(record, ["--schema", str(empty)])
         assert projected["status"] == "valid" and projected["outputRoutine"] == direct(record)["outputRoutine"]
         assert projected["initialExtensionRoutine"]["symbol"] == "crosstab" and projected["externalConditions"]
-        assert direct(unsafe, ["--schema", str(empty)])["status"] == "unsupported"
         session = empty.with_name("session.json")
         session.write_text('{"tables":[],"rawModeVariables":["x"]}')
         assert direct(record, ["--schema", str(session)])["status"] == "unsupported"

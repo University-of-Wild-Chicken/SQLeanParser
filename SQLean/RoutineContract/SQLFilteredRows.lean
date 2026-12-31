@@ -133,4 +133,41 @@ def Analysis.fields {catalog r} : Analysis catalog r → List (String × Json)
 def conditions := CompositeArguments.conditions ++ [
   "The supplied row descriptors and fields are authoritative, with stock search path, unshadowed field lookup and no additional equality operators. The volatility promise and execution remain external."]
 
+/-- With an empty public routine registry, the field itself must bind.
+Neither a whole row nor a lookup of a same-named function counts as a field.
+Preserve the original access check even when the definition declares volatility. -/
+def directField : Advanced.Expr → Bool
+  | .column (some _) _ none | .fieldSelect _ _ => true
+  | _ => false
+
+structure DirectProjection (catalog : Catalog) (r : Routine) where
+  visible : catalog.all (fun t => t.schema.all (· == "public") && t.exposeUnqualified) = true
+  unique : (catalog.map CatalogTable.name).Nodup
+  level : Option Name
+  properties : r.properties = level.toList.map RoutineProperty.volatility
+  access : bodyAccessSupported r = true
+  projected : CompositeArguments.Projection false catalog {r with properties := []}
+  field : directField projected.original = true
+
+def direct? (catalog : Catalog) (r : Routine) : Option (DirectProjection catalog r) := do
+  guard (r.result matches .scalar _)
+  if visible : catalog.all (fun t => t.schema.all (· == "public") && t.exposeUnqualified) then
+    if unique : (catalog.map CatalogTable.name).Nodup then
+      if access : bodyAccessSupported r then
+        let some (.projection p) := CompositeArguments.check? false catalog {r with properties := []}
+          | none
+        if field : directField p.original then
+          match properties : r.properties with
+          | [] => return ⟨visible,unique,none,properties,access,p,field⟩
+          | [.volatility level] => return ⟨visible,unique,some level,properties,access,p,field⟩
+          | _ => none
+        else none
+      else none
+    else none
+  else none
+
+def DirectProjection.fields {catalog r} (c : DirectProjection catalog r) : List (String × Json) :=
+  c.level.toList.map (fun level => ("projectionVolatility",toJson level)) ++
+    (CompositeArguments.Certificate.projection c.projected).report
+
 end SQLean.RoutineContract.SQLFilteredRows

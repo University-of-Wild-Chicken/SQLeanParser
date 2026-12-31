@@ -1,5 +1,11 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [prepared statement replay](2026-12-31-parameter-inference/README.md)
+resolves five PREPARE statements on nine supplied tables. With an
+empty public routine registry, two SQL functions that read composite
+arguments also gain decisions. This brings the totals to 409 and 432
+decisions, respectively, on the same 572 non-SELECT inputs.
+
 The [routine body replay](2026-12-31-row-and-cursor-bodies/README.md)
 checks SQL functions returning named table rows and PL/pgSQL cursors
 that fetch a bigint into an integer variable. It compares static

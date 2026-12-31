@@ -15,6 +15,20 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 parameter inference and composite arguments
+
+The [prepared statement replay](corpus/typed-coverage-v0.37/2026-12-31-parameter-inference/README.md)
+resolves five PREPARE statements on nine supplied tables. With an
+empty public routine registry, two SQL functions that read composite
+arguments also gain decisions. This brings the totals to 409 and 432
+decisions, respectively, on the same 572 non-SELECT inputs.
+
+The public Lean API returns a session certificate for a prepared
+command. The original AST retains the written parameters. The
+`checked` field of the session certificate carries the resolved
+transition and resulting registry. The driver compares both source
+and printed SQL with the native PostgreSQL descriptors.
+
 ## December 31 SQL row results and PL/pgSQL FETCH
 
 The [routine replay](corpus/typed-coverage-v0.37/2026-12-31-row-and-cursor-bodies/README.md)

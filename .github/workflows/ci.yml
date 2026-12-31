@@ -737,6 +737,7 @@ jobs:
           python3 scripts/check_table_shape_failures_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_foreach_rejection_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_sql_row_constructor_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_sql_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-arguments.json
           python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
           python3 scripts/check_supplied_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_declaration_defects_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1259,7 +1260,10 @@ jobs:
       - name: Verify table and materialized view query destinations on PostgreSQL 16
         run: python3 scripts/check_query_materialization_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify prepared statement registry transitions on PostgreSQL 16
-        run: python3 scripts/check_prepared_cli.py --local-bin /usr/lib/postgresql/16/bin
+        run: |
+          python3 scripts/check_prepared_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_inferred_prepare_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/inferred-prepare.json
+          python3 scripts/check_prepared_aggregates_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/prepared-aggregates.json
 
       - name: Verify TRUNCATE target binding and sequence modes on PostgreSQL 16
         run: python3 scripts/check_truncate_cli.py --local-bin /usr/lib/postgresql/16/bin

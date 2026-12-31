@@ -27,7 +27,9 @@ import SQLean.ExplainContract
 import SQLean.ExplainContract.CommandChecker
 import SQLean.PLpgSQL.Checker
 import SQLean.RoutineContract.Checker
-import SQLean.PreparedContract.Checker
+import SQLean.PreparedContract.Report
+import SQLean.RoutineContract.SQLFilteredRows
+import SQLean.RoutineContract.SQLRowConstructor
 import SQLean.ViewDefinitionContract.Checker
 import SQLean.SelectIntoContract.Checker
 import SQLean.WithContract.Nominal
@@ -223,6 +225,14 @@ structure Context where
   transactionDefaults : TransactionContract.Characteristics := {}
   transactionState : TransactionContract.State := .idle
 
+/-- These additional table-based rules require the stock search path.
+A supplied routine can win overload resolution even against a built-in. -/
+def Context.stockTableLookup (ctx : Context) : Bool :=
+  ctx.profile == .basicV37 && ctx.languageRoutines.isNone && ctx.routineCreation.isNone &&
+  ctx.tableNamespace.isNone && ctx.typeCatalog.isNone && ctx.plpgsqlCompositeTypes.isEmpty &&
+  ctx.operatorObjectState.isNone && ctx.callableDefinitionState.isNone && ctx.conversionState.isNone &&
+  ctx.routineRegistry.all (fun r => r.searchPath == ["public"] && r.definitions.isEmpty)
+
 def Context.explainInputs (c : Context) : ExplainContract.Inputs :=
   ⟨c.profile,c.catalog,c.parameters,c.prepared,c.materializationState,c.executeIntoSite⟩
 
@@ -380,6 +390,13 @@ def Context.plCaller (ctx : Context) : PLpgSQL.Caller :=
    tableNamespace := ctx.tableNamespace, views := ctx.viewDefinitions}
 
 inductive RoutineBodyEvidence (ctx : Context) (r : Advanced.Routine) where
+  | constructed (generic : ctx.triggerInvocation = none) (stock : ctx.stockTableLookup = true)
+      (projection : RoutineContract.SQLRowConstructor.Certificate ctx.catalog r)
+      (fits : RoutineContract.SQLRowConstructor.Fits projection.plan.mode projection.sources
+        (projection.row.columns.map (·.type.base)))
+  | field (generic : ctx.triggerInvocation = none) (stock : ctx.stockTableLookup = true)
+      (projection : RoutineContract.SQLFilteredRows.DirectProjection ctx.catalog r)
+      (assignable : projection.projected.accepted = true)
   | ordinary (generic : ctx.triggerInvocation = none) (proof : RoutineContract.Certificate ctx.profile ctx.catalog r ctx.plCaller)
   | trigger (invocation : ctx.triggerInvocation = some site) (proof : RoutineContract.TriggerCertificate ctx.profile ctx.catalog r site ctx.plCaller)
 
@@ -409,7 +426,25 @@ private def analyzeEffectiveRoutine (ctx : Context) (r : Advanced.Routine) (fuel
   match h : ctx.routineCreation with
   | none =>
     match call : ctx.triggerInvocation with
-    | none => return .body h (.ordinary call (← RoutineContract.check ctx.profile ctx.catalog r fuel ctx.plCaller).down)
+    | none =>
+      match RoutineContract.check ctx.profile ctx.catalog r fuel ctx.plCaller with
+      | .ok cert => return .body h (.ordinary call cert.down)
+      | .error (.unsupported issue) =>
+        if issue.code == "routine_signature" && fuel == 1024 then
+          if stock : ctx.stockTableLookup then
+            if let some projection := RoutineContract.SQLFilteredRows.direct? ctx.catalog r then
+              if accepted : projection.projected.accepted then
+                return .body h (.field call stock projection accepted)
+              throw (invalid "postgresql.42P13" "The field cannot be assigned to the SQL result type")
+        if ["routine_composite_descriptor","cast_type"].contains issue.code && fuel == 1024 then
+          if stock : ctx.stockTableLookup then
+            if let some projection := RoutineContract.SQLRowConstructor.check? ctx.catalog r then
+              match fit : projection.issue with
+              | none => return .body h (.constructed call stock projection
+                  (RoutineContract.SQLRowConstructor.failure_none_iff.mp fit))
+              | some (_,problem) => throw (invalid "postgresql.42846" problem.message)
+        throw (.unsupported issue)
+      | .error issue => throw issue
     | some site => return .body h (.trigger call (← RoutineContract.checkTrigger ctx.profile ctx.catalog r site fuel ctx.plCaller))
   | some setup =>
     match before : ctx.routineRegistry with
@@ -662,7 +697,7 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) (spelling : Option Stri
   | .view (.drop ns n g k) => viewRemovalEvidence ctx ns n g k ctx.objectDropState
   | .view (.create ns n a q) => ViewDefinitionContract.Evidence ctx.profile ctx.catalog ctx.views ctx.tableNamespace ctx.viewDefinitions (.create ns n a q)
   | .view (.define v) => ViewDefinitionContract.Evidence ctx.profile ctx.catalog ctx.views ctx.tableNamespace ctx.viewDefinitions (.define v)
-  | .prepared c => PreparedContract.Certificate ctx.profile ctx.catalog ctx.prepared c
+  | .prepared c => PreparedContract.SessionCertificate ctx.profile ctx.catalog ctx.prepared c
   | .createAssertion a => PLift ((AssertionContract.action a).accepts = true)
   | .query q => QueryEvidence ctx q
   | .merge _ | .insert _ | .update _ | .delete _ =>
@@ -885,7 +920,8 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
   | .view (.create ns n a q) => ViewDefinitionContract.checkIn ctx.profile ctx.catalog ctx.views ctx.tableNamespace ctx.viewDefinitions (.create ns n a q) fuel
   | .view (.define v) => ViewDefinitionContract.checkIn ctx.profile ctx.catalog ctx.views ctx.tableNamespace ctx.viewDefinitions (.define v) fuel
   | .prepared c =>
-    if ctx.parameters.isEmpty then PreparedContract.check ctx.profile ctx.catalog ctx.prepared c fuel
+    if ctx.parameters.isEmpty then
+      PreparedContract.checkSession ctx.profile ctx.catalog ctx.prepared c true fuel ctx.stockTableLookup
     else .error (unsupported "prepared_parameters" "SQL PREPARE declares its own parameter types")
   | .createAssertion a => .error (invalid ("postgresql." ++ (AssertionContract.action a).sqlstate)
       "PostgreSQL 16 rejects CREATE ASSERTION during raw parse actions")
@@ -955,6 +991,15 @@ structure Checked (ctx : Context) (source : String) where
   statement : Advanced.Statement
   parsed : Advanced.parse source = .ok statement
   certificate : Evidence ctx statement (some source)
+
+/-- Extract the resolved statement and its transition without replacing
+the parsed command or trusting a serialized signature. -/
+def Checked.prepared? {ctx : Context} {source : String} (checked : Checked ctx source) :
+    Option ((c : Advanced.PreparedCommand) ×
+      PreparedContract.SessionCertificate ctx.profile ctx.catalog ctx.prepared c) :=
+  match checked.statement, checked.certificate with
+  | .prepared c, cert => some ⟨c,cert⟩
+  | _, _ => none
 
 /-- Recover the source-indexed registration directly from this certificate.
 An equal AST with a different AS literal cannot supply this witness. -/

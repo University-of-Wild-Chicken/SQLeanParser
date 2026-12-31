@@ -635,10 +635,12 @@ def check_specification_independence(root: Path) -> None:
                 dependencies.add(estimate)
             if "SQLean.RoleContract.Settings" in dependencies:
                 dependencies.update({reader, numeric, offset})
-        # Window expressions may consume an independently derived aggregate
-        # result. Only allow its two normative imports for window consumers.
-        for deps in normative_dependencies.values():
-            if "SQLean.WindowContract.Spec" in deps:
+        # Window expressions and stored PREPARE definitions can carry
+        # aggregate and correlated-predicate derivations. The executable
+        # checkers and rendering helpers stay outside this boundary.
+        for spec, deps in normative_dependencies.items():
+            if ("SQLean.WindowContract.Spec" in deps or spec == "SQLean.PreparedContract.Spec"
+                    or "SQLean.PreparedContract.Spec" in deps):
                 deps.update({"SQLean.AggregateContract.Spec", "SQLean.CorrelatedContract.Spec"})
         for spec, dependencies in normative_dependencies.items():
             if not root.joinpath(*spec.split(".")).with_suffix(".lean").is_file():

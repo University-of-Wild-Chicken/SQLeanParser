@@ -34,8 +34,11 @@ SPAN = [
     (207, 207), (210, 218), (221, 221), (223, 224), (226, 226), (229, 229), (238, 238), (240, 248),
 ]
 NEW = {i for a, b in SPAN for i in range(a, b + 1)}
+# The historical printer lowered comma FROM lists to parenthesized CROSS
+# JOINs. The current printer preserves the commas at 94, 110, 130, 211, 215.
+BASELINE_FORMS = "fb57761d83cda03269eafe9dcef17659cc28ab3ebd408f22f150af8fa48b2143"
 UPSTREAM = (
-    "fb57761d83cda03269eafe9dcef17659cc28ab3ebd408f22f150af8fa48b2143",
+    "b02491b6a138a66d3f4b746956d64cd7527351488879168fe242b29f81bb30ba",
     "c7c3dce134909a83961ae2adb2a60b58010bfc7fa774552b09718f1e9be67b31",
 )
 GENERATED = (
@@ -100,7 +103,8 @@ def replay(args, path, db, generated=False):
         stamps = UPSTREAM
     queries = [q for _, q in entries]
     forms, rows = paired(args.binary, path, EMPTY, queries)
-    require(digest(forms) == stamps[0], "changed destination rendering")
+    expected_forms = BASELINE_FORMS if args.baseline and not generated else stamps[0]
+    require(digest(forms) == expected_forms, "changed destination rendering")
     if args.baseline:
         require(digest(rows) == stamps[1], "changed destination baseline")
     require((forms, rows) == paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), queries),

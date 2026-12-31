@@ -1,4 +1,5 @@
 import SQLean.RoutineContract.CompositeArguments
+import SQLean.RoutineContract.SQLFilteredRows
 import SQLean.RoutineContract.Checker
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
@@ -16,6 +17,20 @@ example : fieldAssignment? (.catalogAtom .anonymousRecord) .int32 = none := by d
 example (c : CompositeArguments.Projection stock catalog routine) :
     SelectContract.ExprValidCore SelectContract.NoSubqueries [] []
       (CompositeArguments.fieldScope c.inputs) c.lowered c.type [] := c.typed
+
+example (c : SQLFilteredRows.DirectProjection catalog routine) :
+    bodyAccessSupported routine = true ∧
+    CompositeArguments.projection? routine.body = some c.projected.original ∧
+    SQLFilteredRows.directField c.projected.original = true :=
+  ⟨c.access, c.projected.syntaxWitness, c.field⟩
+
+example (c : SQLFilteredRows.DirectProjection catalog routine) :
+    fieldAssignment? (SelectContract.projectedType c.projected.type).base c.projected.target =
+      some c.projected.accepted := c.projected.coercion
+
+example : SQLFilteredRows.directField (.column (some "t") "q2" none) = true := by decide
+example : SQLFilteredRows.directField (.fieldSelect (.parameter (.numbered 1)) "q2") = true := by decide
+example : SQLFilteredRows.directField (.column none "t" none) = false := by decide
 
 example (h : OversizedApplication p catalog r) :
     ∃ name args, functionReturn? r.body = some ([name],args) ∧ args.length > 100 := by

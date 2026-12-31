@@ -17,7 +17,8 @@ from check_vendored_postgresql_cli import source_spans, vendored_sources
 
 PROFILE = "sqlean-pg16-table-call-projection-v0.1"
 EXPLAIN = "sqlean-pg16-explain-v0.1"
-REVIEWED = "43c0b16183ef9dd95ae2e22a1e99ed22ebc0bd6dc5886cb159cdee9ed2714e8d"
+# The renderer preserves the comma-separated FROM list at gin.sql line 116.
+REVIEWED = "6d47c08a50df36940f412c0a3d184f26710bf61d0e8d0447df751079147c9b8f"
 STATES = {"gin.sql": {116: "42883"}, "json.sql": {267: None, 765: "42704"},
           "limit.sql": {140: None, 144: None}, "polymorphism.sql": {656: "42804", 868: "42601", 869: "42601"},
           "rangefuncs.sql": {17: None, 646: "42601", 675: "42883"}, "rangetypes.sql": {620: "42883"},

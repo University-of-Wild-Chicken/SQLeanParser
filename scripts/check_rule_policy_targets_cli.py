@@ -19,7 +19,10 @@ from check_rule_production_pairs_cli import IDS as RULE_IDS
 from check_vendored_postgresql_cli import collect
 
 SOURCE = "374739a710eb9544ea38effa8cc35dec4b173a7122d677c0807a5abc8ed53407"
-FORMS = "1ed399a033bf66a4a5a6dcd4dea90429d45f1104d142c2a4643cef2bc304abff"
+# The baseline printer lowered the comma-separated FROM list in rule r7
+# (upstream index 226) to CROSS JOINs. The current printer preserves the list.
+BASELINE_FORMS = "1ed399a033bf66a4a5a6dcd4dea90429d45f1104d142c2a4643cef2bc304abff"
+FORMS = "1c5478c85d978c4eb64731493f4e486a3bdb7c13682813a4fb32d8a921fc74dc"
 BEFORE = "f88f4025b58382e24f409c69dbfd865f175d62c732b9ff8be82515be82a95c0c"
 RETAINED = "38421bb2d7f00f2fa3297089d6e3c0fa94e688160fd12f0577814534de561e5b"
 NATIVE = "df55e2e9922fb824116c2d23dab806a1e3eb3904c563c28cbd629ac73281932f"
@@ -96,7 +99,8 @@ def replay(args, path, db, generated):
         queries = corpus()
         new = set(range(len(queries))) - PROTECTED
     forms, rows = paired(args.binary, path, EMPTY, queries)
-    require(digest(list(enumerate(forms))) == (PAIR_FORMS if generated else FORMS), "canonical SQL drift")
+    upstream_forms = BASELINE_FORMS if args.baseline else FORMS
+    require(digest(list(enumerate(forms))) == (PAIR_FORMS if generated else upstream_forms), "canonical SQL drift")
     from check_system_protection_cli import confirm
     held = [(i, confirm(r) if not (generated or args.baseline) else r)
             for i, r in enumerate(rows) if i not in new]

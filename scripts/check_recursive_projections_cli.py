@@ -16,7 +16,9 @@ from check_vendored_postgresql_cli import source_spans, vendored_sources
 
 PROFILE = "sqlean-pg16-recursive-projection-v0.1"
 EXPLAIN = "sqlean-pg16-explain-v0.1"
-REVIEWED = "1ea168b60899f712b2015b9e69e3f788a262da83750f8dae589953930f15d8e8"
+# The renderer preserves the comma in FROM graph g, search_graph sg
+# at with.sql lines 695 and 704.
+REVIEWED = "b73d3050dbfd0e25131d0ec14d34cd6700171ab18202cf79bfc16c279cd78d1a"
 STATES = {20: None, 35: None, 220: None, 327: "42P01", 695: "42804", 704: "42883",
           805: None, 864: "42P01", 934: "42P19", 968: "42P19", 971: "42P19", 993: "0A000",
           1082: None, 1087: None, 1094: None, 1159: None, 1185: None, 1256: "42P01",

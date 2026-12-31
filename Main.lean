@@ -4277,7 +4277,7 @@ private def reportView (level : Assurance.Level) (profile : SelectContract.Profi
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 
 private def reportPrepared (level : Assurance.Level) (profile : SelectContract.Profile) (catalog : Advanced.Catalog)
-    (registry : Option String) (source : String) (command : Advanced.PreparedCommand) (parametersPresent : Bool)
+    (schema : String) (registry : Option String) (source : String) (command : Advanced.PreparedCommand) (parametersPresent : Bool)
     (fuel : Nat) : IO AssuranceReply := do
   let statementProfile := some PreparedContract.profileName
   let bad := if level == .declarative then "invalid" else "rejected"
@@ -4287,22 +4287,28 @@ private def reportPrepared (level : Assurance.Level) (profile : SelectContract.P
     | some path => do
       try pure (← IO.FS.readFile path)
       catch e => return ← report level bad none (some ⟨"prepared_registry", e.toString⟩) (profileName := statementProfile)
-  let analyzed : Except SelectContract.Failure (List SelectContract.OutputColumn × Lean.Json) := do
+  let stock := PLpgSQL.LocalValue.tablesOnly schema || (SuppliedAbsentCall.tablesOnly? schema).isSome
+  let aggregate := fun (entry : PreparedContract.Entry) => match entry.definition.body with
+    | .query q => PreparedContract.tableGrouped q || AggregateContract.handles q
+    | _ => false
+  let analyzed : Except SelectContract.Failure (List SelectContract.OutputColumn × Lean.Json × Bool) := do
     if parametersPresent then throw (SelectContract.unsupported "prepared_parameters" "SQL PREPARE declares its own parameter types")
     let state ← if registry.isNone then pure (default : PreparedContract.Snapshot)
-      else PreparedContract.decode profile catalog snapshot fuel contractColumnJson
-    let session ← PreparedContract.checkSession profile catalog state.registry command registry.isSome fuel
+      else PreparedContract.decode profile catalog snapshot fuel contractColumnJson stock
+    let session ← PreparedContract.checkSession profile catalog state.registry command registry.isSome fuel stock
     let cert := session.checked
     let sources := match command with
       | .prepare d => (d.name, source) :: state.sources
       | _ => state.sources
-    return (cert.output, ← PreparedContract.encode cert.after sources contractColumnJson)
+    let hasAggregate := stock && (state.registry.any aggregate || cert.after.any aggregate)
+    return (cert.output, ← PreparedContract.encode cert.after sources contractColumnJson, hasAggregate)
   match analyzed with
-  | .ok (output, after) =>
+  | .ok (output, after, hasAggregate) =>
     report level good (some (output.map contractColumnJson)) none true
       (some (output.map (fun c => c.collation.map CollationId.label))) statementProfile
-      ["The supplied registry matches this session; catalog, search path and prepared result types are stable.",
-       "Privileges, locks, parameter value conversion and query execution are external."]
+      (["The supplied registry matches this session; catalog, search path and prepared result types are stable.",
+       "Privileges, locks, parameter value conversion and query execution are external."] ++
+       if hasAggregate then ["Aggregate functions, scalar functions, operators, casts and collations resolve to their stock PostgreSQL 16.15 definitions."] else [])
       (extraFields := [("outputPreparedState", after)])
   | .error (.invalid d) => report level bad none (some d) (profileName := statementProfile)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := statementProfile)
@@ -7561,7 +7567,7 @@ private def statementReportCore (options : Options) (level : Assurance.Level) (s
       | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := statementProfile)
       | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := statementProfile)
     | .utility command => reportUtility level command fuel
-    | .prepared command => reportPrepared level profile catalog options.preparedState source command (!params.isEmpty) fuel
+    | .prepared command => reportPrepared level profile catalog schemaSource options.preparedState source command (!params.isEmpty) fuel
     | .truncate command =>
       if let .error message := TruncateContract.checkSnapshotFields schemaSource then
         return ← report level "unsupported" none (some ⟨"truncate_catalog", message⟩) (profileName := statementProfile)
@@ -7720,7 +7726,7 @@ private def statementReportCore (options : Options) (level : Assurance.Level) (s
       let profile ← match SelectContract.decodeProfileJson schemaSource with
         | .error msg => return ← report level "rejected" none (some ⟨"environment.collations.decode",msg⟩) (profileName := statementProfile)
         | .ok p => pure p
-      reportPrepared level profile catalog options.preparedState source command (!(options.parameterTypes.getD "").isEmpty) fuel
+      reportPrepared level profile catalog schemaSource options.preparedState source command (!(options.parameterTypes.getD "").isEmpty) fuel
     | .dropRoutine cmd =>
       let collations ← match Advanced.decodeCollationEnvJson schemaSource with
         | .ok cs => pure cs
@@ -11414,6 +11420,21 @@ private def baseStatementReport (options : Options) (level : Assurance.Level) (s
                     none (some refusal.diagnostic) (profileName := profile)
                     (externalConditions := RoutineContract.SQLSignature.Namespace.conditions)
                     (extraFields := [("stage",toJson "sql-creation"),("signatureRefusal",refusal.report)])
+            -- A verified empty registry adds no competing routine. Reuse the
+            -- table field proof only for a direct SQL projection, never for
+            -- registration, invocation, filtering or other catalog inputs.
+            if (SuppliedAbsentCall.tablesOnly? schema).isSome then
+              if let some cert := RoutineContract.SQLFilteredRows.direct? catalog r then
+                let conditions := if cert.level.isSome then RoutineContract.SQLFilteredRows.conditions
+                  else RoutineContract.CompositeArguments.conditions
+                if !cert.projected.accepted then
+                  let message := if cert.level.isSome then "The projection cannot be assigned to the declared SQL result type"
+                    else "The projection cannot be assigned to the declared result type"
+                  return ← report level (if level == .declarative then "invalid" else "rejected")
+                    none (some ⟨"postgresql.42P13",message⟩) (profileName := profile)
+                    (externalConditions := conditions) (extraFields := cert.fields)
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some []) none false (some []) profile conditions (extraFields := cert.fields)
           if empty && code == some "window.declarations" then
             if let some _ := RoutineContract.SQLInstallation.window? r then
               return ← report level (if level == .declarative then "valid" else "checked")

@@ -17,6 +17,58 @@ example (checked : CheckedPostgreSQL ctx source) :
     PostgresGrammar.ReductionErrors.first checked.grammar.lexical.pieces checked.grammar.grammatical.tree = none :=
   checked.actions
 
+private def preparedTableTests : IO Nat := do
+  let t : Advanced.CatalogTable := { name := "tenk1", columns := [
+    {name := "unique1", type := ⟨.int,[]⟩}, {name := "unique2", type := ⟨.int,[]⟩},
+    {name := "hundred", type := ⟨.int,[]⟩}, {name := "thousand", type := ⟨.int,[]⟩},
+    {name := "stringu1", type := ⟨.name,[]⟩}] }
+  let c : Context := {catalog := [t], routineRegistry := some {searchPath := ["public"], definitions := []}}
+  for (sql,params,output,args) in [
+      ("PREPARE p AS SELECT * FROM tenk1 WHERE unique1=$1 AND stringu1=$2",
+        ["INTEGER","NAME"],["unique1","unique2","hundred","thousand","stringu1"],"(1,'a')"),
+      ("PREPARE p AS UPDATE tenk1 SET stringu1=$2 WHERE unique1=$1",
+        ["INTEGER","NAME"],[],"(1,'a')"),
+      ("PREPARE p(integer) AS SELECT count(unique1) FROM tenk1 WHERE hundred > $1",
+        ["INTEGER"],["count"],"(2)"),
+      ("PREPARE p AS SELECT length(stringu1) FROM tenk1 GROUP BY length(stringu1)",
+        [],["length"],""),
+      ("PREPARE p(boolean) AS SELECT count(*) FROM tenk1 a LEFT JOIN tenk1 b ON
+        (a.unique2=b.unique1 AND EXISTS (SELECT 1 FROM tenk1 c WHERE c.thousand=b.unique2 AND $1))",
+        ["BOOLEAN"],["count"],"(true)")] do
+    let parsed ← expectOk sql ((parsePostgreSQL c sql).mapError reprStr)
+    let some ⟨.prepare original,session⟩ := parsed.typed.prepared? | throw (IO.userError sql)
+    let [entry] := session.checked.after | throw (IO.userError sql)
+    SQLean.Tests.assert (entry.definition.body == original.body &&
+      entry.definition.types.map Advanced.DataType.toSql == params &&
+      entry.output.map (·.name) == output) sql
+    let next := {c with prepared := session.checked.after}
+    let call ← expectOk sql ((parsePostgreSQL next ("EXECUTE p" ++ args)).mapError reprStr)
+    let some ⟨.execute ..,used⟩ := call.typed.prepared? | throw (IO.userError sql)
+    SQLean.Tests.assert (used.checked.output == entry.output && used.checked.after == next.prepared) sql
+    let removed ← expectOk sql ((parsePostgreSQL next "DEALLOCATE p").mapError reprStr)
+    let some ⟨.deallocate ..,released⟩ := removed.typed.prepared? | throw (IO.userError sql)
+    SQLean.Tests.assert released.checked.after.isEmpty sql
+  let project := "CREATE FUNCTION extract_field(t tenk1) RETURNS int LANGUAGE sql IMMUTABLE AS $$ SELECT t.unique2 $$"
+  let _ ← expectOk project ((parsePostgreSQL c project).mapError reprStr)
+  expectError project (parsePostgreSQL c (project.replace "RETURNS int" "RETURNS boolean"))
+  let hidden := {c with routineRegistry := some {searchPath := ["other"], definitions := []}}
+  expectError project (parsePostgreSQL hidden project)
+  expectError "unverified lookup" (parsePostgreSQL hidden "PREPARE p AS SELECT count(unique1) FROM tenk1")
+  let rows := {c with catalog := [
+    {name := "int8_tbl", columns := [{name := "q1", type := ⟨.bigInt,[]⟩}, {name := "q2", type := ⟨.bigInt,[]⟩}]},
+    {name := "int4_tbl", columns := [{name := "f1", type := ⟨.int,[]⟩}]}]}
+  let make := "create function mki8(bigint, bigint) returns int8_tbl as
+$$select row($1,$2)::int8_tbl$$ language sql;"
+  let makeOne := "create function mki4(int) returns int4_tbl as
+$$select row($1)::int4_tbl$$ language sql;"
+  for text in [make,makeOne] do
+    let _ ← expectOk text ((parsePostgreSQL rows text).mapError reprStr)
+  match parsePostgreSQL rows (make.replace "row($1,$2)" "row($1)") with
+  | .error (.typed (.contract (.invalid d))) =>
+    SQLean.Tests.assert (d.code == "postgresql.42846") "lost named row width failure"
+  | _ => throw (IO.userError "missing field accepted in a composite result")
+  return 22
+
 def statementContractTests : IO Nat := do
   let ctx : Context := {}
   let sql := "/* UTF-8 λ */ EXPLAIN (FORMAT JSON) SELECT 1;"
@@ -104,6 +156,6 @@ def statementContractTests : IO Nat := do
   let some ⟨_,row⟩ := deferred.typed.plRegistration | throw (IO.userError "missing deferred PL creation certificate")
   SQLean.Tests.assert (!row.registration.before.checkFunctionBodies &&
       row.registration.certificate.row.source == "BEGIN RETURN; END") "deferred PL source or validation mode changed"
-  return 37
+  return 37 + (← preparedTableTests)
 
 end SQLean.Tests

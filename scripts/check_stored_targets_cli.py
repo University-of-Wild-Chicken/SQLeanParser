@@ -21,7 +21,10 @@ from check_vendored_postgresql_cli import collect
 # earlier catalog request. The separate protection replay runs the
 # pg_description control under rollback.
 SOURCE = "fa6663a7f3fc81fc20c5f2163d5d1c1d6db51129e804422bfe16d533b0080368"
-RENDERED = "47ab92214b80e44dc586ee4903a71279d0fbf7725e29380b7a9d86310eb2fd6e"
+# The baseline printer lowered comma-separated FROM lists to CROSS JOINs.
+# The current printer preserves the lists in CREATE STATISTICS at 657 and 658.
+BASELINE_RENDERED = "47ab92214b80e44dc586ee4903a71279d0fbf7725e29380b7a9d86310eb2fd6e"
+RENDERED = "f0c68244d42495b9deac06bc7cf64d5fc2fc784d9f12554986b7ee6ffd943c27"
 PRIOR = "e3ddd8dc87b1fa2adbb7a629781a32ab58bff7db73b6275d201c1ea7b66db048"
 NATIVE = "75950c2cc5e11b41f4dfe54d7208d571ebc01914c1af2833d91632316641c1c2"
 PREFIX = re.compile(r"create\s+(unique\s+)?(index|statistics)\b", re.IGNORECASE)
@@ -67,7 +70,8 @@ def check_corpus(args, path, db):
     sql = corpus()
     rendered, rows = paired(args.binary, path, TABLES, sql)
     pairs = list(zip(sql, rendered, strict=True))
-    require(digest(pairs) == RENDERED, "unreviewed source or canonical DDL")
+    expected = BASELINE_RENDERED if args.baseline else RENDERED
+    require(digest(pairs) == expected, "unreviewed source or canonical DDL")
     if args.baseline:
         require(digest([code(row) for row in rows]) == PRIOR, "prior diagnostics changed")
     active, outcomes = [], []
