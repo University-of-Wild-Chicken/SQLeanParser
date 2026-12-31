@@ -218,6 +218,60 @@ class StaticComparisonTests(unittest.TestCase):
             compare_catalog_rows(self.rows, self.baseline)
 
 
+class RenderingHistoryTests(unittest.TestCase):
+    def setUp(self):
+        import json
+        from summarize_postgresql_typed_coverage import historical_renderings
+
+        proc = dict(source="functions.sql", line=7, stage="sql-creation",
+                    sourceProcSha256="source", canonicalProcSha256="stored-old")
+        self.old = [dict(sqlSha256="a", canonicalSha256="old", sourceSqlstate="00000",
+                         initialCreation=[proc]),
+                    dict(sqlSha256="b", canonicalSha256="other-old", sourceSqlstate="42P01")]
+        self.current = [dict(self.old[0], canonicalSha256="new",
+                             initialCreation=[dict(proc, canonicalProcSha256="stored-new")]),
+                        dict(self.old[1], canonicalSha256="other-new")]
+        changes = [["a", "old", "new", [[0, "functions.sql", 7, "sql-creation", "source",
+                                         "stored-old", "stored-new"]]],
+                   ["b", "other-old", "other-new", []]]
+        pin = hashlib.sha256(json.dumps(changes, separators=(",", ":")).encode()).hexdigest()
+        self.project = lambda rows: historical_renderings(rows, self.old, pin)
+
+    def test_only_reviewed_spelling_changes_are_projected(self):
+        before = copy.deepcopy(self.current)
+        rows, report = self.project(self.current[::-1])
+        self.assertEqual(rows, self.old[::-1])
+        self.assertEqual(self.current, before)
+        self.assertEqual((report["statements"], report["registrations"]), (2, 1))
+
+    def test_changed_rendering_or_registration_cannot_borrow_a_receipt(self):
+        changed = [dict(self.current[0], canonicalSha256="other-new"),
+                   dict(self.current[1], canonicalSha256="new")]
+        for rows in (changed, self.current[:1], self.old, self.current * 2):
+            with self.assertRaises(AssertionError):
+                self.project(rows)
+        for field in ("source", "line", "sourceProcSha256", "canonicalProcSha256", "stage"):
+            rows = copy.deepcopy(self.current)
+            rows[0]["initialCreation"][0][field] = "changed"
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                self.project(rows)
+
+    def test_reviewed_rendering_does_not_mask_a_changed_judgment(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from summarize_postgresql_typed_coverage import preserve_static_cases
+
+        with TemporaryDirectory() as tmp:
+            ref = Path(tmp) / "prior.json"
+            ref.write_text(json.dumps(dict(rows=self.old)))
+            pin = hashlib.sha256(ref.read_bytes()).hexdigest()
+            changed = [dict(self.current[0], sourceSqlstate="42883"), self.current[1]]
+            rows, _ = self.project(changed)
+            with self.assertRaisesRegex(AssertionError, "lost static result"):
+                preserve_static_cases(rows, reference=ref, reference_sha=pin)
+
+
 class BodyProgressTests(unittest.TestCase):
     def test_per_definition_before_after_and_template_identity(self):
         from summarize_postgresql_typed_coverage import PRIOR_INDEX, PL_TEMPLATES, definition_progress

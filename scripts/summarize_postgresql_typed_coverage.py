@@ -997,6 +997,47 @@ def preserve_invocations(rows, reference=FOREIGN_CHECKPOINT, reference_sha=FOREI
     return len(prior)
 
 
+# The renderer now preserves comma lists instead of printing parenthesized
+# CROSS JOINs. Pin the complete old/new digest pairs, including the four
+# affected stored procedure texts. An explicit CROSS JOIN can coexist with
+# a comma in a single statement, so text substitution would be ambiguous.
+COMMA_JOIN_CHANGES = "a5c7cbe74ecb951f3e7974f3f81e0068b944626cdb10734da5ead7705919673d"
+
+
+def historical_renderings(rows, reference, changes_sha):
+    """Project only the reviewed spelling changes for historical comparisons."""
+    previous = {r["sqlSha256"]: r for r in reference}
+    require(len(previous) == len(reference), "duplicate reference SQL")
+    projected, changes = [], []
+    for row in rows:
+        key = row["sqlSha256"]
+        old = previous.get(key)
+        if old is None or old["canonicalSha256"] == row["canonicalSha256"]:
+            projected.append(row)
+            continue
+        prior = dict(row, canonicalSha256=old["canonicalSha256"])
+        procs = []
+        if "initialCreation" in old:
+            records = row.get("initialCreation", [])
+            require(len(records) == len(old["initialCreation"]), ("changed creation count", key))
+            prior["initialCreation"] = list(records)
+            for i, (a, b) in enumerate(zip(old["initialCreation"], records, strict=True)):
+                if a.get("canonicalProcSha256") == b.get("canonicalProcSha256"):
+                    continue
+                identity = ("source", "line", "stage", "sourceProcSha256")
+                require(all(k in a and a[k] == b.get(k) for k in identity)
+                        and "canonicalProcSha256" in a and "canonicalProcSha256" in b,
+                        ("changed creation identity", key, i))
+                procs.append([i, *(a[k] for k in identity), a["canonicalProcSha256"], b["canonicalProcSha256"]])
+                prior["initialCreation"][i] = dict(b, canonicalProcSha256=a["canonicalProcSha256"])
+        changes.append([key, old["canonicalSha256"], row["canonicalSha256"], procs])
+        projected.append(prior)
+    actual = text_digest(json.dumps(sorted(changes), separators=(",", ":")))
+    require(actual == changes_sha, ("unreviewed canonical rendering changes", len(changes), actual))
+    return projected, {"statements": len(changes), "registrations": sum(len(c[3]) for c in changes),
+                       "changesSha256": actual}
+
+
 def preserve_static_cases(rows, *, reference=STATIC_REFERENCE, reference_sha=STATIC_REFERENCE_SHA256,
                           family_contexts=None):
     """Preserve both spellings, native results, descriptors and any invocation receipts."""
@@ -1368,6 +1409,11 @@ def summarize(directory, index_path=None, open_path=None):
     index = definition_index(sql["definitions"], programs)
     bodies_progress = definition_progress(index)
     static_progress = validate_progress(source, progress, sql, pl)
+    baseline = SETTING_HOOKS_CHECKS_REFERENCE.read_bytes()
+    require(hashlib.sha256(baseline).hexdigest() == SETTING_HOOKS_CHECKS_REFERENCE_SHA256,
+            "changed pre-comma-join reference")
+    comparison_rows, static_progress["commaJoinRenderings"] = historical_renderings(
+        progress["rows"], json.loads(baseline)["rows"], COMMA_JOIN_CHANGES)
     family_contexts = {(r["sqlSha256"], r["source"], r["line"]): r["familyContext"]
                        for r in sql["definitions"] if "familyContext" in r}
     for since, preserved, idx, idx_sha, ref, ref_sha in (
@@ -1535,7 +1581,7 @@ def summarize(directory, index_path=None, open_path=None):
         latest = definition_progress(index, reference=idx, reference_sha=idx_sha)
         bodies_progress[since] = select(latest, "priorIndexSha256", "transitions")
         static_progress[preserved] = preserve_static_cases(
-            progress["rows"], reference=ref, reference_sha=ref_sha, family_contexts=family_contexts)
+            comparison_rows, reference=ref, reference_sha=ref_sha, family_contexts=family_contexts)
         old_keys = {r["sqlSha256"] for r in json.loads(ref.read_bytes())["rows"]}
         static_progress[since] = Counter(
             "/".join((r["node"], r["status"], r["sourceSqlstate"]))
