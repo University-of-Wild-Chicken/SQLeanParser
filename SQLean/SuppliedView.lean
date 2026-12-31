@@ -13,7 +13,7 @@ refer to the same input. -/
 namespace SQLean.SuppliedView
 open Advanced
 
-private def ordinary (tables : Catalog) : Bool :=
+def ordinary (tables : Catalog) : Bool :=
   SystemAttributeContract.ordinary tables && tables.all fun t =>
     t.schema.getD "public" == "public" && !InitialCatalog.relationNames.contains t.name &&
     !InitialCatalog.catalogNames.contains t.name && t.columns.all (·.type.modifiers.isEmpty)

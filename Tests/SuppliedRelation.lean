@@ -4,6 +4,7 @@ import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTableAs
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedAggregateLevels
 import SQLean.SuppliedGroupExpressions
@@ -158,5 +159,40 @@ private def priorView := "{\"tables\":" ++ tables ++
 #guard (SuppliedTempAggregateView.parsePostgreSQL? (priorView.replace "integer" "bigint") temporary).isNone
 #guard (SuppliedTempAggregateView.parsePostgreSQL? (priorView.replace "true" "false") temporary).isNone
 #guard (SuppliedTempAggregateView.parsePostgreSQL? schema (temporary.replace "max(x)" "max(z)")).isNone
+
+private def tableAs (input sql : String) : Option SuppliedTableAs.Result := do
+  return (← SuppliedTableAs.parsePostgreSQL? input sql).proof.result
+
+private def createdAs (input sql : String) : Option (Option Name × List (Name × String × Bool)) := do
+  let .created _ t ← tableAs input sql | none
+  return (t.schema,t.columns.map fun c => (c.name,c.type.toSql,c.nullable == some true))
+
+private def copyRows := "CREATE TEMP TABLE r AS SELECT * FROM src ORDER BY 2 LIMIT 2"
+private def tempSchema := "{\"tables\":" ++ tables ++
+  r#","viewDefinitions":{"temporarySchema":"pg_temp_5","canCreateTemporary":true,"views":[]}}"#
+
+#guard createdAs schema copyRows == some (some "pg_temp",[("x","INTEGER",true),("y","BIGINT",true)])
+#guard createdAs tempSchema copyRows == some (some "pg_temp_5",[("x","INTEGER",true),("y","BIGINT",true)])
+#guard tableAs (tempSchema.replace "true" "false") copyRows matches some (.rejected "42501")
+#guard createdAs emptyPath "CREATE TABLE public.t(a) AS SELECT * FROM src WITH NO DATA" ==
+  some (some "public",[("a","INTEGER",true),("y","BIGINT",true)])
+#guard createdAs schema "CREATE TABLE p AS SELECT point(t.x,t.y) AS pos FROM public.src t" ==
+  some (some "public",[("pos","\"pg_catalog\".\"point\"",true)])
+#guard createdAs schema "CREATE TABLE p AS SELECT pg_catalog.point(x,x) FROM src" ==
+  some (some "public",[("point","\"pg_catalog\".\"point\"",true)])
+#guard (tableAs (schema.replace "bigint" "text") "CREATE TABLE p AS SELECT point(x,y) FROM src").isNone
+#guard createdAs schema "CREATE MATERIALIZED VIEW v AS SELECT count(*) AS n FROM src" ==
+  some (some "public",[("n","BIGINT",true)])
+#guard tableAs emptyPath "CREATE TABLE src AS SELECT x FROM src" matches some (.rejected "42P07")
+#guard tableAs schema "CREATE TABLE t(a,a) AS SELECT * FROM src" matches some (.rejected "42701")
+#guard tableAs schema "CREATE TEMP TABLE t(a,b,c) AS SELECT * FROM src" matches some (.rejected "42601")
+#guard (tableAs schema "CREATE TABLE src AS SELECT absent FROM src").isNone
+#guard (tableAs schema "CREATE TABLE t AS SELECT * FROM missing").isNone
+#guard (tableAs schema "CREATE TABLE IF NOT EXISTS src AS SELECT * FROM src").isNone
+#guard (tableAs schema "CREATE TEMP TABLE t USING heap AS SELECT * FROM src").isNone
+#guard (tableAs schema "CREATE TABLE _src AS SELECT * FROM src").isNone
+#guard (tableAs (schema.replace "src" "pg_class") "CREATE TABLE t AS SELECT * FROM pg_class").isNone
+#guard (tableAs (emptyPath.replace "public" "elsewhere") copyRows).isNone
+#guard (tableAs (schema.replace "{\"tables\"" "{\"other\":true,\"tables\"") copyRows).isNone
 
 end SQLean.Tests.SuppliedRelation

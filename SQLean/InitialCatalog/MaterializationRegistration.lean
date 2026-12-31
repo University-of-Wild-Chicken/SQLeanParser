@@ -142,7 +142,7 @@ private def fixedWidthArm (q : Advanced.Query) : Bool := Id.run do
       alias.all TableNamespace.idOK && k ≤ 2147483647 && 0 < n && n ≤ 83886080
     | _ => false
 
-private def source (q : Advanced.Query) : Option (List OutputColumn) := do
+def source (q : Advanced.Query) : Option (List OutputColumn) := do
   guard (q == {body := q.body})
   if let .set .union true l r := q.body then
     guard (fixedWidthArm l && fixedWidthArm r)

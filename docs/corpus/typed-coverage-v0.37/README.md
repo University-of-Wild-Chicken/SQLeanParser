@@ -1,6 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
-The [composite and temporary view replay](2026-12-31-composite-views/README.md)
+The [table creation replay](2026-12-31-table-as/README.md)
+resolves all 15 remaining `CreateTableAsStmt` cases in the 572 upstream
+non-SELECT inputs. Nine supplied tables give 428 static decisions. An
+explicitly empty public routine registry brings that count to 454,
+leaving 118 deferred.
+
+The earlier [composite and temporary view replay](2026-12-31-composite-views/README.md)
 adds three valid definitions. Across 572 upstream non-SELECT inputs,
 413 have static decisions with nine supplied tables. An explicitly
 empty public routine registry brings the count to 439, leaving 133

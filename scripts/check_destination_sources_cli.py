@@ -80,7 +80,7 @@ def pending(row):
             and "refutation" not in row and "missingRelation" not in proof, row)
 
 
-def observe(db, text):
+def observe(db, text, created_kind=None):
     try:
         with db.transaction(force_rollback=True):
             if text.startswith("COPY "):
@@ -88,6 +88,14 @@ def observe(db, text):
                     require(list(stream) == [], text)
             else:
                 db.execute(text, prepare=True)
+                if created_kind:
+                    stored = db.execute("""
+                        SELECT c.relkind, c.relpersistence, c.relispopulated, a.attname,
+                               upper(format_type(a.atttypid, a.atttypmod)), NOT a.attnotnull, a.attcollation
+                        FROM pg_class c JOIN pg_attribute a ON a.attrelid = c.oid
+                        WHERE c.oid = 'public.d'::regclass AND a.attnum > 0 AND NOT a.attisdropped
+                        ORDER BY a.attnum""").fetchall()
+                    require(stored == [(created_kind, "p", True, "i", "INTEGER", True, 0)], (text, stored))
     except psycopg.Error as exc:
         return exc.sqlstate
     return "00000"
@@ -172,6 +180,36 @@ DEPENDENT = [
 ]
 
 
+# Only the two unguarded, direct projections on the present source now
+# establish a destination descriptor. The other dependencies stay pinned.
+CREATED = {DEPENDENT[0]: "r", DEPENDENT[2]: "m"}
+
+
+def created(row, kind):
+    column = dict(name="i", type="INTEGER", nullable=True, primaryKey=False, unique=False)
+    relation = dict(name="d", schema="public", exposeUnqualified=True, columns=[column],
+                    primaryKey=[], uniqueKeys=[], namedKeys={}, columnCollations=[])
+    require(row["profile"] == "sqlean-pg16-supplied-table-as-v0.1" and row["status"] == "valid"
+            and row["evidence"] == "declarative-derivation" and row["externalConditions"]
+            and row["outputColumns"] == row["outputCollations"] == [] and row["catalogUnchanged"] is False
+            and row["createdRelation"] == relation and row["relationKind"] == kind
+            and row["relationPersistence"] == "p" and row["withData"] is True
+            and "outputMaterializationState" not in row and "diagnostic" not in row, row)
+    ns = row["outputTableNamespace"]
+    names = [["public", n] for n in ("t", "src", "d")]
+    types = names + [[schema, "_" + n] for schema, n in names]
+    require(ns["creationSchema"] == "public" and sorted(ns["relations"]) == sorted(names)
+            and sorted(ns["types"]) == sorted(types), ns)
+    if kind == "m":
+        require(row["materializedViewQuery"] == 'SELECT * FROM "public"."src"'
+                and "outputCatalog" not in row, row)
+    else:
+        # These compact inputs omit nullable and keep their original default.
+        # The newly stored table always has nullable columns.
+        sources = [dict(relation, name=n, columns=[dict(column, nullable=False)]) for n in ("t", "src")]
+        require("materializedViewQuery" not in row and row["outputCatalog"]["tables"] == sources + [relation], row)
+
+
 def controls(args, path, db):
     def tables(*names):
         return dict(tables=[dict(name=n, schema="public", exposeUnqualified=True,
@@ -182,7 +220,8 @@ def controls(args, path, db):
         pairs = list(zip(range(len(texts)), texts, forms, strict=True))
         direct(args.binary, path, pairs, rows)
         for _, source, rendered in pairs:
-            require(observe(db, source) == observe(db, rendered) == state, (source, rendered, state))
+            kind = CREATED.get(source) if state == "00000" and not args.baseline else None
+            require(observe(db, source, kind) == observe(db, rendered, kind) == state, (source, rendered, state))
         return rows
 
     def dependencies(env, texts, present):
@@ -193,6 +232,8 @@ def controls(args, path, db):
                     pending_copy(r)
                 else:
                     missing_copy(r, ["src"])
+            elif present and not args.baseline and q in CREATED:
+                created(r, CREATED[q])
             elif args.baseline or present:
                 pending(r)
             else:

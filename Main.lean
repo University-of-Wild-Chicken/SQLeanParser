@@ -130,6 +130,7 @@ import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTableAs
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedRelationInputs
 import SQLean.SuppliedGroupedInto
@@ -3450,6 +3451,31 @@ private def reportRoleWithPrerequisites (level : Assurance.Level) (source : Stri
         (some ⟨"role.parameter","Client encoding requires the database conversion catalog"⟩)
         (profileName := some RoleContract.profileName)
   return withAssumptions reply [ClientEncoding.condition]
+
+private def reportTableAs (level : Assurance.Level) (c : SuppliedTableAs.Certificate schema stmt) :
+    IO AssuranceReply := do
+  let profile := some SuppliedTableAs.profileName
+  let conditions := SuppliedTableAs.conditions
+  match c.result with
+  | .rejected code =>
+    let message := match code with
+      | "42601" => "The destination has more column aliases than the query has columns"
+      | "42701" => "The stored column names conflict"
+      | "42501" => "Temporary table creation is not permitted"
+      | _ => "The destination relation already exists"
+    return ← report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql." ++ code,message⟩) (profileName := profile) (externalConditions := conditions)
+  | .created after relation =>
+    let mv := c.request.materialized
+    let fields := [("createdRelation",ddlTableJson relation),("relationKind",toJson (if mv then "m" else "r")),
+      ("relationPersistence",toJson (if after.persistence == .temporary then "t" else "p")),
+      ("outputTableNamespace",toJson after.after),("withData",toJson c.request.withData)]
+    let catalog := if SuppliedTableAs.physical c.request c.snapshot then some (ddlCatalogJson after.tables schema)
+      else none
+    let extra := fields ++ (if mv then [("materializedViewQuery",toJson (c.request.query.toSql true))] else []) ++
+      (if catalog.isNone then [("catalogUnchanged",toJson false)] else [])
+    return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+      profile conditions (outputCatalog := catalog) (extraFields := extra)
 
 private def reportMaterialization (level : Assurance.Level) (source : String) (params : Bool)
     (cmd : Advanced.MaterializationDDL) (fuel : Nat) : IO AssuranceReply := do
@@ -13465,6 +13491,8 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
   let definition := reply.exitCode == 3 && match statement with
     | .routine _ => reason == some "routine_signature"
+    | .materialization (.create ..) => reason == some "materialization.catalog"
+    | .queryInto _ => reason == some "query_materialization.coverage"
     | .view (.create ..) => reason.any (["named_function_signature","function_signature",
         "group_by","aggregate","expanded.rejected","lateral_source","subquery_correlation",
         "whole_row_reference","pg_scalar_operands"].contains ·)
@@ -13478,6 +13506,10 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | return reply
   let bad := if level == .declarative then "invalid" else "rejected"
   if definition then
+    if statement matches .materialization _ | .queryInto _ then
+      if let some c := SuppliedTableAs.check? schema statement then
+        return ← reportTableAs level c
+      return reply
     if let .view cmd := statement then
       if let .define d := cmd then
         if let some c := SuppliedTempAggregateView.check? schema d then

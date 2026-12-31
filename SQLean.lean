@@ -149,6 +149,7 @@ import SQLean.SuppliedCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTableAs
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedField
 import SQLean.PLpgSQL.ClosedQuery

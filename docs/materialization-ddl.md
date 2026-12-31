@@ -25,6 +25,27 @@ and one row. The second contains an unpopulated materialized view with a stored
 definition. The third marks the view populated and records its row. Successful
 reports include the visible stored relations under the effective search path.
 
+## Supplied table descriptors
+
+With a nonempty catalog of ordinary permanent public tables, the
+`sqlean-pg16-supplied-table-as-v0.1` profile can certify a destination
+descriptor without a snapshot of the input rows. The
+[Lean entry point](../SQLean/SuppliedTableAs.lean) is
+`SuppliedTableAs.parsePostgreSQL? schema sql`. It retains the grammar
+and reduction checks, the typed statement and the decision on that
+same statement. The [replay](corpus/typed-coverage-v0.37/2026-12-31-table-as/README.md)
+documents the supported sources and namespace assumptions.
+
+The CLI reports `createdRelation`, `relationKind`,
+`relationPersistence`, `outputTableNamespace` and `withData`.
+For a physical table, `outputCatalog` includes both existing and new
+relations. When no physical temporary schema is supplied, the descriptor
+uses the logical alias `pg_temp` and omits the physical catalog. A
+materialized view keeps its canonical `materializedViewQuery` and also
+omits the ordinary table catalog. The data flag records the request.
+Evaluating rows and refreshing a materialized view require additional
+state. The richer materialization judgments retain precedence.
+
 ## What the transition proves
 
 Each creation checks the contained query with the independent SELECT judgment.

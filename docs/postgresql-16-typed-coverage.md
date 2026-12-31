@@ -15,6 +15,20 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 table and materialized view creation
+
+The [table creation replay](corpus/typed-coverage-v0.37/2026-12-31-table-as/README.md)
+decides all 15 previously deferred `CreateTableAsStmt` inputs in the
+572-statement non-SELECT population. PostgreSQL accepts 13 creations
+and reports `42P07` for two existing targets. The nine-table snapshot
+now decides 428 statements. With an empty public routine registry, 339
+are valid, 115 are invalid and 118 remain deferred.
+
+The [descriptor rule](materialization-ddl.md#supplied-table-descriptors)
+handles temporary targets, ordinary tables and materialized views.
+The tests cover grouping, implicit conversion for point coordinates,
+collation, aliases and the live statistics views.
+
 ## December 31 composite rows and temporary views
 
 The [view replay](corpus/typed-coverage-v0.37/2026-12-31-composite-views/README.md)
