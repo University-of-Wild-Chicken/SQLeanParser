@@ -1,0 +1,404 @@
+#!/usr/bin/env python3
+"""Check missing SQL calls in supplied composite wrappers and named-call views."""
+import argparse
+from collections import Counter
+from copy import deepcopy
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import psycopg
+
+from check_assurance_cli import EXE
+from check_initial_database_transitions_cli import local_cluster
+from check_installed_queries_cli import typed
+from check_polymorphic_search_path_cli import statements
+from check_postgresql_bootstrap_cli import fingerprint
+from check_postgresql_grammar_cli import COMMIT, require
+from check_postgresql_raw_actions_cli import digest
+from check_regression_tables_cli import INPUT, INPUT_SHA
+from check_sql_signature_obligations_cli import pinned
+from check_supplied_sql_arguments_cli import inspect
+
+
+# Source, canonical SQL and AST are pinned before any native execution.
+FORMS = "8f1fad66ac8fa4d380bab4a3b0ada81f0a44df180c62d5ada9782caf6be5b08b"
+NATIVE = "23148eed818718c62f701f7395f540115f51fc51a0d4df4c8090e0a5769d6796"
+PRIOR = "f03a3e3d46a9f7ba7c0758c109aea8700105f001ecf07dfbac9f188705b4b631"
+RETAINED = "ecef2cecbc58ab2e31681d65a2a3a6b0e0d89c28175eaf514646aae78d6e6313"
+PROFILE = "sqlean-pg16-supplied-absent-call-v0.1"
+TARGETS = {"offset": 406, "plain": 408, "view": 348}
+MISSING = (*TARGETS, "later")
+# PostgreSQL 16.15 with no helpers, then with the matching helper installed.
+STATES = {
+    "offset": ("42883", "00000"), "plain": ("42883", "00000"), "view": ("42883", "00000"),
+    "later": ("42883", "42703"), "earlier": ("42703", "42703"), "argument": ("42703", "42703"),
+    "unbound": ("42703", "42703"), "attribute": ("00000", "00000"), "recursive": ("00000", "00000"),
+    "builtin": ("00000", "00000"), "system": ("42883", "42883"), "qualified": ("42883", "00000"),
+    "type_name": ("42883", "42883"),
+}
+
+
+def sources():
+    keys, texts = pinned()
+    helper, offset, plain = (texts[keys.index(i)] for i in (355, 356, 357))
+    reg = dict(statements("src/test/regress/sql/polymorphism.sql"))
+    dfunc, view = reg[934], reg[988]
+    forms = dict(offset=offset, plain=plain, view=view,
+                 later=view.replace("q1<q2", "q1<unknown1"),
+                 earlier=view.replace("SELECT q1", "SELECT unknown1"),
+                 argument=view.replace("q1>q2", "q1>unknown1"),
+                 unbound=offset.replace("extractq2(t)", "extractq2(x)"),
+                 attribute=offset.replace("extractq2(t)", "q2(t)"),
+                 recursive=offset.replace("extractq2(t)", "extractq2_2(t)"),
+                 builtin=offset.replace("extractq2(t)", "pg_column_size(t)"),
+                 system=offset.replace("extractq2(t)", "ctid(t)"),
+                 qualified=offset.replace("extractq2(t)", "public.extractq2(t)"),
+                 type_name=offset.replace("extractq2(t)", "text(t)").replace("ret1 int8", "ret1 text"))
+    require(forms.keys() == STATES.keys() and len(set(forms.values())) == len(forms), "changed call sites")
+    # The supplied registry requires explicit schemas, as does the matching
+    # native setup. Install just the helper being tested for each statement.
+    forms["dfunc"] = dfunc.replace("function dfunc", "function public.dfunc")
+    forms["extractq2"] = helper.replace("function extractq2", "function public.extractq2")
+    return forms
+
+
+def callee(key):
+    return "dfunc" if key in ("view", "later", "earlier", "argument") else "extractq2"
+
+
+def native(db, key, sql, helper, expected):
+    # Keep installation and invocation errors outside the CREATE error handler.
+    with db.transaction(force_rollback=True):
+        if helper:
+            db.execute(helper)
+        found = db.execute("""SELECT proname FROM pg_proc WHERE pronamespace='public'::regnamespace
+                              AND pg_function_is_visible(oid)""").fetchall()
+        require(found == ([(callee(key),)] if helper else []), ("public inventory", key, found))
+        try:
+            db.execute(sql)
+        except psycopg.Error as exc:
+            require(exc.sqlstate == expected, (key, sql, expected, str(exc)))
+            if key in MISSING and not helper:
+                require(callee(key) in exc.diag.message_primary, ("wrong failed call", key, str(exc)))
+            return [exc.sqlstate]
+        require(expected == "00000", ("unexpected CREATE success", key, sql))
+        # Never invoke an unbounded recursive definition.
+        if key in ("offset", "plain", "qualified", "attribute"):
+            fn = "extractq2_2_opt" if key == "plain" else "extractq2_2"
+            result = db.execute(f"SELECT * FROM public.{fn}(ROW(19,43)::public.int8_tbl)")
+            columns, data = [("ret1", 20)], [(43,)]
+        elif key == "view":
+            result = db.execute("SELECT * FROM public.dfview")
+            columns, data = [(n, 20) for n in ("q1", "q2", "c3", "c4")], [(19, 43, 43, 19)]
+        else:
+            return ["00000"]
+        require([(field.name, field.type_code) for field in result.description] == columns
+                and result.fetchall() == data, ("wrong call result", sql))
+        return ["00000", columns, data]
+
+
+def postgres(bins, schema, forms):
+    records = {}
+    with local_cluster(bins) as db:
+        db.execute("SET search_path=public")
+        require(db.execute("SELECT current_schemas(true), current_setting('check_function_bodies')").fetchone()
+                == (["pg_catalog", "public"], "on"), "stock path and SQL validator required")
+        for table in schema["tables"]:
+            attrs = ", ".join(c["name"] + " " + c["type"] for c in table["columns"])
+            db.execute(f"CREATE TABLE public.{table['name']} ({attrs})")
+        db.execute("INSERT INTO public.int8_tbl VALUES (19,43)")
+        for key, states in STATES.items():
+            records[key] = []
+            for installed, expected in enumerate(states):
+                outcomes = [native(db, key, forms[key][i], forms[callee(key)][i] if installed else None, expected)
+                            for i in (0, 1)]
+                require(outcomes[0] == outcomes[1], ("PostgreSQL round trip", key, outcomes))
+                records[key].append(outcomes[0])
+        require(db.execute("""SELECT NOT EXISTS (SELECT FROM pg_proc WHERE pronamespace='public'::regnamespace)
+                              AND to_regclass('public.dfview') IS NULL""").fetchone() == (True,), "rollback")
+    return records
+
+
+def samples(schema, forms):
+    registry = dict(searchPath=["public"], definitions=[])
+    closed = dict(schema, routineRegistry=registry)
+    public = dict(closed, tables=[dict(t, schema="public", exposeUnqualified=True) for t in schema["tables"]])
+    yield "empty", closed, list(STATES), MISSING
+    yield "public", public, MISSING, MISSING
+    yield "open", schema, tuple(TARGETS), ()
+    yield "installedFunction", dict(schema, routineRegistry=dict(registry, definitions=[forms["extractq2"][0]])), (
+        "offset", "plain"), ()
+    yield "installedViewHelper", dict(schema, routineRegistry=dict(registry, definitions=[forms["dfunc"][0]])), (
+        "view",), ()
+    # None of these contexts licenses a missing-call conclusion, even if
+    # the SQL text is identical to one of the original regression cases.
+    hidden = deepcopy(public)
+    row, = [t for t in hidden["tables"] if t["name"] == "int8_tbl"]
+    row["exposeUnqualified"] = False
+    other = dict(schema, routineRegistry=dict(registry, definitions=[
+        "CREATE FUNCTION public.unrelated(x integer) RETURNS integer LANGUAGE sql AS $$SELECT x$$"]))
+    for mode, obj in [
+        ("nonempty", other), ("path", dict(schema, routineRegistry=dict(registry, searchPath=["other"]))),
+        ("extra", dict(closed, rawModeVariables=[])), ("hidden", hidden),
+        ("noTable", dict(closed, tables=[t for t in schema["tables"] if t["name"] != "int8_tbl"])),
+        ("malformed", dict(schema, routineRegistry=dict(registry, definitions=None))),
+    ]:
+        yield mode, obj, ("offset", "view"), ()
+
+
+def changed(key, pair):
+    stage = "view-definition" if callee(key) == "dfunc" else "sql-body"
+    forbidden = {"viewColumns", "routineOutputColumns", "creationAssurance", "invocationAssurance"}
+    for report, status in zip(pair, ("invalid", "rejected"), strict=True):
+        require(report["status"] == status and report["diagnostic"]["code"] == "postgresql.42883"
+                and report["profile"] == PROFILE and report["stage"] == stage
+                and report["missingFunction"] == callee(key) and report["externalConditions"]
+                and report["evidence"] == "none" and not any(k.startswith("output") for k in report)
+                and forbidden.isdisjoint(report), (key, report))
+
+
+def replay(binary, path, schema, forms, prior=False):
+    reports, retained, changes, groups = [], [], [], {}
+    for mode, obj, keys, new in samples(schema, forms):
+        path.write_text(json.dumps(obj))
+        counts = groups[mode] = Counter()
+        batch = [forms[key] for key in keys]
+        for i, pair in inspect(binary, path, batch, range(len(batch))):
+            key = keys[i]
+            doc = pair[0]
+            counts[doc["status"]] += 1
+            reports.append([mode, key, pair])
+            if key in new:
+                changes.append([mode, key])
+                if prior:
+                    reason = "named_function_signature" if callee(key) == "dfunc" else "routine_signature"
+                    require(doc["status"] == "unsupported" and doc["diagnostic"]["code"] == reason, (key, doc))
+                else:
+                    changed(key, pair)
+            else:
+                require("missingFunction" not in doc and doc["profile"] != PROFILE, (mode, key, doc))
+                if mode == "installedViewHelper":
+                    require(doc["status"] == "valid" and doc["polymorphicView"]["stage"] == "created"
+                            and [c["name"] for c in doc["viewColumns"]] == ["q1", "q2", "c3", "c4"], doc)
+                retained.append(reports[-1])
+    require(len(changes) == 8 and len(retained) == 27 and fingerprint(retained) == RETAINED,
+            ("changed boundary evidence", fingerprint(retained)))
+    if prior:
+        require(fingerprint(reports) == PRIOR, ("changed prior reports", fingerprint(reports)))
+    return reports, dict(cohorts=groups, counts=sum(groups.values(), Counter()), contexts=len(reports),
+                         retained=len(retained), changed=changes, reportsSha256=fingerprint(reports),
+                         typedChecks=2*len(reports), directAssuranceChecks=4*len(reports))
+
+
+# Source lookup precedes target function lookup. Keep the stock index
+# probes separate from the original composite and named-call cohort.
+INDEXES = ("pg_class_oid_index", "pg_index_indexrelid_index")
+SHADOW_FORMS = "6ce7d4015694def28514a30898c3f00c67fecf0a53aa6ed1279078ee760a5634"
+SHADOW_NATIVE = "49ae4dfcda123cb0a69b925757a3d1f2e832fc80a2af36885ba383a0b594835b"
+SHADOW_PRIOR = "46c82cdc214f4bd909d389558a14a9d59307f7ddc74c24a8a564450fe9d5d33c"
+SHADOW_RETAINED = "0a7599508d349d0b013bcef6d4f8483922c9935e37b8516c702a88430f8e9671"
+
+
+def shadow_forms(binary, path):
+    sql = {f"{n}.{kind}": f"CREATE VIEW probe AS SELECT q1, missing({arg}) FROM {n};"
+           for name in (*INDEXES, "pg_class") for n in (name, "public." + name)
+           for kind, arg in (("positional", "q1"), ("named", "x := q1"))}
+    syntax = typed(binary, path, list(sql.values()))
+    return {key: [s, t["canonical"], t["ast"]] for (key, s), t in zip(sql.items(), syntax, strict=True)}
+
+
+def shadow_native(bins, forms):
+    results = {}
+    with local_cluster(bins) as db:
+        db.execute("SET search_path=public")
+        for n in (*INDEXES, "pg_class"):
+            db.execute(f"CREATE TABLE public.{n}(q1 bigint, q2 bigint)")
+        for key, (sql, printed, _) in forms.items():
+            relation = key.rsplit(".", 1)[0]
+            if relation.startswith("public."):
+                expected = ("public", "r", "42883")
+            elif relation in INDEXES:
+                expected = ("pg_catalog", "i", "42809")
+            else:
+                expected = ("pg_catalog", "r", "42703")
+            namespace, kind = db.execute("""SELECT n.nspname, c.relkind
+                FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+                WHERE c.oid=to_regclass(%s)""", (relation,)).fetchone()
+            for text in (sql, printed):
+                try:
+                    with db.transaction(force_rollback=True):
+                        db.execute(text)
+                except psycopg.Error as exc:
+                    observation = (namespace, kind, exc.sqlstate)
+                    require(observation == expected and results.setdefault(key, observation) == observation,
+                            (text, expected, observation, str(exc)))
+                else:
+                    raise AssertionError(("unexpected shadowed view", text))
+    return results
+
+
+def unknown_metadata(schema, name):
+    for level in ("table", "column", "registry"):
+        obj = deepcopy(schema)
+        t, = [row for row in obj["tables"] if row["name"] == name]
+        nested = {"table": t, "column": t["columns"][0], "registry": obj["routineRegistry"]}
+        nested[level]["unknownTag"] = True
+        yield level, obj
+
+
+def shadow_samples(schema, forms, shadows):
+    registry = dict(searchPath=["public"], definitions=[])
+    seed, = [row for row in schema["tables"] if row["name"] == "int8_tbl"]
+    for name in (*INDEXES, "pg_class"):
+        tables = dict(tables=[dict(seed, name=name)])
+        closed = dict(tables, routineRegistry=registry)
+        keys = [f"{name}.{kind}" for kind in ("positional", "named")]
+        both = keys + ["public." + k for k in keys]
+        yield "closed", closed, {k: shadows[k] for k in both}, name if name in INDEXES else None
+        if name in INDEXES:
+            for level, obj in (("tables", tables), *unknown_metadata(closed, name)):
+                yield level, obj, {k: shadows[k] for k in keys}, None
+    for level, obj in unknown_metadata(dict(schema, routineRegistry=registry), "int8_tbl"):
+        yield level, obj, {k: forms[k] for k in TARGETS}, None
+
+
+def shadow_replay(binary, path, schema, forms, shadows, prior=False):
+    reports, held, changes = [], [], []
+    for mode, obj, batch, index in shadow_samples(schema, forms, shadows):
+        path.write_text(json.dumps(obj))
+        keys = list(batch)
+        for i, pair in inspect(binary, path, list(batch.values()), range(len(keys))):
+            key, doc = keys[i], pair[0]
+            reports.append([mode, key, pair])
+            for report in pair:
+                require(not {"missingFunction", "viewColumns", "routineOutputColumns"}.intersection(report)
+                        and not any(k.startswith("output") for k in report) and report["evidence"] == "none",
+                        (mode, key, report))
+            if index and not key.startswith("public."):
+                changes.append([mode, key])
+                if not prior:
+                    for report, status in zip(pair, ("invalid", "rejected"), strict=True):
+                        require(report["status"] == status and report["profile"] == PROFILE
+                                and report["diagnostic"]["code"] == "postgresql.42809"
+                                and report["stage"] == "view-definition" and report["sourceIndex"] == index
+                                and report["externalConditions"], (mode, key, report))
+                    continue
+            else:
+                held.append(reports[-1])
+            if key in ("plain", "offset"):
+                reason = "environment.routineRegistry" if mode == "registry" else "routine_signature"
+            else:
+                reason = "function_signature" if key.endswith(".positional") else "named_function_signature"
+            require(doc["status"] == ("invalid" if reason == "environment.routineRegistry" else "unsupported")
+                    and doc["diagnostic"]["code"] == reason and "sourceIndex" not in doc, (mode, key, doc))
+    require(len(changes) == 4 and len(held) == 33 and fingerprint(held) == SHADOW_RETAINED,
+            ("changed source boundaries", fingerprint(held)))
+    if prior:
+        require(fingerprint(reports) == SHADOW_PRIOR, ("changed prior source replay", fingerprint(reports)))
+    return reports, dict(contexts=len(reports), counts=Counter(pair[0]["status"] for _, _, pair in reports),
+                         retained=len(held), changed=changes, reportsSha256=fingerprint(reports),
+                         typedChecks=2*len(reports), directAssuranceChecks=4*len(reports))
+
+
+def index_inventory(binary, bins, path):
+    # Every name is obtained from the stock server before creating any
+    # user tables. The digest pins the complete PostgreSQL 16.15 list.
+    with local_cluster(bins) as db:
+        require(db.info.server_version == 160015, db.info.server_version)
+        db.execute("SET search_path=public")
+        names = sorted(n for n, in db.execute("""SELECT relname FROM pg_catalog.pg_class
+            WHERE relnamespace='pg_catalog'::regnamespace AND relkind='i'"""))
+        require(len(names) == 124 and fingerprint(names) ==
+                "e20dde15efdbdd24cb780a758464e80420d5503758ecafeafc17fd8ef4670550", names)
+        for name in names:
+            db.execute(f'CREATE TABLE public."{name}" (q1 bigint)')
+        tables = [dict(name=n, columns=[dict(name="q1", type="bigint", nullable=True)]) for n in names]
+        path.write_text(json.dumps(dict(tables=tables, routineRegistry=dict(searchPath=["public"], definitions=[]))))
+        sql = [f'CREATE VIEW probe AS SELECT missing(q1) FROM "{n}"' for n in names]
+        original = typed(binary, path, sql)
+        printed = typed(binary, path, [r["canonical"] for r in original])
+        for name, text, a, b in zip(names, sql, original, printed, strict=True):
+            require(all(a[k] == b[k] for k in ("ast", "canonical", "static")), (name, a, b))
+            doc = a["static"]
+            require(doc["status"] == "invalid" and doc["diagnostic"]["code"] == "postgresql.42809"
+                    and doc["sourceIndex"] == name and "missingFunction" not in doc, (name, doc))
+            for form in (text, a["canonical"]):
+                try:
+                    with db.transaction(force_rollback=True):
+                        db.execute(form)
+                except psycopg.Error as exc:
+                    require(exc.sqlstate == "42809", (form, exc.sqlstate))
+                else:
+                    raise AssertionError(("index accepted as view source", form))
+        return dict(indexes=len(names), namesSha256=fingerprint(names), sqlstate="42809",
+                    typedChecks=2*len(sql), nativeChecks=2*len(sql),
+                    reportsSha256=fingerprint([r["static"] for r in original]))
+
+
+def run(args, root):
+    binary, postgres_bin = digest(args.binary), digest(args.local_bin / "postgres")
+    require(digest(INPUT) == INPUT_SHA, "changed nine-table input")
+    schema = json.loads(INPUT.read_bytes())["schema"]
+    path = root / "schema.json"
+    path.write_text(json.dumps(schema))
+    sql = sources()
+    syntax = typed(args.binary, path, list(sql.values()))
+    forms = {key: [source, row["canonical"], row["ast"]]
+             for (key, source), row in zip(sql.items(), syntax, strict=True)}
+    require(fingerprint(forms) == FORMS, ("changed SQL, canonical forms or AST", fingerprint(forms)))
+    observations = postgres(args.local_bin, schema, forms)
+    require(fingerprint(observations) == NATIVE, ("changed native outcomes", fingerprint(observations)))
+    shadows = shadow_forms(args.binary, path)
+    require(fingerprint(shadows) == SHADOW_FORMS, ("source SQL or AST changed", fingerprint(shadows)))
+    stock = shadow_native(args.local_bin, shadows)
+    require(fingerprint(stock) == SHADOW_NATIVE, ("changed pg_catalog visibility", fingerprint(stock)))
+    before = None
+    if args.prior_binary:
+        original = digest(args.prior_binary)
+        before, prior = replay(args.prior_binary, path, schema, forms, prior=True)
+        old_sources, old_info = shadow_replay(args.prior_binary, path, schema, forms, shadows, prior=True)
+        require(digest(args.prior_binary) == original, "changed prior binary")
+    after, result = replay(args.binary, path, schema, forms)
+    new_sources, info = shadow_replay(args.binary, path, schema, forms, shadows)
+    if before is not None:
+        diff = [[mode, key] for (mode, key, old), (_, _, new) in zip(before, after, strict=True) if old != new]
+        require(result["changed"] == diff, ("unexpected changes from 17af39d", diff))
+        result["priorBinarySha256"] = original
+        result["priorCounts"] = prior["counts"]
+        diff = [[mode, key] for (mode, key, old), (_, _, new) in zip(old_sources, new_sources, strict=True)
+                if old != new]
+        require(info["changed"] == diff, ("unexpected source changes from 17af39d", diff))
+        info["priorCounts"] = old_info["counts"]
+    info.update(formsSha256=SHADOW_FORMS, nativeSha256=SHADOW_NATIVE,
+                priorSha256=SHADOW_PRIOR, retainedSha256=SHADOW_RETAINED,
+                nativeChecks=2*len(stock), nativeStates=Counter(row[2] for row in stock.values()),
+                fixtureTypedChecks=len(shadows))
+    result["sourceShadows"] = info
+    result["indexInventory"] = index_inventory(args.binary, args.local_bin, path)
+    require(binary == digest(args.binary) and postgres_bin == digest(args.local_bin / "postgres"), "changed executable")
+    result.update(binarySha256=binary, postgresSha256=postgres_bin, driverSha256=digest(Path(__file__)),
+                  postgresCommit=COMMIT, serverVersion=160015, formsSha256=FORMS, nativeSha256=NATIVE,
+                  priorSha256=PRIOR, retainedSha256=RETAINED, regressionIndices=TARGETS,
+                  nativeChecks=4*len(observations), fixtureTypedChecks=len(forms),
+                  nativeStates={name: Counter(pair[k][0] for pair in observations.values())
+                                for k, name in enumerate(("empty", "installed"))})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=Path, default=EXE)
+    parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--local-bin", type=Path, required=True)
+    parser.add_argument("--report-json", type=Path)
+    args = parser.parse_args()
+    with TemporaryDirectory() as root:
+        result = run(args, Path(root))
+    if args.report_json:
+        args.report_json.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+    print("Missing SQL routine calls", result["contexts"], result["counts"], len(result["changed"]), "resolved")
+
+
+if __name__ == "__main__":
+    main()

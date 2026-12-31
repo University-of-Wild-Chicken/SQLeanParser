@@ -25,6 +25,9 @@ FORMS = "cf7bbd381da6d7688716ae0bf11448cce1440bbf9150286cf733dea5e45a0d5f"
 NATIVE = "c920c2ed37f7c41b535830ad185b7530df9b114327e11a82201a8758843dce58"
 PRIOR = "3ca0b48a2d546e453a49a8340f8e1a9ad04a1ab3d9921ecf7ed1ac4dd1cb39eb"
 RETAINED = "71414e59e7c980fcdff2712087c8f3c7132483ae4de0cbb7bac9c7c566848ac0"
+PROJECTIONS = "d76bccbfe750aea1b17f3cd4e95b0d674657401b189f8e1bc6e6aa59af383d3b"
+LIVE_RETAINED = "b75e954caaf51a6d5a0227e1700429e48ce404fb9b23518ce7017f547f864ccc"
+WRAPPERS = (356, 357)  # Non-SELECT replay indices 406 and 408
 
 
 class Case(NamedTuple):
@@ -62,7 +65,7 @@ def cases():
         Case("CREATE FUNCTION atomic_field(t int8_tbl) RETURNS bigint LANGUAGE SQL BEGIN ATOMIC RETURN t.q1; END;",
              "int8_tbl", "q1", 20),
     ])
-    controls = [texts[keys.index(k)] for k in (356, 357)]
+    controls = [texts[keys.index(k)] for k in WRAPPERS]
     for name, result, body, attr in [
         ("no_field", "bigint", "t.absent", "immutable"),
         ("no_arg", "bigint", "z.q2", ""),
@@ -105,6 +108,19 @@ def native(db, sql, case, name, relation):
     finally:
         require(db.execute("SELECT count(*) FROM pg_proc WHERE pronamespace='public'::regnamespace").fetchone() == (0,),
                 "function escaped rollback")
+
+
+def native_wrapper(db, sql):
+    # The preceding field projections were rolled back. The empty registry
+    # describes precisely this state, before extractq2 has been installed.
+    try:
+        with db.transaction(force_rollback=True):
+            db.execute(sql)
+    except psycopg.Error as exc:
+        require(exc.sqlstate == "42883" and
+                exc.diag.message_primary == "function extractq2(int8_tbl) does not exist", (sql, str(exc)))
+        return
+    raise AssertionError(("unexpected wrapper acceptance", sql))
 
 
 def contexts(schemas, count, total):
@@ -169,16 +185,34 @@ def verify(case, doc, row):
 
 def replay(binary, path, schemas, items, forms, prior):
     results, held, compact, groups = [], [], {}, {}
+    history, retained, fallback, boundaries = [], [], {}, []
+    wrappers = range(len(items), len(items) + len(WRAPPERS))
     for mode, schema, indices, lifted in contexts(schemas, len(items), len(forms)):
         path.write_text(json.dumps(schema))
         rows = {row["name"]: row for row in schema["tables"]}
         counts = groups[mode] = Counter()
+        if not prior and mode in ("tables", "nonempty", "extra"):
+            for i, pair in inspect(binary, path, forms, wrappers):
+                if mode == "tables":
+                    fallback[i] = pair
+                require(pair == fallback[i] and pair[0]["status"] == "unsupported" and
+                        pair[0]["diagnostic"]["code"] == "routine_signature", (mode, forms[i][0], pair))
+                boundaries.append([mode, i, pair])
         for i, pair in inspect(binary, path, forms, indices):
             doc = pair[0]
             changed = lifted and i < len(items)
+            missing = not prior and mode == "closed" and i in wrappers
             if mode in ("tables", "qualifiedTables"):
                 compact[i] = pair
                 verify(items[i], doc, rows[items[i].table])
+            elif missing:
+                require(doc["status"] == "invalid" and doc["evidence"] == "none" and
+                        doc["profile"] == "sqlean-pg16-supplied-absent-call-v0.1" and
+                        doc["stage"] == "sql-body" and doc["missingFunction"] == "extractq2" and
+                        doc["diagnostic"]["code"] == "postgresql.42883" and doc["externalConditions"] and
+                        not any(k.startswith("output") for k in doc) and
+                        {"compositeInputs", "routineOutputColumns", "creationAssurance", "invocationAssurance"}.isdisjoint(doc),
+                        (mode, forms[i][0], doc))
             elif changed and not prior:
                 require(pair == compact[i], ("different projection evidence", mode, forms[i][0], pair))
             elif mode == "malformed":
@@ -190,14 +224,27 @@ def replay(binary, path, schemas, items, forms, prior):
                         (mode, forms[i][0], doc))
             counts[doc["status"]] += 1
             results.append([mode, i, pair])
+            # Before missing-callee analysis both wrappers had exactly their
+            # tables-only reports. Project just those two rows for the old
+            # 70-context and 48-control fingerprints, keeping live reports above.
+            history.append([mode, i, fallback[i] if missing else pair])
             if not changed:
-                held.append([mode, i, pair])
+                held.append(history[-1])
+                if not missing:
+                    retained.append(results[-1])
     require(len(results) == 70 and len(held) == 48 and fingerprint(held) == RETAINED,
             ("changed compact or boundary evidence", fingerprint(held)))
+    require(fingerprint(history) == (PRIOR if prior else PROJECTIONS),
+            ("changed historical reports", fingerprint(history)))
     if prior:
-        require(fingerprint(results) == PRIOR, ("changed prior reports", fingerprint(results)))
+        return
+    require(len(boundaries) == 6 and len(retained) == 46 and fingerprint(retained) == LIVE_RETAINED,
+            ("changed wrapper boundaries or retained reports", fingerprint(retained)))
     return dict(counts=sum(groups.values(), Counter()), cohorts=groups, contexts=len(results),
-                retained=len(held), lifted=len(results)-len(held), reportsSha256=fingerprint(results),
+                retained=len(retained), lifted=len(results)-len(retained), retainedSha256=fingerprint(retained),
+                reportsSha256=fingerprint(results), projectionReportsSha256=PROJECTIONS, projectionRetained=len(held),
+                wrapperBoundaries=len(boundaries), wrapperBoundarySha256=fingerprint(boundaries),
+                wrapperBoundaryTypedChecks=2*len(boundaries), wrapperBoundaryDirectChecks=4*len(boundaries),
                 typedChecks=2*len(results), directAssuranceChecks=4*len(results))
 
 
@@ -221,6 +268,9 @@ def run(args, root):
             a, b = [native(db, s, case, names[i], relations[case.table]) for s in forms[i][:2]]
             require(a == b, ("native round trip", case.sql, a, b))
             observations.append(a)
+        for sql, canonical, _ in forms[len(items):len(items)+len(WRAPPERS)]:
+            for text in (sql, canonical):
+                native_wrapper(db, text)
     require(fingerprint(observations) == NATIVE, ("native projections", observations, fingerprint(observations)))
     if args.prior_binary:
         previous = digest(args.prior_binary)
@@ -232,7 +282,8 @@ def run(args, root):
     require(binary == digest(args.binary) and postgres == digest(args.local_bin / "postgres"), "changed executable")
     result.update(binarySha256=binary, postgresSha256=postgres, driverSha256=digest(Path(__file__)),
                   serverVersion=160015, formsSha256=FORMS, nativeSha256=NATIVE, nativeChecks=2*len(items),
-                  fixtureTypedChecks=len(forms), priorSha256=PRIOR, retainedSha256=RETAINED,
+                  fixtureTypedChecks=len(forms), priorSha256=PRIOR, projectionRetainedSha256=RETAINED,
+                  wrapperNativeChecks=2*len(WRAPPERS), wrapperSqlstates={"42883": len(WRAPPERS)},
                   sqlstates=Counter(o[0] for o in observations))
     return result
 

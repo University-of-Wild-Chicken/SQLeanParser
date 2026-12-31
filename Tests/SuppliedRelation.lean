@@ -1,6 +1,8 @@
 import SQLean.AdvancedParser
 import SQLean.SetReturningContract.Checker
 import SQLean.SuppliedAbsentCall
+import SQLean.SuppliedDefinitionCalls
+import SQLean.SuppliedAggregateView
 import SQLean.SuppliedAggregateLevels
 import SQLean.SuppliedGroupExpressions
 import SQLean.SuppliedWindowExpressions
@@ -64,5 +66,57 @@ private def names (sql : String) (series := false) : Option (List Name) := do
   (SuppliedGroupExpressions.check? schema q).any fun c => c.columns.map (·.name) == ["x","grouping"]
 #guard (query "SELECT x, sum(sum(y)) OVER w FROM src GROUP BY x WINDOW w AS (ORDER BY x)").any fun q =>
   (SuppliedWindowExpressions.check? schema q).any fun c => c.columns.map (·.name) == ["x","sum"]
+
+private def refusal (input sql : String) : Option (String × Name) := do
+  let r ← SuppliedDefinitionCalls.parsePostgreSQL? input sql
+  return (r.failure.stage,r.failure.name)
+
+private def wrapper (expr : String) :=
+  "CREATE FUNCTION project_row(t src) RETURNS TABLE(v int8) AS $$SELECT " ++ expr ++ "$$ LANGUAGE sql IMMUTABLE"
+
+#guard refusal emptyPath (wrapper "absent_fn(t)") == some ("sql-body","absent_fn")
+#guard refusal emptyPath (wrapper "absent_fn(t) OFFSET 0") == some ("sql-body","absent_fn")
+#guard refusal emptyPath (wrapper "absent_fn($1)") == some ("sql-body","absent_fn")
+#guard (refusal schema (wrapper "absent_fn(t)")).isNone
+#guard (refusal emptyPath (wrapper "project_row(t)")).isNone
+#guard (refusal emptyPath (wrapper "x(t)")).isNone
+#guard (refusal emptyPath (wrapper "ctid(t)")).isNone
+#guard (refusal emptyPath (wrapper "pg_column_size(t)")).isNone
+#guard (refusal emptyPath (wrapper "absent_fn(z)")).isNone
+#guard (refusal emptyPath (wrapper "absent_fn(t) FROM src")).isNone
+#guard (refusal emptyPath (wrapper "absent_fn($2)")).isNone
+
+private def namedView (targets : String) := "CREATE VIEW shown AS SELECT " ++ targets ++ " FROM src"
+#guard refusal emptyPath (namedView "x, absent_fn(y, flag := x>y)") == some ("view-definition","absent_fn")
+#guard refusal emptyPath (namedView "absent_fn(x), z") == some ("view-definition","absent_fn")
+#guard (refusal emptyPath (namedView "z, absent_fn(x)")).isNone
+#guard (refusal emptyPath (namedView "absent_fn(y, flag := x>z)")).isNone
+#guard (refusal schema (namedView "absent_fn(x)")).isNone
+#guard (refusal emptyPath "CREATE VIEW src AS SELECT absent_fn(x) FROM src").isNone
+
+private def shadow := emptyPath.replace "src" "pg_class_oid_index"
+
+#guard (SuppliedDefinitionCalls.parsePostgreSQL? shadow
+  "CREATE VIEW shown AS SELECT absent_fn(x) FROM pg_class_oid_index").any fun c =>
+    c.failure.isIndex && c.failure.name == "pg_class_oid_index"
+#guard (refusal shadow "CREATE VIEW shown AS SELECT absent_fn(x) FROM public.pg_class_oid_index").isNone
+#guard (refusal (emptyPath.replace "src" "pg_class")
+  "CREATE VIEW shown AS SELECT absent_fn(x) FROM pg_class").isNone
+#guard (refusal (emptyPath.replace r#""columns""# r#""kind":"index","columns""#)
+  (wrapper "absent_fn(t)")).isNone
+#guard (refusal (emptyPath.replace r#""definitions""# r#""extra":true,"definitions""#)
+  (namedView "absent_fn(x)")).isNone
+
+private def aggregateView (input sql : String) : Option (List (Name × Bool)) := do
+  let c ← SuppliedAggregateView.parsePostgreSQL? input sql
+  return c.proof.columns.map fun o => (o.name,o.type.nullable)
+
+#guard aggregateView schema "CREATE VIEW totals(k,n) AS SELECT x, count(y) FROM src GROUP BY x" ==
+  some [("k",true),("n",true)]
+#guard aggregateView emptyPath "CREATE VIEW totals AS SELECT x, count(*) AS n FROM src GROUP BY x" ==
+  some [("x",true),("n",true)]
+#guard (aggregateView schema "CREATE VIEW src AS SELECT count(*) FROM src").isNone
+#guard (aggregateView schema "CREATE VIEW counts(a,a) AS SELECT x, count(*) FROM src GROUP BY x").isNone
+#guard (aggregateView schema "CREATE VIEW counts AS SELECT y, count(*) FROM src GROUP BY x").isNone
 
 end SQLean.Tests.SuppliedRelation

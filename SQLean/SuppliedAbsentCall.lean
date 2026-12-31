@@ -47,6 +47,28 @@ def tablesOnly? (schema : String) : Option String := do
   guard (ts == s.tables)
   return reduced
 
+private def only (value : Lean.Json) (keys : List String) : Bool :=
+  value.getObj?.toOption.any fun obj => obj.toList.all fun entry => keys.contains entry.1
+
+/-- Do not discard a relation-kind annotation, a different search path
+or a nonempty routine inventory when using the stock definition rules. -/
+def definitionInput (schema : String) : Bool := Id.run do
+  let .ok doc := Lean.Json.parse schema | return false
+  let .ok tables := doc.getObjVal? "tables" | return false
+  unless doc == Lean.Json.mkObj [("tables",tables)] do
+    let .ok registry := doc.getObjVal? "routineRegistry" | return false
+    unless only registry ["searchPath","definitions"] && (tablesOnly? schema).isSome do return false
+  let .ok rows := tables.getArr? | return false
+  for t in rows do
+    unless only t ["name","schema","exposeUnqualified","columns","primaryKey","uniqueKeys",
+        "namedKeys","columnCollations"] do return false
+    let .ok cols := (t.getObjVal? "columns").bind Lean.Json.getArr? | return false
+    unless cols.all (only · ["name","type","nullable","modifiers","default"]) do return false
+    if let .ok cs := t.getObjVal? "columnCollations" then
+      let .ok entries := cs.getArr? | return false
+      unless entries.all (only · ["column","collation"]) do return false
+  return true
+
 structure Site where
   name : Name
   earlier : List E
@@ -180,7 +202,7 @@ def request? (q : Q) : Option Request := do
   guard (args.all (scalar 32))
   return ⟨some src,⟨name,[],args,none⟩,false,.afterStar⟩
 
-private def systemFields : List Name := ["ctid","tableoid","xmin","xmax","cmin","cmax"]
+def systemFields : List Name := ["ctid","tableoid","xmin","xmax","cmin","cmax"]
 
 /-- A joined range variable can be null-extended without losing its
 row type. The explicit star binds a range variable even when an
@@ -209,7 +231,7 @@ inductive Candidate (snap : Snapshot) (scope : S) (site : Site) : Prop where
   | tableType (entry : site.name ∈ snap.tables.map (·.name))
   | field (entry : site.name ∈ attributes scope site)
 
-private def absent? (snap : Snapshot) (scope : S) (site : Site) :
+def absent? (snap : Snapshot) (scope : S) (site : Site) :
     Option (PLift (¬ Candidate snap scope site)) := do
   if h : site.name ∉ InitialCatalog.routineNames ∧
       site.name ∉ snap.registry.definitions.map (·.name) ∧

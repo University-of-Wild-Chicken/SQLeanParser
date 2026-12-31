@@ -1,0 +1,122 @@
+{
+  "binarySha256": "d1cb447b0489ab46ad3c2a8fa68615e441536bd90df71d9bd39c9497b4f7f53b",
+  "changed": [
+    [
+      "tables",
+      "aggordview1"
+    ],
+    [
+      "tables",
+      "percentiles"
+    ],
+    [
+      "tables",
+      "group_counts"
+    ],
+    [
+      "closed",
+      "aggordview1"
+    ],
+    [
+      "closed",
+      "percentiles"
+    ],
+    [
+      "closed",
+      "group_counts"
+    ]
+  ],
+  "cohorts": {
+    "closed": {
+      "invalid": 2,
+      "unsupported": 4,
+      "valid": 3
+    },
+    "column": {
+      "unsupported": 1
+    },
+    "nonempty": {
+      "unsupported": 1
+    },
+    "path": {
+      "unsupported": 1
+    },
+    "root": {
+      "unsupported": 1
+    },
+    "table": {
+      "unsupported": 1
+    },
+    "tables": {
+      "invalid": 2,
+      "unsupported": 4,
+      "valid": 3
+    }
+  },
+  "contexts": 23,
+  "counts": {
+    "invalid": 4,
+    "unsupported": 13,
+    "valid": 6
+  },
+  "directAssuranceChecks": 92,
+  "driverSha256": "0da1f55519110686ab9799511db4e199507ba92c9ec9ef064f0bb7b756c1a57a",
+  "fixtureTypedChecks": 9,
+  "formsSha256": "ff4a5afaa7f9ce80d023b4393b0b9294bff70554c5da7a6158e22eeab8357330",
+  "nativeChecks": 18,
+  "nativeSha256": "ba98bcc1f131556ba7237d466ce691e11d97dcf4d9a3ce3019e5bd94cca921d8",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "3ebe85b744c2284e7fd13edfc302601f8aa3fe79ce2d6ecc6037046a7b73f1c1",
+  "priorCounts": {
+    "invalid": 4,
+    "unsupported": 19
+  },
+  "priorSha256": "668b80fdbd9eb20314351e267f8a22f80f950c8cb17bc2ba4b06b834ac01f761",
+  "regressionIndex": 23,
+  "reportsSha256": "492d2346ee5143343e8c031d05d750f35e0f23a5c8b51539b31236bd2a15d1c9",
+  "retained": 17,
+  "retainedSha256": "700a82dd8c4e0ec2c26661c967178a05fa168aad305e6edff3946c8668db8355",
+  "serverVersion": 160015,
+  "source": [
+    "src/test/regress/sql/aggregates.sql",
+    984
+  ],
+  "sourceSha256": "aa0153f2d388b69ed894d17ede8c4f99921746910d298dd45e09ed7388bdef66",
+  "sqlstates": {
+    "00000": 3,
+    "42601": 1,
+    "42701": 1,
+    "42703": 1,
+    "42804": 1,
+    "42P01": 1,
+    "42P07": 1
+  },
+  "typedChecks": 46,
+  "viewColumns": [
+    {
+      "collation": null,
+      "name": "ten",
+      "nullable": true,
+      "type": "integer"
+    },
+    {
+      "collation": null,
+      "name": "p50",
+      "nullable": true,
+      "type": "integer"
+    },
+    {
+      "collation": null,
+      "name": "px",
+      "nullable": true,
+      "type": "integer"
+    },
+    {
+      "collation": null,
+      "name": "rank",
+      "nullable": true,
+      "type": "bigint"
+    }
+  ]
+}

@@ -738,6 +738,8 @@ jobs:
           python3 scripts/check_plpgsql_foreach_rejection_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_sql_row_constructor_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_supplied_sql_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-arguments.json
+          python3 scripts/check_missing_routine_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/missing-routine-calls.json
+          python3 scripts/check_supplied_aggregate_views_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-aggregate-views.json
           python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
           python3 scripts/check_supplied_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_declaration_defects_cli.py --local-bin /usr/lib/postgresql/16/bin

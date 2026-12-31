@@ -127,6 +127,8 @@ import SQLean.SuppliedGroupExpressions
 import SQLean.SuppliedWindowExpressions
 import SQLean.SuppliedRelation
 import SQLean.SuppliedAbsentCall
+import SQLean.SuppliedDefinitionCalls
+import SQLean.SuppliedAggregateView
 import SQLean.SuppliedRelationInputs
 import SQLean.SuppliedGroupedInto
 import SQLean.SuppliedRowAggregates
@@ -4209,6 +4211,17 @@ private def reportSelectInto (level : Assurance.Level) (tables : Advanced.Catalo
   | .error (.invalid e) => return ← report level bad none (some e) (profileName := name)
   | .error (.inconclusive e) => return ← report level "inconclusive" none (some e) (profileName := name)
 
+private def reportViewResult (level : Assurance.Level) (output : Option (List SelectContract.OutputColumn))
+    (after : ViewContract.Catalog) (conditions : List String) : IO AssuranceReply := do
+  let columns := output.toList.map fun cols =>
+    let descriptor := cols.map fun c => Lean.Json.mkObj [
+      ("name", toJson c.name), ("type", toJson (contractSqlTypeName c.type.base)),
+      ("nullable", toJson c.type.nullable), ("collation", toJson (c.collation.map CollationId.label))]
+    ("viewColumns", toJson descriptor)
+  report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+    (some ViewContract.profileName) conditions
+    (extraFields := ("outputViews", ViewContract.catalogJson after) :: columns)
+
 private def reportView (level : Assurance.Level) (profile : SelectContract.Profile) (tables : Advanced.Catalog)
     (schemaSource : String) (cmd : Advanced.ViewStatement) (fuel : Nat) : IO AssuranceReply := do
   let name := some ViewContract.profileName
@@ -4241,15 +4254,9 @@ private def reportView (level : Assurance.Level) (profile : SelectContract.Profi
     | .error (.inconclusive e) => return ← report level "inconclusive" none (some e) (profileName := full)
   match ViewContract.check profile tables views cmd fuel namespaceState with
   | .ok cert =>
-    let columns := cert.columns.toList.map fun cols =>
-      let descriptor := cols.map fun c => Lean.Json.mkObj [
-        ("name", toJson c.name), ("type", toJson (contractSqlTypeName c.type.base)),
-        ("nullable", toJson c.type.nullable), ("collation", toJson (c.collation.map CollationId.label))]
-      ("viewColumns", toJson descriptor)
-    report level (if level == .declarative then "valid" else "checked") (some []) none false (some []) name
+    reportViewResult level cert.columns cert.after
       ["Existing ordinary schemas, public search path, complete isolated base-table/key-index and regular-view names.",
        "No other namespace collisions, temporary inputs, dependent objects on dropped views, or concurrent catalog changes. Privileges and execution are external."]
-      (extraFields := ("outputViews", ViewContract.catalogJson cert.after) :: columns)
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
     if fuel == 1024 && profile.tableFunctions.isEmpty && profile.closedTableFunctions.isEmpty &&
@@ -13434,13 +13441,38 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
       let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
         | return reply
       return ← emptyVariablesBody options level source r schema reply
-  unless statement matches .query _ | .explain .. | .explainCommand .. | .cursor (.declare _) do return reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+  let definition := reply.exitCode == 3 && match statement with
+    | .routine _ => reason == some "routine_signature"
+    | .view (.create ..) => reason.any (["named_function_signature","function_signature",
+        "group_by","aggregate","expanded.rejected"].contains ·)
+    | _ => false
+  unless definition || (statement matches .query _ | .explain .. | .explainCommand .. | .cursor (.declare _)) do
+    return reply
   let binding := reason == some "relation_binding" || reason == some "expanded.rejected"
   unless reply.exitCode == 3 || binding do return reply
   let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
     | return reply
   let bad := if level == .declarative then "invalid" else "rejected"
+  if definition then
+    if let .view cmd := statement then
+      if reason.any (["group_by","aggregate","expanded.rejected"].contains ·) then
+        if let some c := SuppliedAggregateView.check? schema cmd then
+          return ← reportViewResult level (some c.columns) c.after SuppliedAggregateView.conditions
+        return reply
+    if let some c := SuppliedDefinitionCalls.check? schema statement then
+      if c.isIndex then
+        return ← report level bad none
+          (some ⟨"postgresql.42809","The unqualified view source resolves to a pg_catalog index"⟩)
+          (profileName := some SuppliedAbsentCall.profileName)
+          (externalConditions := SuppliedDefinitionCalls.conditions)
+          (extraFields := [("stage",toJson c.stage),("sourceIndex",toJson c.name)])
+      return ← report level bad none
+        (some ⟨"postgresql.42883","No visible routine, type conversion or attribute supplies this application"⟩)
+        (profileName := some SuppliedAbsentCall.profileName)
+        (externalConditions := SuppliedDefinitionCalls.conditions)
+        (extraFields := [("stage",toJson c.stage),("missingFunction",toJson c.name)])
+    return reply
   match statement with
   | .query q =>
     if reason.any (fun d => ["cast_type","relation_schema_metadata","expanded.rejected"].contains d) then

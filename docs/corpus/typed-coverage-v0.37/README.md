@@ -1,5 +1,11 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [view and wrapper replay](2026-12-31-missing-routine-calls/README.md)
+checks an ordered aggregate view and three missing routine calls. Of
+572 upstream non-SELECT inputs, 410 have decisions with nine supplied
+tables. An explicitly empty public routine registry brings that count
+to 436, leaving 136 deferred.
+
 The [prepared statement replay](2026-12-31-parameter-inference/README.md)
 resolves five PREPARE statements on nine supplied tables. With an
 empty public routine registry, two SQL functions that read composite

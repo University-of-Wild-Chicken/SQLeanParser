@@ -15,6 +15,14 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 SQL wrappers and aggregate views
+
+The [view and wrapper replay](corpus/typed-coverage-v0.37/2026-12-31-missing-routine-calls/README.md)
+checks an ordered aggregate view and three missing routine calls. Of
+572 upstream non-SELECT inputs, 410 have decisions with nine supplied
+tables. An explicitly empty public routine registry brings that count
+to 436, leaving 136 deferred.
+
 ## December 31 parameter inference and composite arguments
 
 The [prepared statement replay](corpus/typed-coverage-v0.37/2026-12-31-parameter-inference/README.md)
