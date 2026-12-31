@@ -136,10 +136,14 @@ jobs:
           Components: main universe
           Architectures: amd64
           Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          Targets: Packages
           Snapshot: yes
           EOF
+          # APT needs only the signed package indexes. Avoid optional command
+          # and translation indexes when the snapshot service is degraded.
           ubuntu_sources=(-o "Dir::Etc::sourcelist=$pg_packages/ubuntu.sources"
-            -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=false)
+            -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=false
+            -o Acquire::Retries=5 -o Acquire::CompressionTypes::Order::=gz)
           sudo apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" update
           apt-get "${ubuntu_sources[@]}" --snapshot "$pg_snapshot" download "postgresql-16=$pg_version" "postgresql-client-16=$pg_version" \
             "postgresql-plpython3-16=$pg_version" "postgresql-server-dev-16=$pg_version"
