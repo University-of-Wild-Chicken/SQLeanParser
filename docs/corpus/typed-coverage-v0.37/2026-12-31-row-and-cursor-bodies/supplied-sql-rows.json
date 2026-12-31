@@ -1,0 +1,71 @@
+{
+  "binarySha256": "8136025d621f4807f219f30664b91fab92585903e5ea1ea03cf11de4db7db5f6",
+  "cohorts": {
+    "closed": {
+      "invalid": 5,
+      "valid": 9
+    },
+    "fieldOid": {
+      "unsupported": 1
+    },
+    "full": {
+      "valid": 2
+    },
+    "language": {
+      "valid": 2
+    },
+    "missing": {
+      "unsupported": 1
+    },
+    "namespace": {
+      "valid": 2
+    },
+    "order": {
+      "unsupported": 1
+    },
+    "qualified": {
+      "invalid": 5,
+      "valid": 9
+    },
+    "registry": {
+      "unsupported": 1
+    },
+    "resultType": {
+      "unsupported": 1
+    },
+    "searchPath": {
+      "unsupported": 1
+    },
+    "tables": {
+      "valid": 2
+    },
+    "typeProjection": {
+      "unsupported": 1
+    },
+    "unrelated": {
+      "unsupported": 1
+    }
+  },
+  "contexts": 44,
+  "counts": {
+    "invalid": 10,
+    "unsupported": 8,
+    "valid": 26
+  },
+  "directAssuranceChecks": 176,
+  "driverSha256": "22df74984ef4287d7564c105da4b9284ce13b180a900d44ffc63145120b395aa",
+  "fixtureTypedChecks": 14,
+  "formsSha256": "82e4bcbfa2f81037195d06e07bf5da27e8eb29d1463730280225980777e3d6da",
+  "nativeChecks": 28,
+  "nativeSha256": "63ac8874acecb2ad330d099dc9048eebf11e6603c725e72a9079a7686efd9492",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "053a803d667b8b463a879a0804abbed34d051a2d543caf809f659be85136987a",
+  "reportsSha256": "b925649e63ad3a6096d3ff86f187cfb34f69c1d4fd79b3e27322cb68f4866832",
+  "retainedSha256": "aad85f991197ab035dce94407b549337efef0b983e68f85d7f2eadfbd32aa246",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 9,
+    "42846": 5
+  },
+  "typedChecks": 88
+}

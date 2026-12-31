@@ -1,5 +1,10 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [routine body replay](2026-12-31-row-and-cursor-bodies/README.md)
+checks SQL functions returning named table rows and PL/pgSQL cursors
+that fetch a bigint into an integer variable. It compares static
+judgments with registration and first calls on PostgreSQL 16.15.
+
 The [index and maintenance replay](2026-12-31-indexes-and-maintenance/README.md)
 decides all 16 regression index definitions with a fresh index inventory
 and a tablespace layout. With privilege and access facts, it also checks

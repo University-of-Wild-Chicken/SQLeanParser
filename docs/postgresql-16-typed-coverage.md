@@ -15,6 +15,17 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 SQL row results and PL/pgSQL FETCH
+
+The [routine replay](corpus/typed-coverage-v0.37/2026-12-31-row-and-cursor-bodies/README.md)
+preserves named table row proofs with compatible routine and namespace
+metadata. On 572 non-SELECT statements with nine tables and an empty
+user routine registry, it resolves two SQL functions, leaving 147
+deferrals. The PL/pgSQL cursor rule checks single-column bigint to
+integer assignments and covers two more upstream bodies. Registration,
+static assignment eligibility and execution-time overflow are recorded
+separately.
+
 ## December 31 indexes and maintenance
 
 The [index and maintenance replay](corpus/typed-coverage-v0.37/2026-12-31-indexes-and-maintenance/README.md)

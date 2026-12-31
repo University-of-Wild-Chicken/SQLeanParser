@@ -2633,6 +2633,32 @@ inductive MotionValid (profile : Profile) (ctx : Context) (locals : Locals) : PL
 def PLCursorMotion.single : PLCursorMotion → Bool
   | .many .. => false | _ => true
 
+namespace Int4Fetch
+
+/-- A cursor slot is already typed. A single bigint slot (for example COUNT(*))
+admits PL/pgSQL assignment to a writable int4 scalar even though SQL does
+not offer an implicit cast. A FETCH that finds no row writes NULL. -/
+def accepts (ctx : Context) (locals : Locals) (cols : List OutputColumn) (targets : List Name) : Bool := Id.run do
+  let [col] := cols | return false
+  let [n] := targets | return false
+  let some dst := locals.find? (·.name == n) | return false
+  return !ctx.special n && !ctx.constantRows.contains n && !dst.constant && dst.type.nullable &&
+    col.type.base == .int64 && dst.type.base == .int32 &&
+    AssignmentContract.assignable (.column none col.name none) (some col.type) dst.type.base
+
+/-- Value conversion occurs at FETCH. Static assignment eligibility does
+not bound the actual row count or the value produced by another bigint expression. -/
+def convert : Option Int → Except String (Option Int)
+  | none => .ok none
+  | some n => if -2147483648 ≤ n ∧ n ≤ 2147483647 then .ok (some n) else .error "22003"
+
+theorem overflow (n : Int) : convert (some n) = .error "22003" ↔
+    n < -2147483648 ∨ 2147483647 < n := by
+  simp only [convert]
+  split <;> simp <;> omega
+
+end Int4Fetch
+
 inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) (formals : List CursorSlot := []) : PLCursorAction → Prop where
   | openCursor (empty : formals = []) : CursorActionValid profile ctx locals cols formals .openCursor
   | openWith (binding : CursorArguments profile ctx locals formals actuals) (present : actuals ≠ []) :
@@ -2643,6 +2669,9 @@ inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals
       (writes : FieldDestinations ctx locals false targets cols) : CursorActionValid profile ctx locals cols formals (.fetchFields m targets)
   | fetch (single : PLCursorMotion.single m = true) (motion : MotionValid profile ctx locals m)
       (writes : RowTargets locals true cols targets) : CursorActionValid profile ctx locals cols formals (.fetch m targets)
+  | fetchInt4 (single : PLCursorMotion.single m = true) (motion : MotionValid profile ctx locals m)
+      (writes : Int4Fetch.accepts ctx locals cols targets = true) :
+      CursorActionValid profile ctx locals cols formals (.fetch m targets)
 
 /-- A procedural test uses assignment to Boolean, including the type input
 function for literal operands. An embedded SQL predicate has no procedural

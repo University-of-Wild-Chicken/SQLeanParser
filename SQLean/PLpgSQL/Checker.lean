@@ -1063,7 +1063,10 @@ private def checkCursorAction (fuel : Nat) (profile : Profile) (ctx : Context) (
     let ⟨single⟩ ← requireProof (PLCursorMotion.single m = true)
       (invalid "plpgsql_cursor_multifetch" "PL/pgSQL FETCH requires a single-row direction")
     simpleDestinations ctx targets
-    return ⟨.fetch single (← checkMotion fuel profile ctx locals m).down (← checkRowTargets ctx locals true cols targets).down⟩
+    let motion ← checkMotion fuel profile ctx locals m
+    if h : Int4Fetch.accepts ctx locals cols targets = true then
+      return ⟨.fetchInt4 single motion.down h⟩
+    return ⟨.fetch single motion.down (← checkRowTargets ctx locals true cols targets).down⟩
 
 private def conditionFailure (procedural : Bool) (expr : Advanced.Expr) : Failure :=
   if (expr matches .literal (.text _)) || (procedural && (expr matches .literal (.int _))) then

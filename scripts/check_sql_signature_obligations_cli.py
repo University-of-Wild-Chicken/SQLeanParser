@@ -169,7 +169,9 @@ NOMINAL = {
     384, 385, 386, 387, 414, 415, 416,
 }
 RAW = "c1469e63e9d6ce603134512ead7943d5e56ebe0b53574a201a486d220f02fdcc"
-PRINTED = "3e3a796a8253748fea28b9a9f28fb3638d59758602f908ebc5d67961f429f7c0"
+# Definition 46 (unnest2) preserves the comma between range functions.
+# The other 193 printed declarations are unchanged.
+PRINTED = "501629a60c14c0b046f3a367ba5dc07931bdc295b1916d7dc0f82191bd376392"
 
 
 EXTRA = {

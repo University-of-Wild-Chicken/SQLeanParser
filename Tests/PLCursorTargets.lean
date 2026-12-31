@@ -3,6 +3,12 @@ import SQLean.PLpgSQL.Spec
 namespace SQLean.Tests
 open Advanced PLpgSQL
 
+example : Int4Fetch.convert none = .ok none := rfl
+example : Int4Fetch.convert (some (-2147483648)) = .ok (some (-2147483648)) := rfl
+example : Int4Fetch.convert (some 2147483647) = .ok (some 2147483647) := rfl
+example : Int4Fetch.convert (some 2147483648) = .error "22003" := (Int4Fetch.overflow _).mpr (by decide)
+example : Int4Fetch.convert (some (-2147483649)) = .error "22003" := (Int4Fetch.overflow _).mpr (by decide)
+
 /-- ONLY and an explicit descendant scan can select different physical rows.
 Their declared row type is determined by the same named target. -/
 example (ctx : Context) (c : PLPositionedClauses) (mode : TruncateInheritance)

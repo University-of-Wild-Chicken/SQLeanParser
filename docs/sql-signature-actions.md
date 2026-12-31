@@ -87,8 +87,8 @@ The replay compares every nominal argument and result in `pg_proc`
 with the backend's `pg_type` OID or its corresponding array OID.
 The independent fresh-cluster checks reproduce three missing schemas
 and 64 missing types. Each native CREATE is rolled back. No upstream
-routine is invoked. Separate controls call two small local functions,
-change a domain base type, and add a missing table. Other controls
+routine is invoked. Separate controls call four small local functions,
+change a domain base type, add a missing table and supply a composite field. Other controls
 supply the missing callee and sequence and verify that PostgreSQL
 rejects an out-of-range UNION ordinal with `42P10`. Successful registration
 alone gives no guarantee about a later invocation.

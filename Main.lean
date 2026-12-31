@@ -67,7 +67,7 @@ import SQLean.RoutineContract.SQLDeclarationExclusions
 import SQLean.RoutineContract.SQLCallee
 import SQLean.RoutineContract.SQLParameterResult
 import SQLean.RoutineContract.SQLFilteredRows
-import SQLean.RoutineContract.SQLRowConstructor
+import SQLean.RoutineContract.SQLRowCatalog
 import SQLean.RoutineContract.SQLSignature
 import SQLean.RoutineContract.SQLSignatureActions
 import SQLean.RoutineContract.NamespaceSignature
@@ -10144,7 +10144,15 @@ private def baseStatementReport (options : Options) (level : Assurance.Level) (s
             -- A whole-row IN predicate has no such application to resolve.
             let namedRowCall := querySchema != schema && code == some "whole_row_reference" &&
               (q.body matches .select {items := [.expression (.call ..) _], ..})
-            if prior.exitCode == 3 && !namedRowCall then
+            -- COUNT(row.*) is parsed as an aggregate even before lookup.
+            -- Keep a proven stock row binding on the registry path. Complex
+            -- grouping and joins still need the supplied aggregate checker.
+            let boundRowAggregate := querySchema != schema && code == some "pg_scalar_operands" &&
+              (q.body matches .select {items := [.expression (.aggregate _ (.pgScalar (.recordStar _) []) false) _], ..}) &&
+              (VisibleScalar.Composition.check? schema q).any (fun c => c.calls.any fun
+                | .field b => b.ref.explicitCall.isSome
+                | _ => false)
+            if prior.exitCode == 3 && !namedRowCall && !boundRowAggregate then
               let reason := code.getD ""
               if querySchema != schema && ["system_column","group_by"].contains reason then
                 if let .ok tables := Advanced.decodeCatalogJson querySchema then
@@ -11332,11 +11340,11 @@ private def baseStatementReport (options : Options) (level : Assurance.Level) (s
       if let .ok catalog := Advanced.decodeCatalogJson schema then
         let empty := catalog.isEmpty && PLpgSQL.LocalValue.tablesOnly schema
         let code := (reply.result.getObjVal? "diagnostic" >>= (·.getObjVal? "code") >>= Lean.Json.getStr?).toOption
-        if code.any (["routine_composite_descriptor","cast_type"].contains ·) &&
-            RoutineContract.SQLRowConstructor.compact schema then
+        if code.any (["routine_composite_descriptor","cast_type"].contains ·) then
           if let .routine r := statement then
             if let .ok (composites,_) := decodePLRowContext schema then
-              if let some cert := RoutineContract.SQLRowConstructor.check? (catalog ++ composites) r then
+              if let some accepted := RoutineContract.SQLRowCatalog.check? schema (catalog ++ composites) r then
+                let cert := accepted.body
                 let profile := some RoutineContract.profileName
                 let conditions := RoutineContract.SQLRowConstructor.conditions
                 let fields := [("stage",toJson "sql-body"),("rowConstructor",cert.report contractSqlTypeName)]

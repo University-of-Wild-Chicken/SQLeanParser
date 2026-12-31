@@ -1,4 +1,4 @@
-import SQLean.RoutineContract.SQLRowConstructor
+import SQLean.RoutineContract.SQLRowCatalog
 import SQLean.SchemaJson
 
 namespace SQLean.Tests.SQLRowConstructor
@@ -30,5 +30,16 @@ private def inspect (body : String) : Option (Option (Nat × Problem)) := do
 #guard inspect "row(x,y)::other_pair" == none
 #guard inspect "row($1,$3)" == none
 #guard inspect "row(x,y) from t" == none
+
+private def registryResult (path : String) : Bool := Id.run do
+  let sql := "CREATE FUNCTION mki4(integer) RETURNS int4_tbl LANGUAGE sql AS 'SELECT ROW($1)::int4_tbl'"
+  let schema := r#"{"tables":[{"name":"int4_tbl","columns":[{"name":"f1","type":"int"}]}],"routineRegistry":{"searchPath":[""# ++
+    path ++ r#""],"definitions":[]}}"#
+  let .ok (.routine r) := Advanced.parse sql | return false
+  let .ok catalog := Advanced.decodeCatalogJson schema | return false
+  return (RoutineContract.SQLRowCatalog.check? schema catalog r).isSome
+
+#guard registryResult "public"
+#guard !registryResult "other"
 
 end SQLean.Tests.SQLRowConstructor

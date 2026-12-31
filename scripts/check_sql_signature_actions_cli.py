@@ -201,8 +201,27 @@ def controls(args, db, path):
                 'WITH readings AS (SELECT 1) SELECT * FROM readings'"""
     invalid = "CREATE FUNCTION bad_field(v metric) RETURNS int LANGUAGE sql AS 'SELECT v.unknown + 1'"
     a, b, *held = typed(args.binary, path, [domain, missing, shadow, invalid], EMPTY)
-    for row in held:
-        require(row["static"]["status"] == "unsupported" and "sqlSignatureAction" not in row["static"], row)
+    # Neither body admits a nominal action. Initial registration first
+    # needs metric itself, before resolving the CTE or the field access.
+    rendered = typed(args.binary, path, [row["canonical"] for row in held], EMPTY)
+    for row, back, text, site in zip(held, rendered, (shadow, invalid), ("result", "argument"), strict=True):
+        result = row["static"]
+        require("sqlSignatureAction" not in result and back["static"] == result and
+                back["ast"] == row["ast"] and back["canonical"] == row["canonical"], row)
+        if args.baseline or args.before_outputs:
+            require(result["status"] == "unsupported", result)
+            continue
+        claim = result["staticContract"]
+        slot, = claim["requiredTypes"]
+        require(result["status"] == "invalid" and result["diagnostic"]["code"] == "postgresql.42704"
+                and result["evidence"] == "none" and result["refutation"] == "initial-routine"
+                and result["priorDiagnostic"]["code"] == "routine_signature"
+                and claim["kind"] == "sql-signature" and slot["name"] == "metric" and slot["site"] == site
+                and claim["freshRegistration"]["status"] == "invalid"
+                and claim["freshRegistration"]["sqlstate"] == "42704", result)
+        for form in (text, row["canonical"]):
+            direct(args.binary, path, form, result)
+            require(native(db, form) == "42704", form)
     if args.baseline:
         require(a["static"]["status"] == b["static"]["status"] == "unsupported", [a, b])
     else:
@@ -227,6 +246,12 @@ def controls(args, db, path):
         db.execute(shadow)
         db.execute("INSERT INTO readings VALUES (12)")
         require(db.execute("SELECT * FROM read_metric()").fetchall() == [(12,)], missing)
+        require(db.execute("SELECT * FROM shadowed()").fetchall() == [(1,)], shadow)
+        require(native(db, invalid) == "42P01", invalid)
+    with db.transaction(force_rollback=True):
+        db.execute('CREATE TYPE metric AS ("unknown" integer)')
+        db.execute(invalid)
+        require(db.execute("SELECT bad_field(ROW(4)::metric)").fetchone() == (5,), invalid)
     with db.transaction(force_rollback=True):
         db.execute("CREATE DOMAIN metric AS date")
         require(native(db, domain) == "42P13", domain)

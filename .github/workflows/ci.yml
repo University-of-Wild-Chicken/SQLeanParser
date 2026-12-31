@@ -689,6 +689,7 @@ jobs:
           python3 scripts/check_closed_relation_alter_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_copy_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_cursor_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_regression_plpgsql_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/regression-plpgsql.json
           python3 scripts/check_rule_policy_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_closed_drop_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_positioned_returning_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -736,6 +737,7 @@ jobs:
           python3 scripts/check_table_shape_failures_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_foreach_rejection_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_sql_row_constructor_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
           python3 scripts/check_supplied_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_declaration_defects_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_postgresql_pair_boundary.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/pair-boundary.json
