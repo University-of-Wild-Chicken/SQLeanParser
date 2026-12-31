@@ -18,6 +18,39 @@ The [session-command examples](plpgsql-dynamic-sql.md#session-commands) show how
 
 The [per-body replay](corpus/typed-coverage-v0.37/2026-12-16-scope/README.md) checks 51 previously deferred cases. It records invocation assumptions separately from definition acceptance, including variadic aggregate bindings, temporary helper lookup, and SQL functions with caller-provided record descriptors.
 
+## Supplied table bodies
+
+Consider a supplied public table `src(x integer, y bigint)` and an
+unoccupied name `dst`. The following examples use the default search
+path and the stock SQL validator with body checking enabled.
+
+```sql
+CREATE PROCEDURE sample(INOUT comp src)
+LANGUAGE SQL AS $$SELECT ROW(1, 2)$$;
+
+CREATE FUNCTION make_copy() RETURNS void
+LANGUAGE SQL AS $$CREATE TABLE dst AS SELECT * FROM src$$;
+```
+
+For the procedure, `procedureSignature` identifies the row type and
+`rowConstructor` describes conversion of each literal. A successful
+declaration reports a single composite field in `routineOutputColumns`.
+The compact contract assumes a caller that can supply that type or NULL.
+
+For the function, the validator analyzes the query when registering
+the function. Only invocation attempts to create `dst`. The typed script
+reports registration with a nested `bodyAssurance`. Standalone assurance
+reports invocation with a nested `creationAssurance`. If `dst` already
+exists, creation is valid and invocation reports `42P07`. Changing the
+return type to integer fails registration with `42P13` because the
+utility command has no result row.
+
+A `DO` block containing literal `EXECUTE` commands for `EXPLAIN ANALYZE`
+of star copies can also produce a table catalog. `explainedPopulation`
+counts successful commands and identifies the first failure. A failed
+block rolls back all its copies. The [PostgreSQL replay](corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)
+documents the snapshot assumptions and tested boundaries.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`

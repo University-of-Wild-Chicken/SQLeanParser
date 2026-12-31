@@ -150,6 +150,9 @@ import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedUtilityFunction
+import SQLean.SuppliedProcedureRow
+import SQLean.SuppliedInlinePopulation
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedField
 import SQLean.PLpgSQL.ClosedQuery

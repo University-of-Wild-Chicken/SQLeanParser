@@ -15,13 +15,26 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 SQL and PL/pgSQL bodies with supplied tables
+
+The [routine and block replay](corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)
+adds a named composite procedure result, a quoted SQL table creation
+function and an anonymous block with literal dynamic commands. The
+[routine contracts](routine-body-contract.md#supplied-table-bodies)
+distinguish declaration errors from failures at invocation.
+
+Of 572 upstream non-SELECT inputs mentioning the nine supplied tables,
+342 are valid, 89 are invalid and 141 remain deferred. With an explicitly
+empty public routine registry, 342 are valid, 115 are invalid and 115
+remain deferred. The three new judgments are valid in both snapshots.
+
 ## December 31 table and materialized view creation
 
 The [table creation replay](corpus/typed-coverage-v0.37/2026-12-31-table-as/README.md)
 decides all 15 previously deferred `CreateTableAsStmt` inputs in the
 572-statement non-SELECT population. PostgreSQL accepts 13 creations
 and reports `42P07` for two existing targets. The nine-table snapshot
-now decides 428 statements. With an empty public routine registry, 339
+then decided 428 statements. With an empty public routine registry, 339
 are valid, 115 are invalid and 118 remain deferred.
 
 The [descriptor rule](materialization-ddl.md#supplied-table-descriptors)

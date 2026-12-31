@@ -5,6 +5,9 @@ import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedUtilityFunction
+import SQLean.SuppliedProcedureRow
+import SQLean.SuppliedInlinePopulation
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedAggregateLevels
 import SQLean.SuppliedGroupExpressions
@@ -194,5 +197,50 @@ private def tempSchema := "{\"tables\":" ++ tables ++
 #guard (tableAs (schema.replace "src" "pg_class") "CREATE TABLE t AS SELECT * FROM pg_class").isNone
 #guard (tableAs (emptyPath.replace "public" "elsewhere") copyRows).isNone
 #guard (tableAs (schema.replace "{\"tables\"" "{\"other\":true,\"tables\"") copyRows).isNone
+
+private def procedureRow (input sql : String) : Option (Name × Name ×
+    Option (Nat × RoutineContract.SQLRowConstructor.Problem)) := do
+  let c := (← SuppliedProcedureRow.parsePostgreSQL? input sql).proof
+  return (c.argument,c.body.row.identity.name,c.body.issue)
+
+private def rowProcedure := "CREATE PROCEDURE sample(INOUT comp src) LANGUAGE SQL AS $$SELECT ROW(1,2)$$;"
+#guard procedureRow schema rowProcedure == some ("comp","src",none)
+#guard procedureRow emptyPath (rowProcedure.replace "1,2" "1") == some ("comp","src",some (2,.tooFew))
+#guard procedureRow schema (rowProcedure.replace "1,2" "true,2") == some ("comp","src",some (1,.field))
+#guard (procedureRow schema (rowProcedure.replace "INOUT" "OUT")).isNone
+#guard (procedureRow schema (rowProcedure.replace "src" "other")).isNone
+
+private def utilityFunction (input sql : String) : Option (Option String × Option String) := do
+  let c := (← SuppliedUtilityFunction.parsePostgreSQL? input sql).proof
+  if let some issue := c.issue then return (some issue.code,none)
+  match c.body.tableAs.result with
+  | .created .. => return (none,none)
+  | .rejected code => return (none,some code)
+
+private def copyFunction := "CREATE FUNCTION make_copy() RETURNS void AS " ++
+  "$$CREATE TABLE dst AS SELECT * FROM src;$$ LANGUAGE SQL;"
+#guard utilityFunction schema copyFunction == some (none,none)
+#guard utilityFunction emptyPath (copyFunction.replace "dst" "src") == some (none,some "42P07")
+#guard utilityFunction schema (copyFunction.replace "dst" "dst(x,x)") == some (none,some "42701")
+#guard utilityFunction schema (copyFunction.replace "void" "integer") == some (some "postgresql.42P13",none)
+#guard (utilityFunction schema (copyFunction.replace "void" "SETOF integer")).isNone
+#guard (utilityFunction schema (copyFunction.replace "LANGUAGE SQL" "LANGUAGE SQL STABLE")).isNone
+#guard (utilityFunction schema (copyFunction.replace "FROM src" "FROM missing")).isNone
+
+private def population (input sql : String) : Option (Nat × Option String × Option (List Name)) := do
+  let c := (← SuppliedInlinePopulation.parsePostgreSQL? input sql).proof
+  return (c.result.completed,c.issue.map (·.code),c.tables?.map fun ts => ts.map (·.name))
+
+private def chainedPopulation := "DO $$BEGIN EXECUTE 'EXPLAIN ANALYZE SELECT * INTO TABLE a FROM src'; " ++
+  "EXECUTE 'EXPLAIN ANALYZE CREATE TABLE b AS SELECT * FROM a WITH NO DATA'; END$$"
+
+#guard population schema chainedPopulation == some (2,none,some ["src","a","b"])
+#guard population emptyPath (chainedPopulation.replace "TABLE b" "TABLE a") ==
+  some (1,some "postgresql.42P07",none)
+#guard population schema (chainedPopulation.replace "FROM a" "FROM missing") ==
+  some (1,some "postgresql.42P01",none)
+#guard (population tempSchema chainedPopulation).isNone
+#guard (population schema (chainedPopulation.replace "ANALYZE " "")).isNone
+#guard (population schema (chainedPopulation.replace "FROM src" "FROM pg_class")).isNone
 
 end SQLean.Tests.SuppliedRelation

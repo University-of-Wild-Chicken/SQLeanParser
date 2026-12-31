@@ -131,6 +131,9 @@ import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedUtilityFunction
+import SQLean.SuppliedProcedureRow
+import SQLean.SuppliedInlinePopulation
 import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedRelationInputs
 import SQLean.SuppliedGroupedInto
@@ -3452,10 +3455,11 @@ private def reportRoleWithPrerequisites (level : Assurance.Level) (source : Stri
         (profileName := some RoleContract.profileName)
   return withAssumptions reply [ClientEncoding.condition]
 
-private def reportTableAs (level : Assurance.Level) (c : SuppliedTableAs.Certificate schema stmt) :
+private def reportTableAs (level : Assurance.Level) (c : SuppliedTableAs.Certificate schema stmt)
+    (profile : Option String := some SuppliedTableAs.profileName)
+    (conditions : List String := SuppliedTableAs.conditions)
+    (context : List (String × Lean.Json) := []) :
     IO AssuranceReply := do
-  let profile := some SuppliedTableAs.profileName
-  let conditions := SuppliedTableAs.conditions
   match c.result with
   | .rejected code =>
     let message := match code with
@@ -3464,7 +3468,7 @@ private def reportTableAs (level : Assurance.Level) (c : SuppliedTableAs.Certifi
       | "42501" => "Temporary table creation is not permitted"
       | _ => "The destination relation already exists"
     return ← report level (if level == .declarative then "invalid" else "rejected") none
-      (some ⟨"postgresql." ++ code,message⟩) (profileName := profile) (externalConditions := conditions)
+      (some ⟨"postgresql." ++ code,message⟩) (profileName := profile) (externalConditions := conditions) (extraFields := context)
   | .created after relation =>
     let mv := c.request.materialized
     let fields := [("createdRelation",ddlTableJson relation),("relationKind",toJson (if mv then "m" else "r")),
@@ -3475,7 +3479,24 @@ private def reportTableAs (level : Assurance.Level) (c : SuppliedTableAs.Certifi
     let extra := fields ++ (if mv then [("materializedViewQuery",toJson (c.request.query.toSql true))] else []) ++
       (if catalog.isNone then [("catalogUnchanged",toJson false)] else [])
     return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
-      profile conditions (outputCatalog := catalog) (extraFields := extra)
+      profile conditions (outputCatalog := catalog) (extraFields := context ++ extra)
+
+/-- A script creates a routine. Standalone assurance also exposes the
+result at invocation. An invalid declaration never invokes its body. -/
+private def reportSuppliedSQL (level : Assurance.Level) (script : Bool) (facts : List String)
+    (fields : List (String × Lean.Json)) (issue : Option SelectContract.Diagnostic)
+    (invoke : IO AssuranceReply) : IO AssuranceReply := do
+  let profile := some LanguageRoutineContract.profileName
+  let extra := [("stage",toJson "sql-creation"),("registration",toJson "stock-sql-validator")] ++ fields
+  if let some error := issue then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none
+      (some error) (profileName := profile) (externalConditions := facts) (extraFields := extra)
+  let creation ← report level (if level == .declarative then "valid" else "checked") (some []) none
+    false (some []) profile facts (extraFields := extra)
+  let body ← invoke
+  if script then
+    return {creation with result := creation.result.setObjVal! "bodyAssurance" body.result}
+  return {body with result := body.result.setObjVal! "creationAssurance" creation.result}
 
 private def reportMaterialization (level : Assurance.Level) (source : String) (params : Bool)
     (cmd : Advanced.MaterializationDDL) (fuel : Nat) : IO AssuranceReply := do
@@ -13490,7 +13511,8 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
       return ← emptyVariablesBody options level source r schema reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
   let definition := reply.exitCode == 3 && match statement with
-    | .routine _ => reason == some "routine_signature"
+    | .routine _ => reason.any (["routine_signature","routine_utility_execution","relation_schema_metadata"].contains ·)
+    | .doBlock _ => reason == some "plpgsql_dynamic_sql"
     | .materialization (.create ..) => reason == some "materialization.catalog"
     | .queryInto _ => reason == some "query_materialization.coverage"
     | .view (.create ..) => reason.any (["named_function_signature","function_signature",
@@ -13506,6 +13528,33 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     | return reply
   let bad := if level == .declarative then "invalid" else "rejected"
   if definition then
+    let good := if level == .declarative then "valid" else "checked"
+    if let .doBlock p := statement then
+      let some c := SuppliedInlinePopulation.check? schema p | return reply
+      let profile := some SuppliedInlinePopulation.profileName
+      let facts := SuppliedInlinePopulation.conditions
+      if let some issue := c.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := facts) (extraFields := c.fields)
+      return ← report level good (some []) none false (some []) profile facts
+        (outputCatalog := c.tables?.map (ddlCatalogJson · schema)) (extraFields := c.fields)
+    if let .routine r := statement then
+      let profile := some RoutineContract.profileName
+      let stage := ("stage",toJson "sql-invocation")
+      if let .procedure := r.result then
+        if let .ok ts := Advanced.decodeCatalogJson schema then
+          if let some c := SuppliedProcedureRow.check? schema ts r then
+            let facts := SuppliedProcedureRow.conditions
+            let fields := c.report contractSqlTypeName
+            return ← reportSuppliedSQL level options.postgresTyped facts fields c.issue
+              (report level good (some []) none false (some []) profile facts (extraFields := stage :: fields))
+      if r.body matches .quotedCommands [.materialization _] | .quotedCommands [.queryInto _] then
+        if let some c := SuppliedUtilityFunction.parsePostgreSQL? schema source then
+          if c.routine == r then
+            let facts := SuppliedUtilityFunction.conditions
+            return ← reportSuppliedSQL level options.postgresTyped facts [] c.proof.issue
+              (reportTableAs level c.proof.body.tableAs profile facts [stage])
+      unless reason == some "routine_signature" do return reply
     if statement matches .materialization _ | .queryInto _ then
       if let some c := SuppliedTableAs.check? schema statement then
         return ← reportTableAs level c

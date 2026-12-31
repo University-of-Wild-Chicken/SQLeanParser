@@ -1,0 +1,121 @@
+{
+  "binarySha256": "5d2a7d52c4cb1904173b9d819386d211e7d7a934ad248554289e8fa47dbcc34b",
+  "cohorts": {
+    "closed": {
+      "invalid": 7,
+      "unsupported": 9,
+      "valid": 7
+    },
+    "column": {
+      "unsupported": 1
+    },
+    "full": {
+      "unsupported": 1
+    },
+    "installed": {
+      "unsupported": 1
+    },
+    "language": {
+      "unsupported": 1
+    },
+    "missing": {
+      "unsupported": 1
+    },
+    "namespace": {
+      "unsupported": 1
+    },
+    "path": {
+      "unsupported": 1
+    },
+    "qualified": {
+      "unsupported": 1
+    },
+    "registry": {
+      "invalid": 1
+    },
+    "root": {
+      "unsupported": 1
+    },
+    "table": {
+      "unsupported": 1
+    },
+    "tables": {
+      "invalid": 6,
+      "unsupported": 10,
+      "valid": 7
+    }
+  },
+  "commit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "contexts": 57,
+  "counts": {
+    "invalid": 14,
+    "unsupported": 29,
+    "valid": 14
+  },
+  "directAssuranceChecks": 228,
+  "formsSha256": "543bb85504ce31ae68c2031a1ec433c938affa3cb00b25b7d5fdbc6720ee9bf8",
+  "nativeChecks": 26,
+  "nativeSha256": "668880ee6f956e368ca55d8dc4ff88d54c2aa862954e6d07bb65a73339746c6b",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "34b5f03384bab7b0d0c9403423967dab59adbd651c98f1d8ac45e5e9035ff255",
+    "cohorts": {
+      "closed": {
+        "invalid": 1,
+        "unsupported": 22
+      },
+      "column": {
+        "unsupported": 1
+      },
+      "full": {
+        "unsupported": 1
+      },
+      "installed": {
+        "unsupported": 1
+      },
+      "language": {
+        "unsupported": 1
+      },
+      "missing": {
+        "unsupported": 1
+      },
+      "namespace": {
+        "unsupported": 1
+      },
+      "path": {
+        "unsupported": 1
+      },
+      "qualified": {
+        "unsupported": 1
+      },
+      "registry": {
+        "invalid": 1
+      },
+      "root": {
+        "unsupported": 1
+      },
+      "table": {
+        "unsupported": 1
+      },
+      "tables": {
+        "unsupported": 23
+      }
+    },
+    "contexts": 57,
+    "counts": {
+      "invalid": 2,
+      "unsupported": 55
+    },
+    "directAssuranceChecks": 228,
+    "reportsSha256": "ba8e37786c6d1f88baeca48a1d2bc8628510439f2401994a3adedd3dc01c8a14",
+    "retainedSha256": "307d5d478c6e8e1be85e6c0088c2cb309025238f46273ed465a694a251d1f8c5",
+    "typedChecks": 114
+  },
+  "reportsSha256": "a707db94ab261137fae6d8c63d55f23897d4bee03eeb8aaa8f4dded1c53fcc4b",
+  "retainedSha256": "307d5d478c6e8e1be85e6c0088c2cb309025238f46273ed465a694a251d1f8c5",
+  "sqlstates": {
+    "00000": 7,
+    "42846": 6
+  },
+  "typedChecks": 114
+}

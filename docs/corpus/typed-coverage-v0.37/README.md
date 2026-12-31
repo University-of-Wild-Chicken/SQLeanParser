@@ -1,6 +1,13 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
-The [table creation replay](2026-12-31-table-as/README.md)
+The [SQL and PL/pgSQL body replay](2026-12-31-utility-bodies/README.md)
+adds three valid judgments for a composite procedure output, a table
+creation function and a block of literal dynamic commands. Of 572
+upstream non-SELECT inputs, 431 have static decisions with nine supplied
+tables. An explicitly empty public routine registry brings that count
+to 457, leaving 115 deferred.
+
+The earlier [table creation replay](2026-12-31-table-as/README.md)
 resolves all 15 remaining `CreateTableAsStmt` cases in the 572 upstream
 non-SELECT inputs. Nine supplied tables give 428 static decisions. An
 explicitly empty public routine registry brings that count to 454,
