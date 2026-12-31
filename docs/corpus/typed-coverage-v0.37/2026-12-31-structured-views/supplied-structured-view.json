@@ -1,0 +1,659 @@
+{
+  "binarySha256": "c97acb8747bf786ccf73e061efe2d440f2c2d9f020744455409259da13e33271",
+  "changed": [
+    [
+      "registered",
+      "view"
+    ],
+    [
+      "registered",
+      "qualified"
+    ],
+    [
+      "registered",
+      "star"
+    ],
+    [
+      "registered",
+      "unaliased"
+    ],
+    [
+      "registered",
+      "repeated"
+    ],
+    [
+      "registered",
+      "partial"
+    ],
+    [
+      "registered",
+      "renamed"
+    ],
+    [
+      "registered",
+      "duplicate"
+    ],
+    [
+      "registered",
+      "labels"
+    ],
+    [
+      "registered",
+      "excess"
+    ],
+    [
+      "reallocated",
+      "view"
+    ],
+    [
+      "public",
+      "view"
+    ],
+    [
+      "public",
+      "qualified"
+    ],
+    [
+      "public",
+      "labels"
+    ]
+  ],
+  "cohorts": {
+    "array-open": {
+      "unsupported": 1
+    },
+    "before": {
+      "unsupported": 1
+    },
+    "closed": {
+      "unsupported": 1,
+      "valid": 1
+    },
+    "column": {
+      "unsupported": 1
+    },
+    "companion": {
+      "unsupported": 1
+    },
+    "copy": {
+      "unsupported": 1
+    },
+    "denied": {
+      "unsupported": 1
+    },
+    "duplicate-layout": {
+      "unsupported": 1
+    },
+    "extra": {
+      "unsupported": 1
+    },
+    "layout": {
+      "unsupported": 1
+    },
+    "modifier": {
+      "unsupported": 1
+    },
+    "occupied-name": {
+      "unsupported": 1
+    },
+    "other-creation": {
+      "unsupported": 1
+    },
+    "public": {
+      "invalid": 1,
+      "valid": 2
+    },
+    "reallocated": {
+      "valid": 2
+    },
+    "registered": {
+      "invalid": 4,
+      "unsupported": 4,
+      "valid": 10
+    },
+    "registry": {
+      "unsupported": 1
+    },
+    "relation-open": {
+      "unsupported": 1
+    },
+    "source-open": {
+      "unsupported": 1
+    },
+    "table": {
+      "unsupported": 1
+    },
+    "tables": {
+      "unsupported": 1,
+      "valid": 1
+    },
+    "target-open": {
+      "unsupported": 1
+    },
+    "unknown": {
+      "unsupported": 1
+    },
+    "usage": {
+      "unsupported": 1
+    },
+    "view-type-open": {
+      "unsupported": 1
+    },
+    "wrong-identity": {
+      "unsupported": 1
+    }
+  },
+  "contexts": 48,
+  "counts": {
+    "invalid": 5,
+    "unsupported": 27,
+    "valid": 16
+  },
+  "directAssuranceChecks": 192,
+  "driverSha256": "94013dcaa110ae33ed7d96e91dd9a2608fb0b63ee8c23ab08507df785dd90188",
+  "fixtureTypedChecks": 20,
+  "formsSha256": "a639064b415ee18ca837bc8d2b75a8f0aa8de7cbefe339002177b43a2decfe08",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "nativeChecks": 46,
+  "nativeSha256": "6bfe235b8a3dd1696df3a451bd5fcce868367f6fbe9c8de278889b5506667204",
+  "observations": {
+    "arity": {
+      "state": "42846"
+    },
+    "before": {
+      "state": "42704"
+    },
+    "companion": {
+      "array": "_tt15v_1",
+      "columns": [
+        {
+          "collation": null,
+          "name": "row",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS \"row\"\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "copy": {
+      "state": "42846"
+    },
+    "denied": {
+      "state": "42501"
+    },
+    "duplicate": {
+      "state": "42701"
+    },
+    "excess": {
+      "state": "42601"
+    },
+    "foreign": {
+      "state": "3F000"
+    },
+    "labels": {
+      "state": "42701"
+    },
+    "mismatch": {
+      "state": "42846"
+    },
+    "occupied": {
+      "state": "42P07"
+    },
+    "partial": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "first_one",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        },
+        {
+          "collation": null,
+          "name": "b",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS first_one,\n    ROW(i.*::int8_tbl)::nestedcomposite AS b\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18,
+          15,
+          18
+        ],
+        [
+          15,
+          18,
+          15,
+          18
+        ],
+        [
+          5,
+          null,
+          5,
+          null
+        ],
+        [
+          null,
+          42,
+          null,
+          42
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "qualified": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "v",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS v\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "query": [
+      "00000",
+      [
+        [
+          "row",
+          "nestedcomposite",
+          -1
+        ]
+      ]
+    ],
+    "registration": {
+      "descriptor": {
+        "arrayName": "_nestedcomposite",
+        "fields": [
+          {
+            "collation": null,
+            "dimensions": 0,
+            "name": "x",
+            "nullable": true,
+            "rowType": {
+              "name": "int8_tbl",
+              "schema": "public"
+            },
+            "type": {
+              "name": "int8_tbl",
+              "schema": "public"
+            }
+          }
+        ],
+        "kind": "composite",
+        "name": "nestedcomposite",
+        "schema": "public",
+        "temporary": false
+      },
+      "state": "00000"
+    },
+    "renamed": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "data",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS data\n   FROM int8_tbl i(c, d);",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "repeated": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "a",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        },
+        {
+          "collation": null,
+          "name": "b",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS a,\n    ROW(i.*::int8_tbl)::nestedcomposite AS b\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18,
+          15,
+          18
+        ],
+        [
+          15,
+          18,
+          15,
+          18
+        ],
+        [
+          5,
+          null,
+          5,
+          null
+        ],
+        [
+          null,
+          42,
+          null,
+          42
+        ],
+        [
+          null,
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "scalar": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "q1",
+          "nullable": true,
+          "type": "bigint"
+        }
+      ],
+      "definition": " SELECT q1\n   FROM int8_tbl;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15
+        ],
+        [
+          15
+        ],
+        [
+          5
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ]
+    },
+    "star": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "row",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS \"row\"\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "star_query": [
+      "00000",
+      [
+        [
+          "row",
+          "nestedcomposite",
+          -1
+        ]
+      ]
+    ],
+    "unaliased": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "item",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(int8_tbl.*::int8_tbl)::nestedcomposite AS item\n   FROM int8_tbl;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "unknown": {
+      "state": "42704"
+    },
+    "view": {
+      "array": "_tt15v",
+      "columns": [
+        {
+          "collation": null,
+          "name": "row",
+          "nullable": true,
+          "type": "\"public\".\"nestedcomposite\"",
+          "typeIdentity": {
+            "array": false,
+            "name": "nestedcomposite",
+            "schema": "public"
+          }
+        }
+      ],
+      "definition": " SELECT ROW(i.*::int8_tbl)::nestedcomposite AS \"row\"\n   FROM int8_tbl i;",
+      "state": "00000",
+      "target": "tt15v",
+      "values": [
+        [
+          15,
+          18
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          5,
+          null
+        ],
+        [
+          null,
+          42
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "bff14f3f771fa317e30d45ca455a26b0c8cff4032d94f80bbf66561f9f7c77e1",
+  "priorCounts": {
+    "invalid": 1,
+    "unsupported": 41,
+    "valid": 6
+  },
+  "priorReportsSha256": "211a08cae76fba66b580e8cb45d290bd786d747cf16d7b6d925d0bd7b5e68f3c",
+  "regressionIndices": [
+    74,
+    75
+  ],
+  "reportsSha256": "7615ff6a77987f8ba21c75c35d7a2ac100a15ff3e75d1ad56d003f1ad986ccc3",
+  "retained": 34,
+  "retainedSha256": "783f13de383c79f43022f2aaf0650be423c571ecfbf8142ccbfb2210ab62e189",
+  "serverVersion": 160015,
+  "typedChecks": 96
+}

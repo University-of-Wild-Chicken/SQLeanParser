@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [registered view replay](2026-12-31-structured-views/README.md)
+certifies an upstream view that casts a table row to a previously
+created composite type. It requires the post-registration catalog
+and preserves the row type's identity. Across 48 statement and
+catalog combinations it adds ten valid definitions and four
+alias errors.
+
 The [maintenance replay](2026-12-31-maintenance/README.md)
 raises static decisions from 458 to 468 of 572 upstream non-SELECT
 statements with nine supplied tables and from 501 to 511 with an

@@ -83,7 +83,7 @@ def Certificate.after (c : Certificate schema cmd) : ViewContract.Catalog :=
 def Certificate.columns (c : Certificate schema cmd) : List Field :=
   if c.issue.isSome then [] else c.stored.map Prod.snd
 
-private def decideAliases (aliases : List Name) (width : Nat) (attrs : List (Name × Field)) :
+def decideAliases (aliases : List Name) (width : Nat) (attrs : List (Name × Field)) :
     {issue // Decision aliases width attrs issue} :=
   if h : aliases.length ≤ width then
     if unique : (attrs.map Prod.fst).Nodup then ⟨none,.created h unique⟩

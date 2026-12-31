@@ -15,6 +15,21 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 views over registered composite types
+
+The [registered view replay](corpus/typed-coverage-v0.37/2026-12-31-structured-views/README.md) connects
+`CREATE TYPE nestedcomposite AS (x int8_tbl)` to the following
+`CREATE VIEW tt15v AS SELECT ROW(i)::nestedcomposite FROM int8_tbl i`.
+The [certificate](../SQLean/SuppliedStructuredView.lean) requires
+`structuredTypeState` from the catalog after registration. It reuses
+the composite cast derivation, checks the new view and array names and
+derives the stored attributes after applying column aliases.
+
+Across 48 combinations of SQL and catalog inputs the checker adds
+ten valid definitions and four alias errors. The separate nine-table
+comparisons remain at 468 and 511 decisions out of 572. Those
+snapshots do not establish the presence of the standalone type.
+
 ## December 31 single-table maintenance
 
 The [maintenance replay](corpus/typed-coverage-v0.37/2026-12-31-maintenance/README.md) decides ten

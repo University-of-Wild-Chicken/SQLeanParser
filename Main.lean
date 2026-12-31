@@ -137,6 +137,7 @@ import SQLean.SuppliedTempTable
 import SQLean.SuppliedCompositeCreation
 import SQLean.SuppliedIndexDefinition
 import SQLean.SuppliedMaintenance
+import SQLean.SuppliedStructuredView
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
@@ -4322,17 +4323,17 @@ private def reportDefinedView (level : Assurance.Level) (id : String × String)
       ("viewColumns",toJson (columns.map viewAttribute))])
 
 private def reportCompositeView (level : Assurance.Level)
-    (c : SuppliedCompositeView.Certificate schema cmd) : IO AssuranceReply := do
+    (issue : Option SelectContract.Diagnostic) (columns : List SystemAttributeContract.Field)
+    (after : ViewContract.Catalog) (conditions : List String) : IO AssuranceReply := do
   let profile := some ViewContract.profileName
-  let conditions := SuppliedCompositeView.conditions
-  if let some issue := c.issue then
+  if let some issue := issue then
     return ← report level (if level == .declarative then "invalid" else "rejected") none (some issue)
       (profileName := profile) (externalConditions := conditions)
-  let stored := c.columns.map fun f => match f with
+  let stored := columns.map fun f => match f with
     | .regular col => viewAttribute col
     | _ => (physicalColumn f).setObjVal! "collation" .null
   report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
-    profile conditions (extraFields := [("outputViews",ViewContract.catalogJson c.after),("viewColumns",toJson stored)])
+    profile conditions (extraFields := [("outputViews",ViewContract.catalogJson after),("viewColumns",toJson stored)])
 
 private def reportViewResult (level : Assurance.Level) (output : Option (List SelectContract.OutputColumn))
     (after : ViewContract.Catalog) (conditions : List String) : IO AssuranceReply := do
@@ -13591,6 +13592,13 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | return reply
       return ← emptyVariablesBody options level source r schema reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+  if let .view cmd := statement then
+    if (reply.exitCode == 3 && reason == some "cast_type") ||
+        (level == .executable && reason == some "expanded.rejected") then
+      let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
+        | return reply
+      if let some c := SuppliedStructuredView.check? schema cmd then
+        return ← reportCompositeView level c.issue c.columns c.after SuppliedStructuredView.conditions
   if statement matches .createTable _ | .typeDefinition _ | .createIndex _ | .indexDefinition _ then
     -- An executable fallback can hide an unresolved declarative lookup.
     -- Preserve all earlier catalog decisions, including isolated creates.
@@ -13668,7 +13676,7 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           return ← reportDefinedView level c.id c.replaced true c.options c.columns SuppliedTempAggregateView.conditions
         return reply
       if let some c := SuppliedCompositeView.check? schema cmd then
-        return ← reportCompositeView level c
+        return ← reportCompositeView level c.issue c.columns c.after SuppliedCompositeView.conditions
       if reason.any (["group_by","aggregate","expanded.rejected"].contains ·) then
         if let some c := SuppliedAggregateView.check? schema cmd then
           return ← reportViewResult level (some c.columns) c.after SuppliedAggregateView.conditions

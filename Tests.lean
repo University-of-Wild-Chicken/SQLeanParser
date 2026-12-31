@@ -129,6 +129,7 @@ import Tests.SuppliedTempTable
 import Tests.SuppliedCompositeCreation
 import Tests.SuppliedIndexDefinition
 import Tests.SuppliedMaintenance
+import Tests.SuppliedStructuredView
 import Tests.ClosedDrop
 import Tests.PLPositionedReturning
 import Tests.SQLPolymorphicFrames

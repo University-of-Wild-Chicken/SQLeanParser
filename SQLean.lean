@@ -155,6 +155,7 @@ import SQLean.SuppliedTempTable
 import SQLean.SuppliedCompositeCreation
 import SQLean.SuppliedIndexDefinition
 import SQLean.SuppliedMaintenance
+import SQLean.SuppliedStructuredView
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
