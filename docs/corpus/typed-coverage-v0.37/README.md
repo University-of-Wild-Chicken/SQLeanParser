@@ -1,6 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
-The [SQL and PL/pgSQL body replay](2026-12-31-utility-bodies/README.md)
+The [parallel worker replay](2026-12-31-parallel-workers/README.md)
+adds seven valid `ALTER TABLE` decisions. With nine supplied public
+tables the parser decides 438 of 572 upstream non-SELECT inputs.
+Adding an explicitly empty public routine registry brings that count
+to 464, leaving 108 deferred.
+
+The earlier [SQL and PL/pgSQL body replay](2026-12-31-utility-bodies/README.md)
 adds three valid judgments for a composite procedure output, a table
 creation function and a block of literal dynamic commands. Of 572
 upstream non-SELECT inputs, 431 have static decisions with nine supplied

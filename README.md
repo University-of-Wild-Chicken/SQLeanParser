@@ -15,7 +15,13 @@ The public CLI selects a statement-specific profile with `--assurance contract`.
 
 The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. The [adjacent rule audit](docs/production-pair-boundary.md) adds 93 accepted fragments. Across both generated sets, 20,985 positional pairs have grammar witnesses, including 19,624 seen on PostgreSQL-accepted inputs. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-23-sequences-and-roles/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,570 positive judgments and 27,815 rejections. The [body comparison](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) separates registration, first use and conditional judgments. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
-The [SQL and PL/pgSQL body replay](docs/corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)
+The [parallel worker replay](docs/corpus/typed-coverage-v0.37/2026-12-31-parallel-workers/README.md)
+adds seven valid `ALTER TABLE` decisions. With nine supplied public
+tables the parser decides 438 of 572 upstream non-SELECT inputs.
+Adding an explicitly empty public routine registry brings that count
+to 464, leaving 108 deferred.
+
+The earlier [SQL and PL/pgSQL body replay](docs/corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)
 adds three valid judgments for a composite procedure output, a table
 creation function and a block of literal dynamic commands. Of 572
 upstream non-SELECT inputs, 431 have static decisions with nine supplied

@@ -15,6 +15,19 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 ALTER TABLE parallel worker settings
+
+The [worker option replay](corpus/typed-coverage-v0.37/2026-12-31-parallel-workers/README.md)
+adds seven valid judgments among 572 upstream non-SELECT inputs
+mentioning the nine supplied tables. With those tables, 349 are valid,
+89 are invalid and 134 remain deferred. With an explicitly empty
+public routine registry, 349 are valid, 115 are invalid and 108 remain
+deferred.
+
+The [option rule](relation-alter-prerequisites.md#parallel-worker-option)
+checks SET and RESET on ordinary public heaps and proves that applying
+the edit preserves all unrelated options.
+
 ## December 31 SQL and PL/pgSQL bodies with supplied tables
 
 The [routine and block replay](corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)

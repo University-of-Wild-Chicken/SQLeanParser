@@ -319,7 +319,7 @@ private def optionValue (entry : RelationOption) := match entry.value with
   | some (.number s) | some (.identifier s) | some (.text s) | some (.keyword s) => s
   | none => "true"
 
-private def setOption (old : Options) (name value : String) (reset : Bool) :=
+def setOption (old : Options) (name value : String) (reset : Bool) :=
   let remaining := old.filter (·.1 != name)
   if reset then remaining else remaining ++ [(name,value)]
 

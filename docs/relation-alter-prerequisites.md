@@ -2,7 +2,9 @@
 
 A compact descriptor such as `{"tables":[],"rawModeVariables":[]}`
 can establish a [missing ALTER TABLE target](closed-alter.md) for
-standalone tables. Otherwise the `relation-alter-prerequisites` contract
+standalone tables. A [single worker option](#parallel-worker-option)
+can also be decided for a supplied public heap. For other uncovered
+actions, the `relation-alter-prerequisites` contract
 reports the target, action order and remaining `relationAlterState`
 obligations. Tablespace-wide operations report source and destination,
 owner count and `NOWAIT`. Omitting the descriptor selects the separate
@@ -105,3 +107,30 @@ additional pair and catalog combinations. These checks compare native
 SQLSTATEs or projected successor catalogs. The suite also exercises
 missing or inconsistent facts, a consumed sequence restart and an
 identity creation, alteration, removal and reuse sequence.
+
+## Parallel worker option
+
+Given a supplied public table `src`, either statement can be checked
+without listing all the table's existing storage parameters.
+
+```sql
+ALTER TABLE src SET (parallel_workers = 4);
+ALTER TABLE public.src RESET (parallel_workers);
+```
+
+The [compact rule](../SQLean/SuppliedParallelWorkers.lean) assumes
+ordinary permanent public heaps, no inheritance or partitioning, stock
+name lookup and a role that owns the target. It checks a single
+unguarded SET with a decimal integer or RESET without a value. The
+accepted range is 0 through 1024 inclusive. An out-of-range signed
+32-bit integer gives SQLSTATE `22023`.
+
+The `relationOption` field records the requested edit. Apply it only
+when the verdict succeeds. SET stores the value as text. RESET removes
+the key if present and reports `reset: true` with a null value. Both
+operations preserve every unrelated option. This describes a storage
+parameter and makes no prediction about planner choices or execution.
+Supply `relationAlterState` when you need a full state transition or
+the owner, relation kind or other metadata differs from those assumptions.
+The [native replay](corpus/typed-coverage-v0.37/2026-12-31-parallel-workers/README.md)
+exercises both empty and populated storage options.

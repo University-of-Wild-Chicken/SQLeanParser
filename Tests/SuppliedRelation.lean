@@ -5,6 +5,7 @@ import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
 import SQLean.SuppliedInlinePopulation
@@ -242,5 +243,22 @@ private def chainedPopulation := "DO $$BEGIN EXECUTE 'EXPLAIN ANALYZE SELECT * I
 #guard (population tempSchema chainedPopulation).isNone
 #guard (population schema (chainedPopulation.replace "ANALYZE " "")).isNone
 #guard (population schema (chainedPopulation.replace "FROM src" "FROM pg_class")).isNone
+
+private def workers (input sql : String) : Option (Name × Option String × Option String) := do
+  let c := (← SuppliedParallelWorkers.parsePostgreSQL? input sql).proof
+  return (c.request.name,c.request.value,c.issue.map (·.code))
+
+private def workerOption := "ALTER TABLE src SET (parallel_workers=4)"
+#guard workers schema workerOption == some ("src",some "4",none)
+#guard workers emptyPath "ALTER TABLE public.src RESET (parallel_workers)" == some ("src",none,none)
+#guard workers schema (workerOption.replace "=4" "=0") == some ("src",some "0",none)
+#guard workers schema (workerOption.replace "=4" "=1024") == some ("src",some "1024",none)
+#guard workers schema (workerOption.replace "=4" "=1025") == some ("src",some "1025",some "postgresql.22023")
+#guard (workers schema (workerOption.replace "src" "missing")).isNone
+#guard (workers schema (workerOption.replace "src" "custom.src")).isNone
+#guard (workers schema (workerOption.replace "parallel_workers=4" "fillfactor=90")).isNone
+#guard (workers schema (workerOption.replace "=4" "=4,fillfactor=90")).isNone
+#guard (workers tempSchema workerOption).isNone
+#guard (workers (emptyPath.replace "public" "custom") workerOption).isNone
 
 end SQLean.Tests.SuppliedRelation

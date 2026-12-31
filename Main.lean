@@ -131,6 +131,7 @@ import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
 import SQLean.SuppliedInlinePopulation
@@ -13513,6 +13514,7 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
   let definition := reply.exitCode == 3 && match statement with
     | .routine _ => reason.any (["routine_signature","routine_utility_execution","relation_schema_metadata"].contains ·)
     | .doBlock _ => reason == some "plpgsql_dynamic_sql"
+    | .relationAlteration _ => reason == some "relation_alter.catalog"
     | .materialization (.create ..) => reason == some "materialization.catalog"
     | .queryInto _ => reason == some "query_materialization.coverage"
     | .view (.create ..) => reason.any (["named_function_signature","function_signature",
@@ -13529,6 +13531,14 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
   let bad := if level == .declarative then "invalid" else "rejected"
   if definition then
     let good := if level == .declarative then "valid" else "checked"
+    if let .relationAlteration cmd := statement then
+      let some c := SuppliedParallelWorkers.check? schema cmd | return reply
+      let profile := some SuppliedParallelWorkers.profileName
+      let facts := SuppliedParallelWorkers.conditions
+      if let some issue := c.issue then
+        return ← report level bad none (some issue) (profileName := profile)
+          (externalConditions := facts) (extraFields := c.fields)
+      return ← report level good (some []) none false (some []) profile facts (extraFields := c.fields)
     if let .doBlock p := statement then
       let some c := SuppliedInlinePopulation.check? schema p | return reply
       let profile := some SuppliedInlinePopulation.profileName

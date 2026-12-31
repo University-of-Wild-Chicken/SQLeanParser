@@ -744,6 +744,7 @@ jobs:
           python3 scripts/check_supplied_procedure_row_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-procedure-row.json
           python3 scripts/check_supplied_utility_function_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-utility-function.json
           python3 scripts/check_supplied_inline_population_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-inline-population.json
+          python3 scripts/check_supplied_parallel_workers_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-parallel-workers.json
           python3 scripts/check_supplied_table_as_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-table-as.json
           python3 scripts/check_supplied_temp_aggregate_views_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-temp-aggregate-views.json
           python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
