@@ -133,6 +133,8 @@ import SQLean.SuppliedTargets
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedTempTable
+import SQLean.SuppliedCompositeCreation
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
@@ -13543,6 +13545,28 @@ private def emptyVariablesBody (options : Options) (level : Assurance.Level) (so
       (fun v => ["valid","invalid","checked","rejected"].contains v) then return plain
   return reply
 
+private def suppliedCreationReport (level : Assurance.Level) (schema : String)
+    (statement : Advanced.Statement) : IO (Option AssuranceReply) := do
+  let good := if level == .declarative then "valid" else "checked"
+  if let .createTable cmd := statement then
+    if let some ⟨_,decision⟩ := SuppliedTempTable.check? schema cmd then
+      let profile := some SuppliedTempTable.profileName
+      let facts := SuppliedTempTable.conditions
+      match decision with
+      | .created ok =>
+        return some (← report level good (some []) none false (some []) profile facts
+          (extraFields := [("catalogUnchanged",toJson false),("tempTable",ok.report ddlTableJson)]))
+      | .duplicate _ =>
+        let bad := if level == .declarative then "invalid" else "rejected"
+        return some (← report level bad none (some ⟨"postgresql.42701","A column name is specified more than once"⟩)
+          (profileName := profile) (externalConditions := facts)
+          (extraFields := [("refutation","temporary-table-columns")]))
+  if let some proof := SuppliedCompositeCreation.check? schema statement then
+    return some (← report level good (some []) none false (some [])
+      (some SuppliedCompositeCreation.profileName) SuppliedCompositeCreation.conditions
+      (extraFields := [("catalogUnchanged",toJson false),("compositeCreation",proof.report)]))
+  return none
+
 private def statementReport (options : Options) (level : Assurance.Level) (source : String)
     (statement : Advanced.Statement) (schemaInput : Option String := none)
     (reduction : Option PostgresGrammar.ReductionErrors.Failure := PostgresScript.reductionError? source) : IO AssuranceReply := do
@@ -13555,6 +13579,18 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | return reply
       return ← emptyVariablesBody options level source r schema reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+  if statement matches .createTable _ | .typeDefinition _ then
+    -- An executable fallback can hide an unresolved declarative lookup.
+    -- Preserve all earlier catalog decisions, including isolated creates.
+    let base ← if level == .executable && reason == some "expanded.rejected" then
+        scopedStatementReport options .declarative source statement schemaInput reduction
+      else pure reply
+    let held := (base.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+    if base.exitCode == 3 && held.any (["ddl_shape","ddl_namespace","environment_type","type_definition.catalog"].contains ·) then
+      let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
+        | return reply
+      if let some result ← suppliedCreationReport level schema statement then return result
+    return reply
   let definition := reply.exitCode == 3 && match statement with
     | .routine _ => reason.any (["routine_signature","routine_utility_execution","relation_schema_metadata"].contains ·)
     | .doBlock _ => reason == some "plpgsql_dynamic_sql"

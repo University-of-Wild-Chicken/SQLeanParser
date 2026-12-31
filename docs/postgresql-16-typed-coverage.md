@@ -15,6 +15,24 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 table and composite creation
+
+The [creation replay](corpus/typed-coverage-v0.37/2026-12-31-supplied-table-creation/README.md)
+resolves four more statements in each of two catalog settings. With nine
+tables, 353 statements are valid, 89 invalid and 130 deferred. Adding an
+explicitly empty public routine registry gives 366 valid, 119 invalid
+and 87 deferred. Each replay starts from the same snapshot for every
+one of the 572 non-SELECT inputs.
+
+[Temporary tables](../SQLean/SuppliedTempTable.lean) resolve a bare
+`LIKE` source before registration and check visibility afterward. A
+new temporary table can hide a public namesake. The
+[composite checker](../SQLean/SuppliedCompositeCreation.lean) binds
+attributes to a supplied row type or its array, preserving the number
+of written dimensions. Both rules require ordinary public tables and
+a fresh session namespace. The profile lists the privilege and search
+path assumptions for each decision.
+
 ## December 31 PL/pgSQL registration with supplied tables
 
 The [registration replay](corpus/typed-coverage-v0.37/2026-12-31-plpgsql-registration/README.md)

@@ -125,6 +125,8 @@ import Tests.CopyTargets
 import Tests.PLCursorTargets
 import Tests.RulePolicyTargets
 import Tests.SuppliedTargets
+import Tests.SuppliedTempTable
+import Tests.SuppliedCompositeCreation
 import Tests.ClosedDrop
 import Tests.PLPositionedReturning
 import Tests.SQLPolymorphicFrames

@@ -1,0 +1,1496 @@
+{
+  "counts": {
+    "valid": 34,
+    "invalid": 6,
+    "unsupported": 37
+  },
+  "cohorts": {
+    "tables": {
+      "valid": 13,
+      "invalid": 3,
+      "unsupported": 10
+    },
+    "closed": {
+      "valid": 13,
+      "invalid": 3,
+      "unsupported": 10
+    },
+    "explicit": {
+      "valid": 7
+    },
+    "nonnull": {
+      "valid": 1
+    },
+    "occupied": {
+      "unsupported": 1
+    },
+    "empty": {
+      "unsupported": 2
+    },
+    "other": {
+      "unsupported": 2
+    },
+    "hidden": {
+      "unsupported": 2
+    },
+    "metadata": {
+      "unsupported": 2
+    },
+    "path": {
+      "unsupported": 2
+    },
+    "routines": {
+      "unsupported": 2
+    },
+    "extra": {
+      "unsupported": 2
+    },
+    "denied": {
+      "unsupported": 2
+    }
+  },
+  "changed": [
+    [
+      "tables",
+      82
+    ],
+    [
+      "tables",
+      317
+    ],
+    [
+      "tables",
+      "public"
+    ],
+    [
+      "tables",
+      "copy_shadow"
+    ],
+    [
+      "tables",
+      "self"
+    ],
+    [
+      "tables",
+      "shadow"
+    ],
+    [
+      "tables",
+      "qualified"
+    ],
+    [
+      "tables",
+      "drop"
+    ],
+    [
+      "tables",
+      "delete"
+    ],
+    [
+      "tables",
+      "preserve"
+    ],
+    [
+      "tables",
+      "diverse"
+    ],
+    [
+      "tables",
+      "duplicate"
+    ],
+    [
+      "tables",
+      "shadow_duplicate"
+    ],
+    [
+      "closed",
+      82
+    ],
+    [
+      "closed",
+      317
+    ],
+    [
+      "closed",
+      "public"
+    ],
+    [
+      "closed",
+      "copy_shadow"
+    ],
+    [
+      "closed",
+      "self"
+    ],
+    [
+      "closed",
+      "shadow"
+    ],
+    [
+      "closed",
+      "qualified"
+    ],
+    [
+      "closed",
+      "drop"
+    ],
+    [
+      "closed",
+      "delete"
+    ],
+    [
+      "closed",
+      "preserve"
+    ],
+    [
+      "closed",
+      "simple"
+    ],
+    [
+      "closed",
+      "required"
+    ],
+    [
+      "closed",
+      "diverse"
+    ],
+    [
+      "closed",
+      "duplicate"
+    ],
+    [
+      "closed",
+      "shadow_duplicate"
+    ],
+    [
+      "explicit",
+      82
+    ],
+    [
+      "explicit",
+      317
+    ],
+    [
+      "explicit",
+      "self"
+    ],
+    [
+      "explicit",
+      "public"
+    ],
+    [
+      "explicit",
+      "simple"
+    ],
+    [
+      "explicit",
+      "required"
+    ],
+    [
+      "explicit",
+      "diverse"
+    ],
+    [
+      "nonnull",
+      317
+    ]
+  ],
+  "retained": 41,
+  "contexts": 77,
+  "reportsSha256": "b2bb54c911ea87375dbf9dc2525ec49e9dfef21ac989419766f2c8b807d593bd",
+  "typedChecks": 154,
+  "directAssuranceChecks": 308,
+  "priorBinarySha256": "b29fd05d123ac92a2bcb89e0041fd20444e891c6aa323c25e553499dcc243e24",
+  "priorCounts": {
+    "unsupported": 73,
+    "valid": 2,
+    "invalid": 2
+  },
+  "binarySha256": "816fd9a5ad036ef533edf403b291777872b45bb6e89b66277586cf8ed5106a9a",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "serverVersion": 160015,
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "driverSha256": "6dacc3b724b25e53e0d1266ff211b009f530b89b41a2385ca57312b238726ebb",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "regressionIndices": {
+    "82": [
+      "float8",
+      10
+    ],
+    "317": [
+      "misc",
+      79
+    ]
+  },
+  "formsSha256": "caca0dc671381870b48454c5b06fdccd7c884a2783e4a92c110723adb14620bf",
+  "nativeSha256": "152f0889a70ca2631400a5d05abf722aac73abf741c74668d1ee7764a3266b68",
+  "priorSha256": "ff62fda06c3b1aa7905871d874d8ab5754af3cfc98623406738e9ef48d968e77",
+  "retainedSha256": "bc1e9a34e45ff2ee878c10b5c50bd543fc2ccdd7f734c649d90d84e9b48af909",
+  "nativeChecks": 60,
+  "fixtureTypedChecks": 26,
+  "observations": {
+    "denied": {
+      "state": "42501"
+    },
+    "occupied": {
+      "state": "42P07"
+    },
+    "82": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "float8_tbl",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "DOUBLE PRECISION",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": {
+          "name": "float8_tbl",
+          "schema": "public",
+          "exposeUnqualified": false,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "DOUBLE PRECISION",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "persistence": "t",
+        "arrayName": "_float8_tbl",
+        "onCommit": "preserve",
+        "likeSource": null
+      }
+    },
+    "unreadable": {
+      "state": "42501"
+    },
+    "317": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "onek_copy",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_onek_copy",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "onek"
+        }
+      }
+    },
+    "public": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "fresh_rows",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "q1",
+              "type": "BIGINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "q2",
+              "type": "BIGINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_fresh_rows",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "int8_tbl"
+        }
+      }
+    },
+    "copy_shadow": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "int4_tbl",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": {
+          "name": "int4_tbl",
+          "schema": "public",
+          "exposeUnqualified": false,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "persistence": "t",
+        "arrayName": "_int4_tbl",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "int4_tbl"
+        }
+      }
+    },
+    "self": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "onek",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": {
+          "name": "onek",
+          "schema": "public",
+          "exposeUnqualified": false,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "persistence": "t",
+        "arrayName": "_onek",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "onek"
+        }
+      }
+    },
+    "shadow": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "float8_tbl",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "alternate",
+              "type": "INTEGER",
+              "nullable": false,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": {
+          "name": "float8_tbl",
+          "schema": "public",
+          "exposeUnqualified": false,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "DOUBLE PRECISION",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "persistence": "t",
+        "arrayName": "_float8_tbl",
+        "onCommit": "preserve",
+        "likeSource": null
+      }
+    },
+    "qualified": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "new_rows",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_new_rows",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "onek"
+        }
+      }
+    },
+    "drop": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "float8_tbl",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "changed",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": {
+          "name": "float8_tbl",
+          "schema": "public",
+          "exposeUnqualified": false,
+          "columns": [
+            {
+              "name": "f1",
+              "type": "DOUBLE PRECISION",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "persistence": "t",
+        "arrayName": "_float8_tbl",
+        "onCommit": "drop",
+        "likeSource": null
+      }
+    },
+    "delete": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "wipe_rows",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_wipe_rows",
+        "onCommit": "delete",
+        "likeSource": {
+          "schema": "public",
+          "name": "onek"
+        }
+      }
+    },
+    "preserve": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "keep_rows",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "q1",
+              "type": "BIGINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "q2",
+              "type": "BIGINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_keep_rows",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "int8_tbl"
+        }
+      }
+    },
+    "simple": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "ordinary",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "v",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_ordinary",
+        "onCommit": "preserve",
+        "likeSource": null
+      }
+    },
+    "required": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "must",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "a",
+              "type": "INTEGER",
+              "nullable": false,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "b",
+              "type": "TEXT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_must",
+        "onCommit": "preserve",
+        "likeSource": null
+      }
+    },
+    "diverse": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "many",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "i",
+              "type": "SMALLINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "j",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "k",
+              "type": "BIGINT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "x",
+              "type": "REAL",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "y",
+              "type": "DOUBLE PRECISION",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "n",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "t",
+              "type": "TEXT",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "d",
+              "type": "DATE",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ok",
+              "type": "BOOLEAN",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_many",
+        "onCommit": "preserve",
+        "likeSource": null
+      }
+    },
+    "duplicate": {
+      "state": "42701"
+    },
+    "shadow_duplicate": {
+      "state": "42701"
+    },
+    "guarded": {
+      "state": "00000"
+    },
+    "mixed": {
+      "state": "00000"
+    },
+    "including": {
+      "state": "00000"
+    },
+    "missing": {
+      "state": "42P01"
+    },
+    "wrong_schema": {
+      "state": "42P16"
+    },
+    "special": {
+      "state": "00000"
+    },
+    "default": {
+      "state": "00000"
+    },
+    "method": {
+      "state": "00000"
+    },
+    "permanent": {
+      "state": "00000"
+    },
+    "duplicate_table": {
+      "state": "42P07"
+    },
+    "unknown": {
+      "state": "42704"
+    },
+    "nonnull": {
+      "state": "00000",
+      "table": {
+        "relation": {
+          "name": "onek_copy",
+          "schema": "pg_temp",
+          "exposeUnqualified": true,
+          "columns": [
+            {
+              "name": "unique1",
+              "type": "INTEGER",
+              "nullable": false,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "unique2",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "two",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "four",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "ten",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twenty",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "hundred",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "thousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "twothousand",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "fivethous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "tenthous",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "odd",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "even",
+              "type": "INTEGER",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu1",
+              "type": "NAME",
+              "nullable": false,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "stringu2",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            },
+            {
+              "name": "string4",
+              "type": "NAME",
+              "nullable": true,
+              "primaryKey": false,
+              "unique": false
+            }
+          ],
+          "primaryKey": [],
+          "uniqueKeys": [],
+          "namedKeys": {},
+          "columnCollations": []
+        },
+        "shadowed": null,
+        "persistence": "t",
+        "arrayName": "_onek_copy",
+        "onCommit": "preserve",
+        "likeSource": {
+          "schema": "public",
+          "name": "onek"
+        }
+      }
+    }
+  }
+}

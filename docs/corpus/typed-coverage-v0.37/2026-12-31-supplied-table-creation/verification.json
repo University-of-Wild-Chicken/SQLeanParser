@@ -1,0 +1,2528 @@
+{
+  "additionalReportSha256": {
+    "initial-relation-audit.json": "5d8619a43ccd25b6ad5e0a36aeb734466f9f31df7e6e398e3e62db4ad2564ec5",
+    "open-assurance.tsv": "78e4c2b72179c624d066e1dcde4fa74949b28e8fa62f2629723d1d75733a7219",
+    "plpgsql-reductions.json": "2ecdb7bfe86179a59c98eb6aa2a11f6ce20cfa86ea110053abcd66267c96aac7"
+  },
+  "aggregateViews": {
+    "changed": [
+      [
+        "tables",
+        "aggordview1"
+      ],
+      [
+        "tables",
+        "percentiles"
+      ],
+      [
+        "tables",
+        "group_counts"
+      ],
+      [
+        "closed",
+        "aggordview1"
+      ],
+      [
+        "closed",
+        "percentiles"
+      ],
+      [
+        "closed",
+        "group_counts"
+      ]
+    ],
+    "counts": {
+      "invalid": 4,
+      "unsupported": 13,
+      "valid": 6
+    },
+    "regressionIndex": 23,
+    "retained": 17,
+    "viewColumns": [
+      {
+        "collation": null,
+        "name": "ten",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "collation": null,
+        "name": "p50",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "collation": null,
+        "name": "px",
+        "nullable": true,
+        "type": "integer"
+      },
+      {
+        "collation": null,
+        "name": "rank",
+        "nullable": true,
+        "type": "bigint"
+      }
+    ]
+  },
+  "alterCheckGuards": 14,
+  "artifacts": {
+    "README.md": "565d546842ac3d3d6b91e370318e698a45c1051917c9a93421bd8672db4a22a8",
+    "nonselect.json": "2c496527231cfae7a99c3d1516625d5e9224195ee8eef048201c372fd676e976",
+    "supplied-composite-creation.json": "b4ca607fb6b75de6832db46118a3a896dfb4fca5b91a9812685c98c0433d778f",
+    "supplied-statements.json": "b6cec49a144dede2dad7890b73074cd28e55f4fc39f36e5c92c5fc126af2ac6b",
+    "supplied-table-creation.json": "c4fe177eb1dc814b41c4444607e66bad8c2cd68b968f845340b18aec1978aff0"
+  },
+  "baseCommit": "ca4e3d91e18eb18c13c313b7ddf85640a2bcc3ee",
+  "binarySha256": "816fd9a5ad036ef533edf403b291777872b45bb6e89b66277586cf8ed5106a9a",
+  "build": {
+    "jobs": 3521,
+    "leanTests": "passed",
+    "scopeTests": "passed",
+    "warningsAsErrors": true
+  },
+  "casts": {
+    "invalid": 4,
+    "unsupported": 22,
+    "valid": 28
+  },
+  "checkConstraints": {
+    "changed": [
+      [
+        "empty",
+        "32"
+      ],
+      [
+        "gap",
+        "32"
+      ],
+      [
+        "duplicate",
+        "32"
+      ],
+      [
+        "different",
+        "32"
+      ],
+      [
+        "absent",
+        "absent"
+      ],
+      [
+        "unvalidated",
+        "unvalidated"
+      ],
+      [
+        "nulls",
+        "32"
+      ],
+      [
+        "eq_empty",
+        "eq"
+      ],
+      [
+        "eq",
+        "eq"
+      ],
+      [
+        "eq_bad",
+        "eq"
+      ],
+      [
+        "ne_empty",
+        "ne"
+      ],
+      [
+        "ne",
+        "ne"
+      ],
+      [
+        "ne_bad",
+        "ne"
+      ],
+      [
+        "lt_empty",
+        "lt"
+      ],
+      [
+        "lt",
+        "lt"
+      ],
+      [
+        "lt_bad",
+        "lt"
+      ],
+      [
+        "le_empty",
+        "le"
+      ],
+      [
+        "le",
+        "le"
+      ],
+      [
+        "le_bad",
+        "le"
+      ],
+      [
+        "gt_empty",
+        "gt"
+      ],
+      [
+        "gt",
+        "gt"
+      ],
+      [
+        "gt_bad",
+        "gt"
+      ],
+      [
+        "ge_empty",
+        "ge"
+      ],
+      [
+        "ge",
+        "ge"
+      ],
+      [
+        "ge_bad",
+        "ge"
+      ],
+      [
+        "overflow",
+        "32"
+      ],
+      [
+        "underflow",
+        "32"
+      ],
+      [
+        "no_rows",
+        "32"
+      ],
+      [
+        "repeated",
+        "32"
+      ],
+      [
+        "missing_link",
+        "32"
+      ],
+      [
+        "other_column",
+        "32"
+      ]
+    ],
+    "cohorts": {
+      "compact": {
+        "unsupported": 14
+      },
+      "installation": {
+        "invalid": 3,
+        "valid": 9
+      },
+      "legacy": {
+        "invalid": 2,
+        "unsupported": 10
+      },
+      "malformed": {
+        "invalid": 1
+      },
+      "validation": {
+        "invalid": 6,
+        "valid": 7
+      },
+      "witness": {
+        "unsupported": 6
+      }
+    },
+    "contexts": 58,
+    "counts": {
+      "invalid": 12,
+      "unsupported": 30,
+      "valid": 16
+    },
+    "directAssuranceChecks": 232,
+    "nativeChecks": 54,
+    "nativeStates": {
+      "00000": 17,
+      "23514": 7,
+      "42703": 1,
+      "42710": 2
+    },
+    "priorCohorts": {
+      "compact": {
+        "unsupported": 14
+      },
+      "installation": {
+        "unsupported": 12
+      },
+      "legacy": {
+        "invalid": 2,
+        "unsupported": 10
+      },
+      "malformed": {
+        "invalid": 1
+      },
+      "validation": {
+        "invalid": 13
+      },
+      "witness": {
+        "invalid": 6
+      }
+    },
+    "regressionIndices": {
+      "30": 283,
+      "31": 285,
+      "32": 288,
+      "34": 290
+    },
+    "retained": 26,
+    "typedChecks": 116
+  },
+  "closed": {
+    "invalid": 119,
+    "unsupported": 87,
+    "valid": 366
+  },
+  "closedTargetGuards": 40,
+  "closedTargets": {
+    "argumentLimits": {
+      "00000": 6,
+      "42883": 12,
+      "54023": 18
+    },
+    "changed": [
+      [
+        "closed",
+        "190"
+      ],
+      [
+        "closed",
+        "424"
+      ],
+      [
+        "closed",
+        "bare"
+      ],
+      [
+        "closed",
+        "public"
+      ],
+      [
+        "closed",
+        "in"
+      ],
+      [
+        "closed",
+        "unnamed"
+      ],
+      [
+        "closed",
+        "procedure"
+      ],
+      [
+        "closed",
+        "routine"
+      ],
+      [
+        "closed",
+        "cascade"
+      ],
+      [
+        "closed",
+        "pair"
+      ],
+      [
+        "closed",
+        "mixed"
+      ],
+      [
+        "closed",
+        "many"
+      ],
+      [
+        "closed",
+        "scalar_first"
+      ],
+      [
+        "closed",
+        "skip"
+      ],
+      [
+        "closed",
+        "skip_bare"
+      ],
+      [
+        "closed",
+        "skip_many"
+      ],
+      [
+        "closed",
+        "rule"
+      ],
+      [
+        "closed",
+        "public_rule"
+      ],
+      [
+        "closed",
+        "policy"
+      ],
+      [
+        "closed",
+        "public_policy"
+      ]
+    ],
+    "cohorts": {
+      "absentRoutine": {
+        "invalid": 12
+      },
+      "controls": {
+        "unsupported": 34
+      },
+      "guarded": {
+        "valid": 3
+      },
+      "missingTarget": {
+        "invalid": 5
+      },
+      "tables": {
+        "invalid": 6,
+        "unsupported": 21
+      }
+    },
+    "contexts": 81,
+    "counts": {
+      "invalid": 23,
+      "unsupported": 55,
+      "valid": 3
+    },
+    "directAssuranceChecks": 324,
+    "nativeChecks": 64,
+    "nativeStates": {
+      "00000": 8,
+      "42501": 1,
+      "42704": 2,
+      "42883": 14,
+      "42P01": 7
+    },
+    "priorCohorts": {
+      "absentRoutine": {
+        "unsupported": 12
+      },
+      "controls": {
+        "unsupported": 34
+      },
+      "guarded": {
+        "unsupported": 3
+      },
+      "missingTarget": {
+        "unsupported": 5
+      },
+      "tables": {
+        "invalid": 6,
+        "unsupported": 21
+      }
+    },
+    "regressionSites": {
+      "190": [
+        "join",
+        1618
+      ],
+      "424": [
+        "rules",
+        1028
+      ]
+    },
+    "retained": 61,
+    "typedChecks": 162
+  },
+  "coalesceRegression": {
+    "negativeControls": 102,
+    "result": "42",
+    "spellings": 2,
+    "stock": [
+      "integer",
+      "bigint",
+      "numeric",
+      "boolean",
+      "text",
+      "json",
+      "date"
+    ],
+    "supplied": [
+      "jsonb",
+      "jsonb"
+    ]
+  },
+  "compiledArtifacts": 1760,
+  "compositeArguments": {
+    "contexts": 70,
+    "counts": {
+      "invalid": 16,
+      "unsupported": 22,
+      "valid": 32
+    },
+    "lifted": 24,
+    "nativeChecks": 22,
+    "retained": 46
+  },
+  "compositeCreationGuards": 31,
+  "compositeViews": {
+    "changed": [
+      [
+        "tables",
+        "lateral",
+        "view"
+      ],
+      [
+        "tables",
+        "member",
+        "view"
+      ],
+      [
+        "tables",
+        "member",
+        "select"
+      ],
+      [
+        "tables",
+        "labels",
+        "view"
+      ],
+      [
+        "tables",
+        "partial",
+        "view"
+      ],
+      [
+        "tables",
+        "aliases",
+        "view"
+      ],
+      [
+        "tables",
+        "renamed",
+        "view"
+      ],
+      [
+        "tables",
+        "renamed",
+        "select"
+      ],
+      [
+        "tables",
+        "star",
+        "view"
+      ],
+      [
+        "tables",
+        "correlated",
+        "view"
+      ],
+      [
+        "tables",
+        "correlated",
+        "select"
+      ],
+      [
+        "tables",
+        "shadow",
+        "view"
+      ],
+      [
+        "tables",
+        "scalar",
+        "view"
+      ],
+      [
+        "tables",
+        "expanded",
+        "view"
+      ],
+      [
+        "tables",
+        "expanded",
+        "select"
+      ],
+      [
+        "tables",
+        "duplicate",
+        "view"
+      ],
+      [
+        "tables",
+        "excess",
+        "view"
+      ],
+      [
+        "closed",
+        "lateral",
+        "view"
+      ],
+      [
+        "closed",
+        "member",
+        "view"
+      ],
+      [
+        "closed",
+        "member",
+        "select"
+      ],
+      [
+        "closed",
+        "labels",
+        "view"
+      ],
+      [
+        "closed",
+        "partial",
+        "view"
+      ],
+      [
+        "closed",
+        "aliases",
+        "view"
+      ],
+      [
+        "closed",
+        "renamed",
+        "view"
+      ],
+      [
+        "closed",
+        "renamed",
+        "select"
+      ],
+      [
+        "closed",
+        "star",
+        "view"
+      ],
+      [
+        "closed",
+        "correlated",
+        "view"
+      ],
+      [
+        "closed",
+        "correlated",
+        "select"
+      ],
+      [
+        "closed",
+        "shadow",
+        "view"
+      ],
+      [
+        "closed",
+        "scalar",
+        "view"
+      ],
+      [
+        "closed",
+        "expanded",
+        "view"
+      ],
+      [
+        "closed",
+        "expanded",
+        "select"
+      ],
+      [
+        "closed",
+        "duplicate",
+        "view"
+      ],
+      [
+        "closed",
+        "excess",
+        "view"
+      ]
+    ],
+    "counts": {
+      "invalid": 8,
+      "unsupported": 30,
+      "valid": 48
+    },
+    "lateralColumns": [
+      {
+        "collation": null,
+        "name": "q1",
+        "nullable": true,
+        "type": "bigint"
+      },
+      {
+        "collation": null,
+        "name": "q2",
+        "nullable": true,
+        "type": "bigint"
+      },
+      {
+        "collation": null,
+        "name": "column1",
+        "nullable": true,
+        "type": "\"public\".\"int8_tbl\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "int8_tbl",
+          "schema": "public"
+        }
+      }
+    ],
+    "regressionIndices": {
+      "76": [
+        671,
+        "c970313aeaffa6c9d9979bada515770ba02e3a3c94763483af747cbe7adba052"
+      ],
+      "77": [
+        676,
+        "948f4acba55f0b17b073f2e958394bf2fe6808a43c7980f926b2babf81fe162d"
+      ]
+    },
+    "retained": 52
+  },
+  "creationContracts": {
+    "supplied_composite_creation_cli": {
+      "changed": [
+        [
+          "tables",
+          37
+        ],
+        [
+          "tables",
+          74
+        ],
+        [
+          "tables",
+          "mixed_type"
+        ],
+        [
+          "tables",
+          "mixed_table"
+        ],
+        [
+          "tables",
+          "qualified"
+        ],
+        [
+          "tables",
+          "six"
+        ],
+        [
+          "tables",
+          "permanent"
+        ],
+        [
+          "tables",
+          "repeated"
+        ],
+        [
+          "closed",
+          37
+        ],
+        [
+          "closed",
+          74
+        ],
+        [
+          "closed",
+          "mixed_type"
+        ],
+        [
+          "closed",
+          "mixed_table"
+        ],
+        [
+          "closed",
+          "qualified"
+        ],
+        [
+          "closed",
+          "six"
+        ],
+        [
+          "closed",
+          "permanent"
+        ],
+        [
+          "closed",
+          "repeated"
+        ],
+        [
+          "qualifiedTables",
+          37
+        ],
+        [
+          "qualifiedTables",
+          74
+        ],
+        [
+          "qualifiedClosed",
+          37
+        ],
+        [
+          "qualifiedClosed",
+          74
+        ]
+      ],
+      "contexts": 88,
+      "counts": {
+        "invalid": 5,
+        "unsupported": 63,
+        "valid": 20
+      },
+      "directAssuranceChecks": 352,
+      "nativeChecks": 60,
+      "retained": 68,
+      "typedChecks": 176
+    },
+    "supplied_table_creation_cli": {
+      "changed": [
+        [
+          "tables",
+          82
+        ],
+        [
+          "tables",
+          317
+        ],
+        [
+          "tables",
+          "public"
+        ],
+        [
+          "tables",
+          "copy_shadow"
+        ],
+        [
+          "tables",
+          "self"
+        ],
+        [
+          "tables",
+          "shadow"
+        ],
+        [
+          "tables",
+          "qualified"
+        ],
+        [
+          "tables",
+          "drop"
+        ],
+        [
+          "tables",
+          "delete"
+        ],
+        [
+          "tables",
+          "preserve"
+        ],
+        [
+          "tables",
+          "diverse"
+        ],
+        [
+          "tables",
+          "duplicate"
+        ],
+        [
+          "tables",
+          "shadow_duplicate"
+        ],
+        [
+          "closed",
+          82
+        ],
+        [
+          "closed",
+          317
+        ],
+        [
+          "closed",
+          "public"
+        ],
+        [
+          "closed",
+          "copy_shadow"
+        ],
+        [
+          "closed",
+          "self"
+        ],
+        [
+          "closed",
+          "shadow"
+        ],
+        [
+          "closed",
+          "qualified"
+        ],
+        [
+          "closed",
+          "drop"
+        ],
+        [
+          "closed",
+          "delete"
+        ],
+        [
+          "closed",
+          "preserve"
+        ],
+        [
+          "closed",
+          "simple"
+        ],
+        [
+          "closed",
+          "required"
+        ],
+        [
+          "closed",
+          "diverse"
+        ],
+        [
+          "closed",
+          "duplicate"
+        ],
+        [
+          "closed",
+          "shadow_duplicate"
+        ],
+        [
+          "explicit",
+          82
+        ],
+        [
+          "explicit",
+          317
+        ],
+        [
+          "explicit",
+          "self"
+        ],
+        [
+          "explicit",
+          "public"
+        ],
+        [
+          "explicit",
+          "simple"
+        ],
+        [
+          "explicit",
+          "required"
+        ],
+        [
+          "explicit",
+          "diverse"
+        ],
+        [
+          "nonnull",
+          317
+        ]
+      ],
+      "contexts": 77,
+      "counts": {
+        "invalid": 6,
+        "unsupported": 37,
+        "valid": 34
+      },
+      "directAssuranceChecks": 308,
+      "nativeChecks": 60,
+      "retained": 41,
+      "typedChecks": 154
+    }
+  },
+  "cursorBodies": {
+    "controls": {
+      "body": {
+        "invalid": 3,
+        "unsupported": 4,
+        "valid": 11
+      },
+      "closedCreation": {
+        "invalid": 2,
+        "valid": 16
+      },
+      "creation": {
+        "00000": 16,
+        "0A000": 1,
+        "22005": 1
+      },
+      "firstUse": {
+        "00000": 12,
+        "22003": 2,
+        "22004": 1,
+        "42703": 1
+      },
+      "resolved": [
+        "maximum",
+        "minimum",
+        "above",
+        "below",
+        "null",
+        "no-formals",
+        "count-column",
+        "offset-count",
+        "no-row",
+        "refcursor"
+      ],
+      "statements": 18
+    },
+    "regression": {
+      "body": {
+        "invalid": 3,
+        "valid": 12
+      },
+      "closedCreation": {
+        "invalid": 2,
+        "valid": 13
+      },
+      "creation": {
+        "00000": 13,
+        "42601": 2
+      },
+      "firstUse": {
+        "00000": 10,
+        "22012": 1,
+        "42702": 1,
+        "55000": 1
+      },
+      "resolved": [
+        337,
+        338
+      ],
+      "statements": 15
+    }
+  },
+  "cursors": {
+    "closed": {
+      "active": {
+        "invalid": 2,
+        "valid": 53
+      },
+      "idle": {
+        "invalid": 52,
+        "valid": 3
+      }
+    },
+    "tables": {
+      "active": {
+        "invalid": 1,
+        "unsupported": 1,
+        "valid": 53
+      },
+      "idle": {
+        "invalid": 51,
+        "unsupported": 1,
+        "valid": 3
+      }
+    }
+  },
+  "executables": {
+    ".lake/build/bin/sqlean": "816fd9a5ad036ef533edf403b291777872b45bb6e89b66277586cf8ed5106a9a",
+    ".lake/build/bin/sqlean_pg_grammar": "98fa3ea148f902a96fad9e1f6a1dd935d326c42f39e24dff76f85f8820b94b89",
+    ".lake/build/bin/sqlean_scope_tests": "fa45a44bdf07456d8419d919d0b5355d3ca060f9de361242dbe92b88ef04c2b4",
+    ".lake/build/bin/sqlean_tests": "7f5fc6c016e4f340d849fa6cd7003ae86bc8d6097bd980c4ada90cda4c9f658d"
+  },
+  "fetchTies": {
+    "contexts": 32,
+    "corrected": 10,
+    "grammarRejections": 4,
+    "retained": 22
+  },
+  "fixtures": 89,
+  "focusedIntegrationTests": {
+    "scripts/audit_postgresql_open_tiers.py": "5947b079611fd4db71807e0b6ed8459c53b439e2182ab498d3f94f037cca01a0",
+    "scripts/check_aggregate_analysis_cli.py": "bcc548453905549f2f5e5c741ade1750bfa79fe17fd34614fb3b6c23b4a69a20",
+    "scripts/check_aggregate_cli.py": "94919ee5bfee520ed2883514c3dd3020a146eea8ae0f0f30cc77b6be6a5f692d",
+    "scripts/check_aggregate_decorations_cli.py": "e781c078c5b68e34d3f2205b6cfca201d66d28bb5dcdeb1bb906e0a20400ecfc",
+    "scripts/check_aggregate_levels_cli.py": "f78b1dc37d3f12f67cf31bbe442087ba71cf656bae975b004b101d3727ed57cd",
+    "scripts/check_alter_int4_check_cli.py": "d9514ece74d95336d1fe8b4700afd1e47613b27d574a91cbabcf85ba0cdda595",
+    "scripts/check_alter_productions_cli.py": "88e58cbe1a00b5cf810347d93d373a8e6d3a6b71f6ac0136a3bc91779c3bea5c",
+    "scripts/check_alter_unique_cli.py": "b8d255e8cf53da0e7126981c07a3aaf90a8a4ced7eee47a33d28a08516083524",
+    "scripts/check_array_dimensions_cli.py": "c1bb648e38f617ef944bda4e258a0fa1d926ecfbee320da7a45d5911257a84be",
+    "scripts/check_catalog_maintenance_cli.py": "dad6d9c51a30992ea4409ff5171310bb826b142813526fda52ba006d25b3a5b9",
+    "scripts/check_catalog_sql_bodies_cli.py": "88ad858ea4cc3e05d00ffc5d4ef332f4b89e0f83623359574ff43b1db11a0139",
+    "scripts/check_closed_alter_cli.py": "977078bf6e9c775430aa33ab94842923ffbe0791762d2f827aa89c5b9a57071e",
+    "scripts/check_closed_drop_cli.py": "b72e9418d31ec5c33c5ae324e83fa3d2a60957af80415cc12494ab1eddbb7e54",
+    "scripts/check_closed_maintenance_cli.py": "a458097923ed082c2dc23d0735bb8ef2075b371cf7cb1f6635e1028397e70ea0",
+    "scripts/check_closed_relation_alter_cli.py": "30a365ca9e60c7cf9df75e8bfd71fb864b1dcc3985d4d216055b8b228d1d0d67",
+    "scripts/check_closed_targets_cli.py": "8dbc18bdb9cb84cd4949eca79a110a4a8c57d02fe1f6c51a98e4bf9db6220ec2",
+    "scripts/check_column_index_production_pairs_cli.py": "19ab162fa17b6a75da3ffd6939e98e8c443229a6a25b59ac628107ada7bd1eaa",
+    "scripts/check_composite_creation_cli.py": "116ed9189871e152a55f4e90a47792bfedee928e0f204928808e78ce2dd6905b",
+    "scripts/check_copy_targets_cli.py": "c856f8f12971c4c03f61fcf36d540df3883faaad9002f8e2da0d640e5b3bb939",
+    "scripts/check_correlated_exists_cli.py": "ba3f9a667a30dbe5d2b2f7283651b4cb386fcb6364da20376ab688a3e2aeb995",
+    "scripts/check_create_index_cli.py": "6d76e3f92412e55d1af88eb37cf4db1cfc248de9b81abb8fa5bd67ba0105cf3b",
+    "scripts/check_create_population_cli.py": "bee81bba4fe2a7043506a3e03ae4f3317bb3424e36c2b06afea64178b471dd94",
+    "scripts/check_cursor_cli.py": "7070d175c41bb46fcef0958b7e639c246ac44303c28f2a245b4fa38ada035d82",
+    "scripts/check_cursor_dependencies_cli.py": "7a14934c15dc11b20e8fa8a6cab6dc4c4f569c4058bbbcd6d87fb797e3b2f606",
+    "scripts/check_destination_execution_cli.py": "4e4cd07dceb8ea619407cf92951269b9a2100b96088bff2251c73b95757280e1",
+    "scripts/check_destination_lookup_cli.py": "7c7df91b9abfbab84f94de73811a99ea188d0d6ebdd099feb14ac84d13a7fff4",
+    "scripts/check_destination_prerequisites_cli.py": "87b625cd4d56c19d615942a46bf5b4581abc3555b6197daa52c43482131457e8",
+    "scripts/check_destination_registration_cli.py": "ed92d883e7c32f3115c5ab0a73f4e9ec18a659845e8e7f5a62f027ffe0ca1e7d",
+    "scripts/check_destination_sources_cli.py": "2b1d4ada7f2f58c2cd19ba3f530d4fb5010c7b4196207bb49c50889a3fe3818a",
+    "scripts/check_drop_lookup_cli.py": "8bc4121b6a5eeaefa199270401959cc0a311ac92a65e3bd7812f3c144f0da8ce",
+    "scripts/check_explain_cli.py": "5c0cba9a0ddcccb829e6d428870aa8dcfd03dfec36491e6402b1ab76ebb062c1",
+    "scripts/check_expression_windows_cli.py": "544b7e2fc8caba4a1b9fba88c437d39c3929a51599a97090f924074f7f77706c",
+    "scripts/check_fetch_ties_cli.py": "ecef3fd109cae05f9606bdaaa29cf76635a33b1f3ef735b20c945c0f9ced5d41",
+    "scripts/check_grouping_cli.py": "677bfd86cc2c54c906ef0de2bf2c4187d7fb6a1037979b11e5d6a6fac0ceb8b6",
+    "scripts/check_hash_index_classes_cli.py": "c061efd01504a8dcfea560ebf86a86bcc27fb8e1de61cd802ced8f3ec97b1576",
+    "scripts/check_index_definitions_cli.py": "c646f3c24fea21bff288758fb21eab36e3fc517fcacbda7fad5056cdcf7caea4",
+    "scripts/check_index_maintenance_cli.py": "50358a66fcea8d70b78d36b5efb9c14106d55d2552976f4a01eec70a7b9242df",
+    "scripts/check_index_maintenance_production_pairs_cli.py": "3e60ee12b7a4846a57e11afa3cd8ac775db6b709afee48bdeb14ce162a4afada",
+    "scripts/check_inferred_prepare_cli.py": "3b216ea885ec375bc669ec14d95f9f09259b3cf1a2ef1b3f1cb9e63e62e9bed3",
+    "scripts/check_initial_control_tables_cli.py": "b8e2773673e645b9b5866c95daca2879ac1a8cc501fa32d47d16f2b3f995cb0c",
+    "scripts/check_initial_extended_queries_cli.py": "e81f5aff0c30eaf9711ac45b9ae66400f4a69aa25ec249c7e9cca1b8787f5882",
+    "scripts/check_initial_external_registration_cli.py": "4887aeb500f41f02e3b60cfbe05a4133df264e562b50695aa93a708658937d11",
+    "scripts/check_initial_language_creation_cli.py": "12b291a230b8bc7879a952f1b9e389e828d9f18323f83dc04b0bfbaa9a593720",
+    "scripts/check_initial_relation_audit_cli.py": "3df1c4f5a1cc2b5acaa531a769cd31fd4bb0e0b36f714f47b39898efd1f9f8b4",
+    "scripts/check_initial_schema_details_cli.py": "d76797fb1e103a8a383d61a4f5afbef6abf1da914b76c1ffc0d935dac1fe0ba2",
+    "scripts/check_initial_sql_bodies_cli.py": "2e0e1eacbdb7f08d9365ad13471c8880b353566c915f926f80ef3e352bb2bf56",
+    "scripts/check_isolated_registrations_cli.py": "9d2307e5b49510d493d558b7b827834054d37ba23c374d3897f3b6a1a5aaf8d1",
+    "scripts/check_lateral_cli.py": "fa82e0f9d170e610afe7d307ca70db5a74021b89d140937ebac4fcf8512337de",
+    "scripts/check_maintenance_cli.py": "931b8136550d030265bf6aa314f3690310ec545475792414fe43ddf55d8efcdf",
+    "scripts/check_maintenance_lookup_cli.py": "edcb4a4787483f72aa8b69bcac2fe2da4a81ea47a9409aadb7e4a0768ad6b4e1",
+    "scripts/check_maintenance_production_pairs_cli.py": "f8a54b3aac007e863773d727b4790409f78d2da5b5a16095bc33a542b2e2b3ed",
+    "scripts/check_materialization_cli.py": "06b5c9ce25c940d30650158ddb3d416a07c3e228b8a417793bad1188b00be752",
+    "scripts/check_materialization_transitions_cli.py": "49fd68efab4590b8e31e005c0f7b28d9155f5027c8864d7f1e1b62da4c37cd15",
+    "scripts/check_merge_field_targets_cli.py": "646841b5a6fa10bbdaec68f6fbf501247788b2007dbe230bd1202e64c2bcdd7e",
+    "scripts/check_missing_routine_calls_cli.py": "9f548781a5796c0994ae80dbc1a46a6da2fb7a7b16ab49f9c1ee9450d43a7d72",
+    "scripts/check_mixed_alter_settings_cli.py": "f765edc09b306058adf58dcdc248071c451981f1e63fef63005798987944422a",
+    "scripts/check_mixed_alter_statistics_cli.py": "2a45d8313043810a36765a0e2b847d39d61ffcf5ae46e426d713e4d630a04dc9",
+    "scripts/check_nested_aggregate_cli.py": "c8e1517d629917030ba4bad4a53d67643d847eef7a625675114a4fd825221338",
+    "scripts/check_object_drop_catalog_cli.py": "3761bf93d68a7203e3754d41735e6be70449c2d9f59a64110e6d5d97eaa201a0",
+    "scripts/check_pg_xml_constructors_cli.py": "aa6d7dd5be3c6ff9df1cd22336e9fae4f965d8d06d8c667c5eb5618ff73aa5f5",
+    "scripts/check_pl_namespace_signatures_cli.py": "72abc4029fa34d7763fb5bdc11f7359b8241f7d88311dcbf2ac6e989b1c5bce0",
+    "scripts/check_plpgsql_body_context_cli.py": "f17bd3a6f6384f7f6bb402e8b0be8703c2c2b1536dcd9273eb85ca1a19150313",
+    "scripts/check_plpgsql_callee_contracts_cli.py": "2da82e4d55507cfc86d8de2d3af135d7b3c62f80298f5a34ac615a7a62df8fd7",
+    "scripts/check_plpgsql_catalog_bodies_cli.py": "40d51c161f60beb56565ecca077d09ad8b481a6eef7ce9a2315fc731de527806",
+    "scripts/check_plpgsql_compilation_cli.py": "65b9edac5e54a686aca8828cb0b545cabc7307347b4df8423890d1a782ba3726",
+    "scripts/check_plpgsql_creation_actions_cli.py": "8ef11b5d49129e83d6591367d2b00ef288dbb74ab643f10427738fc459c2dfba",
+    "scripts/check_plpgsql_cursor_cli.py": "7010a5ed20b60cdcdaff7447ba1ba5e5f9befe1ad938eaa0f9f87ffe50016fc3",
+    "scripts/check_plpgsql_cursor_entry_cli.py": "7050c3c2d42ec17a6e68994bd40d552e60a53717bfe873913716ebfa8ccb660d",
+    "scripts/check_plpgsql_cursor_targets_cli.py": "07a90c5268cc41c648cc2083b929f3ee4fd7b18a44a9700fc2aa6e33606f2377",
+    "scripts/check_plpgsql_cursor_transfer_cli.py": "67e35404d9f2e862a8e2bdec3ef17ade2cb5c866b1a3061c8ff6e0ec336e422b",
+    "scripts/check_plpgsql_declaration_lookup_cli.py": "f2750e9e6f198b13747bcd7ec4fa34f4859d1933610d5af9374d51b31f690ba0",
+    "scripts/check_plpgsql_delayed_compilation_cli.py": "22023fee2c48a4f77cd35f9a06a8ba928b1a1a5e2ee761d86ddae444a78c6dcc",
+    "scripts/check_plpgsql_fresh_registration_cli.py": "6dbd57403cd74406ab594b6e1795b0f5d7508e7185fa3a3e177317829f1bbf36",
+    "scripts/check_plpgsql_grammar_actions_cli.py": "db4f3ce2cd5b9b007b4b7f776dda6964640edc7df0b17b84ca1869c7c4319187",
+    "scripts/check_plpgsql_grammar_inventory.py": "14f0cc6eb3013526d4cb6383b2949609b239bf347784bc080c34099df9121af2",
+    "scripts/check_plpgsql_invocation_context_cli.py": "e4f84f38477106a16a6c064d11634c196665de68d7ebf137566205921abf449d",
+    "scripts/check_plpgsql_positioned_returning_cli.py": "0255f44381310be461fd67d96e04a4d9880de38e4d6ed843759d19dce63dd764",
+    "scripts/check_plpgsql_prepared_parameters_cli.py": "f999f3a00d8b85dcfea06f1a74126a9cf9319530a5c67dd78c3d18834aa87393",
+    "scripts/check_plpgsql_qualified_rows_cli.py": "3d7a40d67a5d30582e00d8242aebb0fb9ecac10422049ba97f6905c33fd771bb",
+    "scripts/check_plpgsql_reductions_cli.py": "6511fac6d5471d5590b366e7a8d93959bb74f10a5c788b35f21829283f1cf59b",
+    "scripts/check_plpgsql_refcursor_cli.py": "6e693624d1ee4e8c030aff73f86e2424d23ee85ddf70ac24f458ad4cd0eed1aa",
+    "scripts/check_plpgsql_relation_statements_cli.py": "3628e0a85f857e3e46d8d1b078608c9826799dc0144e64ce0040a855a098eeec",
+    "scripts/check_plpgsql_session_commands_cli.py": "0ad4725edf82208c670776920ffc017859357f0d21849c7410ffbc5a285d3940",
+    "scripts/check_plpgsql_signature_actions_cli.py": "42053ab31874851db2c19de5b0ca1d4b6dc851758470453b596bb39f4d631ba4",
+    "scripts/check_plpgsql_signature_entry_cli.py": "9d3e3c91836b98cc9ac6f058efa0c1228e0fe1e3a5a61404d85984c4c7c08429",
+    "scripts/check_plpgsql_source_bodies.py": "e83d73cf144933121a6d02fa3d1e68f3b0cfb20f5a6ef1bc0a8f7328994a5425",
+    "scripts/check_plpgsql_source_queries_cli.py": "4814b72a32d63fb23fad76ce8db6824257d7f90f32df8bcdb847f404debe51d8",
+    "scripts/check_plpgsql_trigger_context_cli.py": "5a987cf37b094a3c04ccbbff9cd9f3610f3035cb80504bc5164ea468e41d084a",
+    "scripts/check_plpgsql_view_inspections_cli.py": "442530e67056d48108d978e118f662bf236a02ca634500721bd1e65420a1af1a",
+    "scripts/check_policy_production_pairs_cli.py": "56ba5f95c1a2b7bf4ab9286be3a3544e17dbead2473578cf7acb809d7a23a827",
+    "scripts/check_polymorphic_aggregate_calls_cli.py": "4e3ab426b0996f1c725b074a5cae47f550675386652f5c849f1b73054c836d2e",
+    "scripts/check_polymorphic_helper_calls_cli.py": "c3f3fdfaa73428b8ce758523f0d63e1044e58cd978f45bcd1c0a13e042033d93",
+    "scripts/check_polymorphic_mixed_values_cli.py": "c3460a04e5b1ffcefafda43fe265361065c2a5c96ccc6f9b51fee746f77bc7e2",
+    "scripts/check_polymorphic_obligations_cli.py": "e9c945832e96197a0048400c93cad9174c6201a99635f0585e25f7cf7c3bbcde",
+    "scripts/check_polymorphic_routine_bodies_cli.py": "d04af4c0ef2041e0d0841a098bf859634f8504e392ceb050fd222f46b6895e7e",
+    "scripts/check_polymorphic_source_calls.py": "4746d7786812244f5b50622617ce3676365fc3e968921ba4d26364e28859a268",
+    "scripts/check_polymorphic_values_cli.py": "b6208191a8997f32edcb95143f8c8f74c4078e5af63db944b28e1ce9d79b9d44",
+    "scripts/check_polymorphic_view_calls_cli.py": "e2a4c8d9e131538bf124386217a871e66e74c46f0d59c403fd74042a673fbd84",
+    "scripts/check_postgresql_static_progress.py": "9d893a381c5a4cd8eb11a3516ae47d8b24072d0214a5630252df1fb869064c78",
+    "scripts/check_prepared_aggregates_cli.py": "0787e41bea3525b26ecb3d9356b2d4e200f6d2e59ddde5d4c7ef3cba322d0f9a",
+    "scripts/check_prepared_cli.py": "7ca5adbe118f0adb48fcd29380afa3c85b3cff28c70f69045d581ea714ca97bd",
+    "scripts/check_prepared_materialization_cli.py": "605f54c2f1c72a923ae9b998a06d9d1902a23b459546dd3d43270beb8e8764c8",
+    "scripts/check_prepared_projection_cli.py": "33fb89f925008b1790888a3f406b8e3cd0ecae5f49fdf6c1f7475372e177705c",
+    "scripts/check_publication_targets_cli.py": "a8589ee63889bf6a6ca6b5fa6cf9fef3ae54404a22a60b8c96c972b7aaffa5bf",
+    "scripts/check_query_materialization_cli.py": "dbc4630c6a9489327a0e54549fc373a068126b208acf96fd5bab2c13485fe8c8",
+    "scripts/check_range_actions_cli.py": "a1ec5d4d2e41f7204a0ccee4f0a758e377e3709e64ff13ee4aef8079d3d5df77",
+    "scripts/check_recursive_projections_cli.py": "a7ac7b1da79a92fb216dee8a9d90ed6387ed7cd00bd3c5da71941f1f63c240bd",
+    "scripts/check_regression_cursors_cli.py": "0da618286924e2cebee0354b2fe991d4f476a2fe4ec3ecd0f15bebf410a5d9b6",
+    "scripts/check_regression_explain_cli.py": "33093a2753c6f96a6665645a69df4e9e0d8c5cc354e09c1c31d373bf119bd059",
+    "scripts/check_regression_maintenance_cli.py": "3b89d24c965918d4ed8671cce38d8373b31127632c832a32e76cb55ea8efad35",
+    "scripts/check_regression_plpgsql_cli.py": "c6f90a0e731a73b629819f87953c3ffe58b3cc241b8f472317c0e0fe7f1756be",
+    "scripts/check_regression_tables_cli.py": "333a33ed7177537fd361851aa4e37f1df077063093b0d0720cb23262389b8cf5",
+    "scripts/check_relation_alterations_cli.py": "7fe47e3b18cc22e024ad1b07f186f11a4891a4716b388465e39e9132185cc719",
+    "scripts/check_relation_lookup_cli.py": "4355c55b6ca179b6b2e299adafee8ae388ad60faeed651f14dd7a352d20d23bc",
+    "scripts/check_relation_production_pairs_cli.py": "308d3772a406f5ca74facee4d5ce970bd50c87170af71290b6069b1e3b02cb37",
+    "scripts/check_relation_setting_updates_cli.py": "f36026ca1210c1501e7bfd54deb356fa4a65e2725c22347db8372851e542924f",
+    "scripts/check_rename_cli.py": "15c2eb789e21a355c5d32ddf40a4fd6b94e9527d9626b1238ea8d45aee7dd079",
+    "scripts/check_required_calls_cli.py": "fec095546d441f219ae6ff7dba041c5bc6e773e3cc67bcb4403478fa4578da20",
+    "scripts/check_required_types_cli.py": "4c12cc098c49e717a16b36e221cbb0633e95782e7a02e829914896632ab2408e",
+    "scripts/check_role_catalog_identities_cli.py": "b53da2d494537f708040109e0425c7b606db14363fd1a6e5e31d46e834360e92",
+    "scripts/check_routine_commands_cli.py": "5c6e2496aaffc390e5b80cb0d743060e2a1d728a1066b1996c4185f5a7443857",
+    "scripts/check_routine_drop_actions_cli.py": "4273d99a55636c3d20938367aad65dce989003af4908ab447f19c19d7dc0f734",
+    "scripts/check_routine_drop_catalog_cli.py": "6182aa085b480afea5c326fb1b135902e9c38fb481956e7a85ab556afc6f03fc",
+    "scripts/check_routine_drop_registry_cli.py": "3743777aab43eff7dc73947c5c6a089532dddafa8295fede7487615ccf8429c4",
+    "scripts/check_routine_outputs_cli.py": "71d3883f32fe414f10be3d4a74ac83166a2898301c02b19a04c13bf6fa01c7c7",
+    "scripts/check_routine_removal_effects_cli.py": "0ad5fc03cbb66a711e7f4aaf6f99efcae194917062107a5062077f686dfa1396",
+    "scripts/check_routine_signature_types_cli.py": "06951017e650ec7e86c4ab780e562b193cf551b77f58493b579b9811941e6566",
+    "scripts/check_row_policy_cli.py": "3997daf6c1ac8227853b6515dea5f8991ef725ab32c74cca53aaabe18e30cca7",
+    "scripts/check_rule_actions_cli.py": "fea04dd4ac04400c00470783a242adc25d39a3528a26052b489d65a3f63bed19",
+    "scripts/check_rule_cli.py": "fd5102db29a5d21bc3337a1eed5d49ab35d947934d5b6b6c02e1ec8138eef17a",
+    "scripts/check_rule_policy_targets_cli.py": "7182451e96569c74262f6f167ff8bd858ce3cb69eb296df5961643f4b95eddf6",
+    "scripts/check_rule_production_pairs_cli.py": "85a377efab1430ebaa2ce111c15d633dc3ea093f35a5a194306ae47255983df0",
+    "scripts/check_scalar_cast_paths_cli.py": "1a93ec4079beed8769c5dea8d4d4a60270ae4dbf9f8aabc33c17f7142c3472a9",
+    "scripts/check_schema_creation_effects_cli.py": "bbd148fba2701ffb2e0362237f15ff042c955862e234a05ee605f604d78607ad",
+    "scripts/check_schema_materialization_cli.py": "fd6cc2058495aa2ed076dc06984c1c0b4e2a6ad6ebd9ec3a8fb0e866461de9cb",
+    "scripts/check_schema_relation_targets_cli.py": "2826886a5e4a7319eb055b492ebfd5b05dd537839852fda5ee671239f4379420",
+    "scripts/check_select_dependencies_cli.py": "4b8e6daeecd4358bd2826aeec53c43dc2ddd4671a68b40c35aa636c8695dd67c",
+    "scripts/check_select_into_cli.py": "3766ed50d54d95979746a0664611bed74c76f4e1871fd2ab4ddaf33192751564",
+    "scripts/check_select_requirements_cli.py": "c027a38d614f321ef482106fe189ea716e4f771e26d53e9b29580e7d226b131a",
+    "scripts/check_set_returning_cli.py": "f5b8baea15d91e0873ae314b203b348e53037e9d529775cba9d38307df78aa12",
+    "scripts/check_signature_inventory_cli.py": "e4c8f528e460dda9d1d5b6cacbff03ba2193136ef30316f7593fca1e7244f2ba",
+    "scripts/check_sql_additional_invocations_cli.py": "06d34a4fdbe50720a08f4e151847f50d6a2c644e8645e7a2df762b29a3b5331c",
+    "scripts/check_sql_callee_paths_cli.py": "d2a3fdf3cc3788464bd1917b15d838abc32bd6abaed1cb4bdb2cb3af4e8b3ae1",
+    "scripts/check_sql_family_context_cli.py": "5cd37512ade7f9fc6f81a00bbdda164d82fd1f75cf22f66ecf81069930144a53",
+    "scripts/check_sql_membership_bodies_cli.py": "df02b5be4dcaf3fc1f7689e004f9958a5402a9c29f6abbff1242da871bb40bd4",
+    "scripts/check_sql_named_projection_cli.py": "4b8691c3845734142348371d732ac5adc079b276b2b37622197df10f7e1b1bf5",
+    "scripts/check_sql_polymorphic_containers_cli.py": "40c44b24e2faff75e71cbb2ee3c7b673d5e214723c08b8100adf310919445c83",
+    "scripts/check_sql_polymorphic_families_cli.py": "50b215570e78a0ebe5c6ba6ac56d696676e5cc0cf096a4e6e4eddbcde5122559",
+    "scripts/check_sql_row_constructor_cli.py": "0ad6640aec69c895f29448cc20f8c0a7c75a0840948d2190e40d9df5005c60d7",
+    "scripts/check_sql_session_commands_cli.py": "b4ffc969aca0366c503a18a68d0e79ae0115f31bf0230d49a2f4b85d4059a3d9",
+    "scripts/check_sql_session_projection_cli.py": "2889f9abd98b1d949ddb7c56164b872de90e33e08a4299c5e849351e6e30aaf2",
+    "scripts/check_sql_signature_actions_cli.py": "de5e36aba3c27aced09a5dc6a078ae0bc65b97a60debf1aa8efcd4fb71699ed2",
+    "scripts/check_sql_signature_obligations_cli.py": "dea60884a914d8c18cc2ebdb5c7999a563e2fcd6b4a780353016121d79e982c6",
+    "scripts/check_sql_source_bodies.py": "334dace9eacb127b606357a42d9910be88b7aa3ced2b77431132d82a81f6e13a",
+    "scripts/check_stock_maintenance_analysis_cli.py": "0e4ed76b50f6be95bd80cbd59425266614a6b6a23ac6d03c6c03d6d6c8f84c14",
+    "scripts/check_stored_targets_cli.py": "55c95cba716b2551b489be1624ffc93f6ef40d336a6291588de2efcba8f10b5b",
+    "scripts/check_structured_types_cli.py": "6c2c5dace8085c7c936f349cba3bafbd3058dd231372e4a65d72f297b901a871",
+    "scripts/check_supplied_absent_call_cli.py": "b5ea2ff690b6a32c482ffb52bd7254136572d4202ca4265ad9b01cf47b91181e",
+    "scripts/check_supplied_aggregate_levels_cli.py": "2f0f79dbff5e0954d898441bf08ddf46d92779be08bdb2a4178178796068634d",
+    "scripts/check_supplied_aggregate_views_cli.py": "0da1f55519110686ab9799511db4e199507ba92c9ec9ef064f0bb7b756c1a57a",
+    "scripts/check_supplied_analysis_cli.py": "783d4b5f2136741ac57c5dffbe75f296d3e0cc74bb6f08e0c06e20a37edc6ac2",
+    "scripts/check_supplied_call_precedence_cli.py": "6bb82345606fecef60c8de551f616d54027c6b31d67a18033496ed28d0a31c56",
+    "scripts/check_supplied_composite_casts_cli.py": "97165c86a368b4db40d26faf860b0d3ff33d820b7b586fb6e16100d2d84244f2",
+    "scripts/check_supplied_composite_creation_cli.py": "4a74d5209185d226730dc16c90bfde7cf5b843a89b4d83bb3d8eb14a7534b862",
+    "scripts/check_supplied_composite_scopes_cli.py": "f0835f1f336904de95cc6a77a90c1c04b2f1b1e970f48a0257d799e41a46dee4",
+    "scripts/check_supplied_composite_views_cli.py": "b9a31f424dc8b1c214732916bf306fc77c016ceee12350bd9a340ff9c8262285",
+    "scripts/check_supplied_domain_prerequisites_cli.py": "1854f22546e71b681643d746c068b1fd707783bb6517ac46e3a337ccc6e2f0fd",
+    "scripts/check_supplied_group_expressions_cli.py": "43acdb3dde5296c8b55e863b28d3f88c4e5a4fc79dc39df765099c7321518775",
+    "scripts/check_supplied_index_names_cli.py": "40e479abda4495d40c278f1140d7849eb318bb4f301fb30b5e5b57a9279b82a7",
+    "scripts/check_supplied_indexes_cli.py": "455778df876a05bee674c91ceca32526768aba47fa3f5be729c08af2bc4f0fbd",
+    "scripts/check_supplied_inline_population_cli.py": "99cb6492bb16baf1ad689cebb1e08fc1ea78f8807c9d537c70f71bcb11c8e738",
+    "scripts/check_supplied_join_scopes_cli.py": "c3cf063f56f1a47a6079bbf8f2c8fa5fc4d6561360e5b309423c2598f9639ad0",
+    "scripts/check_supplied_lateral_series_cli.py": "0751ba05efbc4a54e7d9f45ea8ba9ab470e31c28bf48e7ba7fc124117df56c53",
+    "scripts/check_supplied_nested_inputs_cli.py": "7e37207809ab0f7315299b6575eadf05faf1f7a933339699a98c98c7b1c53d39",
+    "scripts/check_supplied_nested_scopes_cli.py": "de82147e7eee678f1c621dd3e2e77e0019d80b3cdf0519310829f6b18cf67a82",
+    "scripts/check_supplied_parallel_workers_cli.py": "3c4374177ffe83ce835d76081ef11616512949d7b1d53283b359b8b8a067ff8b",
+    "scripts/check_supplied_plan_inputs_cli.py": "3a62659972f2d754de23bb3b781aa9a1ba630994c25b03566daca94e958781fa",
+    "scripts/check_supplied_plans_cli.py": "b57061afb0394b9a0179cf031b517d31c3dde44e8c5956057bbb9cc1d27df4da",
+    "scripts/check_supplied_procedure_row_cli.py": "40b8ef99fa4819473cd0321fe2f90923179067c543c57e149b8829da09ec1dc3",
+    "scripts/check_supplied_relation_cli.py": "0ddd09d0e88340268e0b0d96eded07ea10134c12283f76ca857a86ea038ad596",
+    "scripts/check_supplied_row_aggregates_cli.py": "322912a423214f9c32553932d1d5c7067adf9fb165625525f4c30d506a81862b",
+    "scripts/check_supplied_scopes_cli.py": "4f11e533c404167f856465af5d866ddce47dd27bcb335ffa8b1ed09e7e2080d6",
+    "scripts/check_supplied_sql_arguments_cli.py": "03b22e56af732ade8a148af239875d772c2182c296a8e5e9090247951cdb0ea5",
+    "scripts/check_supplied_sql_rows_cli.py": "22df74984ef4287d7564c105da4b9284ce13b180a900d44ffc63145120b395aa",
+    "scripts/check_supplied_table_as_cli.py": "e1384cd1f4e2e08187107f1a6a065d3a105875a13310af105d9335e0227d642e",
+    "scripts/check_supplied_table_creation_cli.py": "6dacc3b724b25e53e0d1266ff211b009f530b89b41a2385ca57312b238726ebb",
+    "scripts/check_supplied_temp_aggregate_views_cli.py": "99cbfe001fc5d33451236bc92395b6b7e23496da5567ce620008314bed581c22",
+    "scripts/check_supplied_utility_function_cli.py": "222a3f8158a81ecd01bb6762f7b3d6fe3facf8cdebda80bcac3bf1a0049f55be",
+    "scripts/check_supplied_window_expressions_cli.py": "336f1309cc889257d726e4d675b0ecbc45ace7cab061e628699478fef41fe8ce",
+    "scripts/check_table_call_projections_cli.py": "98465be212a93976ec28d61ef7fe68c2dc7c4b3cd41501c120bd518e30170e3b",
+    "scripts/check_table_constraint_indexes_cli.py": "8a58a49f5d0e0418967486a84d6c0da7574cc367dc3807427a38d15d6c2d00df",
+    "scripts/check_table_declaration_actions_cli.py": "a7ab1866ed1de63947359897fc0e8b035af4578b21aceefc786e47c0e1d62b17",
+    "scripts/check_table_production_pairs_cli.py": "deb3a6f549c0771309800bef0bf10cd638802403bbe789e37933b46e863a09b1",
+    "scripts/check_table_sources_cli.py": "ae362d95a8dcf96987f5912dfb98945cb244506aaecf0fcd75302487fec9e416",
+    "scripts/check_vendored_postgresql_cli.py": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3",
+    "scripts/check_view_cli.py": "258c8f74fcde12e38e2de31fd247cc38e6e266c33ad24985ea7264937f5688b9",
+    "scripts/check_view_definitions_cli.py": "34a6755273d8bfb54375816982ae24f793428c5d31214eeca14da557cd770548",
+    "scripts/check_visible_row_projections_cli.py": "d7537e1711ef7b510e07592ab63072082981e5c45381913fb875c95ae6a1444f",
+    "scripts/check_visible_stock_row_call_bodies_cli.py": "6dd52abddceb5851977ab47c7738453ff9484f2bca45778dfc6d4f1494f855af",
+    "scripts/check_visible_stock_row_calls_cli.py": "9ffdea01ec5a8459a4f4bb07e63099b3ffca4911c562b58707a75f3f64d8b4ec",
+    "scripts/check_visible_system_call_bodies_cli.py": "070af28ca9b349d832aa0d6cffc824111dc1e1156353256238bcf3ab7ddf47c5"
+  },
+  "hashClasses": {
+    "00000": 52,
+    "42804": 788
+  },
+  "implementation": {
+    ".github/workflows/ci.yml": "c9967312658fae10a6556fe2fea0054a69c63e21fc8e6b424972e775da58e9e2",
+    "Main.lean": "ec21ed94110739782c8bb7ef42e3603eed2ce7020d3926edc98e8649e7b441ca",
+    "README.md": "abe258995d5527f8eec08ae233e419a515eec21fa7bb61698e32132c406a86e1",
+    "SQLean.lean": "88ddcdf969aa62b2417caebec36e071b059204e5051cf7edfca767d009a5cdef",
+    "SQLean/SuppliedCompositeCreation.lean": "66c3d0867d3106d09eb6120896b6635d2fb1831cd7afa49247ffc7bdc26a3e04",
+    "SQLean/SuppliedCreationCatalog.lean": "4bea9fb10be2ee6fd6553c65aec59a55a46395e6ae22b2895abfb4508dd74878",
+    "SQLean/SuppliedTempTable.lean": "1ea323207c8612a6f2490ddf797e7cd5e195133b0708021032d78b8c813d4425",
+    "Tests.lean": "5ad004fb3beb1dc13855fc02fa87b714558654998ee9918bb6bb396eb00e1ddf",
+    "Tests/SuppliedCompositeCreation.lean": "8baedc7fda1bf68013e3baa1f1d07f1c39d01b98e4a9641ba2d7631e16b22890",
+    "Tests/SuppliedTempTable.lean": "fcd80f7c774287d59aa427607ef6e72f8927bdaa217e8e8b96a6e2010a622011",
+    "docs/corpus/typed-coverage-v0.37/README.md": "8293277ddaa8caa7303049f752dec606a7270c6c2063f4d2b8e9437734eb31ad",
+    "docs/postgresql-16-typed-coverage.md": "ac3db744ab58ccd8350598bab79df235044219b06c1b1f3ee066cc71c1fc0792",
+    "scripts/check_supplied_composite_creation_cli.py": "4a74d5209185d226730dc16c90bfde7cf5b843a89b4d83bb3d8eb14a7534b862",
+    "scripts/check_supplied_table_creation_cli.py": "6dacc3b724b25e53e0d1266ff211b009f530b89b41a2385ca57312b238726ebb"
+  },
+  "indexNames": {
+    "invalid": 15,
+    "unsupported": 13,
+    "valid": 17
+  },
+  "indexes": {
+    "hashControls": {
+      "invalid": 21,
+      "unsupported": 3,
+      "valid": 11
+    },
+    "regression": {
+      "valid": 16
+    }
+  },
+  "inlinePopulation": {
+    "changed": [
+      [
+        "tables",
+        443
+      ],
+      [
+        "tables",
+        "chain"
+      ],
+      [
+        "tables",
+        "three"
+      ],
+      [
+        "tables",
+        "empty-chain"
+      ],
+      [
+        "tables",
+        "single"
+      ],
+      [
+        "tables",
+        "different"
+      ],
+      [
+        "tables",
+        "occupied-first"
+      ],
+      [
+        "tables",
+        "occupied-second"
+      ],
+      [
+        "tables",
+        "duplicate"
+      ],
+      [
+        "tables",
+        "missing-first"
+      ],
+      [
+        "tables",
+        "missing-second"
+      ],
+      [
+        "tables",
+        "precedence"
+      ],
+      [
+        "closed",
+        443
+      ],
+      [
+        "closed",
+        "chain"
+      ],
+      [
+        "closed",
+        "three"
+      ],
+      [
+        "closed",
+        "empty-chain"
+      ],
+      [
+        "closed",
+        "single"
+      ],
+      [
+        "closed",
+        "different"
+      ],
+      [
+        "closed",
+        "occupied-first"
+      ],
+      [
+        "closed",
+        "occupied-second"
+      ],
+      [
+        "closed",
+        "duplicate"
+      ],
+      [
+        "closed",
+        "missing-first"
+      ],
+      [
+        "closed",
+        "missing-second"
+      ],
+      [
+        "closed",
+        "precedence"
+      ]
+    ],
+    "contexts": 40,
+    "counts": {
+      "invalid": 14,
+      "unsupported": 14,
+      "valid": 12
+    },
+    "directAssuranceChecks": 160,
+    "nativeChecks": 32,
+    "nativeStates": {
+      "00000": 10,
+      "42P01": 3,
+      "42P07": 3
+    },
+    "retained": 16,
+    "typedChecks": 80
+  },
+  "maintenance": {
+    "closed": {
+      "unsupported": 10
+    },
+    "observer": {
+      "unsupported": 10
+    },
+    "observerAccess": {
+      "valid": 10
+    },
+    "owner": {
+      "valid": 10
+    },
+    "ownerAccess": {
+      "valid": 10
+    },
+    "tables": {
+      "unsupported": 10
+    }
+  },
+  "missingRoutineCalls": {
+    "changed": [
+      [
+        "empty",
+        "offset"
+      ],
+      [
+        "empty",
+        "plain"
+      ],
+      [
+        "empty",
+        "view"
+      ],
+      [
+        "empty",
+        "later"
+      ],
+      [
+        "public",
+        "offset"
+      ],
+      [
+        "public",
+        "plain"
+      ],
+      [
+        "public",
+        "view"
+      ],
+      [
+        "public",
+        "later"
+      ]
+    ],
+    "counts": {
+      "invalid": 11,
+      "unsupported": 23,
+      "valid": 1
+    },
+    "nativeStates": {
+      "empty": {
+        "00000": 3,
+        "42703": 3,
+        "42883": 7
+      },
+      "installed": {
+        "00000": 7,
+        "42703": 4,
+        "42883": 2
+      }
+    },
+    "regressionIndices": {
+      "offset": 406,
+      "plain": 408,
+      "view": 348
+    },
+    "retained": 27
+  },
+  "parallelWorkers": {
+    "changed": [
+      [
+        "tables",
+        24
+      ],
+      [
+        "tables",
+        448
+      ],
+      [
+        "tables",
+        454
+      ],
+      [
+        "tables",
+        457
+      ],
+      [
+        "tables",
+        458
+      ],
+      [
+        "tables",
+        464
+      ],
+      [
+        "tables",
+        465
+      ],
+      [
+        "tables",
+        "upper"
+      ],
+      [
+        "tables",
+        "high"
+      ],
+      [
+        "tables",
+        "low"
+      ],
+      [
+        "tables",
+        "reset"
+      ],
+      [
+        "closed",
+        24
+      ],
+      [
+        "closed",
+        448
+      ],
+      [
+        "closed",
+        454
+      ],
+      [
+        "closed",
+        457
+      ],
+      [
+        "closed",
+        458
+      ],
+      [
+        "closed",
+        464
+      ],
+      [
+        "closed",
+        465
+      ],
+      [
+        "closed",
+        "upper"
+      ],
+      [
+        "closed",
+        "high"
+      ],
+      [
+        "closed",
+        "low"
+      ],
+      [
+        "closed",
+        "reset"
+      ]
+    ],
+    "contexts": 63,
+    "counts": {
+      "invalid": 10,
+      "unsupported": 32,
+      "valid": 21
+    },
+    "directAssuranceChecks": 252,
+    "nativeChecks": 68,
+    "nativeStates": {
+      "00000": 28,
+      "22023": 4,
+      "42P01": 2
+    },
+    "regressionIndices": {
+      "24": 1244,
+      "448": 82,
+      "454": 108,
+      "457": 118,
+      "458": 124,
+      "464": 173,
+      "465": 174
+    },
+    "retained": 41,
+    "typedChecks": 126
+  },
+  "plpgsqlBody": {
+    "counts": {
+      "invalid": 245,
+      "valid": 340
+    },
+    "directChecks": 788,
+    "occurrences": 585,
+    "resolved": {
+      "invalid": 73,
+      "valid": 124
+    },
+    "retained": 388,
+    "schema": {
+      "rawModeVariables": [],
+      "tables": []
+    }
+  },
+  "population": "572 non-SELECT inputs with nine supplied tables, repeated with an empty user routine registry",
+  "postCleanup": {
+    "coalesce": "passed",
+    "destinationSources": "passed",
+    "identicalReports": [
+      "supplied_table_creation_cli",
+      "supplied_composite_creation_cli",
+      "closed_targets_cli",
+      "alter_unique_cli",
+      "alter_int4_check_cli",
+      "supplied_parallel_workers_cli",
+      "supplied_utility_function_cli",
+      "supplied_procedure_row_cli",
+      "supplied_inline_population_cli",
+      "supplied_table_as_cli",
+      "supplied_composite_views_cli",
+      "supplied_temp_aggregate_views_cli",
+      "missing_routine_calls_cli",
+      "supplied_aggregate_views_cli",
+      "inferred_prepare_cli",
+      "prepared_aggregates_cli",
+      "supplied_sql_arguments_cli",
+      "supplied_sql_rows_cli",
+      "regression_plpgsql_cli",
+      "supplied_indexes_cli",
+      "supplied_index_names_cli",
+      "hash_index_classes_cli",
+      "regression_maintenance_cli",
+      "regression_explain_cli",
+      "supplied_nested_inputs_cli",
+      "supplied_lateral_series_cli",
+      "supplied_plan_inputs_cli",
+      "supplied_call_precedence_cli",
+      "fetch_ties_cli",
+      "sql_polymorphic_families_cli",
+      "regression_cursors_cli",
+      "regression_tables_cli"
+    ],
+    "isolationStatements": 2339,
+    "remainingLeanIntermediates": 0,
+    "typedSmoke": 252
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "preparedAggregates": {
+    "deferred": [
+      "wrong_type",
+      "missing",
+      "wrong_key",
+      "extra_slot"
+    ],
+    "regressionIndices": [
+      155,
+      453,
+      571
+    ],
+    "resolved": [
+      "foo",
+      "tenk1_count",
+      "prep_stmt",
+      "joined",
+      "swapped",
+      "combined"
+    ],
+    "userOverloadResultTypes": {
+      "prep_stmt": [
+        25
+      ],
+      "tenk1_count": [
+        25
+      ]
+    }
+  },
+  "preparedInference": {
+    "auxiliary": [
+      "aux_types",
+      "varchar_compare",
+      "varchar_update"
+    ],
+    "controls": [
+      "gap",
+      "mixed_select",
+      "mixed_update",
+      "predicate_or",
+      "expression",
+      "alias_scope",
+      "returning_row",
+      "unknown_col",
+      "missing_table",
+      "missing_schema",
+      "declared"
+    ],
+    "inferred": [
+      "q6",
+      "q8",
+      "swap_select",
+      "swap_update",
+      "conjunction",
+      "multiple",
+      "unconditional",
+      "remove_row",
+      "shared_select",
+      "shared_update",
+      "small",
+      "big",
+      "words",
+      "double_arg"
+    ],
+    "nativeCalls": 36,
+    "nativeRegistrations": 56,
+    "regressionIndices": [
+      401,
+      402
+    ]
+  },
+  "priorBinarySha256": "b29fd05d123ac92a2bcb89e0041fd20444e891c6aa323c25e553499dcc243e24",
+  "procedureRow": {
+    "contexts": 57,
+    "counts": {
+      "invalid": 14,
+      "unsupported": 29,
+      "valid": 14
+    },
+    "directAssuranceChecks": 228,
+    "nativeChecks": 26,
+    "sqlstates": {
+      "00000": 7,
+      "42846": 6
+    },
+    "typedChecks": 114
+  },
+  "psycopg": "3.2.13",
+  "python": "3.12.3",
+  "registration": {
+    "boundaryChecks": 50,
+    "directAssuranceChecks": 264,
+    "firstCalls": 64,
+    "ordinaryRole": {
+      "firstCalls": 64,
+      "nativeSha256": "6f94b8f0742d17d4593dc9ce10f611673ad8b8e163e08e3935652a3d86655683",
+      "registrationAttempts": 72
+    },
+    "registrationAttempts": 72,
+    "typedChecks": 132
+  },
+  "reportSha256": {
+    "alter_int4_check_cli": "a8eb6ca003496221ba384c339fc189fd16707569257c3b2d5769bf67cb61664e",
+    "alter_unique_cli": "0ee7d66410fb8d7458dad1754765e76fd7a1d513846a4b8518b6675e2819d59f",
+    "array_dimensions_cli": "acf2e58112c7b5ea5cac8e199d7e92cd8c651925c9c3e2cb5b04e7ddc0815198",
+    "closed_targets_cli": "3682b22d06d3d2e15d2ce5de643bf7fdb5ccf32fba266529e45a710df6511008",
+    "extensions-full": "c4843b16e3c78d0aa2e3b90abf0096b1695123ab5c295826daed79c46d3ae1b0",
+    "fetch_ties_cli": "51a739b73f1bbc54f10cefaa8b3ffb8f92874937876bbb03e65942c223335a73",
+    "hash_index_classes_cli": "dfd3d6558e389845e0ff65dbed0de23913bd2edd30ba316cb4c8dca34e5de427",
+    "inferred_prepare_cli": "988430abc6513be3ae2b6f4c60ee2be8e3aa4596dc2ced7dc213393e55f48714",
+    "initial_control_tables_cli": "92379dfe24cc0be3dc4e56651f5136fa34cc6bdc5d168aa9293cf7554607a7e3",
+    "isolation-full": "b961349fa09e6c2bf3bf4a03af6984b8218e552d7a6fa6517c4ed1df576981d7",
+    "missing_routine_calls_cli": "62204fad95616929e3e7e86e060a036a70205eec8cd76603055256018a1e628c",
+    "nonselect": "2c496527231cfae7a99c3d1516625d5e9224195ee8eef048201c372fd676e976",
+    "plpgsql_body_context_cli": "253961f5dc9509fd8113ee3fd89c0cbcbc36662b0174845bdc610bfb7e55821a",
+    "plpgsql_catalog_bodies_cli": "02ffb3bd23d9fc32866ba2c6680b7ce0f498f0a1c0d4ee0a85022b33a1f78ef1",
+    "plpgsql_invocation_context_cli": "ca6f3730fae97d599f8cddedec814a2a2898ee8f61a208cfbf2e87a49974e225",
+    "plpgsql_signature_entry_cli": "48a326dafdb6ea90667734e81f811a12b73ee45c7e9a3d4c8725b45d58b4d8d7",
+    "plpgsql_source_bodies": "f8a715f1ac2e676a7e5e9a6bf5afcfdf071aa04e18b269c9dc2b4d16e8dbc779",
+    "polymorphic_source_calls": "f287abb110e2951dfff5f11bc1adadfe1560a914caf10c41649183ed840c313f",
+    "postgresql_static_progress": "690576a2a8e3bb1f55d5701c6f641c6cbf20db3edf409ae451f71a263053c0ee",
+    "prepared_aggregates_cli": "49d565ce9ac50f3e45d712b0b317c86846d231a7975e0f6eb7853ba3d69a2aa7",
+    "regression_cursors_cli": "5d5bc70bcee9e72224152b6a035b80d6a89ee65d0bb9db4d69950a105296d231",
+    "regression_explain_cli": "642ffd27d1befcc95ad050c63420d51fe048cd1e29b40f7e0d5fa67a361354a0",
+    "regression_maintenance_cli": "29fb02d6f71651cda5ff0e40d4352bfd4cf694dc496fa1fa2849a480192752ce",
+    "regression_plpgsql_cli": "264503be972bd75b81df8806d05234fc9d0f88fca9c0d41787cc872a9f4d3712",
+    "regression_tables_cli": "2fef9c1b6c7a143d9a8d2d2cd75c16b6299836f48e554b4f0bd66c6a05e60b1d",
+    "scalar_cast_paths_cli": "c1a7811232de9b64d18720ca5d457f27fd9382999e1e5ca1319b868c9ccea3b5",
+    "sql_additional_invocations_cli": "1d45074a55534d4ab255730b37935b6dcd9d8e3abb747d832a95c8d49059ae9c",
+    "sql_polymorphic_families_cli": "4cd8accabbb1c97b3acb598910d9c25e6c8ff086f682c3843fbe6b6292b990bc",
+    "sql_source_bodies": "caa6ec78df1c040f6256cd0ea11c4dfff434eea63b963b8f6bc3dd787b04abfa",
+    "stock_maintenance_analysis_cli": "e1224a3bc47360b4d74b10dc9034708c2defd861347d7231474214a37df1b7ec",
+    "supplied-statements": "b6cec49a144dede2dad7890b73074cd28e55f4fc39f36e5c92c5fc126af2ac6b",
+    "supplied_absent_call_cli": "fe26706a7ecd4ad5b1bfb8e3a0e930ecaf3e265fef172b4c4035746830701126",
+    "supplied_aggregate_levels_cli": "6fe6408ec03d2e43d1fa5e45dd91bf60973d3d78180001552bd18db8d49af6eb",
+    "supplied_aggregate_views_cli": "870d0d0a9b8019ef0725cc6f009ba55a29b5b1954d10dbe14d67e1f76bf5e4d6",
+    "supplied_call_precedence_cli": "6b7e5317ec82944db3824278e418f9630e722077988cad4dd140cb25dca1926e",
+    "supplied_composite_casts_cli": "15d5491c2314b6910fca63d7e0db6223beef9cb5d7a74e482d22fb94a2f9e126",
+    "supplied_composite_creation_cli": "b4ca607fb6b75de6832db46118a3a896dfb4fca5b91a9812685c98c0433d778f",
+    "supplied_composite_scopes_cli": "aae4e93ef42c34f362d3f3a55f46e4a97e02d61a3d2442682d19e3eb11f442a3",
+    "supplied_composite_views_cli": "d776642473d5dd3e97629843c382f4eaf82b6185e47bed4d3da465f7a306c1c5",
+    "supplied_group_expressions_cli": "ad78a8c3c5e23f24e5bda94ad739da449a53ecd861ce494eec88d96f52f86d2e",
+    "supplied_index_names_cli": "44cd298dae77280e36f105da0688ff818401f5455d8162afd99b96cc071efc97",
+    "supplied_indexes_cli": "00cc6c31807e94ed8caaec08081f97e37ae4c263037161393720aad4d94aa88c",
+    "supplied_inline_population_cli": "6ab203a8bf3a577e05eca82967fb7cf4b710742579bc8dcab6ec417f13c67b0f",
+    "supplied_join_scopes_cli": "f320661f0d68db3181a8fad8695d351ceabe3bec9c9a191f5dbcaa7ec30a6f96",
+    "supplied_lateral_series_cli": "c5bb785243b732e511d1af42a2a29b478caab52fc4f0f9166217f609077264ce",
+    "supplied_nested_inputs_cli": "a29276db5bec8590880a1ee07b885a211e0f53eb41d095f151ba3496e96b3632",
+    "supplied_nested_scopes_cli": "95d1c8f4149dbafb39cec03b7f8abe7d8b1c6cbc24fc6b485a2ab3de017894d7",
+    "supplied_parallel_workers_cli": "12ae9812e381e5d1eee5f0aa8ba2e00d06b31cc5b46ba23315cb96d050b154ad",
+    "supplied_plan_inputs_cli": "e47a3f5122452ff4daa737891469f51ca7ff0997072641e64f68faf2aec0d310",
+    "supplied_plans_cli": "b460fc32c678b07d296ca72e7e3939eed848595095daf083c8b7fee22ac744de",
+    "supplied_procedure_row_cli": "a7d08b20732d6f23c81a17f76eddd246bfa04b520ec787add020f11c10658ea4",
+    "supplied_relation_cli": "45380a71d52d862e01265ed0922a99ebb5d732fc74024d5c148c4448f4f8c429",
+    "supplied_row_aggregates_cli": "a4098cc98e9e6f7b574507e2bb0200b228b3c9a1b0354d138a59705e60308f73",
+    "supplied_sql_arguments_cli": "4c2d2b12c05bdb8eef5ff0cc511fd004237cd8b3e98338e004761f21b2d49ed3",
+    "supplied_sql_rows_cli": "07b58475d307bd093fffe6d66a6fe5ad83ca6d3c2f8f79565d4a818a5547aa10",
+    "supplied_table_as_cli": "0c153d1310ef49d77f588b621780ca9675b4eb053b6be196a5b2aa727593b20e",
+    "supplied_table_creation_cli": "c4fe177eb1dc814b41c4444607e66bad8c2cd68b968f845340b18aec1978aff0",
+    "supplied_temp_aggregate_views_cli": "e13ede5f7de614d04921aaf1447a556e847b2f20144233bec6b3605eb924a9cb",
+    "supplied_utility_function_cli": "efafdc2dc14918c7439476471335048fcc0d7a37c736325c55705209c789b4ff",
+    "supplied_window_expressions_cli": "82ef21bc6efb908cd39c149af560c9c7bdccf58544f0865a064f7c2a080281ad",
+    "trust": "8d6a0520d23ec8b23cf62bd4a3689716e9fd45660541b2797ce51d37f9cac0a7",
+    "vendored_postgresql_cli": "c08e5616bd38d6dd0d1006b07f5642d1855d6b37f8396379da1c456e11c5e926",
+    "visible_row_projections_cli": "fbe97d700e7291e059cbca305c7ff3e13d90eef70a2d1744de08e8bf85e60ae6",
+    "visible_stock_row_call_bodies_cli": "cf9c2b70b6324686b3b0fb2b71b5704f6952f947196b53b5372dea4beb1cb1ab",
+    "visible_stock_row_calls_cli": "ab9a14de7c38094d97c5ce13fee78dadeda6751bddd2afbdaa0dd496803cbc51",
+    "visible_system_call_bodies_cli": "1580b7fe0864f6d5a0dd13177f41307fde98defe0a4fd286acfe5658f8f3e3f5"
+  },
+  "scope": "Local verification of the modified working tree on PostgreSQL 16.15",
+  "serialAliasChecks": 24,
+  "serverVersion": 160015,
+  "sourceGrammarAndContractChecks": 59,
+  "sqlFamilies": {
+    "counts": {
+      "arithmetic": 22,
+      "broad": 68,
+      "member/00000": 601,
+      "widerRejected/42883": 54,
+      "widerRejected/42P13": 3,
+      "widerSuccess/00000": 20
+    },
+    "observationsSha256": "c25e7cf3448373283e445f978897fbeb4fd7142d49a7a913eb4700cb448fe070"
+  },
+  "stockIndexSources": {
+    "indexes": 124,
+    "namesSha256": "e20dde15efdbdd24cb780a758464e80420d5503758ecafeafc17fd8ef4670550",
+    "nativeChecks": 248,
+    "reportsSha256": "da79f04d5789a20b673305f64b6a92c052534321e935cda14e4d177969076640",
+    "sqlstate": "42809",
+    "typedChecks": 248
+  },
+  "suppliedDefinitionGuards": 90,
+  "suppliedRegistrationGuards": 24,
+  "suppliedSQL": {
+    "invalid": 10,
+    "unsupported": 8,
+    "valid": 26
+  },
+  "tableAs": {
+    "changed": [
+      [
+        "tables",
+        36
+      ],
+      [
+        "tables",
+        47
+      ],
+      [
+        "tables",
+        65
+      ],
+      [
+        "tables",
+        68
+      ],
+      [
+        "tables",
+        72
+      ],
+      [
+        "tables",
+        282
+      ],
+      [
+        "tables",
+        291
+      ],
+      [
+        "tables",
+        331
+      ],
+      [
+        "tables",
+        332
+      ],
+      [
+        "tables",
+        423
+      ],
+      [
+        "tables",
+        488
+      ],
+      [
+        "tables",
+        540
+      ],
+      [
+        "tables",
+        544
+      ],
+      [
+        "tables",
+        567
+      ],
+      [
+        "tables",
+        570
+      ],
+      [
+        "tables",
+        "aliases"
+      ],
+      [
+        "tables",
+        "partial"
+      ],
+      [
+        "tables",
+        "nodata"
+      ],
+      [
+        "tables",
+        "duplicate"
+      ],
+      [
+        "tables",
+        "excess"
+      ],
+      [
+        "closed",
+        36
+      ],
+      [
+        "closed",
+        47
+      ],
+      [
+        "closed",
+        65
+      ],
+      [
+        "closed",
+        68
+      ],
+      [
+        "closed",
+        72
+      ],
+      [
+        "closed",
+        282
+      ],
+      [
+        "closed",
+        291
+      ],
+      [
+        "closed",
+        331
+      ],
+      [
+        "closed",
+        332
+      ],
+      [
+        "closed",
+        423
+      ],
+      [
+        "closed",
+        488
+      ],
+      [
+        "closed",
+        540
+      ],
+      [
+        "closed",
+        544
+      ],
+      [
+        "closed",
+        567
+      ],
+      [
+        "closed",
+        570
+      ],
+      [
+        "closed",
+        "aliases"
+      ],
+      [
+        "closed",
+        "partial"
+      ],
+      [
+        "closed",
+        "nodata"
+      ],
+      [
+        "closed",
+        "duplicate"
+      ],
+      [
+        "closed",
+        "excess"
+      ],
+      [
+        "physical",
+        36
+      ],
+      [
+        "physical",
+        282
+      ],
+      [
+        "physical",
+        332
+      ],
+      [
+        "denied",
+        36
+      ]
+    ],
+    "counts": {
+      "invalid": 14,
+      "unsupported": 43,
+      "valid": 35
+    },
+    "directAssuranceChecks": 368,
+    "nativeChecks": 58,
+    "regressionIndices": {
+      "282": [
+        "join",
+        3135
+      ],
+      "291": [
+        "join",
+        3395
+      ],
+      "331": [
+        "plancache",
+        5
+      ],
+      "332": [
+        "plancache",
+        25
+      ],
+      "36": [
+        "alter_table",
+        1642
+      ],
+      "423": [
+        "rowtypes",
+        463
+      ],
+      "47": [
+        "cluster",
+        253
+      ],
+      "488": [
+        "stats",
+        25
+      ],
+      "540": [
+        "test_setup",
+        141
+      ],
+      "544": [
+        "test_setup",
+        167
+      ],
+      "567": [
+        "write_parallel",
+        19
+      ],
+      "570": [
+        "write_parallel",
+        31
+      ],
+      "65": [
+        "create_index",
+        650
+      ],
+      "68": [
+        "create_index",
+        748
+      ],
+      "72": [
+        "create_index_spgist",
+        5
+      ]
+    },
+    "regressionStates": {
+      "282": "00000",
+      "291": "00000",
+      "331": "00000",
+      "332": "00000",
+      "36": "00000",
+      "423": "00000",
+      "47": "00000",
+      "488": "00000",
+      "540": "42P07",
+      "544": "42P07",
+      "567": "00000",
+      "570": "00000",
+      "65": "00000",
+      "68": "00000",
+      "72": "00000"
+    },
+    "retained": 48,
+    "typedChecks": 184
+  },
+  "tableCreationGuards": 25,
+  "tables": {
+    "invalid": 89,
+    "unsupported": 130,
+    "valid": 353
+  },
+  "temporaryAggregateViews": {
+    "changed": [
+      [
+        "tables",
+        "main"
+      ],
+      [
+        "tables",
+        "minimum"
+      ],
+      [
+        "tables",
+        "counted"
+      ],
+      [
+        "closed",
+        "main"
+      ],
+      [
+        "closed",
+        "minimum"
+      ],
+      [
+        "closed",
+        "counted"
+      ],
+      [
+        "replace",
+        "main"
+      ],
+      [
+        "namespace",
+        "main"
+      ]
+    ],
+    "counts": {
+      "invalid": 2,
+      "unsupported": 20,
+      "valid": 10
+    },
+    "regressionIndex": 333,
+    "replacement": {
+      "columns": [
+        {
+          "collation": null,
+          "name": "f1",
+          "nullable": true,
+          "type": "integer"
+        }
+      ],
+      "emptyValue": null,
+      "name": "v1",
+      "options": [],
+      "relationAndTypeOidPreserved": true,
+      "replaced": true,
+      "value": 37
+    },
+    "retained": 24
+  },
+  "trust": {
+    "allowedFoundationalAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputInventorySha256": "dea5570bc402b7654bc484b42717562149201ef22b1d908e67c698bdeb0fcbcc",
+    "leanVersion": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "scope": "source-policy-and-compiled-axiom-dependencies",
+    "status": "passed"
+  },
+  "trustInputs": 1765,
+  "unchangedRows": {
+    "regressionSelects": 557,
+    "staticProgress": 21247,
+    "supplied": 37385,
+    "vendored": 37807
+  },
+  "uniqueConstraintGuards": 17,
+  "uniqueConstraints": {
+    "changed": [
+      [
+        "empty",
+        "30"
+      ],
+      [
+        "again",
+        "30"
+      ],
+      [
+        "drop",
+        "drop"
+      ],
+      [
+        "referenced",
+        "31"
+      ],
+      [
+        "cascade",
+        "cascade"
+      ],
+      [
+        "renamed",
+        "31"
+      ],
+      [
+        "distinct_values",
+        "30"
+      ],
+      [
+        "drop_distinct_values",
+        "drop"
+      ],
+      [
+        "nulls",
+        "distinct"
+      ],
+      [
+        "drop_nulls",
+        "drop"
+      ],
+      [
+        "nnd",
+        "together"
+      ],
+      [
+        "drop_nnd",
+        "drop"
+      ],
+      [
+        "nnd_nulls",
+        "together"
+      ],
+      [
+        "repeated",
+        "30"
+      ],
+      [
+        "index",
+        "30"
+      ],
+      [
+        "index_first",
+        "30"
+      ],
+      [
+        "check_name",
+        "30"
+      ],
+      [
+        "gap",
+        "30"
+      ],
+      [
+        "drop_gap",
+        "drop"
+      ],
+      [
+        "absent",
+        "absent"
+      ],
+      [
+        "bad_index",
+        "31"
+      ],
+      [
+        "bad_constraintName",
+        "31"
+      ],
+      [
+        "bad_column",
+        "31"
+      ],
+      [
+        "bad_attnum",
+        "31"
+      ],
+      [
+        "bad_referenced",
+        "31"
+      ],
+      [
+        "bad_duplicate",
+        "31"
+      ],
+      [
+        "bad_cluster",
+        "31"
+      ]
+    ],
+    "cohorts": {
+      "cascade": {
+        "unsupported": 1
+      },
+      "compact": {
+        "unsupported": 12
+      },
+      "control": {
+        "invalid": 2,
+        "valid": 2
+      },
+      "corrupt": {
+        "unsupported": 7
+      },
+      "install": {
+        "invalid": 6,
+        "valid": 5
+      },
+      "legacy": {
+        "unsupported": 7
+      },
+      "linked": {
+        "invalid": 2,
+        "valid": 6
+      },
+      "malformed": {
+        "invalid": 1
+      }
+    },
+    "contexts": 51,
+    "counts": {
+      "invalid": 11,
+      "unsupported": 27,
+      "valid": 13
+    },
+    "directAssuranceChecks": 204,
+    "keyMatrix": {
+      "30": {
+        "00000": 68,
+        "23505": 57
+      },
+      "distinct": {
+        "00000": 68,
+        "23505": 57
+      },
+      "together": {
+        "00000": 57,
+        "23505": 68
+      }
+    },
+    "nativeChecks": 48,
+    "nativeRenames": 4,
+    "nativeStates": {
+      "00000": 14,
+      "23505": 2,
+      "2BP01": 1,
+      "42703": 1,
+      "42704": 2,
+      "42710": 1,
+      "42P07": 3
+    },
+    "priorCohorts": {
+      "cascade": {
+        "invalid": 1
+      },
+      "compact": {
+        "unsupported": 12
+      },
+      "control": {
+        "invalid": 2,
+        "valid": 2
+      },
+      "corrupt": {
+        "invalid": 7
+      },
+      "install": {
+        "unsupported": 11
+      },
+      "legacy": {
+        "unsupported": 7
+      },
+      "linked": {
+        "invalid": 8
+      },
+      "malformed": {
+        "invalid": 1
+      }
+    },
+    "regressionSites": {
+      "30": 283,
+      "31": 285,
+      "32": 288,
+      "34": 290,
+      "rename_check": 289,
+      "rename_index": 284
+    },
+    "retained": 23,
+    "typedChecks": 102
+  },
+  "unittests": 1629,
+  "utilityFunction": {
+    "changed": [
+      [
+        "tables",
+        "original"
+      ],
+      [
+        "tables",
+        "qualified"
+      ],
+      [
+        "tables",
+        "partial"
+      ],
+      [
+        "tables",
+        "nodata"
+      ],
+      [
+        "tables",
+        "temp"
+      ],
+      [
+        "tables",
+        "duplicate"
+      ],
+      [
+        "tables",
+        "excess"
+      ],
+      [
+        "tables",
+        "overlap"
+      ],
+      [
+        "tables",
+        "scalar"
+      ],
+      [
+        "closed",
+        "original"
+      ],
+      [
+        "closed",
+        "qualified"
+      ],
+      [
+        "closed",
+        "partial"
+      ],
+      [
+        "closed",
+        "nodata"
+      ],
+      [
+        "closed",
+        "temp"
+      ],
+      [
+        "closed",
+        "duplicate"
+      ],
+      [
+        "closed",
+        "excess"
+      ],
+      [
+        "closed",
+        "overlap"
+      ],
+      [
+        "closed",
+        "scalar"
+      ],
+      [
+        "occupied",
+        "original"
+      ],
+      [
+        "occupiedClosed",
+        "original"
+      ],
+      [
+        "replayed",
+        "original"
+      ]
+    ],
+    "contexts": 55,
+    "counts": {
+      "invalid": 21,
+      "unsupported": 24,
+      "valid": 10
+    },
+    "directAssuranceChecks": 220,
+    "nativeCases": 38,
+    "nativeStates": {
+      "creation": {
+        "00000": 14,
+        "0A000": 1,
+        "42703": 1,
+        "42P01": 2,
+        "42P13": 1
+      },
+      "first": {
+        "00000": 9,
+        "0A000": 1,
+        "42601": 1,
+        "42701": 2,
+        "42P07": 1
+      },
+      "second": {
+        "00000": 1,
+        "42P07": 8
+      }
+    },
+    "retained": 34,
+    "typedChecks": 110
+  }
+}

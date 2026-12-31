@@ -753,6 +753,8 @@ jobs:
           python3 scripts/check_alter_unique_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/alter-unique.json
           python3 scripts/check_closed_targets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/closed-targets.json
           python3 scripts/check_supplied_table_as_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-table-as.json
+          python3 scripts/check_supplied_table_creation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-table-creation.json
+          python3 scripts/check_supplied_composite_creation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-composite-creation.json
           python3 scripts/check_supplied_temp_aggregate_views_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-temp-aggregate-views.json
           python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
           python3 scripts/check_supplied_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin

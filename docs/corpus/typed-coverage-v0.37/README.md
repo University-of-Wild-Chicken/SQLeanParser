@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [table and composite creation replay](2026-12-31-supplied-table-creation/README.md)
+raises static decisions from 438 to 442 of 572 upstream non-SELECT
+statements with nine supplied tables, and from 481 to 485 with an
+explicitly empty public routine registry. The four additions cover
+temporary shadowing, a 16-column `LIKE` copy, a composite attribute
+and an array of table rows.
+
 The [PL/pgSQL registration replay](2026-12-31-plpgsql-registration/README.md)
 raises static decisions from 466 to 481 of 572 upstream non-SELECT
 statements with nine tables and an explicitly empty public routine

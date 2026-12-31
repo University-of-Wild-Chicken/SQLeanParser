@@ -151,6 +151,8 @@ import SQLean.SuppliedTargets
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
+import SQLean.SuppliedTempTable
+import SQLean.SuppliedCompositeCreation
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow

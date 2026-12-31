@@ -1,0 +1,277 @@
+{
+  "binarySha256": "816fd9a5ad036ef533edf403b291777872b45bb6e89b66277586cf8ed5106a9a",
+  "changed": [
+    [
+      "tables",
+      37
+    ],
+    [
+      "tables",
+      74
+    ],
+    [
+      "tables",
+      "mixed_type"
+    ],
+    [
+      "tables",
+      "mixed_table"
+    ],
+    [
+      "tables",
+      "qualified"
+    ],
+    [
+      "tables",
+      "six"
+    ],
+    [
+      "tables",
+      "permanent"
+    ],
+    [
+      "tables",
+      "repeated"
+    ],
+    [
+      "closed",
+      37
+    ],
+    [
+      "closed",
+      74
+    ],
+    [
+      "closed",
+      "mixed_type"
+    ],
+    [
+      "closed",
+      "mixed_table"
+    ],
+    [
+      "closed",
+      "qualified"
+    ],
+    [
+      "closed",
+      "six"
+    ],
+    [
+      "closed",
+      "permanent"
+    ],
+    [
+      "closed",
+      "repeated"
+    ],
+    [
+      "qualifiedTables",
+      37
+    ],
+    [
+      "qualifiedTables",
+      74
+    ],
+    [
+      "qualifiedClosed",
+      37
+    ],
+    [
+      "qualifiedClosed",
+      74
+    ]
+  ],
+  "cohorts": {
+    "arrayConflict": {
+      "unsupported": 2
+    },
+    "closed": {
+      "invalid": 1,
+      "unsupported": 21,
+      "valid": 8
+    },
+    "column": {
+      "unsupported": 2
+    },
+    "extra": {
+      "unsupported": 2
+    },
+    "hidden": {
+      "unsupported": 2
+    },
+    "malformed": {
+      "invalid": 1,
+      "unsupported": 1
+    },
+    "missingSource": {
+      "unsupported": 2
+    },
+    "namespace": {
+      "invalid": 1,
+      "unsupported": 1
+    },
+    "nonempty": {
+      "unsupported": 2
+    },
+    "otherSchema": {
+      "unsupported": 2
+    },
+    "path": {
+      "unsupported": 2
+    },
+    "qualifiedClosed": {
+      "valid": 2
+    },
+    "qualifiedTables": {
+      "valid": 2
+    },
+    "registry": {
+      "unsupported": 2
+    },
+    "table": {
+      "unsupported": 2
+    },
+    "tables": {
+      "invalid": 2,
+      "unsupported": 20,
+      "valid": 8
+    }
+  },
+  "contexts": 88,
+  "counts": {
+    "invalid": 5,
+    "unsupported": 63,
+    "valid": 20
+  },
+  "descriptors": {
+    "37": {
+      "arrayName": "_t1",
+      "fields": [
+        {
+          "collation": null,
+          "dimensions": 1,
+          "name": "f1",
+          "nullable": true,
+          "rowType": {
+            "name": "int8_tbl",
+            "schema": "public"
+          },
+          "type": {
+            "name": "_int8_tbl",
+            "schema": "public"
+          }
+        }
+      ],
+      "kind": "table",
+      "name": "t1",
+      "schema": "pg_temp",
+      "temporary": true
+    },
+    "74": {
+      "arrayName": "_nestedcomposite",
+      "fields": [
+        {
+          "collation": null,
+          "dimensions": 0,
+          "name": "x",
+          "nullable": true,
+          "rowType": {
+            "name": "int8_tbl",
+            "schema": "public"
+          },
+          "type": {
+            "name": "int8_tbl",
+            "schema": "public"
+          }
+        }
+      ],
+      "kind": "composite",
+      "name": "nestedcomposite",
+      "schema": "public",
+      "temporary": false
+    }
+  },
+  "directAssuranceChecks": 352,
+  "driverSha256": "4a74d5209185d226730dc16c90bfde7cf5b843a89b4d83bb3d8eb14a7534b862",
+  "fixtureTypedChecks": 30,
+  "formsSha256": "cf50289de32cfe7db275e6261f1e92b50b7d849e85a139f786aa915f7647dc7b",
+  "nativeChecks": 60,
+  "nativeSha256": "266945e301a8132a5c2f558e811d8da4587d7828c5c9437e7793b584920822e8",
+  "nativeStates": {
+    "00000": 20,
+    "3F000": 1,
+    "42701": 3,
+    "42704": 4,
+    "42710": 1,
+    "42P07": 1
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "b29fd05d123ac92a2bcb89e0041fd20444e891c6aa323c25e553499dcc243e24",
+  "priorCounts": {
+    "invalid": 5,
+    "unsupported": 83
+  },
+  "priorSha256": "4a822cb9db0cd8c2b5d34b75e821bc152b5e4d21d0093afdc4c9d0e71988bf62",
+  "regressionIndices": {
+    "37": [
+      "arrays",
+      713,
+      "92011f9268eddcd44bdcb6a6b305a66bca523db5bedb6b034dd16cb5e9308759"
+    ],
+    "74": [
+      "create_view",
+      665,
+      "ed155ca35a324c246d17af9f2314500ac71bafc8718dd834097e30e228b1f819"
+    ],
+    "75": [
+      "create_view",
+      666,
+      "36df005d8e114ad5cb046454ab0d5399067fabd883c20d8c0c715ebdaa67e793"
+    ]
+  },
+  "reportsSha256": "b0fc816f9baa3012feb81f623b7f03c4339fdc0fb0215e0486315620588984d7",
+  "retained": 68,
+  "retainedSha256": "57253f268c942bf4b372cc5f908ef6e82f40c1b458edbbf07471f154cfbc9b47",
+  "serialControls": {
+    "bigserial": [
+      "int8",
+      "0A000",
+      "_bigserial",
+      "bigserial"
+    ],
+    "serial": [
+      "int4",
+      "0A000",
+      "_serial",
+      "serial"
+    ],
+    "serial2": [
+      "int2",
+      "0A000",
+      "_serial2",
+      "serial2"
+    ],
+    "serial4": [
+      "int4",
+      "0A000",
+      "_serial4",
+      "serial4"
+    ],
+    "serial8": [
+      "int8",
+      "0A000",
+      "_serial8",
+      "serial8"
+    ],
+    "smallserial": [
+      "int2",
+      "0A000",
+      "_smallserial",
+      "smallserial"
+    ]
+  },
+  "serverVersion": 160015,
+  "typedChecks": 176
+}
