@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [cursor LIMIT replay](2026-12-31-cursor-limits/README.md) brings
+static decisions to 512 of 572 upstream non-SELECT statements with
+nine supplied tables and an explicitly empty public routine registry.
+Tables alone yield 468 decisions. Of the 60 deferred with the empty
+registry, 53 are cursor declarations with exact opening requirements,
+six are constraint operations and one is a view over a standalone type.
+
 The [registered view replay](2026-12-31-structured-views/README.md)
 certifies an upstream view that casts a table row to a previously
 created composite type. It requires the post-registration catalog

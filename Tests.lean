@@ -130,6 +130,7 @@ import Tests.SuppliedCompositeCreation
 import Tests.SuppliedIndexDefinition
 import Tests.SuppliedMaintenance
 import Tests.SuppliedStructuredView
+import Tests.CursorLimit
 import Tests.ClosedDrop
 import Tests.PLPositionedReturning
 import Tests.SQLPolymorphicFrames

@@ -15,6 +15,22 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 cursor LIMIT lookup
+
+The [cursor replay](corpus/typed-coverage-v0.37/2026-12-31-cursor-limits/README.md) rules out a
+declaration whose LIMIT expression calls a missing routine in an
+explicitly empty public registry. This raises static decisions to
+512 of 572 with nine tables and that registry. The tables-only
+count stays at 468. A [Lean exclusion](../SQLean/SuppliedCursorCall.lean)
+rules out opening the cursor in any state. The actual first error
+can still depend on the transaction state.
+
+Of the 60 deferred statements with the empty registry, 53 have
+conditional cursor opening requirements. The replay matches each
+to an explicit active and idle session by SQL digest and source
+location. All 53 open in an active read-write transaction with an
+empty portal list. Only three open in an idle session.
+
 ## December 31 views over registered composite types
 
 The [registered view replay](corpus/typed-coverage-v0.37/2026-12-31-structured-views/README.md) connects

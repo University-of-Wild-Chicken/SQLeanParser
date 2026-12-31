@@ -13736,6 +13736,12 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
           SuppliedPlanDestination.conditions [("explainedProfile",toJson SuppliedPlanDestination.profileName)]
   | .cursor (.declare decl) =>
+    if reason == some "cursor_environment" then
+      if let some c := SuppliedCursorCall.exclude? schema decl then
+        return ← report level bad none
+          (some ⟨"cursor.missing_routine","No visible routine supplies the cursor LIMIT expression"⟩)
+          (profileName := some CursorContract.profileName) (externalConditions := SuppliedCursorCall.conditions)
+          (extraFields := [("refutation",toJson "cursor-query-limit"),("staticContract",c.json)])
     if reason == some "function_signature" || reason == some "expanded.rejected" then
       if let some cert := SuppliedCursorCall.check? schema decl then
         let req := cert.missing.input

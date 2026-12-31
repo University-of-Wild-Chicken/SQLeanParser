@@ -15,6 +15,13 @@ The public CLI selects a statement-specific profile with `--assurance contract`.
 
 The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. The [adjacent rule audit](docs/production-pair-boundary.md) adds 93 accepted fragments. Across both generated sets, 20,985 positional pairs have grammar witnesses, including 19,624 seen on PostgreSQL-accepted inputs. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-23-sequences-and-roles/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,570 positive judgments and 27,815 rejections. The [body comparison](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) separates registration, first use and conditional judgments. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
+The [cursor LIMIT replay](docs/corpus/typed-coverage-v0.37/2026-12-31-cursor-limits/README.md) brings
+static decisions to 512 of 572 upstream non-SELECT statements with
+nine supplied tables and an explicitly empty public routine registry.
+Tables alone yield 468 decisions. Of the 60 deferred with the empty
+registry, 53 are cursor declarations with exact opening requirements,
+six are constraint operations and one is a view over a standalone type.
+
 The [registered view replay](docs/corpus/typed-coverage-v0.37/2026-12-31-structured-views/README.md)
 certifies an upstream view that casts a table row to a previously
 created composite type. It requires the post-registration catalog
