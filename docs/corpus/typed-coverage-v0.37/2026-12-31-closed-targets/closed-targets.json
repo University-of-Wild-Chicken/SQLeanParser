@@ -1,0 +1,169 @@
+{
+  "argumentLimits": {
+    "00000": 6,
+    "42883": 12,
+    "54023": 18
+  },
+  "binarySha256": "3dba249274b46e31af9159bbab24b9da427038fab7f68f48d3d5d519876a9dca",
+  "changed": [
+    [
+      "closed",
+      "190"
+    ],
+    [
+      "closed",
+      "424"
+    ],
+    [
+      "closed",
+      "bare"
+    ],
+    [
+      "closed",
+      "public"
+    ],
+    [
+      "closed",
+      "in"
+    ],
+    [
+      "closed",
+      "unnamed"
+    ],
+    [
+      "closed",
+      "procedure"
+    ],
+    [
+      "closed",
+      "routine"
+    ],
+    [
+      "closed",
+      "cascade"
+    ],
+    [
+      "closed",
+      "pair"
+    ],
+    [
+      "closed",
+      "mixed"
+    ],
+    [
+      "closed",
+      "many"
+    ],
+    [
+      "closed",
+      "scalar_first"
+    ],
+    [
+      "closed",
+      "skip"
+    ],
+    [
+      "closed",
+      "skip_bare"
+    ],
+    [
+      "closed",
+      "skip_many"
+    ],
+    [
+      "closed",
+      "rule"
+    ],
+    [
+      "closed",
+      "public_rule"
+    ],
+    [
+      "closed",
+      "policy"
+    ],
+    [
+      "closed",
+      "public_policy"
+    ]
+  ],
+  "cohorts": {
+    "absentRoutine": {
+      "invalid": 12
+    },
+    "controls": {
+      "unsupported": 34
+    },
+    "guarded": {
+      "valid": 3
+    },
+    "missingTarget": {
+      "invalid": 5
+    },
+    "tables": {
+      "invalid": 6,
+      "unsupported": 21
+    }
+  },
+  "contexts": 81,
+  "counts": {
+    "invalid": 23,
+    "unsupported": 55,
+    "valid": 3
+  },
+  "directAssuranceChecks": 324,
+  "driverSha256": "8dbc18bdb9cb84cd4949eca79a110a4a8c57d02fe1f6c51a98e4bf9db6220ec2",
+  "fixtureTypedChecks": 27,
+  "formsSha256": "687f88d46de1eebc39709a45e74c827c02406c833ef2c1de6eaff0c74eb7cc37",
+  "nativeChecks": 64,
+  "nativeSha256": "98ed6a2aedb0716363900661fef041bfc85b3c7a3bdbff0ccbffbe42c49aaaf0",
+  "nativeStates": {
+    "00000": 8,
+    "42501": 1,
+    "42704": 2,
+    "42883": 14,
+    "42P01": 7
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "5d9f48fda338c7530932b5ebccff713970a9c7f1357127e3fa706f5e07df324d",
+  "priorCohorts": {
+    "absentRoutine": {
+      "unsupported": 12
+    },
+    "controls": {
+      "unsupported": 34
+    },
+    "guarded": {
+      "unsupported": 3
+    },
+    "missingTarget": {
+      "unsupported": 5
+    },
+    "tables": {
+      "invalid": 6,
+      "unsupported": 21
+    }
+  },
+  "priorCounts": {
+    "invalid": 6,
+    "unsupported": 75
+  },
+  "priorSha256": "ce736e1eba14cd70ad1ca6fde846c8ab817c5d965a2977e42971f360e37fe604",
+  "regressionSites": {
+    "190": [
+      "join",
+      1618
+    ],
+    "424": [
+      "rules",
+      1028
+    ]
+  },
+  "reportsSha256": "f74efa22934a11c9f719e758f3924b021e775924f59db23c2cffd96b23c26967",
+  "retained": 61,
+  "retainedSha256": "cdbe192ac35e4188c90afd9394210f003c5e9ffbf454c5eac1b21765ced249a7",
+  "serverVersion": 160015,
+  "sourcesSha256": "6f5eeac2340eedce930dff3102719852b9fcf9f7ea2ae8f4ffe92ed0cb2244dd",
+  "typedChecks": 162
+}

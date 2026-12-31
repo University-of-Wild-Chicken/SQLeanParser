@@ -15,6 +15,17 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 missing routine, rule and policy targets
+
+The [target replay](corpus/typed-coverage-v0.37/2026-12-31-closed-targets/README.md)
+covers 572 upstream non-SELECT statements. With nine supplied tables
+and a complete, empty public routine registry, 349 are valid, 117 are
+invalid and 106 remain deferred. Two new rejections come from a
+[composite routine signature](routine-drop-prerequisites.md#composite-input-types-with-an-empty-public-registry)
+and a [missing rule target](rule-policy-targets.md#supplied-tables-with-an-empty-public-routine-registry).
+All 438 decisions with tables alone are unchanged. The focused tests
+also check row policies, guarded routine drops and argument limits.
+
 ## December 31 named UNIQUE constraints
 
 The [UNIQUE replay](corpus/typed-coverage-v0.37/2026-12-31-unique-constraints/README.md)

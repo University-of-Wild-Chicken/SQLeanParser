@@ -128,6 +128,7 @@ import SQLean.SuppliedWindowExpressions
 import SQLean.SuppliedRelation
 import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
+import SQLean.SuppliedTargets
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
@@ -1785,6 +1786,23 @@ private def reportObjectRemoval (level : Assurance.Level) (source : String) (par
     report level "unsupported" none (some d) (profileName := name) (extraFields := extra)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 
+private def reportCompositeDrop (level : Assurance.Level) (name : Option String)
+    (result : SuppliedTargets.Removal.Decision source cmd) : IO AssuranceReply :=
+  let conditions := SuppliedTargets.Removal.conditions
+  match result with
+  | .oversized .. =>
+    report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql.54023","Routine lookup accepts at most 100 argument types"⟩)
+      (profileName := name) (externalConditions := conditions)
+  | .missing .. =>
+    report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql.42883","The input types resolve but the routine is absent from the visible registry"⟩)
+      (profileName := name) (externalConditions := conditions)
+  | .skipped r .. =>
+    let reg := r.ctx.snapshot.registry
+    report level (if level == .declarative then "valid" else "checked") (some []) none true (some []) name conditions
+      (extraFields := [("routineDropped",toJson false),("outputRoutineRegistry",CallContract.registryJson reg reg [])])
+
 private def reportRoutineRemoval (level : Assurance.Level) (source : String) (params : Bool)
     (cmd : Advanced.RoutineRemoval) (fuel : Nat) (supplied : Bool := false) : IO AssuranceReply := do
   let name := some RoutineDropContract.profileName
@@ -1822,6 +1840,8 @@ private def reportRoutineRemoval (level : Assurance.Level) (source : String) (pa
       return ← report level "unsupported" none
         (some ⟨"routine_drop.catalog","Supply routine identities, ownership and deletion dependencies"⟩)
         (profileName := name) (extraFields := [("staticContract",claim)])
+    if let some result := SuppliedTargets.Removal.check? source cmd then
+      return ← reportCompositeDrop level name result
   if supplied && state.isNone && fuel > 0 then
     if let some c := RoutineDropContract.Lookup.inspect? source cmd then
       let assumptions := ObjectDropContract.Lookup.conditions
@@ -1871,6 +1891,9 @@ private def reportDropRoutine (level : Assurance.Level) (profile : SelectContrac
         CallContract.registryJson cert.after cert.before ((state.map Prod.snd).getD []))])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
+    if supplied && !params && fuel == 1024 && d.code == "drop_routine_type" then
+      if let some result := SuppliedTargets.Removal.check? source cmd.asRemoval then
+        return ← reportCompositeDrop level name result
     if supplied && fuel == 1024 && state.isNone && CallContract.Prerequisites.compact source then
       if !params && catalog.isEmpty then
         if let some plan := CallContract.Removal.check? profile catalog cmd then
@@ -2445,17 +2468,20 @@ private def reportRule (level : Assurance.Level) (catalog : Advanced.Catalog) (s
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
     if supplied && state.isNone && d.code == "rule.catalog" then
+      let missing := fun claim => report level bad none
+        (some ⟨"rule.missing_relation","The rule target is absent from the supplied relation inventory"⟩)
+        (profileName := name) (externalConditions := RulePolicyTarget.conditions)
+        (extraFields := [("refutation",toJson "closed-rule-target"),("staticContract",claim)])
       if let some inspected := RuleContract.inspect? source cmd then
         let fields := [("staticContract",inspected.json)]
         if !inspected.possible then
           return ← report level bad none (some ⟨"rule.return_rule","ON SELECT requires a single unconditional _RETURN query with INSTEAD, and that name is reserved"⟩) (profileName := name)
             (extraFields := ("refutation",toJson "return-rule") :: fields)
         if let some miss := RulePolicyTarget.rule? source cmd then
-          return ← report level bad none
-            (some ⟨"rule.missing_relation","The rule target is absent from the supplied relation inventory"⟩)
-            (profileName := name) (externalConditions := RulePolicyTarget.conditions)
-            (extraFields := [("refutation",toJson "closed-rule-target"),("staticContract",miss.json inspected)])
+          return ← missing (miss.json inspected)
         return ← report level "unsupported" none (some d) (profileName := name) (extraFields := fields)
+      if let some m := SuppliedTargets.rule? source cmd then
+        return ← missing (m.absent.json m.inspected)
     if supplied && state.isSome && d.code == "rule.scope" && !RuleContract.admissible cmd then
       return ← report level bad none (some ⟨"rule.return_rule","ON SELECT requires a single unconditional _RETURN query with INSTEAD, and that name is reserved"⟩) (profileName := name)
         (extraFields := [("refutation",toJson "return-rule")])
@@ -2591,6 +2617,10 @@ private def reportPolicy (level : Assurance.Level) (profile : SelectContract.Pro
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
     if supplied && roles.isNone && d.code == "policy.catalog" then
+      let missing := fun claim => report level bad none
+        (some ⟨"policy.missing_relation","The policy target is absent from the supplied relation inventory"⟩)
+        (profileName := name) (externalConditions := RulePolicyTarget.conditions)
+        (extraFields := [("refutation",toJson "closed-policy-target"),("staticContract",claim)])
       if let some inspected := RowPolicyContract.inspect? source cmd then
         let fields := [("staticContract",inspected.json)]
         if !inspected.admissible then
@@ -2598,11 +2628,10 @@ private def reportPolicy (level : Assurance.Level) (profile : SelectContract.Pro
             (some ⟨"policy.decimal","A decimal literal is not a Boolean policy predicate"⟩)
             (profileName := name) (extraFields := ("refutation",toJson "policy-predicate") :: fields)
         if let some miss := RulePolicyTarget.policy? source cmd then
-          return ← report level bad none
-            (some ⟨"policy.missing_relation","The policy target is absent from the supplied relation inventory"⟩)
-            (profileName := name) (externalConditions := RulePolicyTarget.conditions)
-            (extraFields := [("refutation",toJson "closed-policy-target"),("staticContract",miss.json inspected)])
+          return ← missing (miss.json inspected)
         return ← report level "unsupported" none (some d) (profileName := name) (extraFields := fields)
+      if let some m := SuppliedTargets.policy? source cmd then
+        return ← missing (m.absent.json m.inspected)
     report level "unsupported" none (some d) (profileName := name)
   | .error (.inconclusive d) => report level "inconclusive" none (some d) (profileName := name)
 

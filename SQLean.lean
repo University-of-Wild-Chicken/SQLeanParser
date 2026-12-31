@@ -147,6 +147,7 @@ import SQLean.PLpgSQL.CursorEntry
 import SQLean.PLpgSQL.ResolvedLocals
 import SQLean.SuppliedCall
 import SQLean.SuppliedDefinitionCalls
+import SQLean.SuppliedTargets
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs

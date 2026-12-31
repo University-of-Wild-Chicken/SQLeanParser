@@ -61,3 +61,20 @@ other 149 structural rejections keep their previous outcomes. The
 [rule inventory checks](../scripts/check_rule_production_pairs_cli.py)
 and [policy inventory checks](../scripts/check_policy_production_pairs_cli.py)
 also compare catalog changes and errors when the target is present.
+
+## Supplied tables with an empty public routine registry
+
+An explicit empty `routineRegistry` with search path `["public"]`
+can accompany the same ordinary public tables. The
+[supplied target checker](../SQLean/SuppliedTargets.lean) verifies
+the registry and checks that removing it from the input preserves
+the decoded table descriptors. It then uses the same missing-target
+proof and catalog conditions as the tables-only lookup. This
+specialization requires an admissible rule or policy and a nonempty
+inventory of visible public tables.
+
+The [regression replay](corpus/typed-coverage-v0.37/2026-12-31-closed-targets/README.md)
+uses rule `r7` from PostgreSQL's `rules.sql`. With no `rules_src`,
+the event relation is missing. With `rules_src` present, a missing
+`rules_log` in the action can still produce SQLSTATE `42P01`.
+Only the first case establishes the missing-target proof.

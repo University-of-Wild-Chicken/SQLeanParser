@@ -23,7 +23,7 @@ structure Inventory (schema : String) (s : Snapshot) : Prop where
   publicRows : s.tables.all (fun t => t.schema.all (· == "public") && t.exposeUnqualified) = true
   unique : (s.tables.map CatalogTable.name).Nodup
 
-private def inventory? (schema : String) (s : Snapshot) : Option (PLift (Inventory schema s)) := do
+def inventory? (schema : String) (s : Snapshot) : Option (PLift (Inventory schema s)) := do
   if h : definitionInput schema = true ∧ s.registry.definitions = [] ∧
       s.tables.all (fun t => t.schema.all (· == "public") && t.exposeUnqualified) = true ∧
       (s.tables.map CatalogTable.name).Nodup then

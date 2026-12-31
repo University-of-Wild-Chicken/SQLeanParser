@@ -15,7 +15,7 @@ structure Target where
   inputs : Option (List DataType)
   deriving BEq, Repr
 
-private def argument (a : RoutineTargetArg) : Option DataType := do
+def argument (a : RoutineTargetArg) : Option DataType := do
   guard (a.mode == .input || a.mode == .unspecified)
   let .named t := a.type | none
   guard (!t.setOf && !t.arrayKeyword && t.bounds.isEmpty && t.base.modifiers.isEmpty)

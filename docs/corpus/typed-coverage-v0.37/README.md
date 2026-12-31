@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [routine and rule target replay](2026-12-31-closed-targets/README.md)
+raises static decisions from 464 to 466 of 572 upstream non-SELECT
+statements with nine supplied tables and an explicitly empty public
+routine registry. The parser now rejects a missing function taking
+the `onek` row type and a rule whose event relation is absent.
+With tables alone, the count remains 438.
+
 The [UNIQUE replay](2026-12-31-unique-constraints/README.md)
 decides 11 previously deferred additions on detailed table snapshots.
 It also checks removal of a constraint and its backing index when

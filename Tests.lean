@@ -123,6 +123,7 @@ import Tests.ClosedMaintenance
 import Tests.CopyTargets
 import Tests.PLCursorTargets
 import Tests.RulePolicyTargets
+import Tests.SuppliedTargets
 import Tests.ClosedDrop
 import Tests.PLPositionedReturning
 import Tests.SQLPolymorphicFrames
