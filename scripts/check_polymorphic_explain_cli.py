@@ -16,9 +16,10 @@ from check_polymorphic_source_calls import digest, encoded, population
 from check_polymorphic_targets_cli import format_name
 from check_postgresql_cli import sql_identifier
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import REVIEWED, definition, observe
+from check_sql_polymorphic_families_cli import REVIEWED, canonical_pin, definition, observe
 
-INPUTS = "bc815dad49cc239d09e207a51c85880c65ab862ef6fe0be48e8f4a84fb37c167"
+LEGACY_INPUTS = "bc815dad49cc239d09e207a51c85880c65ab862ef6fe0be48e8f4a84fb37c167"
+INPUTS = "bd2926f83c9697f662fa89bc5c9597c9beaa5d7c0d1649620de9e5a9243fb425"
 OBSERVATIONS = "f175ccb211da627ea55bdc769d50b5958b8c6a9b4005e18184395b7a13c59f3a"
 KEYS = ("routineLookup", "namedCall", "inputConversions", "recordMismatch", "recordCall", "declaredRange",
         "routineExplain", "explainChild", "diagnostic")
@@ -86,7 +87,7 @@ def plans(i, row, name):
                 yield 0, "EXPLAIN (FORMAT JSON) " + child, child, False
 
 
-def cases(binary):
+def cases(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     require(len(rows) == 90 and digest(encoded([[r["sqlSha256"], r["canonicalSha256"]]
             for r in rows])) == REVIEWED, "changed family cohort")
@@ -95,7 +96,7 @@ def cases(binary):
         src = definition(row)
         item = typed(binary, src)
         canon = item["canonical"]
-        require(digest(canon.encode()) == row["canonicalSha256"] and
+        require(digest(canon.encode()) == canonical_pin(row, baseline=baseline) and
                 typed(binary, canon)["ast"] == item["ast"], src)
         name = item["static"]["outputRoutine"]["name"]
         installed = canon.replace(sql_identifier(name), "public." + sql_identifier(name), 1)
@@ -205,10 +206,11 @@ def main():
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--baseline", action="store_true")
     args = parser.parse_args()
-    batch = list(cases(args.binary))
+    input_pin = LEGACY_INPUTS if args.baseline else INPUTS
+    batch = list(cases(args.binary, baseline=args.baseline))
     inputs = digest(encoded(batch))
     require(len({(c[2], c[5]) for c in batch}) == len(batch), "duplicate caller")
-    require(inputs == INPUTS, inputs)
+    require(inputs == input_pin, inputs)
     with local_cluster(args.local_bin) as db, TemporaryDirectory() as tmp, ThreadPoolExecutor(4) as pool:
         args.pool = pool
         db.execute("SET search_path=public")

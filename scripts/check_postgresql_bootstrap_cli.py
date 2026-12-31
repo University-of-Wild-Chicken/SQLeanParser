@@ -35,7 +35,9 @@ MODES = ("default", "explicit")
 FORMS = ("source", "canonical")
 # The paired texts, typed trees, native root tags and equal() results are
 # independent of static coverage. Freeze the remaining contracts separately.
-SYNTAX = "3fd53a85be415b8d58d0d3234fb48361edf3df55bcb55a2abab2165791c9974a"
+# The earlier binaries represented comma-separated FROM items as CROSS JOIN.
+LEGACY_SYNTAX = "3fd53a85be415b8d58d0d3234fb48361edf3df55bcb55a2abab2165791c9974a"
+SYNTAX = "0086c114723425a43ae8cd813f93d73429aba4dc727c19857d2ee76871afd909"
 OTHER_CONTRACTS = "2fd2d2c7f46a17459d8e8144a403a41b12d411521521aa7da398d794a1ad4137"
 BEFORE = "a5cabc58a0fd03617f39c616ea289e6d86bed4f4a23d29d0cc6df5de4de570a9"
 
@@ -288,7 +290,8 @@ def check_views_and_functions(rows, before):
 def validate(rows, baseline, before_privileges=False, before_views=False):
     require(len(rows) == len(set(map(key, rows))) == 753, "duplicate or missing source location")
     stamps = hashes(rows)
-    require(stamps["syntax"] == SYNTAX, ("bootstrap syntax changed", stamps))
+    syntax = LEGACY_SYNTAX if baseline or before_privileges or before_views else SYNTAX
+    require(stamps["syntax"] == syntax, ("bootstrap syntax changed", stamps))
     if baseline or before_privileges:
         require(stamps["other"] == OTHER_CONTRACTS, ("non-Snowball contract changed", stamps))
     if not baseline:

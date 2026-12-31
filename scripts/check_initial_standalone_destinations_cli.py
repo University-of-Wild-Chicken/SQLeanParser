@@ -27,8 +27,8 @@ from check_postgresql_bootstrap_cli import fingerprint, sha
 from check_postgresql_grammar_cli import require
 from check_postgresql_raw_actions_cli import digest
 
-PAIRS = "8a8451ba3da85d48af6c65a4df1c23da38a7fa3383949ed6ff97b0799cb75219"
-ASTS = "d43c1122bde6003bbbbd468ffc4903508ac22a760c76c36a05e882dfc8bfb894"
+PAIRS = "6d1cc9c26b9fdcf943be463b7003ac3e0a10c0439402326e283342ef6ae9b7ba"
+ASTS = "1c6ae62acd60c8c638405bd8e892a4b8bb1fe3ed9ca3ccdd3056e427ee015682"
 FRESH = "0289009fcb5f38be7a6bfabc423333a1cfde45674b7eb2f1c2c21b0572649164"
 PRIOR = "910ec96f6d253e033ce93d6ba1ae6cefd027e96850a6dba0d4023f3be636a685"
 NATIVE = "b6e89d608f6470f45dfb0a59c6a73ad78e0be54fbf809c6594301f81bed03804"

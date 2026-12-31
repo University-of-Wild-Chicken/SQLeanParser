@@ -19,7 +19,7 @@ from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
 PROFILE = "sqlean-pg16-initial-destination-analysis-v0.1"
-REVIEWED = 'dee1ed7ab4529a3f1c2e314f92c48a0b7a910943dc4d2b66b155f9887abfef4a'
+REVIEWED = '1dd04e3bbd7c4ea8bf0ba70c2b083fc909116887d08172715e8456b0b348ae69'
 CASES = [
     ("CREATE TABLE outside_ct AS SELECT format('%I=r/%I',USER,'some_role')::aclitem", '42704'),
     ("CREATE TABLE outside_ct AS SELECT 'MAYBE'::information_schema.yes_or_no WITH NO DATA", '00000'),

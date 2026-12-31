@@ -1,0 +1,144 @@
+{
+  "combined": {
+    "contexts": 181119,
+    "distinctSources": 88586,
+    "resolved": 174959,
+    "resolvedStates": {
+      "00000": 114908,
+      "0A000": 436,
+      "42601": 92,
+      "42702": 110,
+      "42703": 370,
+      "42725": 2784,
+      "42803": 3393,
+      "42804": 208,
+      "42809": 1506,
+      "42846": 82,
+      "42883": 49630,
+      "42P10": 994,
+      "42P20": 446
+    },
+    "retained": 6160
+  },
+  "contexts": 5256,
+  "contextsSha256": "45873acd90bd0f3d427df25e7d89ad081350bfc0e4bb5f8bcbde8f2c8efc2ff6",
+  "deferred": 0,
+  "distinctSources": 1146,
+  "groups": {
+    "visible-system-window-bodies": {
+      "contexts": 2592,
+      "contextsSha256": "48bb9d507d3b41153fc08bd8d78badaf0d4e4cf37cb72faed29512aa3dc59280",
+      "distinctSources": 864,
+      "resolvedStates": {
+        "00000": 1782,
+        "0A000": 324,
+        "42803": 162,
+        "42809": 162,
+        "42P20": 162
+      },
+      "retainedStates": {}
+    },
+    "visible-system-window-edges": {
+      "contexts": 744,
+      "contextsSha256": "5e12bf30f560ba0846e8c11a441e275369df33f07bcb6220463192b54528698b",
+      "distinctSources": 186,
+      "resolvedStates": {
+        "00000": 360,
+        "0A000": 24,
+        "42703": 48,
+        "42803": 24,
+        "42804": 24,
+        "42P10": 24,
+        "42P20": 240
+      },
+      "retainedStates": {}
+    },
+    "visible-system-windows": {
+      "contexts": 1920,
+      "contextsSha256": "d97aa541d7a71bba7facb638b3f3d551607ccd35e434aba218aee6cbe171c586",
+      "distinctSources": 96,
+      "resolvedStates": {
+        "00000": 484,
+        "0A000": 88,
+        "42803": 44,
+        "42809": 44,
+        "42883": 1158,
+        "42P20": 44
+      },
+      "retainedStates": {
+        "42883": 58
+      }
+    }
+  },
+  "resolved": 5198,
+  "resolvedStates": {
+    "00000": 2626,
+    "0A000": 436,
+    "42703": 48,
+    "42803": 230,
+    "42804": 24,
+    "42809": 206,
+    "42883": 1158,
+    "42P10": 24,
+    "42P20": 446
+  },
+  "retained": 58,
+  "retainedStates": {
+    "42883": 58
+  },
+  "separateMaskControls": {
+    "assuranceChecks": 52,
+    "contexts": 13,
+    "contextsSha256": "32b2614e2f429355d7b0b0f755241b6a20dcc09d2ccd4eacdf7ca59f81b5a154",
+    "nativeChecks": 26,
+    "nativeStates": {
+      "00000": 6,
+      "42803": 6,
+      "54023": 1
+    },
+    "typedChecks": 26
+  },
+  "separateNormalizedKeyControls": {
+    "contexts": 96,
+    "contextsSha256": "b28e84885e2804040fefa55f68245065aa3f9e285b6ce7f55ce4b76c23320bcb",
+    "nativeChecks": 192,
+    "typedChecks": 192
+  },
+  "separatePrimaryKeyControls": {
+    "contexts": 6,
+    "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+    "deferred": 6,
+    "nativeChecks": 24,
+    "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+  },
+  "separateRetainedKeyControls": {
+    "assuranceChecks": 768,
+    "contexts": 192,
+    "contextsSha256": "ac21b785d88fd41be2af148f29a01c3f65f5c6f25f5b9fd46ca1fbfcb356c99b",
+    "nativeChecks": 384,
+    "nativeStates": {
+      "42703": 96,
+      "42803": 96
+    },
+    "typedChecks": 384
+  },
+  "separateRetainedWindowControls": {
+    "assuranceChecks": 480,
+    "contexts": 120,
+    "contextsSha256": "16a085c6d9270f9b4d062252d114f26bf86f4ce0dfe3261bd739c78b0b80b8f2",
+    "nativeChecks": 240,
+    "nativeStates": {
+      "42704": 48,
+      "42P20": 72
+    },
+    "reportsSha256": "237fd79952fc7f7c292defa1a2865bb8268d7ac810c8f773680a5701b234f668",
+    "typedChecks": 240
+  },
+  "separateSubtotalControls": {
+    "assuranceChecks": 28,
+    "contexts": 7,
+    "contextsSha256": "80cbec70802348cb7db72df6b2dd9443b68ddb32fd6f750f0a8a80675d4dd7f0",
+    "nativeChecks": 14,
+    "typedChecks": 14
+  }
+}

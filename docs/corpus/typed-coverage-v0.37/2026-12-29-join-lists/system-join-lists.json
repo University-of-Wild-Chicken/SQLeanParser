@@ -1,0 +1,210 @@
+{
+  "additionalContexts": 162,
+  "binarySha256": "bb9607d171752aaef13179b4ea30c59d2d1e8a7dfdb112c873449c36b3c84e5b",
+  "bySearchPath": {
+    "pg_catalog": {
+      "comma": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "correlated": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "cross": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      },
+      "crossBoth": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      },
+      "crossLeft": {
+        "canonicalState": "42883",
+        "code": "postgresql.42883",
+        "sourceState": "42883",
+        "status": "invalid"
+      },
+      "crossRight": {
+        "canonicalState": "42883",
+        "code": "postgresql.42883",
+        "sourceState": "42883",
+        "status": "invalid"
+      },
+      "derived": {
+        "canonicalState": "42883",
+        "code": "postgresql.42883",
+        "sourceState": "42883",
+        "status": "invalid"
+      },
+      "mixed": {
+        "canonicalState": "42883",
+        "code": "postgresql.42883",
+        "sourceState": "42883",
+        "status": "invalid"
+      },
+      "on": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "order": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "qualified": {
+        "canonicalState": "42883",
+        "code": "postgresql.42883",
+        "sourceState": "42883",
+        "status": "invalid"
+      },
+      "shadow": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "triple": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "where": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      }
+    },
+    "public": {
+      "comma": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "correlated": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "cross": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      },
+      "crossBoth": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      },
+      "crossLeft": {
+        "canonicalState": "00000",
+        "code": null,
+        "sourceState": "00000",
+        "status": "valid"
+      },
+      "crossRight": {
+        "canonicalState": "00000",
+        "code": null,
+        "sourceState": "00000",
+        "status": "valid"
+      },
+      "derived": {
+        "canonicalState": "00000",
+        "code": null,
+        "sourceState": "00000",
+        "status": "valid"
+      },
+      "mixed": {
+        "canonicalState": "00000",
+        "code": null,
+        "sourceState": "00000",
+        "status": "valid"
+      },
+      "on": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "order": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "qualified": {
+        "canonicalState": "00000",
+        "code": null,
+        "sourceState": "00000",
+        "status": "valid"
+      },
+      "shadow": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "triple": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "where": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      }
+    }
+  },
+  "canonicalShifts": {},
+  "canonicalStateDifferences": 0,
+  "conflictingAstGroups": 0,
+  "conflictingContexts": 0,
+  "contexts": 168,
+  "contextsSha256": "0064d52273c33377cf24f6bacc8add1a95a7d473b3b9404e075636aad0e41b1f",
+  "decidedStates": {
+    "00000": 30,
+    "42702": 84,
+    "42703": 24,
+    "42883": 30
+  },
+  "deferred": 0,
+  "deferredStates": {},
+  "distinctSources": 84,
+  "driverSha256": "45087bc55b938115ec2721aafcb56d92fba87556b6d52f0268c84d71ebdb14e1",
+  "nativeChecks": 336,
+  "nativeSha256": "1e7281dd5368f1b0290838f7e54ad5cf0246c349762e893a0dfd9a02f939886e",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "105e27721b71b794d74b3da1b7ff61f1ee252881de8cb012bedd52f60a05054a",
+  "scopeControlIds": [
+    "0d514ab634b0599d9f4e015a54b5bd294c2eaa5c15f416978ddb1dcd7f2b1ff2",
+    "1459418e8d182addc3ee80292b901642def2547d357a18e633c99c1e7770ae63",
+    "14fae181e404e1a884ff575826e955f39140be905c9085f2306cba80c6502065",
+    "4982bacf798a9db937021d198eaaaa2a3a3522da4e43113ad8e5f36b764ef73f",
+    "6609b369d0604e5b217f32ad7b1f844cea818563510b00299bbf3640f8c38f9b",
+    "f9556eaeefa558b076b86e3745b522c55073e6952f3ea7fe1a96d2e2d5e8051f"
+  ],
+  "serverVersion": 160015,
+  "sourcesSha256": "63b8ba404f6ccbfe8eb2c8f9ecd7be4fd06570178dc35e49378aa4e525f0050f",
+  "syntaxSha256": "4f21963c81f24fe925f4bd66c927d0f55a278ef41707232c90e5876a60c0b64d",
+  "typedChecks": 336
+}

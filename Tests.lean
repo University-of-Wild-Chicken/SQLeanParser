@@ -14,6 +14,7 @@ import Tests.SessionParameters
 import Tests.RangeLiteral
 import Tests.DomainMetadata
 import Tests.VisibleInvocation
+import Tests.RegisteredQueries
 import Tests.CompositeRegistration
 import Tests.CallableAnalysis
 import Tests.LocaleAnalysis
@@ -141,6 +142,9 @@ import Tests.SQLPolymorphicProjection
 import Tests.PLPolymorphicReturn
 import Tests.SQLSessionProjection
 import Tests.SuppliedAnalysis
+import Tests.SuppliedRelation
+import Tests.SuppliedJoinScopes
+import Tests.SuppliedExplain
 import Tests.TableShapeFailures
 import Tests.SQLRowConstructor
 import Tests.SuppliedScopes

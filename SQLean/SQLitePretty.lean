@@ -198,10 +198,12 @@ mutual
     | .derivedAnonymous query lateral => (if lateral then "LATERAL " else "") ++ paren (querySql query)
     | .derived query alias columns lateral => (if lateral then "LATERAL " else "") ++
       paren (querySql query) ++ " AS " ++ quoteName alias ++ (if columns.isEmpty then "" else nameList columns)
-    | .join kind left right condition => paren (sourceSql left ++ " " ++
+    | .join kind left right condition =>
+      if condition matches .comma then sourceSql left ++ ", " ++ sourceSql right
+      else paren (sourceSql left ++ " " ++
       (match condition with | .natural => "NATURAL " | _ => "") ++ joinSql kind ++ " " ++ sourceSql right ++
       (match condition with
-       | .none | .natural => ""
+       | .none | .natural | .comma => ""
        | .on expr => " ON " ++ exprSql expr
        | .using names => " USING " ++ nameList names))
   termination_by sizeOf source

@@ -1,0 +1,49 @@
+{
+  "combined": {
+    "contexts": 120815,
+    "distinctSources": 61302,
+    "resolved": 109605,
+    "resolvedStates": {
+      "00000": 93335,
+      "42702": 20,
+      "42703": 6,
+      "42725": 85,
+      "42803": 4,
+      "42804": 74,
+      "42809": 408,
+      "42846": 82,
+      "42883": 15591
+    }
+  },
+  "contexts": 21752,
+  "contextsSha256": "30834fb313cca5fa3dcd4dfd0ddf25e0a6b77d4a93662028f24eaa87d3d49f9c",
+  "controlsIncludedInMatrices": {
+    "00000": 2,
+    "42846": 2
+  },
+  "deferred": 11198,
+  "deferredNativeStates": {
+    "00000": 216,
+    "42809": 54,
+    "42883": 10928
+  },
+  "distinctSources": 21668,
+  "earlierControls": {
+    "00000": 2,
+    "42846": 2,
+    "42883": 7
+  },
+  "earlierOverlap": 11,
+  "newContexts": 21741,
+  "resolved": 10547,
+  "resolvedStates": {
+    "00000": 5448,
+    "42702": 20,
+    "42703": 6,
+    "42725": 10,
+    "42809": 8,
+    "42846": 82,
+    "42883": 4973
+  },
+  "retained": 7
+}

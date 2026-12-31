@@ -31,6 +31,10 @@ PINS = (
     "fc4a70cf16974af374def2358924b44407ce3eeae215bc46b0eb9f6a0ddf2da0",
     "39cf3dad89e1c81dc7f8489269e2c7fe38df078b57afba7e615895452743fa8f",
 )
+LIST_SYNTAX = (
+    "5a082e00c325054b2afa16f9b6a8c1e1173f96166a75d5a582b787151078405e",
+    "6e1d64e20f6ad077f1aa7bfe35e1e9e9d13209ceb1c9408c93aef93db97d2194",
+)
 PRIOR = {
     "schema.environment": "Supply schemaState with roles, effective privileges and namespaces",
     "query_materialization.coverage": "Supply the relation inventory and effective physical defaults",
@@ -219,4 +223,5 @@ def controls(args, db, path):
 
 
 if __name__ == "__main__":
-    replay(__doc__, INDICES, GENERATED, PINS, previous, changed(), observe, inspect, controls, spelling_check=spellings)
+    replay(__doc__, INDICES, GENERATED, PINS, previous, changed(), observe, inspect, controls, spelling_check=spellings,
+           list_syntax=LIST_SYNTAX)

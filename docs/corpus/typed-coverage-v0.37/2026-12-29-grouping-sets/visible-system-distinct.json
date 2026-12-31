@@ -1,0 +1,168 @@
+{
+  "assuranceChecks": 1600,
+  "binarySha256": "d8924f93de4ec7bdc2d515d25d1d02486f28d16c1e70c0173221a8e90ebac749",
+  "bindingsSha256": "5fd140a94618438e87c5baa0a4866338bace36c63e372be6e1b581039008585b",
+  "contexts": 400,
+  "contextsSha256": "4ad2f9387eb5423fb86338dd3e68687c1eee0ee2c7299a29c287fbaca76b75c6",
+  "deferred": 0,
+  "distinctSources": 160,
+  "driverSha256": "7e2c71232ed3a8678a17ffb1de3a7d2dc1ef5b27a0fc319f9f980f3dc738f918",
+  "edgeDriverSha256": "62dd1ba55f615543e58eecaa2206afb71a55d2e5962c69353330f381722cd8b3",
+  "groups": {
+    "aliasShadowsInput": {
+      "00000": 10
+    },
+    "ambiguousOn": {
+      "42702": 10
+    },
+    "ambiguousOrder": {
+      "42702": 10
+    },
+    "bothBeforeExtra": {
+      "42P10": 10
+    },
+    "bothPositions": {
+      "00000": 10
+    },
+    "clauseOrder": {
+      "00000": 5,
+      "42P10": 5
+    },
+    "extraBeforeMissing": {
+      "42P10": 10
+    },
+    "firstVsExpression": {
+      "00000": 10
+    },
+    "firstVsSecond": {
+      "42P10": 10
+    },
+    "groupedAlias": {
+      "42803": 10
+    },
+    "groupedBoth": {
+      "00000": 10
+    },
+    "groupedExtra": {
+      "42803": 10
+    },
+    "groupedHidden": {
+      "42803": 10
+    },
+    "groupedProjection": {
+      "00000": 10
+    },
+    "groupedRaw": {
+      "00000": 10
+    },
+    "hiddenKey": {
+      "00000": 10
+    },
+    "interruptedPrefix": {
+      "42P10": 10
+    },
+    "noOrder": {
+      "00000": 10
+    },
+    "onBeforeGrouping": {
+      "42P10": 10
+    },
+    "onlyPrefix": {
+      "00000": 10
+    },
+    "otherSchema": {
+      "00000": 5,
+      "42P10": 5
+    },
+    "plainBeforeGrouping": {
+      "42P10": 10
+    },
+    "plainExpression": {
+      "00000": 10
+    },
+    "plainHidden": {
+      "42P10": 10
+    },
+    "plainOrdinary": {
+      "00000": 10
+    },
+    "plainOtherArg": {
+      "42P10": 10
+    },
+    "plainPosition": {
+      "00000": 10
+    },
+    "plainSchema": {
+      "00000": 5,
+      "42P10": 5
+    },
+    "qualifiedAlias": {
+      "00000": 10
+    },
+    "qualifiedInput": {
+      "42P10": 10
+    },
+    "reordered": {
+      "00000": 10
+    },
+    "repeatedOn": {
+      "00000": 10
+    },
+    "repeatedOrder": {
+      "00000": 10
+    },
+    "sameInput": {
+      "42P10": 10
+    },
+    "sameName": {
+      "00000": 10
+    },
+    "sameNameVsPosition": {
+      "42P10": 10
+    },
+    "sameSchema": {
+      "00000": 5,
+      "42P10": 5
+    },
+    "secondByAlias": {
+      "00000": 10
+    },
+    "secondVsExpression": {
+      "42P10": 10
+    },
+    "secondVsFirst": {
+      "42P10": 10
+    }
+  },
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 800,
+  "nativeSha256": "7f1963e519b69f52d1250bd20d13853d6bc192b6bc0b2452e480186a3f52b5e3",
+  "nativeStates": {
+    "00000": 200,
+    "42702": 20,
+    "42803": 30,
+    "42P10": 150
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "a2879c570e2ebf1403833614c357bba1e238b3ca5681ad00a878605b556697fb",
+  "priorReasons": {
+    "group_by": 90,
+    "whole_row_function": 310
+  },
+  "priorReportsSha256": "334d3fb86072d17a26ae675c6de3b5cec1bd8d57e2a20496ec6e9ccd3d387166",
+  "reportsSha256": "3cc5f3b0f5f804e771105e0fdc7fc75023289ed7e9b02419333bce06253daa9c",
+  "resolvedStates": {
+    "00000": 200,
+    "42702": 20,
+    "42803": 30,
+    "42P10": 150
+  },
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "0e9758996b61c023ca2fa2ddf8b91e0dee40b6e9ae6647a6197484e0f652786b",
+  "storedCallProbes": 50,
+  "syntaxSha256": "d4d0e291aba88dc8a3bc0885d70f859657836c9e9136206520bc2167665cece6",
+  "typedChecks": 800,
+  "viewChecks": 400,
+  "viewsSha256": "ceddaa32d0aa9f1c4a9c271786fdefb1f1b9a6efe4740f1bdf683fe2e03be847"
+}

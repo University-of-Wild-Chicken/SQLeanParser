@@ -707,6 +707,9 @@ mutual
     | on (expr : Expr)
     | using (columns : List Name)
     | natural
+    /-- PostgreSQL FROM list separator. Unlike an explicit CROSS JOIN,
+    both operands keep their own unqualified column namespaces. -/
+    | comma
     deriving Repr, BEq, Inhabited
 
   inductive From where

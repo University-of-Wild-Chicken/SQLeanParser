@@ -103,11 +103,18 @@ def analyze (fuel : Nat) (p : Profile) (cat : Catalog) (params : SelectContract.
     unsupported "set_returning_representation" "The query requires additional PostgreSQL representation rules")
   let gap := unsupported "set_returning_select" "Expected direct unnest targets in a plain SELECT"
   match h : q with
-  | ⟨.select ⟨items, src, cond, [], none, false, []⟩, [], false, [], limit, offset, [], offsetFirst⟩ =>
+  | ⟨.select ⟨items, src, cond, [], none, false, []⟩, [], false, orders, limit, offset, [], offsetFirst⟩ =>
     if present : items.any direct then
+      -- Standalone ordered calls and missing-table dependencies have a
+      -- separate catalog proof. Extend ordering only over supplied sources.
+      if !orders.isEmpty && (cat.isEmpty || src.isNone) then throw gap
       let source ← checkSource fuel p cat params env src
       let cols ← checkItems p cat params env source.scope fuel items
       let pred ← checkPredicateCore _ env (checkExpressionSubquery fuel p cat params env) fuel p params source.scope cond
+      -- Sorting may bind a projected set column or a nonprojected
+      -- source expression. The latter never widens the output row.
+      let sorting ← checkOrdersCore _ env (checkExpressionSubquery fuel p cat params env)
+        fuel p params source.scope items cols.output false orders
       -- The projection expands per source row. Pagination has empty
       -- row scope and follows the projection in parameter order.
       let checkPage := checkPaginationCore (QueryValid p cat params) env
@@ -115,7 +122,7 @@ def analyze (fuel : Nat) (p : Profile) (cat : Catalog) (params : SelectContract.
       let lim ← checkPage limit
       let off ← checkPage offset
       return ⟨_, _, h.symm ▸ Valid.select (offsetFirst := offsetFirst) present source.valid cols.valid
-        pred.property lim.property off.property⟩
+        pred.property sorting.property lim.property off.property⟩
     else throw gap
   | _ => throw gap
 

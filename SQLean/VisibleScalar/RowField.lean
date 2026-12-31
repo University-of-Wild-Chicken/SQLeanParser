@@ -1,5 +1,7 @@
 import SQLean.VisibleScalar.Checker
 import SQLean.VisibleScalar.RowStock
+import SQLean.AggregateContract.Spec
+import SQLean.InitialCatalog.Routines
 
 /-! PostgreSQL first looks for an exposed column of a qualified relation.
 A missing field can instead denote a function applied to the whole row.
@@ -21,7 +23,10 @@ def excludesRow (entry : Entry) : Bool :=
   | _ => false
 
 def clear (s : Snapshot) (name : Name) : Bool :=
-  s.entries.all fun entry => entry.name != name || excludesRow entry
+  -- A polymorphic declaration in the system-call registry can also
+  -- accept a whole row. Its name must block a field-absence judgment.
+  !s.extended.any (fun e => e.name == name && s.path.contains e.schema) &&
+    s.entries.all fun entry => entry.name != name || excludesRow entry
 
 /-- The enclosing SELECT restricts a derived relation to literal VALUES.
 Neither source can introduce an inherited row type or a custom cast. -/
@@ -114,7 +119,7 @@ first schema wins. Within it, a fixed argument beats variadic expansion.
 An omitted suffix can make several different declarations tie. -/
 def levels (s : Snapshot) : List (List RowEntry) :=
   s.path.flatMap fun ns =>
-    let here := s.rows.filter (·.schema == ns)
+    let here := s.declaredRows.filter (·.schema == ns)
     [here.filter (fun r => !r.expands), here.filter RowEntry.expands]
 
 def exactRow (n : Name) (id : RelationIdentity) (e : RowEntry) : Bool :=
@@ -152,6 +157,17 @@ theorem Choice.deterministic {s n id} (a b : Choice s n id) :
   rw [same,b.selected] at hit
   exact List.cons.inj hit.symm
 
+theorem Choice.onPath {s n id} (c : Choice s n id) {e : RowEntry}
+    (member : e ∈ c.entry :: c.tied) : e.schema ∈ s.path := by
+  have inside := ((c.exhaustive e).mp member).1
+  obtain ⟨a,b,h,_⟩ := c.precedence
+  have lev : c.level ∈ levels s := by rw [h]; simp
+  obtain ⟨ns,inPath,group⟩ := List.mem_flatMap.mp lev
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at group
+  rcases group with h | h <;> rw [h] at inside <;>
+    have eq := (List.mem_filter.mp (List.mem_filter.mp inside).1).2 <;>
+    simpa [beq_iff_eq.mp eq] using inPath
+
 def choose? (s : Snapshot) (n : Name) (id : RelationIdentity) : Option (Choice s n id) := do
   match first : (levels s).find? (·.any (exactRow n id)) with
   | none => none
@@ -160,23 +176,76 @@ def choose? (s : Snapshot) (n : Name) (id : RelationIdentity) : Option (Choice s
     | [] => none
     | e :: rest => return ⟨group,first,e,rest,hit⟩
 
+/-- In f(m) an ordinary column named m takes precedence over the range
+variable. In f(m.*) the argument is the range variable itself. A schema
+on f restricts routine lookup independently of the argument's source. -/
+structure ExplicitCall where
+  schema : Option Name
+  star : Bool
+
+structure NamedAccess extends Access where
+  explicitCall : Option ExplicitCall
+
+private def callAccess? (path : List Name) (arg : E) (asText : Bool) : Option NamedAccess := do
+  let (ns,n) ← match path with
+    | [n] => some (none,n)
+    | [ns,n] => some (some ns,n)
+    | _ => none
+  guard (TableNamespace.idOK n && ns.all TableNamespace.idOK)
+  match arg with
+  | .column none q none => return ⟨⟨q,none,n,asText⟩,some ⟨ns,false⟩⟩
+  | .pgScalar (.recordStar [q]) [] => return ⟨⟨q,none,n,asText⟩,some ⟨ns,true⟩⟩
+  | .pgScalar (.recordStar [src,q]) [] => return ⟨⟨q,some src,n,asText⟩,some ⟨ns,true⟩⟩
+  | _ => none
+
+def namedAccess? (term : E) : Option NamedAccess :=
+  match term with
+  | .call path [arg] => callAccess? path arg false
+  | .cast (.call path [arg]) t => if textCast t then callAccess? path arg true else none
+  -- The parser recognizes unquoted COUNT, SUM, AVG, MIN and MAX before
+  -- lookup. Only an undecorated call can bind to an ordinary function.
+  | .aggregate fn arg false => callAccess? [AggregateContract.name fn] arg false
+  | .cast (.aggregate fn arg false) t =>
+    if textCast t then callAccess? [AggregateContract.name fn] arg true else none
+  | _ => (access? term).map (⟨·,none⟩)
+
+def NamedAccess.lookup (ref : NamedAccess) (s : Snapshot) : Snapshot :=
+  match ref.explicitCall.bind ExplicitCall.schema with
+  | some ns => {s with path := [ns]}
+  | none => s
+
+def NamedAccess.available (ref : NamedAccess) (r : RelationNamespace) : Bool :=
+  match ref.explicitCall with
+  | none => unclaimed r ref.name
+  | some call => call.star || unclaimed r ref.qualifier
+
 /-- The source proof in Composition certifies this relation's identity.
-Renaming columns only changes which field names are unclaimed. -/
+The spelling determines which column, if any, must be absent. -/
 structure Named (s : Snapshot) (scope : SelectContract.Scope) where
   term : E
-  ref : Access
+  ref : NamedAccess
   relation : RelationNamespace
   id : RelationIdentity
-  syntaxMatches : access? term = some ref
+  syntaxMatches : namedAccess? term = some ref
   source : source? scope ref.qualifier ref.schema = some relation
   physical : relation.origin = .base id
-  absent : unclaimed relation ref.name = true
-  choice : Choice s ref.name id
+  available : ref.available relation = true
+  choice : Choice (ref.lookup s) ref.name id
+
+theorem Named.qualified {s scope ns star} (b : Named s scope)
+    (spelling : b.ref.explicitCall = some ⟨some ns,star⟩) {e : RowEntry}
+    (member : e ∈ b.choice.entry :: b.choice.tied) : e.schema = ns := by
+  simpa [NamedAccess.lookup,spelling] using b.choice.onPath member
+
+theorem Named.bareRow {s scope ns} (b : Named s scope)
+    (spelling : b.ref.explicitCall = some ⟨ns,false⟩) :
+    unclaimed b.relation b.ref.qualifier = true := by
+  simpa [NamedAccess.available,spelling] using b.available
 
 def named? (s : Snapshot) (scope : SelectContract.Scope) (term : E) :
     Option (Named s scope) := do
-  guard (!s.rows.isEmpty)
-  match parsed : access? term with
+  guard (!s.declaredRows.isEmpty)
+  match parsed : namedAccess? term with
   | none => none
   | some ref =>
     match found : source? scope ref.qualifier ref.schema with
@@ -184,26 +253,163 @@ def named? (s : Snapshot) (scope : SelectContract.Scope) (term : E) :
     | some r =>
       match physical : r.origin with
       | .base id =>
-        if absent : unclaimed r ref.name = true then
-          return ⟨term,ref,r,id,parsed,found,physical,absent,← choose? s ref.name id⟩
+        if available : ref.available r = true then
+          return ⟨term,ref,r,id,parsed,found,physical,available,← choose? (ref.lookup s) ref.name id⟩
         none
       | _ => none
 
+/-- Field notation gives exposed columns priority. A function call
+instead checks the argument and its namespace. Qualifying the callee
+with pg_catalog bypasses application overloads, even exact row matches. -/
+def NamedAccess.stockAllowed (ref : NamedAccess) (s : Snapshot) (scope : SelectContract.Scope) : Bool :=
+  match ref.explicitCall with
+  | none => vacant s scope ref.qualifier ref.name ref.schema
+  | some call => (source? scope ref.qualifier ref.schema).any fun r =>
+    r.origin.isBase && ref.available r &&
+      match call.schema with
+      | some ns => ns == "pg_catalog"
+      | none => clear s ref.name && excludesNamed s r ref.name
+
 structure Binding (s : Snapshot) (scope : SelectContract.Scope) where
   term : E
-  ref : Access
+  ref : NamedAccess
   declaration : RowStock.Fact
-  syntaxMatches : access? term = some ref
-  absent : vacant s scope ref.qualifier ref.name ref.schema = true
+  syntaxMatches : namedAccess? term = some ref
+  allowed : ref.stockAllowed s scope = true
   found : RowStock.lookup ref.name = some declaration
 
+theorem Binding.explicitSource {s scope call} (b : Binding s scope)
+    (spelling : b.ref.explicitCall = some call) :
+    ∃ r, source? scope b.ref.qualifier b.ref.schema = some r ∧
+      r.origin.isBase = true ∧ b.ref.available r = true ∧
+      (match call.schema with
+       | some ns => ns = "pg_catalog"
+       | none => clear s b.ref.name = true ∧ excludesNamed s r b.ref.name = true) := by
+  have ok := b.allowed
+  cases src : source? scope b.ref.qualifier b.ref.schema with
+  | none => simp [NamedAccess.stockAllowed,spelling,src] at ok
+  | some r =>
+    refine ⟨r,rfl,?_⟩
+    cases h : call.schema <;>
+      simpa [NamedAccess.stockAllowed,spelling,src,h,and_assoc] using ok
+
 def bind? (s : Snapshot) (scope : SelectContract.Scope) (e : E) : Option (Binding s scope) := do
-  match parsed : access? e with
+  match parsed : namedAccess? e with
   | none => none
   | some ref =>
-    if absent : vacant s scope ref.qualifier ref.name ref.schema = true then
+    if allowed : ref.stockAllowed s scope = true then
       match found : RowStock.lookup ref.name with
-      | some fact => return ⟨e,ref,fact,parsed,absent,found⟩
+      | some fact => return ⟨e,ref,fact,parsed,allowed,found⟩
+      | none => none
+    else none
+
+/-- An installed object witnesses that a qualified schema exists. A
+missing namespace and a missing overload have different SQLSTATEs. -/
+def applicationSchema (s : Snapshot) (ns : Name) : Bool :=
+  !ns.startsWith "pg_" && ns != "information_schema" &&
+    (s.tables.any (·.schema == some ns) || s.declaredRows.any (·.schema == ns) ||
+      s.declaredEntries.any (·.schema == ns) || s.extended.any (·.schema == ns))
+
+def NamedAccess.application (ref : NamedAccess) (s : Snapshot) : Bool :=
+  (ref.explicitCall.bind ExplicitCall.schema).any (applicationSchema s)
+
+/-- Qualifying the function with an application schema removes every
+stock alternative. Check scalar, defaulted, variadic and nominal
+declarations in just that namespace, independently of the column list. -/
+def NamedAccess.excludesRoutines (ref : NamedAccess) (s : Snapshot) (r : RelationNamespace) : Bool :=
+  let selected := ref.lookup s
+  ref.available r && clear selected ref.name && excludesNamed selected r ref.name &&
+    (ref.application s ||
+      ((ref.explicitCall.bind ExplicitCall.schema).all (· == "pg_catalog") &&
+       (RowStock.lookup ref.name).isNone))
+
+/-- An unqualified call can project an exposed column when routine
+lookup failed. Keep the original source column for typing, including
+nullability and collation, and its position in the exposed namespace. -/
+structure Projection (s : Snapshot) (scope : SelectContract.Scope) where
+  term : E
+  ref : NamedAccess
+  relation : RelationNamespace
+  syntaxMatches : namedAccess? term = some ref
+  explicitCall : ref.explicitCall.isSome = true
+  unqualified : (ref.explicitCall.bind ExplicitCall.schema) = none
+  source : source? scope ref.qualifier ref.schema = some relation
+  noRoutine : ref.excludesRoutines s relation = true
+  noCast : ref.name ≠ "record" ∧ relation.origin.base?.all (·.name != ref.name)
+  first : OutputColumn × Nat
+  rest : List (OutputColumn × Nat)
+  selected : relation.columns.zipIdx.filter (fun c => c.1.name == ref.name) = first :: rest
+
+def Projection.column {s scope} (p : Projection s scope) : E :=
+  let c := Advanced.Expr.column (some p.ref.qualifier) p.ref.name p.ref.schema
+  if p.ref.toText then .cast c (RoutineContract.storedOidType .text) else c
+
+theorem Projection.unique {s scope} (p : Projection s scope) (single : p.rest = [])
+    {c : OutputColumn × Nat} (member : c ∈ p.relation.columns.zipIdx)
+    (same : c.1.name = p.ref.name) : c = p.first := by
+  have h : c ∈ p.relation.columns.zipIdx.filter (fun c => c.1.name == p.ref.name) :=
+    List.mem_filter.mpr ⟨member,beq_iff_eq.mpr same⟩
+  simpa [p.selected,single] using h
+
+def projection? (s : Snapshot) (scope : SelectContract.Scope) (e : E) :
+    Option (Projection s scope) := do
+  match parsed : namedAccess? e with
+  | none => none
+  | some ref =>
+    if spelling : ref.explicitCall.isSome ∧ (ref.explicitCall.bind ExplicitCall.schema) = none then
+      match src : source? scope ref.qualifier ref.schema with
+      | none => none
+      | some r =>
+        if safe : ref.excludesRoutines s r ∧ ref.name ≠ "record" ∧ r.origin.base?.all (·.name != ref.name) then
+          match found : r.columns.zipIdx.filter (fun c => c.1.name == ref.name) with
+          | [] => none
+          | first :: rest =>
+            return ⟨e,ref,r,parsed,spelling.1,spelling.2,src,safe.1,safe.2,first,rest,found⟩
+        else none
+    else none
+
+/-- A failed routine lookup alone does not justify 42883. PostgreSQL can
+interpret f(m) as field selection or a cast to the row's own type. -/
+structure Missing (s : Snapshot) (scope : SelectContract.Scope) where
+  term : E
+  ref : NamedAccess
+  relation : RelationNamespace
+  id : RelationIdentity
+  syntaxMatches : namedAccess? term = some ref
+  explicitCall : ref.explicitCall.isSome = true
+  source : source? scope ref.qualifier ref.schema = some relation
+  physical : relation.origin = .base id
+  identified : id.schema.isSome = true
+  noRoutine : ref.excludesRoutines s relation = true
+  noProjection : (ref.explicitCall.bind ExplicitCall.schema).isSome ∨ unclaimed relation ref.name
+  noIdentity : ref.name ≠ id.name
+  audited : ref.application s ∨ ref.name ∈ InitialCatalog.routineNames
+
+theorem Missing.excludesStock {s scope} (m : Missing s scope)
+    (stock : m.ref.application s = false)
+    {f : RowStock.Fact} (member : f ∈ RowStock.facts) : f.name ≠ m.ref.name := by
+  have absent : RowStock.lookup m.ref.name = none := by
+    have h := m.noRoutine
+    simp [NamedAccess.excludesRoutines,stock] at h
+    exact h.2.2
+  have no := List.find?_eq_none.mp absent f member
+  simpa using no
+
+def missing? (s : Snapshot) (scope : SelectContract.Scope) (e : E) : Option (Missing s scope) := do
+  match parsed : namedAccess? e with
+  | none => none
+  | some ref =>
+    if call : ref.explicitCall.isSome then
+      match src : source? scope ref.qualifier ref.schema with
+      | some r =>
+        match physical : r.origin with
+        | .base id =>
+          if h : id.schema.isSome ∧ ref.excludesRoutines s r ∧
+              ((ref.explicitCall.bind ExplicitCall.schema).isSome ∨ unclaimed r ref.name) ∧ ref.name ≠ id.name ∧
+              (ref.application s ∨ ref.name ∈ InitialCatalog.routineNames) then
+            return ⟨e,ref,r,id,parsed,call,src,physical,h.1,h.2.1,h.2.2.1,h.2.2.2.1,h.2.2.2.2⟩
+          else none
+        | _ => none
       | none => none
     else none
 
@@ -230,17 +436,23 @@ def column (t : ScalarType) : OutputColumn := ⟨"",⟨t,true⟩,t.defaultCollat
 
 /-- PostgreSQL suppresses the ambiguous-function diagnostic in column
 notation. Without a unique candidate it reports the missing field. -/
-def Named.outcome {s scope} (b : Named s scope) : Option (Except String OutputColumn) := do
-  if !b.choice.tied.isEmpty then return .error "42703"
-  let e := b.choice.entry
+def Choice.outcome {s n id} (b : Choice s n id) (ref : NamedAccess)
+    (converted := true) : Option (Except String OutputColumn) := do
+  if !b.tied.isEmpty then
+    return .error (if ref.explicitCall.isSome then "42725" else "42703")
+  let e := b.entry
   if e.kind != .function then return .error "42809"
+  if !converted then return .error "42846"
   let result ← e.result
-  if b.ref.toText then
+  if ref.toText then
     guard (result.defaultCollation.all (· == .databaseDefault))
     return .ok (column .text)
   return .ok (column result)
 
-/-- A column reference has no OVER or WITHIN GROUP syntax. A regular
+def Named.outcome {s scope} (b : Named s scope) : Option (Except String OutputColumn) :=
+  b.choice.outcome b.ref
+
+/-- Neither a field nor a plain call has OVER or WITHIN GROUP. A regular
 aggregate still has to be legal at this syntactic position. -/
 def Binding.outcome {s scope} (b : Binding s scope) (inFilter : Bool) :
     Option (Except String OutputColumn) := do

@@ -221,7 +221,8 @@ private def stream? (r : Routine) (src : Advanced.From) (cols : List Name)
     | some (greatest,x) => return ⟨b,.aggregate a (some (greatest,← sameScalar? r b x))⟩
   guard (r.result matches .setOf _ | .table _)
   if cols.length == 1 && sourceMatches src array 1 then return ⟨b,.scan a indexed⟩
-  let .join .cross left right .none := src | none
+  let .join .cross left right sep := src | none
+  guard (sep matches .none | .comma)
   guard (!indexed && cols.length == 2 && sourceMatches left array 1 && sourceMatches right array 2)
   return ⟨b,.grid a⟩
 

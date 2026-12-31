@@ -58,6 +58,9 @@ RESOLVED = ids("""
 """)
 PAIRS = "067427eb949fdbb2925a40b6b19303928c49fc30dab7a97a93d810c9f6969ac0"
 TREES = "b4b2409a25f6f1eb559e0002fc4468d65a2d465ab3f2ba911ecacab5c6cb292f"
+# Current syntax distinguishes comma-separated FROM items from CROSS JOIN.
+LIST_PAIRS = "ace86e317d80b8ace0496ca63eae531afd9c5febb68e947bf16f2ae76bce2b28"
+LIST_TREES = "1a27f23bd434fa0b4ab92df3c22cb8667136f9795de23be961ce01645b5256c2"
 PRIOR = "8a9f1e5f0937da2effcc3b96e75d3c64fd79136b20e8a2b5f23a92ea47b5e91a"
 CURRENT = "e1c39b1103c3c40cb032e66631d451c254e43fff0626e2c4b7fc4fdfe83c2c92"
 NATIVE = "ff8b02f282af79af1b8ada7b68fd552090aa99c64aabdd0190307fbfb93c801e"
@@ -156,9 +159,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     pairs = list(zip(REVIEWED, queries, forms, strict=True))
-    require(len(pairs) == 991 and len(RESOLVED) == 560 and digest(pairs) == PAIRS, "extension cohort drift")
+    legacy = args.baseline or args.before_cast_actions or args.before_type_bindings
+    require(len(pairs) == 991 and len(RESOLVED) == 560 and digest(pairs) == (PAIRS if legacy else LIST_PAIRS),
+            "extension cohort drift")
     trees = [item["ast"] for item in typed(args.binary, path, queries, EMPTY)]
-    require(digest(trees) == TREES, "extension AST drift")
+    require(digest(trees) == (TREES if legacy else LIST_TREES), "extension AST drift")
     resolved = set(RESOLVED)
     selected = [(i, row) for i, row in zip(REVIEWED, rows, strict=True) if i in resolved]
     if not args.baseline:

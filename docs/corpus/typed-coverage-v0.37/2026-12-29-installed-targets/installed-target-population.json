@@ -1,0 +1,129 @@
+{
+  "binarySha256": "783e1dcd2b121ac85496e9a0bec225b33de82fd830c24afa952a8abe243230f2",
+  "changes": {
+    "corrected": 14,
+    "resolvedInvalid": 772,
+    "resolvedValid": 1588,
+    "retainedInvalid": 729,
+    "retainedValid": 711
+  },
+  "contexts": 3814,
+  "contextsSha256": "3a521e1c5d1f87285228024b6cc29f36451baf73a78f9c7f4fdea67517930af9",
+  "contractStates": {
+    "00000": 2299,
+    "22023": 28,
+    "22P02": 4,
+    "42601": 228,
+    "42701": 4,
+    "42703": 31,
+    "42704": 36,
+    "42804": 129,
+    "42846": 12,
+    "42883": 994,
+    "42P01": 22,
+    "42P13": 23,
+    "54023": 4
+  },
+  "corrected": 14,
+  "cumulative": {
+    "contexts": 23221,
+    "contextsSha256": "b400c5729f0ec032a09b5b5ed75cb2dfa216326c44ff219f05dfdbbe12a6bd52",
+    "contractStates": {
+      "00000": 9805,
+      "22000": 5,
+      "22003": 129,
+      "2201W": 99,
+      "2201X": 107,
+      "22023": 28,
+      "22P02": 6,
+      "42601": 724,
+      "42701": 138,
+      "42702": 799,
+      "42703": 2397,
+      "42704": 55,
+      "42803": 1350,
+      "42804": 2016,
+      "42846": 12,
+      "42883": 2149,
+      "42P01": 1212,
+      "42P10": 1992,
+      "42P13": 190,
+      "42P16": 2,
+      "54011": 1,
+      "54023": 5
+    },
+    "corrected": 14,
+    "distinctSources": 19598,
+    "invalid": 13416,
+    "newDecisions": 18721,
+    "retained": 4486,
+    "sharedSources": [
+      "SELECT public.anyctest()",
+      "SELECT public.anyctest(1)",
+      "SELECT public.anyctest(NULL)",
+      "SELECT public.least_accum(1)"
+    ],
+    "valid": 9805
+  },
+  "distinctSources": 2987,
+  "driverSha256": "fac122f8f51ab3e45badf6928e7dee361c8b1f79a3d6148648f9329570d14c7b",
+  "groups": {
+    "callTargets": {
+      "contexts": 1313,
+      "contextsSha256": "d35ce84efe89607b3ac05ada53988c03f7b717f1c7f6c153850f625f4245f112",
+      "distinctSources": 993,
+      "earlierGroups": {},
+      "occurrences": 1313
+    },
+    "plans": {
+      "contexts": 211,
+      "contextsSha256": "fae9cf390932c5f024307ba44286b097df98e520bb6897ea1176d5f1947fe732",
+      "distinctSources": 136,
+      "earlierGroups": {},
+      "occurrences": 211
+    },
+    "sourceCalls": {
+      "contexts": 186,
+      "contextsSha256": "d709948c05d4eeb6a486ae3c46d805bbe8f42578ed9ca8fb33a4328b89b28e17",
+      "distinctSources": 162,
+      "earlierGroups": {},
+      "occurrences": 188
+    },
+    "unqualified": {
+      "contexts": 1723,
+      "contextsSha256": "d71f91e39c65a4057ecf6e9040a5ac75f07a6d367558d1531f7b9e87ea528176",
+      "distinctSources": 1358,
+      "earlierGroups": {
+        "sourceCalls": 29
+      },
+      "occurrences": 1723
+    },
+    "values": {
+      "contexts": 410,
+      "contextsSha256": "61aaeac8f5305f67e97f308254958e716b99b40c2a179b4b1cd9ed135cdabeeb",
+      "distinctSources": 365,
+      "earlierGroups": {},
+      "occurrences": 410
+    }
+  },
+  "invalid": 1515,
+  "newDecisions": 2360,
+  "observationsSha256": "953ab84a7c520da3937e3266a141927bc6862ecd111650216d97b4c7ae87bb7a",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "5ea57e7ac1bb2fabac83227c69d86b72a8c0f31700ebabde9c7e7ab98b5f462b",
+  "reportsSha256": {
+    "installed-call-targets": "e09ba0c9f744273fca7e93b9b45cf92544d8db156dad2c3c428e402e9dbb66fb",
+    "installed-query-population": "c6b3dce7cb25e649bffbc8652200e7b749cdbe1363404ecdd8dc0c6397ec0765",
+    "installed-source-calls": "a6d49db7c4b1ef7e516f21e3819e4d0c6e784aac67d4e093dd284a5d4ac84357",
+    "installed-unqualified": "cf3ae7e21dff30393c6f6bc9fa1d9c9a01d707674d3dfadcf20ce9d251b3831c",
+    "registered-explain": "80b65ab38bdb6bd049e5918514022b4cfeb0439040abef90313b8bab511f77ca",
+    "registered-values": "a83dd35e0ff0c41c618f4d5b81f1570ab56bec96cea44eb1590709cbf947b6d4"
+  },
+  "retained": 1440,
+  "serverVersion": 160015,
+  "staticallyValidWithExecutionError": {
+    "22000": 6,
+    "22003": 18
+  },
+  "valid": 2299
+}

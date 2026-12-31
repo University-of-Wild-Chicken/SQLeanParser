@@ -340,7 +340,7 @@ jobs:
           python3 scripts/check_plpgsql_mutations_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_body_corpus.py
           python3 scripts/check_plpgsql_source_bodies.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-source-bodies.json
-          python3 scripts/check_plpgsql_body_context_cli.py --local-bin /usr/lib/postgresql/16/bin --plpgsql-report .lake/plpgsql-source-bodies.json
+          python3 scripts/check_plpgsql_body_context_cli.py --local-bin /usr/lib/postgresql/16/bin --plpgsql-report .lake/plpgsql-source-bodies.json --report-json .lake/plpgsql-body-context.json
           python3 scripts/check_polymorphic_source_calls.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/polymorphic-source-calls.json
       - name: Compare new static decisions to native analysis and compilation
         run: |
@@ -477,11 +477,57 @@ jobs:
           python3 scripts/check_visible_expression_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-expression-bodies.json
           python3 scripts/check_visible_table_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-table-expressions.json
           python3 scripts/generate_postgresql_row_stock.py --check --local-bin /usr/lib/postgresql/16/bin --report-json .lake/row-stock.json
+          python3 scripts/generate_postgresql_system_stock.py --check --local-bin /usr/lib/postgresql/16/bin --report-json .lake/system-stock.json
+          python3 scripts/generate_postgresql_oid_stock.py --check --local-bin /usr/lib/postgresql/16/bin --report-json .lake/oid-stock.json
           python3 scripts/check_visible_row_fields_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-fields.json
           python3 scripts/check_visible_row_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-bodies.json
           python3 scripts/check_visible_row_results_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-results.json
           python3 scripts/check_visible_nominal_fields_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-nominal-fields.json
           python3 scripts/check_visible_nominal_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-nominal-bodies.json
+          python3 scripts/check_visible_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-calls.json
+          python3 scripts/check_visible_row_call_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-call-bodies.json
+          python3 scripts/check_visible_stock_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-stock-row-calls.json
+          python3 scripts/check_visible_stock_row_misses_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-stock-row-misses.json
+          python3 scripts/check_visible_stock_row_call_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-stock-row-call-bodies.json
+          python3 scripts/check_visible_row_projections_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-projections.json
+          python3 scripts/check_visible_derived_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-derived-row-calls.json
+          python3 scripts/check_visible_system_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-row-calls.json
+          python3 scripts/check_visible_system_siblings_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-siblings.json
+          python3 scripts/check_visible_system_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-expressions.json
+          python3 scripts/check_visible_system_call_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-call-bodies.json
+          python3 scripts/audit_visible_tableoid_calls.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-tableoid-calls.json
+          python3 scripts/check_visible_system_applications_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-applications.json
+          python3 scripts/check_visible_system_competition_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-competition.json
+          python3 scripts/check_visible_system_application_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-application-bodies.json
+          python3 scripts/check_visible_system_overloads_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-overloads.json
+          python3 scripts/check_visible_system_application_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-application-expressions.json
+          python3 scripts/check_visible_system_grouping_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping.json
+          python3 scripts/check_visible_system_grouping_edges_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-edges.json
+          python3 scripts/check_visible_system_grouping_aggregates_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-aggregates.json
+          python3 scripts/check_visible_system_grouping_sets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-sets.json
+          python3 scripts/check_visible_system_grouping_sets_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-sets-bodies.json
+          python3 scripts/check_visible_system_grouping_keys_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-keys.json
+          python3 scripts/check_visible_system_distinct_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-distinct.json
+          python3 scripts/check_visible_system_windows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-windows.json
+          python3 scripts/check_visible_system_window_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-window-bodies.json
+          python3 scripts/check_visible_system_window_edges_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-window-edges.json
+          python3 scripts/check_visible_system_window_controls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-window-controls.json
+          python3 scripts/check_visible_system_joins_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-joins.json
+          python3 scripts/check_visible_system_join_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-join-bodies.json
+          python3 scripts/check_visible_system_join_edges_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-join-edges.json
+          python3 scripts/check_visible_system_join_fields_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-join-fields.json
+          python3 scripts/check_visible_system_join_lists_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-join-lists.json
+          python3 scripts/check_visible_system_join_list_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-join-list-bodies.json
+          python3 scripts/check_visible_system_correlated_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated.json
+          python3 scripts/check_visible_system_correlated_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated-scopes.json
+          python3 scripts/check_visible_system_correlated_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated-bodies.json
+          python3 scripts/check_visible_system_correlated_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated-calls.json
+          python3 scripts/check_visible_system_correlated_notation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated-notation.json
+          python3 scripts/check_visible_system_correlated_call_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-correlated-call-bodies.json
+          python3 scripts/check_visible_system_field_notation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-field-notation.json
+          python3 scripts/check_visible_system_duplicate_fields_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-duplicate-fields.json
+          python3 scripts/check_visible_system_field_notation_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-field-notation-bodies.json
+          python3 scripts/check_visible_system_grouping_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-grouping-bodies.json
           python3 scripts/check_visible_row_coercions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-coercions.json
           python3 scripts/check_catalog_cast_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/catalog-cast-bodies.json --jobs 2
           python3 scripts/check_catalog_null_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/catalog-null-bodies.json
@@ -664,6 +710,25 @@ jobs:
           python3 scripts/check_plpgsql_polymorphic_return_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_sql_session_projection_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_supplied_analysis_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_relation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-relation.json
+          python3 scripts/check_supplied_absent_call_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-absent-call.json
+          python3 scripts/check_supplied_aggregate_levels_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-aggregate-levels.json
+          python3 scripts/check_supplied_group_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-group-expressions.json
+          python3 scripts/check_supplied_window_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-window-expressions.json
+          python3 scripts/check_supplied_row_aggregates_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-row-aggregates.json
+          python3 scripts/check_supplied_nested_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-nested-scopes.json
+          python3 scripts/check_supplied_composite_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-composite-scopes.json
+          python3 scripts/check_supplied_join_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-join-scopes.json
+          python3 scripts/check_supplied_composite_casts_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-composite-casts.json
+          python3 scripts/check_supplied_plan_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-plan-inputs.json
+          python3 scripts/check_fetch_ties_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/fetch-ties.json
+          python3 scripts/check_supplied_lateral_series_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-lateral-series.json
+          python3 scripts/check_supplied_call_precedence_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-call-precedence.json
+          python3 scripts/check_supplied_nested_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-nested-inputs.json
+          python3 scripts/check_supplied_plans_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-plans.json
+          python3 scripts/check_regression_cursors_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-cursors.json
+          python3 scripts/check_regression_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-explain.json
+          python3 scripts/check_regression_tables_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-tables.json
           python3 scripts/check_table_shape_failures_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_foreach_rejection_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_sql_row_constructor_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -705,6 +770,26 @@ jobs:
           python3 scripts/check_cursor_cardinality_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_composite_numeric_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_polymorphic_target_list_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/audit_polymorphic_target_callers.py --local-bin /usr/lib/postgresql/16/bin --require-decisions --report-json .lake/polymorphic-target-callers.json
+          python3 scripts/check_registered_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-invocations.json
+          python3 scripts/check_registered_polymorphic_callers_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-polymorphic-callers.json
+          python3 scripts/check_registered_sql_targets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-sql-targets.json
+          python3 scripts/check_registered_ranges_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-ranges.json
+          python3 scripts/check_registered_caller_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/registered-caller-population.json
+
+      - name: Check standalone queries over installed polymorphic functions
+        run: |
+          python3 scripts/check_installed_queries_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/installed-queries.json
+          python3 scripts/check_installed_query_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/installed-query-population.json
+          python3 scripts/check_installed_call_targets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/installed-call-targets.json
+          python3 scripts/check_registered_values_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-values.json
+          python3 scripts/check_registered_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/registered-explain.json
+          python3 scripts/check_installed_source_calls.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/installed-source-calls.json
+          python3 scripts/check_installed_unqualified_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/installed-unqualified.json
+          python3 scripts/check_installed_target_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/installed-target-population.json
+
+      - name: Check routine properties, dependencies and PL/pgSQL records
+        run: |
           python3 scripts/check_routine_property_owners_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_drop_graph_reuse_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_domain_planning_cli.py --local-bin /usr/lib/postgresql/16/bin

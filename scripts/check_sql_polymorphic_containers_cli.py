@@ -183,7 +183,7 @@ def native(db, sql, k):
 def verify_body(args, path, db, k, sql, operations, reference, *, check, field, strict, replay):
     """Verify both spellings and both tiers, including the prior caller and initial registration."""
     from check_domain_production_pairs_cli import typed
-    from check_sql_polymorphic_families_cli import assurance
+    from check_sql_polymorphic_families_cli import assurance, canonical_pin
     from sql_family_context import invocation
 
     left, = typed(args.binary, path, [sql], {"tables": []})
@@ -193,7 +193,7 @@ def verify_body(args, path, db, k, sql, operations, reference, *, check, field, 
     right, = typed(args.binary, path, [rendered], {"tables": []})
     require(all(left[field] == right[field] for field in ("ast", "static", "canonical")), (k, sql, rendered))
     require(hashlib.sha256(sql.encode()).hexdigest() == reference["sqlSha256"] and
-            hashlib.sha256(rendered.encode()).hexdigest() == reference["canonicalSha256"], k)
+            hashlib.sha256(rendered.encode()).hexdigest() == canonical_pin(reference, baseline=args.baseline), k)
     for form in (sql, rendered):
         doc = assurance(args.binary, form, "contract", path)
         checked = assurance(args.binary, form, "checked", path)
@@ -229,6 +229,64 @@ def verify_body(args, path, db, k, sql, operations, reference, *, check, field, 
     return count
 
 
+def stock_control(binary, path, db, item, operation):
+    """These concrete invocations have no symbolic container proof."""
+    from check_domain_production_pairs_cli import typed
+    from check_initial_control_bodies_cli import proof, registered, tiers
+    from check_sql_polymorphic_families_cli import ELEMENTS, literal, observe
+
+    endpoint = operation == "endpoint"
+    error = "42P13" if endpoint else None
+    if endpoint:
+        types = ["int4range", "int8range", "numrange", "tsrange", "tstzrange", "daterange"]
+        analysis = dict(bindings=[dict(input=t, recordField=None, sqlstate=error) for t in types])
+    else:
+        types = [t + "[]" for t in ELEMENTS]
+        arity = 2 if operation == "second-array" else 1
+        calls = [dict(types=[t] * arity, expectedRecord=None) for t in types]
+        analysis = dict(broadVectors=calls, broadDecisions=dict(
+            count=len(calls), validCount=len(calls), accepted=calls, refutations=[]))
+    rule = "range-endpoint" if endpoint else "stock-bindings"
+    for sql in (item["source"], item["canonical"]):
+        abstract, = typed(binary, path, [sql], dict(tables=[], rawModeVariables=["x"]))
+        prior = abstract["static"]
+        require(prior["status"] == "unsupported" and prior["diagnostic"]["code"] == "routine_polymorphic_invocation"
+                and "bodyAssurance" not in prior, prior)
+        row, = typed(binary, path, [sql], {"tables": []})
+        doc = row["static"]
+        # The stored prosrc follows the spelling and is checked against
+        # pg_proc below. Canonicalization must preserve the body judgment.
+        require(row["ast"] == item["ast"] and row["canonical"] == item["canonical"]
+                and doc["bodyAssurance"] == item["static"]["bodyAssurance"]
+                and "polymorphicContainers" not in doc, sql)
+        proof(doc, "sql-creation", "sqlean-pg16-language-routines-v0.1")
+        body = doc["bodyAssurance"]
+        proof(body, "sql-body", "sqlean-pg16-routine-body-v0.1", error)
+        require(doc["priorDiagnostic"] == body["priorDiagnostic"] == prior["diagnostic"]
+                and "polymorphicContainers" not in body and "polymorphicFamily" not in body
+                and body["controlBody"] == dict(rule=rule, analysis=analysis), body)
+        tiers(binary, path, sql, doc)
+        with db.transaction(force_rollback=True):
+            db.execute(sql)
+            require(doc["outputRoutine"] == registered(db), doc)
+        for t in types:
+            if endpoint:
+                result = observe(db, sql, f"SELECT public.example({literal(t)})")
+                require(result["sqlstate"] == error, (sql, t, result))
+                continue
+            elem = literal(t[:-2])
+            value = wire(db, "SELECT " + elem)[1][0][0].decode()
+            # A single subscript on a matrix yields NULL. For the
+            # two-array scan, only the second argument determines the indices.
+            args, rows = {
+                "dimension-two": (f"ARRAY[{literal(t)},{literal(t)}]", [[None], [None]]),
+                "filtered": (f"ARRAY[NULL,{elem}]", [[value]]),
+                "second-array": (f"ARRAY[{elem}],{literal(t)}", [[value], [None]]),
+            }[operation]
+            result = observe(db, sql, f"SELECT * FROM public.example({args})")
+            require(result == dict(sqlstate="00000", fields=[["example", t[:-2]]], rows=rows), (sql, t, result))
+
+
 def controls(binary, path, baseline, db):
     from check_domain_production_pairs_cli import typed
     import psycopg
@@ -240,20 +298,26 @@ def controls(binary, path, baseline, db):
     scan = "(anyarray) RETURNS SETOF anyelement"
     ctor = "(anyelement) RETURNS anyarray"
     append = body("(anyarray,anyelement) RETURNS anyarray", "$1 || $2")
+    stock = {
+        body(scan, "$1[i] FROM generate_subscripts($1,2) AS a(i)"): "dimension-two",
+        body(scan, "$1[i] FROM generate_subscripts($1,1) AS a(i) WHERE i>1"): "filtered",
+        body("(anyarray,anyarray) RETURNS SETOF anyelement", "$1[i] FROM generate_subscripts($2,1) AS a(i)"): "second-array",
+        body("(anyrange) RETURNS anyarray", "upper($1)"): "endpoint",
+    }
     negatives = [
         body(ctor, "ARRAY[$2]"), body(ctor, "ARRAY[$1] FROM missing"),
         body("(anyelement,anycompatible) RETURNS anyarray", "ARRAY[$2]"),
         body(index, "$1[1]+$1[2]+$1[3]+$1[4]"), body(index, "$1[1:2]"),
-        body(scan, "$1[i] FROM generate_subscripts($1,2) AS a(i)"),
-        body(scan, "$1[i] FROM generate_subscripts($1,1) AS a(i) WHERE i>1"),
-        body("(anyarray,anyarray) RETURNS SETOF anyelement", "$1[i] FROM generate_subscripts($2,1) AS a(i)"),
-        body("(anymultirange) RETURNS anyrange", "$1"), body("(anyrange) RETURNS anyarray", "upper($1)"),
+        *stock, body("(anymultirange) RETURNS anyrange", "$1"),
         body("(anyarray,anyelement) RETURNS anyarray", "array_append($1,$3)"),
     ]
     from sql_family_context import missing_relation
     for source, item in zip(negatives, typed(binary, path, negatives, {"tables": []}), strict=True):
         doc = item["static"]
         require("polymorphicContainers" not in doc, item)
+        if not baseline and source in stock:
+            stock_control(binary, path, db, item, stock[source])
+            continue
         if not baseline and source == body(ctor, "ARRAY[$1] FROM missing"):
             doc = missing_relation(doc, "missing")
         require(doc["status"] == "unsupported", item)

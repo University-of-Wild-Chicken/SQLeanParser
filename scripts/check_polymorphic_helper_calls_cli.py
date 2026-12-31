@@ -16,7 +16,11 @@ from check_polymorphic_table_calls_cli import metadata, setup, collations
 from check_polymorphic_targets_cli import format_name
 from check_postgresql_cli import sql_identifier
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import definition, observe
+from check_sql_polymorphic_families_cli import canonical_pin, definition, observe
+
+
+LEGACY_INPUTS = "a9140328ad682bb6066eb2d06f2f703a3d2ba868d28e8d8aba7011427927fb01"
+INPUTS = "669516901bc0119789c8e682aa0ffa71cd9eb2d379bdadd890a6fc8528f8d21a"
 
 
 def installed_form(binary, sql):
@@ -25,7 +29,7 @@ def installed_form(binary, sql):
     return answer["canonical"].replace(label, "public." + label, 1)
 
 
-def cases(binary):
+def cases(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     declarations = {}
 
@@ -34,7 +38,7 @@ def cases(binary):
         if i not in declarations:
             original = definition(row)
             canonical = typed(binary, original)["canonical"]
-            require(digest(canonical.encode()) == row["canonicalSha256"]
+            require(digest(canonical.encode()) == canonical_pin(row, baseline=baseline)
                     and typed(binary, canonical)["canonical"] == canonical, original)
             declarations[i] = (original, canonical), installed_form(binary, original)
         forms, target = declarations[i]
@@ -216,7 +220,8 @@ def main():
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--baseline", action="store_true")
     args = parser.parse_args()
-    batch = list(cases(args.binary))
+    input_pin = LEGACY_INPUTS if args.baseline else INPUTS
+    batch = list(cases(args.binary, baseline=args.baseline))
     seen, results = set(), []
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db, ThreadPoolExecutor(max_workers=4) as pool:
         args.pool = pool
@@ -226,7 +231,7 @@ def main():
         for case in batch:
             results.append(compare(args, db, path, case, seen))
     counts = Counter(row[0] for row in results)
-    require(digest(encoded(batch)) == "a9140328ad682bb6066eb2d06f2f703a3d2ba868d28e8d8aba7011427927fb01"
+    require(digest(encoded(batch)) == input_pin
             and digest(encoded(results)) == "4df6c523658fd1bf6f27495f0447a431fb249f88e6ea79178cccac650b45e1bf",
             ("changed nested inputs or native results", digest(encoded(batch)), digest(encoded(results))))
     print("SQL helper calls", len(batch), len({c[2][1] for c in batch}), sum(bool(c[1]) for c in batch),

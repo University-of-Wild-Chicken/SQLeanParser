@@ -49,15 +49,23 @@ def direct_body(text, reported):
     return body
 
 
-def rejection(binary, text, direct):
+def rejection(binary, text, direct, *, declaration_state=None):
     """Match public command and typed compilation, retaining the prior body."""
     typed = command(binary, text, ["--postgres-typed"])
     inline = typed.pop("inlineCompilation")
     typed["bodyAssurance"] = direct_body(text, typed["bodyAssurance"])
     require(typed == direct and direct["status"] == inline["status"] == "invalid" and
             direct["stage"] == inline["stage"] == STAGE and direct["externalConditions"] and
-            direct["diagnostic"] == inline["diagnostic"] and direct["evidence"] == "none" and
-            installed_caller(direct["bodyAssurance"])["status"] == "unsupported", (text, direct, typed, inline))
+            direct["diagnostic"] == inline["diagnostic"] and direct["evidence"] == "none", (text, direct, typed, inline))
+    body = installed_caller(direct["bodyAssurance"])
+    if declaration_state is None:
+        require(body["status"] == "unsupported", (text, body))
+    else:
+        analysis = body["routineAnalysis"]
+        require(body["status"] == "invalid" and body["stage"] == analysis["stage"] == STAGE and
+                body["diagnostic"]["code"] == "postgresql." + declaration_state and
+                analysis["rule"] == "local-declaration" and analysis["facts"]["position"] == 1 and
+                analysis["sqlstate"] == analysis["facts"]["sqlstate"] == declaration_state, (text, body))
     return {"stage": STAGE, "status": "invalid", "diagnostic": inline["diagnostic"],
             "bodySha256": sha(inline["source"])}
 
@@ -97,17 +105,26 @@ def controls(binary, pg, empty):
         src = "DO LANGUAGE plpgsql $$ " + block + " $$"
         for text in (src, canon(binary, src)):
             direct = command(binary, text, ["--assurance", "contract"])
-            receipt = rejection(binary, text, direct)
+            receipt = rejection(binary, text, direct, declaration_state=state)
             require(receipt["diagnostic"]["code"] == "postgresql." + state, receipt)
             checked = command(binary, text, ["--assurance", "checked"])
+            body = direct["bodyAssurance"]
             require(checked["status"] == "rejected" and checked["diagnostic"] == receipt["diagnostic"] and
-                    checked["stage"] == STAGE and checked["bodyAssurance"]["status"] == "unsupported", checked)
+                    checked["stage"] == STAGE and
+                    checked["bodyAssurance"] == dict(body, status="rejected", assurance="executable"), checked)
             native(pg, "BEGIN READ ONLY; " + text + "; ROLLBACK;", state)
-            for opts in (["--schema", empty], ["--max-depth", "1024"]):
-                opened = command(binary, text, ["--assurance", "contract", *opts])
-                require(opened == direct["bodyAssurance"], (text, opened, direct))
-                static = command(binary, text, ["--postgres-typed", *opts])
-                require(static["inlineCompilation"]["status"] == "unsupported", static)
+            # Empty-schema analysis resolves the missing declaration. A depth
+            # override still exposes the earlier unresolved body diagnostic.
+            opened = command(binary, text, ["--assurance", "contract", "--schema", empty])
+            static = command(binary, text, ["--postgres-typed", "--schema", empty])
+            inline = static.pop("inlineCompilation")
+            require(opened == static == body and inline["status"] == "invalid" and
+                    inline["diagnostic"] == receipt["diagnostic"], (text, opened, static, inline))
+            prior = command(binary, text, ["--assurance", "contract", "--max-depth", "1024"])
+            static = command(binary, text, ["--postgres-typed", "--max-depth", "1024"])
+            require(static.pop("inlineCompilation")["status"] == "unsupported" and static == prior and
+                    prior["status"] == "unsupported" and prior["diagnostic"] == body["priorDiagnostic"],
+                    (text, prior, static))
     # A valid block and a successful compilation followed by a first-use error.
     for body, state in [("NULL", None), ("PERFORM missing(1)", "42883")]:
         src = "DO $$ DECLARE v int; BEGIN " + body + "; END $$"

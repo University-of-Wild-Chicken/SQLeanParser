@@ -1,0 +1,318 @@
+{
+  "assuranceChecks": 60,
+  "binarySha256": "46493d4bd3cdaed2278c660023677aac543d1e8810d6935a4dcc43622849195e",
+  "controlsSha256": "24a8d7a4114bbee59919416be142f503d0bb11527e88c5136c2b2cf183c622a4",
+  "driverSha256": "20dec3e3465c86e55b55597c632b6074ca5f784c5c195392d5df62e1038d45de",
+  "findings": [
+    {
+      "caller": "select polyf(42) as int, polyf(4.5) as num;",
+      "callerLine": 10,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function polyf(x anyelement) returns anyelement as $$\n  select x + 1\n$$ language sql;",
+      "definitionLine": 6,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"polyf\"(\"x\" \"anyelement\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT (\"x\" + 1)';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "sql",
+      "name": "polyf",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer"
+          ],
+          [
+            "num",
+            "numeric"
+          ]
+        ],
+        "rows": [
+          [
+            "43",
+            "5.5"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    },
+    {
+      "caller": "select polyf(42) as int, polyf(4.5) as num;",
+      "callerLine": 19,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function polyf(x anyelement) returns anyarray as $$\n  select array[x + 1, x + 2]\n$$ language sql;",
+      "definitionLine": 15,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"polyf\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE sql AS 'SELECT ARRAY[(\"x\" + 1), (\"x\" + 2)]';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "sql",
+      "name": "polyf",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer[]"
+          ],
+          [
+            "num",
+            "numeric[]"
+          ]
+        ],
+        "rows": [
+          [
+            "{43,44}",
+            "{5.5,6.5}"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    },
+    {
+      "caller": "select polyf(array[2,4]) as int, polyf(array[4.5, 7.7]) as num;",
+      "callerLine": 27,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function polyf(x anyarray) returns anyelement as $$\n  select x[1]\n$$ language sql;",
+      "definitionLine": 23,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"polyf\"(\"x\" \"anyarray\") RETURNS \"anyelement\" LANGUAGE sql AS 'SELECT (\"x\")[1]';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "sql",
+      "name": "polyf",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer"
+          ],
+          [
+            "num",
+            "numeric"
+          ]
+        ],
+        "rows": [
+          [
+            "2",
+            "4.5"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    },
+    {
+      "caller": "select f1(42) as int, f1(4.5) as num;",
+      "callerLine": 1580,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function f1(x anyelement) returns anyarray as $$\nbegin\n  return array[x + 1, x + 2];\nend$$ language plpgsql;",
+      "definitionLine": 1575,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"f1\"(\"x\" \"anyelement\") RETURNS \"anyarray\" LANGUAGE plpgsql AS 'BEGIN RETURN ARRAY[(\"x\" + 1), (\"x\" + 2)]; END';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "plpgsql",
+      "name": "f1",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer[]"
+          ],
+          [
+            "num",
+            "numeric[]"
+          ]
+        ],
+        "rows": [
+          [
+            "{43,44}",
+            "{5.5,6.5}"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    },
+    {
+      "caller": "select f1(array[2,4]) as int, f1(array[4.5, 7.7]) as num;",
+      "callerLine": 1589,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function f1(x anyarray) returns anyelement as $$\nbegin\n  return x[1];\nend$$ language plpgsql;",
+      "definitionLine": 1584,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"f1\"(\"x\" \"anyarray\") RETURNS \"anyelement\" LANGUAGE plpgsql AS 'BEGIN RETURN (\"x\")[1]; END';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "plpgsql",
+      "name": "f1",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer"
+          ],
+          [
+            "num",
+            "numeric"
+          ]
+        ],
+        "rows": [
+          [
+            "2",
+            "4.5"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    },
+    {
+      "caller": "select f1(array[2,4]) as int, f1(array[4.5, 7.7]) as num;",
+      "callerLine": 1600,
+      "declaration": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "definition": "create function f1(x anyarray) returns anyarray as $$\nbegin\n  return x;\nend$$ language plpgsql;",
+      "definitionLine": 1595,
+      "executable": {
+        "code": null,
+        "evidence": "checker-acceptance",
+        "status": "checked"
+      },
+      "installed": "CREATE FUNCTION public.\"f1\"(\"x\" \"anyarray\") RETURNS \"anyarray\" LANGUAGE plpgsql AS 'BEGIN RETURN \"x\"; END';",
+      "invocation": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      },
+      "language": "plpgsql",
+      "name": "f1",
+      "native": {
+        "fields": [
+          [
+            "int",
+            "integer[]"
+          ],
+          [
+            "num",
+            "numeric[]"
+          ]
+        ],
+        "rows": [
+          [
+            "{2,4}",
+            "{4.5,7.7}"
+          ]
+        ],
+        "sqlstate": "00000"
+      },
+      "source": "src/test/regress/sql/plpgsql.sql",
+      "standalone": {
+        "code": null,
+        "evidence": "declarative-derivation",
+        "status": "valid"
+      }
+    }
+  ],
+  "inputsSha256": "61e0cc767c2a05f486f79505fafb92efd311ec50055c5e626574011fa7b62439",
+  "invocation": {
+    "valid": 6
+  },
+  "nativeChecks": 12,
+  "pairs": 6,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "registeredSha256": "16cf2089fde061a72685a6f9cb920dd1b71cf5008fa22c0fabbf567182aa7c84",
+  "registeredSpellings": 12,
+  "registrationControls": 14,
+  "reportsSha256": "b4ec031ac3e632edc6dd54b844277f86493e1ccd3ce9c2d6e349ab891774768e",
+  "serverVersion": 160015,
+  "standalone": {
+    "valid": 6
+  },
+  "syntaxSha256": "d79d208fa135aed302ee477f37a490ce5a7ccd53d3350d613fcd2cce02250ffa"
+}

@@ -8,6 +8,7 @@ open Advanced SelectContract
 
 inductive Descriptor where
   | cstring
+  | system (typeName : Name)
   | anonymous (array : Bool)
   | named (schema table : Name) (array : Bool)
   deriving Repr, BEq
@@ -35,27 +36,40 @@ def descriptor? {s scope} (b : RowField.Binding s scope) : Option Descriptor := 
 inductive Binding (s : Snapshot) (scope : SelectContract.Scope) where
   | routine (b : RowField.Binding s scope)
   | identity (b : RowField.RecordCast s scope)
+  | system (b : SystemCall.Binding s scope) (f : SystemStock.Fact) (selected : b.selected = some f)
 
 def Binding.term : Binding s scope → E
   | .routine b => b.term
   | .identity b => b.term
+  | .system b .. => b.term
 
 def Binding.name : Binding s scope → Name
   | .routine b => b.ref.name
   | .identity b => b.ref.name
+  | .system b .. => b.ref.name
 
 def Binding.result? : Binding s scope → Option Descriptor
   | .routine b => descriptor? b
   | .identity b => if b.ref.toText then none else some (.anonymous false)
+  | .system b f _ => do
+    guard (!b.ref.toText && [.scalar,.aggregate,.cast].contains f.kind &&
+      !b.application.any (·.kind == .procedure))
+    return .system (← SystemCall.nativeResult f.result)
 
 def binding? (s : Snapshot) (scope : SelectContract.Scope) (e : E) : Option (Binding s scope) :=
-  match RowField.recordCast? s scope e with
+  match if s.extended.isEmpty then RowField.recordCast? s scope e else none with
   | some r => some (.identity r)
-  | none => (RowField.bind? s scope e).map Binding.routine
+  | none => do
+    if s.extended.isEmpty then
+      if let some r := RowField.bind? s scope e then return .routine r
+    let b ← SystemCall.bind? s scope e
+    match selected : b.selected with
+    | some f => return .system b f selected
+    | none => none
 
 structure Certificate (schema : String) (q : Q) where
   snapshot : Snapshot
-  supplied : decode schema = some snapshot
+  supplied : decodeIncludingSystem schema = some snapshot
   catalog : Catalog
   tables : Advanced.decodeCatalogJson schema = .ok catalog
   environment : EnvironmentEvidence .basicV37 catalog []
@@ -74,7 +88,7 @@ def check? (schema : String) (q : Q) : Option (Certificate schema q) := do
   let ⟨.select ⟨[.expression e alias],some src,none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ := q
     | none
   let .ok _ := RenderContract.inspectQuery q | none
-  match supplied : decode schema, tables : Advanced.decodeCatalogJson schema with
+  match supplied : decodeIncludingSystem schema, tables : Advanced.decodeCatalogJson schema with
   | some s,.ok catalog =>
     if permitted : Composition.permittedSource (some src) = true then
       if bounded : alias.all TableNamespace.idOK = true then

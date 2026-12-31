@@ -71,6 +71,7 @@ CALLS = Cohort(
     "30df0bc0f0ae39269783230815ea7f0dd3d94a5e782ff356fb228a3ed310036f",
     "42f745b7dfe5900a80b2cd3b9ebe32574b3e9c1bda54ef410a43cbad21339c44",
     "40c2aa8f75d94b97b601b72b1b7c4e3867ad521cb77923c8bbf0ffc29ae9a931",
+    list_forms="cd92d3e5e9c44ded82b3e43e64168759252b535946971fe292290a401a0ec882",
 )
 CALLS_NATIVE = "d6e99caf0fc1594b1d067de42bd897f70d29655af481e583be64b72f66181733"
 REFERENCES = set(ids("""
@@ -136,12 +137,13 @@ def replay(args, path, db, texts, group):
     queries = [texts[i] for i in ids]
     forms, rows = paired(args.binary, path, group.schema, queries)
     triples = list(zip(ids, queries, forms, strict=True))
-    require(digest(triples) == group.forms and sorted([*expected, *group.held]) == ids,
+    historical = (args.baseline or args.before_select_requirements or args.before_obligations or
+                  args.before_call_actions or args.before_call_resolution or args.before_call_bindings)
+    require(digest(triples) == group.forms_pin(historical) and sorted([*expected, *group.held]) == ids,
             "required SELECT calls changed")
     held = [(i, row) for i, row in zip(ids, rows, strict=True) if i in group.held]
     if compact and not (args.baseline or args.before_select_requirements):
-        if not (args.before_obligations or args.before_call_actions or args.before_call_resolution or
-                args.before_call_bindings):
+        if not historical:
             from check_scalar_operands_cli import restore
             from check_expression_resolution_cli import restore_expressions
             held = restore_expressions(held, 8)

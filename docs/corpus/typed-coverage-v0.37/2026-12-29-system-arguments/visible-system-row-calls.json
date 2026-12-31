@@ -1,0 +1,168 @@
+{
+  "assuranceChecks": 1288,
+  "baselineSha256": "bf9ef1c231db1141295c5e637380b8f2ae0a44d9fcae5906cbdc9648f10842bc",
+  "binarySha256": "0ca80eedda6a3e8b31d909ea5854b6da95c4873fe364d9af3a44cf27b91f2e30",
+  "closedNames": 828,
+  "context": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "i",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "name": "flag",
+            "nullable": true,
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "exposeUnqualified": true,
+        "name": "measurements",
+        "schema": "public"
+      }
+    ]
+  },
+  "contexts": 16164,
+  "controls": {
+    "assuranceChecks": 36,
+    "invalid": 5,
+    "nativeChecks": 38,
+    "typedChecks": 38,
+    "unsupported": 8,
+    "valid": 6,
+    "viewChecks": 8
+  },
+  "deferred": 0,
+  "driverSha256": "2e47a505f9e877f356e3cc0ead0bf1cac7b64ddaf04ef2fd4d658576a5e2f31b",
+  "inventorySha256": "5e5cfea392c4619003b389a23cb7a969671999a1606fbded90bccecf39313c33",
+  "names": 2694,
+  "nativeChecks": 32328,
+  "nativeSha256": "a64cbd2f7bd9bc28352e1bef585f6b221fff781db52e953b22d2b62007bd3953",
+  "nativeStates": {
+    "00000": 216,
+    "42809": 54,
+    "42883": 15894
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "priorReasons": {
+    "backend_arguments": 12,
+    "system_column": 11186
+  },
+  "priorReportsSha256": "d10ab126c68a2bd28bb94777944222cb4899284209d6984ad34f944a666a4d11",
+  "qualifiedControls": {
+    "assuranceChecks": 40,
+    "contexts": 10,
+    "nativeChecks": 20,
+    "statements": [
+      "SELECT pg_catalog.cid(m.cmin) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.max(m.ctid) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.array_agg(m.cmax) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.pg_get_multixact_members(m.xmin) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.pg_xact_commit_timestamp_origin(m.xmax) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.age(m.ctid) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.hashtid(m.cmin) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.first_value(m.xmax) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.mode(m.ctid) AS v FROM public.measurements AS m",
+      "SELECT pg_catalog.dense_rank(m.cmin) AS v FROM public.measurements AS m"
+    ],
+    "states": {
+      "00000": 5,
+      "42809": 3,
+      "42883": 2
+    },
+    "typedChecks": 20,
+    "viewChecks": 10
+  },
+  "reportsSha256": "26cb2b30ee65b2a25761ebc6bd3e3e84755974ec640026455c41de5161ee8d49",
+  "resolvedStates": {
+    "00000": 216,
+    "42809": 54,
+    "42883": 10928
+  },
+  "retainedReportsSha256": "60d02c319f7aa515790410255e17fc79b707ee88d81c8f498093f059490a77c1",
+  "retainedStates": {
+    "42883": 4966
+  },
+  "sample": [
+    "abs",
+    "age",
+    "int4",
+    "jsonb_pretty",
+    "jsonb_set",
+    "pg_notify",
+    "round",
+    "sum",
+    "unnest"
+  ],
+  "serverVersion": 160015,
+  "shadowControls": {
+    "assuranceChecks": 40,
+    "contexts": 16,
+    "deferredStates": {
+      "00000": 4,
+      "42883": 2
+    },
+    "nativeChecks": 32,
+    "typedChecks": 32,
+    "valid": 10,
+    "viewChecks": 20
+  },
+  "sourcesSha256": "99d22f4518e0b104286c75dbdf9cd60d6fa62e64b17735336da9609b1375b72f",
+  "syntaxSha256": "eed98b142ffd72278f8f5d45a2859e2c484695b41982cbf598d6f330a5a43ae8",
+  "typeOnly": {
+    "assuranceChecks": 144,
+    "contexts": 2460,
+    "deferred": 0,
+    "names": 410,
+    "nativeChecks": 4920,
+    "nativeSha256": "a0c61c6b7a46b58623c2a3f957b3b7b4ffa85d6d9e67798837181eec2aa8c5be",
+    "nativeStates": {
+      "00000": 4,
+      "42883": 2456
+    },
+    "priorReasons": {
+      "system_column": 2460
+    },
+    "priorReportsSha256": "ba60793826a7ef7437cf2dde5860038c1539349e2994c9c5535abdeb109022a6",
+    "reportsSha256": "6bea6601f4cb0ecb21888ccbd45fdb2fb0f6c53050506eb79b40d17087d88fcd",
+    "resolvedStates": {
+      "00000": 4,
+      "42883": 2456
+    },
+    "retainedReportsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "retainedStates": {},
+    "sample": [
+      "_int4",
+      "anyelement",
+      "cid",
+      "pg_class",
+      "record",
+      "tid"
+    ],
+    "sourcesSha256": "0fe32c42cd7088bf3da814859df04a6b40fe1677beb6b02f5dee956d20a0ba7b",
+    "syntaxSha256": "b4156081bbe17cce0deee366056d93c93b946b39999cd8703cec40e91aaecb31",
+    "typedChecks": 4920,
+    "viewChecks": 8
+  },
+  "typedChecks": 32328,
+  "viewChecks": 432
+}

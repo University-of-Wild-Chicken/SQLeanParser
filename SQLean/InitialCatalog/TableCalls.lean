@@ -98,8 +98,9 @@ private def sourcePlan? (src : Advanced.From) : Option (Use × Advanced.Query) :
     guard (builtinName wrap == some "int4range" && builtinName base == some "int4range" &&
       absent path [.call wrap [.call base [lo,hi]]])
     return (.missingRangeCall,projection [.expression lo,.expression hi])
-  | .join .cross (.join .cross (.join .cross left (.rangeFunction (.call path [arg]) _ _ true _) .none)
-      _ .none) _ .none =>
+  | .join .cross (.join .cross (.join .cross left (.rangeFunction (.call path [arg]) _ _ true _) a)
+      _ b) _ c =>
+    guard ([a,b,c].all (· matches .none | .comma))
     guard (absent path [arg] && (arg matches .concat (.literal (.text _)) (.column ..)))
     return (.missingLateralCall,projection [.expression arg] (some left))
   | _ => none

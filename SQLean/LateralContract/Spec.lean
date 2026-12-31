@@ -70,7 +70,7 @@ def scalar (levels : Levels) (links : Bool) : Nat → Advanced.Expr → Bool
     | .literal _ | .decimal _ | .null => true
     | .binary _ l r | .concat l r | .distinctFrom l r _ => scalar levels links k l && scalar levels links k r
     | .unary _ arg | .cast arg _ | .isNull arg _ => scalar levels links k arg
-    | .array args | .coalesce args => args.all (scalar levels links k)
+    | .array args | .coalesce args | .least args | .greatest args => args.all (scalar levels links k)
     | .call path args =>
       (builtinName path).any (fun n => ["width_bucket","now","random"].contains n) && args.all (scalar levels links k)
     | .scalarQuery _ | .arrayQuery _ => links
@@ -174,9 +174,14 @@ inductive Rows (prior : Judgment) (parents : Levels) :
 inductive Join (prior : Judgment) (parents : Levels) (a b : SelectContract.Scope) :
     JoinKind → JoinCondition → Prop where
   | cross : Join prior parents a b .cross .none
+  | comma : Join prior parents a b .cross .comma
   | on (ordinary : kind ≠ .cross) (safe : scalar (onLevels a b parents) true 256 e = true)
       (predicate : PredicateValidCore (children prior (onLevels a b parents)) .basicV37 [] []
         (overlay (onLevels a b parents)) (some e) []) : Join prior parents a b kind (.on e)
+
+def bareTable : Advanced.From → Bool
+  | .table .. => true
+  | _ => false
 
 inductive SourceIn (catalog : Catalog) (prior : Judgment) (parents : Levels) :
     SelectContract.Scope → Option Advanced.From → SelectContract.Scope → Prop where
@@ -203,7 +208,7 @@ inductive SourceIn (catalog : Catalog) (prior : Judgment) (parents : Levels) :
       (shape : functionTableScope .basicV37 (plainFunctionTable alias names lateral ord) inputs = .ok scope) :
       SourceIn catalog prior parents preceding (some (.rangeFunction (.call path args) alias names lateral ord)) scope
   | join (left : SourceIn catalog prior parents preceding (some l) a)
-      (visible : rightSafe kind preceding a parents = true)
+      (visible : rightSafe kind preceding a parents = true ∨ bareTable r = true)
       (right : SourceIn catalog prior parents (rightScope kind preceding a) (some r) b)
       (names : JoinAliasesDistinct a b)
       (bound : Join prior parents a b kind qual) :

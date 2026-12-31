@@ -1,0 +1,188 @@
+{
+  "assuranceChecks": 96,
+  "binarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "priorBinarySha256": "90b21773db1e626f067585e4ab4a9a8f1ac37894a683076392a5e8fe20f5f199",
+  "rows": [
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "public",
+        "alt"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "b8b5e5ba022250f6c2a728f7d92752397b9d00a05b39f81bbfdd715bb09fd228",
+      "schemaSha256": "e7b67c7132a2277fe460d2a1e952fa0f64f25f7c5a8571a4dba8070bbce0080b",
+      "sql": "SELECT alt.score(m.*) FROM public.measurements AS m",
+      "state": "42883",
+      "syntaxSha256": "c810a740471bfc3d686da3c229e0abdd1fc2aca7e239d947275d6aef169c9e34"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "public",
+        "alt"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "function_signature",
+      "reportsSha256": "6eac939e97cb2b833c178d9a9069fda33a7fe5f61f13eb64554dc42993324911",
+      "schemaSha256": "e7b67c7132a2277fe460d2a1e952fa0f64f25f7c5a8571a4dba8070bbce0080b",
+      "sql": "SELECT public.score(v) FROM (VALUES (1)) AS v(i)",
+      "state": "42846",
+      "syntaxSha256": "9dd5880c1c307f132ae2e744fcba24fd59201b78c3f61fa1b2f246fe927c3752"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "public",
+        "alt"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "dac5e407393b33834611d1a83f70a0bae492a73f64ae027eec736e964e13c107",
+      "schemaSha256": "e7b67c7132a2277fe460d2a1e952fa0f64f25f7c5a8571a4dba8070bbce0080b",
+      "sql": "SELECT public.score(m.*) FROM public.readings AS m",
+      "state": "42883",
+      "syntaxSha256": "e7af65bd5852d237925bd3c5535b299c7b493f5cec97cc3975dcaa75474d7e0b"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "public",
+        "alt"
+      ],
+      "priorChecked": "unsupported",
+      "priorDiagnostic": "function_signature",
+      "reportsSha256": "4108fba9d816ebc0350fc4bd8640e037a2575096fd550b90d1f686a2f9dbf250",
+      "schemaSha256": "e7b67c7132a2277fe460d2a1e952fa0f64f25f7c5a8571a4dba8070bbce0080b",
+      "sql": "SELECT abs(ctid) FROM public.measurements AS ctid",
+      "state": "42883",
+      "syntaxSha256": "2f080207335d0c9af5eb19ac3e06bfc9b18d08fcacc30036ba9e455d71bd3a91"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "alt",
+        "public",
+        "pg_catalog"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "d7f7a7d168e32a5bea6b85fe1a1bb56087ed283013304324c1b66c3f65504bf7",
+      "schemaSha256": "2fcfb7fb6e7d398fdd440787fbd961fe70a6009c5762e547a5e8531ef9ac4fae",
+      "sql": "SELECT alt.score(m.*) FROM public.measurements AS m",
+      "state": "42883",
+      "syntaxSha256": "c810a740471bfc3d686da3c229e0abdd1fc2aca7e239d947275d6aef169c9e34"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "alt",
+        "public",
+        "pg_catalog"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "function_signature",
+      "reportsSha256": "7f9b907d42581f23bd3efc5c197d73c9f38e58b543d88376981174b25b9d597c",
+      "schemaSha256": "2fcfb7fb6e7d398fdd440787fbd961fe70a6009c5762e547a5e8531ef9ac4fae",
+      "sql": "SELECT public.score(v) FROM (VALUES (1)) AS v(i)",
+      "state": "42846",
+      "syntaxSha256": "9dd5880c1c307f132ae2e744fcba24fd59201b78c3f61fa1b2f246fe927c3752"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "alt",
+        "public",
+        "pg_catalog"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "856108a3ca142aeff37778bd9dbf430e67876b908e4811979198f06c8d572f2c",
+      "schemaSha256": "2fcfb7fb6e7d398fdd440787fbd961fe70a6009c5762e547a5e8531ef9ac4fae",
+      "sql": "SELECT public.score(m.*) FROM public.readings AS m",
+      "state": "42883",
+      "syntaxSha256": "e7af65bd5852d237925bd3c5535b299c7b493f5cec97cc3975dcaa75474d7e0b"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "alt",
+        "public",
+        "pg_catalog"
+      ],
+      "priorChecked": "unsupported",
+      "priorDiagnostic": "function_signature",
+      "reportsSha256": "218a4c89bcdd1104cbe782e9850797f17ddfe9d536f5ba2e8b7ec131784303cf",
+      "schemaSha256": "2fcfb7fb6e7d398fdd440787fbd961fe70a6009c5762e547a5e8531ef9ac4fae",
+      "sql": "SELECT abs(ctid) FROM public.measurements AS ctid",
+      "state": "42883",
+      "syntaxSha256": "2f080207335d0c9af5eb19ac3e06bfc9b18d08fcacc30036ba9e455d71bd3a91"
+    },
+    {
+      "checked": "rejected",
+      "contract": "invalid",
+      "path": [
+        "public"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "bcd95d150bab369af47e80e349c284593272d11ef2e5931bf92d760d16d7a41e",
+      "schemaSha256": "43bd45cec3b8f33f3ba6071ddbe97174f2b243ee04b03a66dad54df0a80bf91e",
+      "sql": "SELECT public.count(m.*) AS v FROM public.measurements AS m",
+      "state": "42883",
+      "syntaxSha256": "bf2313d30a40bc608c5344270b11e6db0fb6571d97da947a973de30692873ae3"
+    },
+    {
+      "checked": "checked",
+      "contract": "valid",
+      "path": [
+        "public"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "whole_row_reference",
+      "reportsSha256": "d328a450013feed675677155ff6c9ac3d689466843ef2c66007cdbc3ef53f4b2",
+      "schemaSha256": "9cbfbf44d5073ecc8248e9b50aee9af48dbb8004037a62764a2e54e564918254",
+      "sql": "SELECT \"abs\"(m) AS v FROM public.measurements AS m(abs)",
+      "state": "00000",
+      "syntaxSha256": "0e7926245174558adfb015177e7e1d4c14e7f54686406c10a87bc2f0925d20b0"
+    },
+    {
+      "checked": "checked",
+      "contract": "valid",
+      "path": [
+        "public"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": "pg_scalar_operands",
+      "reportsSha256": "e294a2e34fc1bde23c7ab96d6c606786dbbd282446cbc7e8ecb86c9d3e4dbade",
+      "schemaSha256": "9cbfbf44d5073ecc8248e9b50aee9af48dbb8004037a62764a2e54e564918254",
+      "sql": "SELECT \"abs\"(m.*) AS v FROM public.measurements AS m(abs)",
+      "state": "00000",
+      "syntaxSha256": "60c6126e6bcb198fe1505ae94e42596d8636f6b93228d0555c4220fff7cda371"
+    },
+    {
+      "checked": "checked",
+      "contract": "valid",
+      "path": [
+        "public"
+      ],
+      "priorChecked": "rejected",
+      "priorDiagnostic": null,
+      "reportsSha256": "8247795657f058833173fbf1fe72223d097b9352406b688220553582c02880a7",
+      "schemaSha256": "43bd45cec3b8f33f3ba6071ddbe97174f2b243ee04b03a66dad54df0a80bf91e",
+      "sql": "SELECT count(m) AS v FROM public.measurements AS m(m,flag,label,n)",
+      "state": "retained",
+      "syntaxSha256": "0333133218a84052f2be70f93aa6da652c518e25d1783ff6765d603ec5213486"
+    }
+  ],
+  "typedChecks": 48
+}

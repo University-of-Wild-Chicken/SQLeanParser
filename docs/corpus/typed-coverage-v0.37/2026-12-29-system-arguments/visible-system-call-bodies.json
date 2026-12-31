@@ -1,0 +1,78 @@
+{
+  "assuranceChecks": 4224,
+  "binarySha256": "0ca80eedda6a3e8b31d909ea5854b6da95c4873fe364d9af3a44cf27b91f2e30",
+  "bodyContexts": 1044,
+  "bodyStates": {
+    "00000": 684,
+    "42809": 162,
+    "42883": 198
+  },
+  "collationChecks": {
+    "C": 12,
+    "default": 12
+  },
+  "contexts": 1056,
+  "deferred": 0,
+  "driverSha256": "cf0b266714f6744ba57db6aa605fd1bd4ae1821b4fb23994c129475c92e839d3",
+  "nativeBodiesSha256": "6560645fbc4708f94691850ad991fb26ddfbdeced168a62dd5a85d7943d3a42a",
+  "nativeChecks": 2112,
+  "nativeStages": {
+    "do/00000": 152,
+    "do/42809": 36,
+    "do/42883": 44,
+    "plpgsql-creation/00000": 464,
+    "plpgsql-first-use/00000": 304,
+    "plpgsql-first-use/42809": 72,
+    "plpgsql-first-use/42883": 88,
+    "sql-creation/00000": 912,
+    "sql-creation/42809": 216,
+    "sql-creation/42883": 264
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "priorReasons": {
+    "aggregate": 54,
+    "system_column": 1002
+  },
+  "priorReportsSha256": "4e89e470525b88e7c57c925f2e3adf7bfeac40c63aafbe3fd59bbc82d6637305",
+  "reportsSha256": "3b46b28fc2a5786ec031fe8280af55b092e26b439402b33cfa7e20ba0325eaa6",
+  "resolvedStates": {
+    "00000": 696,
+    "42809": 162,
+    "42883": 198
+  },
+  "selectContexts": 12,
+  "serverVersion": 160015,
+  "sourcesSha256": "13ecf5972a9a6af6aedf222b9d73b8bc8508adc24311fdd510f41ee8274d0c90",
+  "stages": {
+    "do/00000": 76,
+    "do/42809": 18,
+    "do/42883": 22,
+    "plpgsql-function/00000": 76,
+    "plpgsql-function/42809": 18,
+    "plpgsql-function/42883": 22,
+    "plpgsql-procedure/00000": 76,
+    "plpgsql-procedure/42809": 18,
+    "plpgsql-procedure/42883": 22,
+    "sql-atomic-function/00000": 76,
+    "sql-atomic-function/42809": 18,
+    "sql-atomic-function/42883": 22,
+    "sql-atomic-procedure/00000": 76,
+    "sql-atomic-procedure/42809": 18,
+    "sql-atomic-procedure/42883": 22,
+    "sql-atomic-return/00000": 76,
+    "sql-atomic-return/42809": 18,
+    "sql-atomic-return/42883": 22,
+    "sql-procedure/00000": 76,
+    "sql-procedure/42809": 18,
+    "sql-procedure/42883": 22,
+    "sql-return/00000": 76,
+    "sql-return/42809": 18,
+    "sql-return/42883": 22,
+    "sql-string/00000": 76,
+    "sql-string/42809": 18,
+    "sql-string/42883": 22
+  },
+  "syntaxSha256": "55ad79d3b5055ceaa536efeac2810ae110198dcd7b57602c1b98ab0b9d458e1d",
+  "typedChecks": 2112
+}

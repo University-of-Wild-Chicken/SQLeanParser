@@ -218,7 +218,8 @@ private def variadic (e : Advanced.Expr) (alias : Option Name) : Option Plan := 
     fields := if issue.isSome then [] else [column (alias.getD n) output]}
 
 private def scope : Advanced.From → Option (List CallBindings.Field)
-  | .join .cross left right .none => do
+  | .join .cross left right .none
+  | .join .cross left right .comma => do
     let .derived .. := left | none
     let fields ← CallBindings.scope (some left)
     let n ← CallBindings.series right

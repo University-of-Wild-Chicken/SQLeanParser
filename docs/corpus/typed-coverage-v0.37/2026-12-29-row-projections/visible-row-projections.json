@@ -1,0 +1,68 @@
+{
+  "assuranceChecks": 532,
+  "binarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "contexts": 5423,
+  "deferred": 0,
+  "driverSha256": "0f0d55428fb0d578f23d07a5f6f06181df7e0fec0d3d71fa4ff50d8bdccbe82c",
+  "inventoryContexts": 5308,
+  "nativeChecks": 10846,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "90b21773db1e626f067585e4ab4a9a8f1ac37894a683076392a5e8fe20f5f199",
+  "priorReasons": {
+    "aggregate": 18,
+    "backend_arguments": 4,
+    "pg_scalar_operands": 2698,
+    "whole_row_reference": 2696
+  },
+  "profiles": {
+    "application": {
+      "contexts": 2,
+      "nativeSha256": "5165b9b1ddf54cfa0f95312d5cb795d57868115e6e1fffd3dcfa5c91b2f094fa",
+      "priorReportsSha256": "b6578f34acac7f4a7a6fb0733db3dbef99532f564bf47b18845e7c56cf036346",
+      "reportsSha256": "2f919d3f98bba88a2e113d693fb9b1c28b901fdb17ea2b19c46515af85871b45",
+      "retainedSha256": "47229aeb4283a451af6eb9b4767e7cbc81605aec2da12388be31e465df2d89f9",
+      "sourcesSha256": "8f8e937e156ff9c65f86b17163f6b7271f1c0f02b45a1c3667426c304b44ae51",
+      "syntaxSha256": "6e5ac8299ba4a44351a19685c228150bec738c999b3380a5b035a994d8b22a6e"
+    },
+    "plain": {
+      "contexts": 5421,
+      "nativeSha256": "6f3d0011a42aba5304d738d4bedb1e3f95884527df83ed1ce0de5a107dcffbfe",
+      "priorReportsSha256": "3a3cf734be7cca0b0beb85ed26f49bbc17be71d5ca82c813ca2ef1d7770c9c30",
+      "reportsSha256": "f1f1f5c023c3e15aacf55cb62fcfd61f3d271c4f25e91ec60cca90812e334a38",
+      "retainedSha256": "122d8fdbdae04c67673f1d63ba945c3feb492b66d0c9cd5e03df2fb6be253dc2",
+      "sourcesSha256": "3eba2b1ed2bb9263c7dfe6e05309184a5741245bac0089cca704177a106fd230",
+      "syntaxSha256": "7dca82284a4a61a6188c6e576db9111744d48c781d61f79c6c222d52f2fc15fb"
+    }
+  },
+  "resolvedStates": {
+    "00000": 5396,
+    "42702": 20
+  },
+  "retainedStates": {
+    "00000": 5,
+    "42883": 2
+  },
+  "serverVersion": 160015,
+  "stages": {
+    "do/00000": 8,
+    "do/42702": 2,
+    "plpgsql-function/00000": 8,
+    "plpgsql-function/42702": 2,
+    "plpgsql-procedure/00000": 8,
+    "plpgsql-procedure/42702": 2,
+    "sql-atomic-function/00000": 8,
+    "sql-atomic-function/42702": 2,
+    "sql-atomic-procedure/00000": 8,
+    "sql-atomic-procedure/42702": 2,
+    "sql-atomic-return/00000": 8,
+    "sql-atomic-return/42702": 2,
+    "sql-procedure/00000": 8,
+    "sql-procedure/42702": 2,
+    "sql-return/00000": 8,
+    "sql-return/42702": 2,
+    "sql-string/00000": 8,
+    "sql-string/42702": 2
+  },
+  "typedChecks": 10846,
+  "viewChecks": 10658
+}

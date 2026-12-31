@@ -15,6 +15,357 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 plan inputs and FETCH WITH TIES
+
+The [updated plan replay](corpus/typed-coverage-v0.37/2026-12-31-plan-inputs/README.md)
+resolves 18 more EXPLAIN inputs with the nine tables. The checker now
+decides 303 of 327 with those tables alone. An explicitly empty user
+routine registry also rules out three additional calls, bringing the
+second configuration to 278 valid and 49 invalid. These totals cover
+a fixed source cohort and depend on the supplied catalog.
+
+For an ordered query with FETCH WITH TIES, the query and set-operand
+derivations exclude a bare NULL count. The static checker reports
+SQLSTATE `2201W` for the regression view at `limit.sql:194`. Explicit
+casts of NULL to integer or bigint still pass analysis.
+
+## December 30 plans, cursors and routine bodies
+
+The [plan replay](corpus/typed-coverage-v0.37/2026-12-30-plans-and-bodies/README.md)
+checks 327 EXPLAIN inputs against PostgreSQL 16.15. It resolves 41 of
+83 deferrals with nine supplied tables and 62 of 83 when the caller
+also supplies an empty user routine registry. Both configurations fix
+two false rejections involving a system view and a domain. The derived
+plan descriptor requires valid options and a certificate for the child
+query. The new rule excludes EXPLAIN ANALYZE.
+
+With explicit transaction state and no existing portals, 54 of 55
+cursor declarations receive decisions with tables alone. The empty
+routine registry resolves the last one. A separate structured type
+inventory lets the checker verify a cast to a composite containing
+a table row. The earlier two table configurations still lack that type.
+
+For an empty table list and an explicitly empty raw variable list,
+all 585 PL/pgSQL body occurrences now receive a first-use decision.
+The checker keeps the earlier registration judgments. These results
+depend on the supplied environment and can include conditional
+judgments about invocation, trigger or row context.
+
+## December 29 regression queries with supplied tables
+
+The [nested scope replay](corpus/typed-coverage-v0.37/2026-12-29-regression-scopes/README.md)
+retains every decision in the [earlier table replay](corpus/typed-coverage-v0.37/2026-12-29-regression-tables/README.md).
+Of 557 PostgreSQL 16.15 SELECTs, 462 are valid, 44 invalid and 51
+unsupported with the nine table descriptors. Supplying an explicit
+empty user routine registry gives 462 valid, 92 invalid and three
+unsupported on the same SQL. The remaining queries require a separate
+type inventory or trigger PostgreSQL internal errors.
+
+The new rules bind correlated references across nested SELECTs and
+CTEs, check whole-row aggregates and preserve named table row types.
+Grouped SELECT INTO uses the certified output to construct the new
+table. A closed routine registry can exclude competing overloads for
+stock calls that require a relation as input.
+
+A join alias hides its children after the output of USING is formed.
+Ordered set-returning projections retain their original output when
+sorting on an input column. Grouping and aggregate derivations track
+which query owns a reference. Function absence requires checking the
+routine inventory, type conversions and applicable row attributes.
+The new integration gate compares source and rendered SQL against
+PostgreSQL Parse and Describe and checks both public assurance tiers
+for every newly decided input.
+
+## December 29 installed functions in SELECT lists and EXPLAIN
+
+The [target replay](corpus/typed-coverage-v0.37/2026-12-29-installed-targets/README.md)
+checks 3,814 distinct pairs of a query and a supplied registry against
+PostgreSQL 16.15. It resolves 2,360 previously unsupported inputs,
+accepting 1,588 and rejecting 772. It corrects the first error in
+14 EXPLAIN queries and retains 1,440 classifications. The replay
+includes 37 newly decided original PostgreSQL calls. It records
+24 execution errors separately from static rejection.
+
+A call over VALUES binds to common column types while each row can
+enter or skip a strict body separately. SQL inlining can require
+planning checks even when every row would skip execution. Unqualified
+calls use the supplied search path. For the supported competing
+signatures, the checker records the selected schema or a failed lookup.
+[Rules and limits](polymorphic-target-list.md#standalone-targets-over-installed-functions)
+
+The [cumulative inventory](corpus/typed-coverage-v0.37/2026-12-29-installed-targets/installed-target-population.json)
+covers 23,221 standalone query and registry pairs over 19,598 SQL texts.
+It excludes the separate invocation API that submits a caller with a
+declaration. Other catalogs and function signatures remain open.
+
+## December 29 queries over installed functions
+
+The [standalone SELECT replay](corpus/typed-coverage-v0.37/2026-12-29-installed-queries/README.md)
+checks 16,940 combinations of a query and a supplied routine registry.
+The previous checker decided 3,046. The new checker preserves those
+reports and decides the other 13,894. PostgreSQL 16.15 accepts 4,771
+of the new cases and reports errors in 8,690 during analysis, 112 during
+planning and 321 during execution. The last two groups depend on the
+concrete call, including whether the body runs.
+
+The [clause checker](../SQLean/RoutineContract/RangeClauses.lean)
+is shared with calls submitted alongside a declaration. It checks the
+projected columns, aliases, ordinality, predicates, grouped and aggregate
+targets, sorting, DISTINCT ON and page bounds for the supported single
+function ranges. Competing definitions and joins between ranges still
+fall outside this rule. The [combined inventory](corpus/typed-coverage-v0.37/2026-12-29-installed-queries/installed-query-population.json)
+counts 19,407 distinct standalone inputs across the two registry replays
+and keeps the declaration checks separate.
+
+## December 29 installed polymorphic functions and procedures
+
+The [registered caller replay](corpus/typed-coverage-v0.37/2026-12-29-polymorphic-callers/README.md)
+resolves 2,467 standalone inputs with an explicit routine registry,
+including calls in SELECT lists, record projections, functions in
+FROM and CALL. Each input pairs the submitted text with its registry.
+The checker accepts 1,383 and rejects 1,084. Two accepted calls
+overflow only when executed.
+
+The [target list rules](polymorphic-target-list.md) also check the
+invocation supplied with a SQL or PL/pgSQL declaration. When a language
+snapshot is supplied, the checker compares the registered rows for the
+submitted and stored definitions before attaching a body judgment.
+Successful creation alone leaves the invocation open.
+
+## December 29 duplicate labels and direct projections
+
+The [field replay](corpus/typed-coverage-v0.37/2026-12-29-field-notation/README.md)
+resolves all 276 deferrals from the previous field-notation probe.
+A second sample of duplicate labels adds 1,566 decisions and nine
+SQL and PL/pgSQL body forms add 1,350. Of 2,286 retained decisions,
+227 earlier rejections now report a precise SQLSTATE.
+
+An alias list replaces the first names of the derived output.
+For example, `(SELECT 11 AS k, 12 AS ctid) AS d(ctid)` introduces
+two fields named `ctid`. Reading `d.ctid` fails with `42702` before
+routine lookup. The [join rules](../SQLean/VisibleScalar/JoinPlan.lean)
+also track repeated labels in each source for the diagnostic search
+that PostgreSQL performs when it cannot find a column. In a correlated
+query this search can encounter a duplicate in a parent query.
+
+The [projection rules](../SQLean/VisibleScalar/JoinFields.lean)
+retain the first binding error in a mixed target list. If binding
+succeeds and a projected `count` groups the input, an ungrouped
+physical column raises `42803`. The
+[supplemental grouping probe](corpus/typed-coverage-v0.37/2026-12-29-field-notation/system-field-groups.json)
+checks grouping, sorting, join conditions and error order separately.
+It overlaps the field replay and is excluded from its totals.
+
+## December 29 correlated calls and field notation
+
+The [call replay](corpus/typed-coverage-v0.37/2026-12-29-correlated-calls/README.md)
+resolves the previous survey's 566 deferred calls, 42 field references
+and 432 SQL and PL/pgSQL bodies. Across the 5,856 tested combinations
+of statement and catalog, PostgreSQL 16.15 confirms 398 new valid
+judgments, 642 new rejections and 4,816 retained outcomes.
+
+The [scope checker](../SQLean/VisibleScalar/Correlated.lean) proves
+that a resolved argument's scope and clause belong to the query at
+the reported depth. This distinction affects `count` inside `EXISTS`.
+If its argument belongs to a query filtering rows, PostgreSQL rejects
+the aggregate there (`42803`). If the outer query owns the argument
+and projects the `EXISTS` result, its aggregate can reach the inner
+predicate check. A `bigint` cannot serve as that predicate (`42804`).
+
+The [argument checker](../SQLean/VisibleScalar/DerivedArgument.lean)
+records ordinary fields, whole rows and computed fields in
+`visibleArgumentCalls`. For the supported catalog entries, it proves
+that a routine reference and argument type determine one lookup result.
+An unqualified column at any visible level takes precedence over a
+whole-row name. A qualified field first looks for a column on that
+specific relation. A visible function can supply a missing field on
+a derived row.
+
+## December 29 correlated system columns
+
+The [correlated query replay](corpus/typed-coverage-v0.37/2026-12-29-correlated-system/README.md)
+checks 1,596 SQL sources under two routine search paths. Against PostgreSQL
+16.15, it adds 1,188 valid decisions and 1,980 rejections with matching
+SQLSTATEs. The remaining 24 decisions were already available. These
+counts include SQL and PL/pgSQL bodies in the supplied catalogs.
+
+For an `EXISTS` or `NOT EXISTS` predicate, the
+[scope checker](../SQLean/VisibleScalar/Correlated.lean) searches from
+the innermost query out. A matching qualifier fixes the relation.
+An unqualified name can reach an outer column even when a local table
+alias has that name. The checker proves the owner is unique for a
+successful lookup and bounds its depth by the number of query levels.
+The public report records `relationAlias` and `correlationDepth` on
+the call or missing routine. Zero means the argument belongs to the
+query containing the call.
+
+The inner query selects an integer literal and may read a single
+table or an independent literal subquery. The innermost predicate calls
+a scalar routine on one of six physical system columns. This replay
+excludes the 48 field-notation controls. The correlated call replay
+above counts them separately.
+
+## December 29 comma-separated FROM items
+
+The [list replay](corpus/typed-coverage-v0.37/2026-12-29-join-lists/README.md)
+covers 780 SQL sources under two search paths. The checker resolves
+1,512 previously unsupported contexts and preserves 48 decisions.
+PostgreSQL 16.15 agrees on 366 new acceptances and 1,146 new rejections.
+This includes all 144 deferrals in the
+[earlier survey](corpus/typed-coverage-v0.37/2026-12-29-system-joins/system-join-lists.json).
+
+The PostgreSQL parser records a comma as `JoinCondition.comma`. Explicit
+`CROSS JOIN` keeps `JoinCondition.none`. The
+[scope checker](../SQLean/VisibleScalar/JoinPlan.lean) looks up bare
+system columns among exposed tables and ordinary fields of each list
+item. Each explicit join has its own input scope for `ON`. Correlated
+`EXISTS` with a literal target and no local source can see the outer list.
+The printed SQL now preserves the first native SQLSTATE in all 1,560 cases.
+The previous printer changed it in 1,140 cases.
+
+## December 29 system columns in joined scopes
+
+The [join replay](corpus/typed-coverage-v0.37/2026-12-29-system-joins/README.md)
+resolves all 1,920 contexts from the
+[previous survey](corpus/typed-coverage-v0.37/2026-12-29-system-windows/system-joins.json)
+plus 2,592 SQL and PL/pgSQL bodies, 720 boundary cases and 384 queries
+mixing physical fields with routine results. PostgreSQL 16.15 agrees on
+2,814 acceptances and 2,802 rejections.
+
+The [join checker](../SQLean/VisibleScalar/Join.lean) resolves each
+`ON` clause against its two inputs. An unqualified `ctid` can be
+ambiguous there, but the final joined row omits that column. A qualified
+reference such as `b.ctid` still names the original table unless a join
+alias hides it. The [field checker](../SQLean/VisibleScalar/JoinFields.lean)
+tracks nullability on the unmatched side of an outer join. The six comma-list
+controls are included in the subsequent list replay. All six report
+`42702` in both spellings.
+
+## December 29 windows and aggregate filters
+
+The [window replay](corpus/typed-coverage-v0.37/2026-12-29-system-windows/README.md)
+resolves all 1,862 cases left open in the
+[previous survey](corpus/typed-coverage-v0.37/2026-12-29-grouping-sets/system-windows.json)
+and preserves the 58 earlier missing-routine decisions. The same rules
+decide another 2,592 embedded bodies and 744 window boundary cases.
+PostgreSQL 16.15 agrees on 2,626 new acceptances and 2,572 new rejections.
+
+The [window checker](../SQLean/VisibleScalar/Window.lean) records the
+resolved calls in each clause. It checks placement before resolving a
+named reference and checks each frame bound before reading the next.
+A window aggregate still needs its arguments available after grouping.
+An ordinary aggregate consumes those arguments before grouping. The
+[separate controls](corpus/typed-coverage-v0.37/2026-12-29-system-windows/visible-system-window-controls.json)
+include five cases where a missing column precedes an inheritance error.
+All five now report PostgreSQL's first error, `42703`.
+
+## December 29 grouping sets and DISTINCT
+
+The [grouping sets replay](corpus/typed-coverage-v0.37/2026-12-29-grouping-sets/README.md)
+resolves 6,108 previously unsupported contexts, including 2,592 routine
+bodies and inline blocks. It preserves 580 earlier missing-routine errors.
+The checker resolves grouping expressions before it intersects grouping
+sets. A `GROUPING` argument must match a grouping expression even when
+the primary key would permit the same reference outside `GROUPING`.
+The [key metadata rules](../SQLean/VisibleScalar/KeyMetadata.lean) use
+the optional table field `primaryKeyDeferrable` when every grouping set
+contains all the key columns. The six original controls still lack that
+information. For `DISTINCT ON`, the leading sort keys must match the
+selected target entries, including their positions for repeated expressions.
+
+## December 29 grouping with application routines
+
+The [grouping replay](corpus/typed-coverage-v0.37/2026-12-29-system-grouping/README.md)
+resolves 7,680 previously deferred checks on PostgreSQL 16.15. It
+includes 2,268 SQL and PL/pgSQL bodies. For a single base table, the
+[grouping checker](../SQLean/VisibleScalar/Grouping.lean) compares the
+selected routine and input attribute across targets, `HAVING`, sorts
+and grouping keys. It checks output labels and integer positions in
+their respective namespaces before testing for ungrouped columns.
+
+The [earlier survey](corpus/typed-coverage-v0.37/2026-12-29-system-grouping/system-grouping-sets.json)
+of grouping sets, `GROUPING` and `DISTINCT` left 1,100 of 1,680 contexts
+open. The grouping sets replay above resolves all 1,100. These contexts
+are separate from the 7,680 decisions here.
+
+## December 29 competing routines on system columns
+
+The [application overload replay](corpus/typed-coverage-v0.37/2026-12-29-system-applications/README.md)
+resolves 16,190 previously unsupported checks. PostgreSQL 16.15 accepts
+11,321 and rejects 4,869. The replay includes the 1,792 calls and 14
+controls deferred by the previous survey, plus 1,260 routine bodies.
+
+For `age(m.xmin)`, an application signature declared as
+`age(xid, integer DEFAULT 1)` can hide the built-in `age(xid)` when
+the application schema comes first. The [resolution rule](../SQLean/VisibleScalar/SystemCall.lean)
+compares search path positions for identical effective input types.
+It then checks exact signatures, visible casts written as calls and
+implicit conversions in PostgreSQL order. The grouping replay resolves
+the 18 separate controls for calls used as grouping keys.
+
+## December 29 system columns as routine arguments
+
+The [system column replay](corpus/typed-coverage-v0.37/2026-12-29-system-arguments/README.md)
+resolves 30,178 previously unsupported static checks. PostgreSQL 16.15
+accepts 1,622 and rejects 28,556. The cases include every combination
+of six system columns, 3,104 stock routine or type names and two forms
+of callee qualification. The replay also checks 1,044 routine bodies,
+12 collation controls and 150 surrounding expressions.
+
+In `SELECT age(xmin) FROM public.measurements AS xmin`, the argument
+denotes the transaction ID column. The [binding proof](../SQLean/VisibleScalar/SystemCall.lean)
+checks column precedence, competing application signatures,
+the selected catalog entry and its result type. It distinguishes implicit
+OID conversions from casts written as calls. The later overload replay
+resolves the 14 additional cases involving application routines and
+shadowed types.
+
+## December 29 row projections and anonymous records
+
+The [projection and record replay](corpus/typed-coverage-v0.37/2026-12-29-row-projections/README.md)
+adds 5,448 valid decisions and 5,099 rejections confirmed on PostgreSQL
+16.15. The tests include 126 embedded body contexts and resolve all
+eleven previously deferred row call controls. They also check the
+executable result for `count(m)` when a column named `m` shadows a table
+alias.
+
+After routine lookup fails, an unqualified call can select a field.
+For an anonymous `VALUES` row, overload selection precedes checking the
+number and types of fields against the target composite. System columns
+such as `ctid` have their own scalar types. The later system column
+replay resolves the 11,198 calls left open here, including 216 native
+successes.
+
+## December 29 built-in functions of a row
+
+The [stock row call replay](corpus/typed-coverage-v0.37/2026-12-29-stock-row-calls/README.md)
+checks 12,392 contexts on 12,389 source texts. Of 12,386 new decisions,
+1,370 are valid and 11,016 are errors confirmed by PostgreSQL 16.15.
+The tests include 960 SQL definitions, 320 PL/pgSQL definitions checked
+at first use and 160 inline blocks. Three valid contracts are unchanged.
+
+Calls on a physical row have to account for named types, field notation
+and the effective routine path. For example, if `m` exposes a column
+named `abs`, PostgreSQL can interpret `abs(m)` and `abs(m.*)` as column
+projections. This checkpoint deferred these two cases and the explicitly
+qualified call to an absent `public.count` overload. The projection replay
+above resolves all three.
+
+## December 29 explicit row arguments
+
+The [explicit row call replay](corpus/typed-coverage-v0.37/2026-12-29-composite-calls/README.md)
+checks 86,682 combinations of a statement, supplied tables, application
+signatures and search path. PostgreSQL 16.15 agrees on 86,517 new
+positive judgments and 155 new rejections. This includes 360 SQL,
+PL/pgSQL and `DO` body checks. Two earlier scalar decisions are unchanged.
+Eight controls were deferred at this checkpoint.
+
+An exact argument match requires the physical table identity. A column
+named `m` shadows a bare argument `m`, while `m.*` selects the whole row.
+An explicit function schema restricts the search to that schema. Tied
+effective signatures in `f(m)` raise `42725` even when the table has an
+exposed column named `f`.
+
 ## December 29 application functions taking table rows
 
 The [composite argument replay](corpus/typed-coverage-v0.37/2026-12-29-composite-lookup/README.md)
@@ -31,7 +382,8 @@ renamed. [Precedence tests](corpus/typed-coverage-v0.37/2026-12-29-composite-loo
 cover defaulted arguments, variadic expansion and competing schemas.
 An ambiguous application of `m.f` yields the missing-field error
 `42703`. [Explicit calls](corpus/typed-coverage-v0.37/2026-12-29-composite-lookup/composite-calls.json)
-such as `f(m)` and `public.f(m.*)` remain open in 1,408 separate contexts.
+such as `f(m)` and `public.f(m.*)` were deferred in 1,408 separate
+contexts at that checkpoint. The explicit row call replay includes all of them.
 
 ## December 29 whole-row function lookup
 
@@ -1793,7 +2145,7 @@ The grammar CLI's `--preorder` report retains repeated occurrences and empty red
 
 The checker replays canonical SQL for every native success, including three empty scripts, and compares native statement counts or fragment tags. It checks native rejections separately against syntax failures, raw actions or typed refutations. The report retains empty table and variable lists for the original comparison. It separately measures the implicit catalog for scripts and the stock type namespace for type names. The fresh catalog classifies 949 scripts as valid and 5,255 as invalid. Three are empty. With the stock type namespace, 106 type names succeed and 356 fail. The empty variable list rules out all eight assignment targets. Under empty variable and parameter environments, 143 PL/pgSQL expressions succeed and 9,633 fail. All 16,450 nonempty native successes have decisions in those contexts. The [current replay](corpus/typed-coverage-v0.37/2026-12-27-generated-catalog/README.md) with an explicit empty table list and empty variable list also decides all 6,204 nonempty scripts and all 462 type names under its reported assumptions. [Generator and checker](../scripts/check_postgresql_production_pairs_cli.py) · [Results by mode](corpus/typed-coverage-v0.37/2026-12-27-generated-catalog/production-pairs.json)
 
-The [expression comparison](../scripts/check_empty_raw_expressions_cli.py) matches PostgreSQL Parse and Analyze on all 9,776 accepted fragments, with 9,175 direct SQLSTATE matches and 458 internal diagnostic codes compared to their native equivalents. It also checks the 143 output descriptions. The [utility controls](../scripts/check_initial_grammar_contexts_cli.py) check error precedence in CYCLE marks, schema elements, session inputs and maintenance commands. SHOW ALL describes its three result columns. Backend-specific settings and values are external. RESET ALL in a fresh idle session has no overrides to undo.
+The [expression comparison](../scripts/check_empty_raw_expressions_cli.py) matches PostgreSQL Parse and Analyze on all 9,776 accepted fragments, with 9,176 direct SQLSTATE matches and 457 internal diagnostic codes compared to their native equivalents. It also checks the 143 output descriptions. The [utility controls](../scripts/check_initial_grammar_contexts_cli.py) check error precedence in CYCLE marks, schema elements, session inputs and maintenance commands. SHOW ALL describes its three result columns. Backend-specific settings and values are external. RESET ALL in a fresh idle session has no overrides to undo.
 
 The default-mode regression also checks all 370 unreserved and column-name keywords as unquoted columns after `NOT`. For example, `SELECT NOT exists` refers to a column, while `SELECT NOT EXISTS (SELECT 1)` uses a subquery. Parenthesized query modifiers retain PostgreSQL's clause restrictions. If moving an outer `ORDER BY` across a parameterized inner `LIMIT` or `OFFSET` would reorder anonymous bindings, the template parser requires numbered parameters.
 
@@ -1871,7 +2223,7 @@ PostgreSQL 16.15's `raw_parser` rejected 431 of the 12,978 fixture inputs. SQLea
 
 ## Whole-source replay
 
-Across 286 PostgreSQL 16.15 regression, module and contrib SQL files, the native raw parser accepted 37,385 of 37,807 distinct SQL slices. Every accepted slice produced a structured AST. PostgreSQL assigned every canonical form the same root statement kind and SQLSTATE as its source. The native raw trees were identical for 34,147 pairs. The other 3,238 had structural differences, including explicit sort directions, text inside routine bodies and join representations. The driver records changed fields, psql commands, interpolated statements and COPY data separately. [Replay driver](../scripts/check_vendored_postgresql_cli.py)
+Across 286 PostgreSQL 16.15 regression, module and contrib SQL files, the native raw parser accepted 37,385 of 37,807 distinct SQL slices. Every accepted slice produced a structured AST. PostgreSQL assigned every canonical form the same root statement kind and SQLSTATE as its source. The native raw trees were identical for 34,601 pairs. The other 2,784 had structural differences, including explicit sort directions, text inside routine bodies and join representations. The driver records changed fields, psql commands, interpolated statements and COPY data separately. [Replay driver](../scripts/check_vendored_postgresql_cli.py)
 
 The initial catalog decides all 37,385 accepted statements, with 9,570 positive decisions and 27,815 rejections. This is a count of source statements in a fixed environment. The [current index](corpus/typed-coverage-v0.37/2026-12-27-installed-bodies/initial-deferred.tsv) has no deferred entries. A body decision can still depend on supplied invocation types or catalog facts. See the [body comparison](#sql-and-plpgsql-definitions) for the separate profiles.
 

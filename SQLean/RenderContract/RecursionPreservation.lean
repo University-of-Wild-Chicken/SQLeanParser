@@ -185,6 +185,7 @@ mutual
           lhs, rhs, recursive_expr_references_translated target hidden expr]
       | «using» columns => simp only [translateSource, translateJoinCondition, recursiveSourceReferences, lhs, rhs]
       | natural => simp only [translateSource, translateJoinCondition, recursiveSourceReferences, lhs, rhs]
+      | comma => simp only [translateSource, translateJoinCondition, recursiveSourceReferences, lhs, rhs]
       | none => simp only [translateSource, translateJoinCondition, recursiveSourceReferences, lhs, rhs]
   termination_by sizeOf source
   decreasing_by all_goals (simp <;> omega)

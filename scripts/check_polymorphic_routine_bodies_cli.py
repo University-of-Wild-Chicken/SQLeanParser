@@ -69,15 +69,16 @@ def main():
                 outputs=[("j","int32"),("k","integer[]")])
         for i in (316,327):
             compare(originals[i], None, state="42P13")
-        # The bare table snapshot now supplies a stock first use. Retain
-        # the unresolved argument check under an explicit variable context.
+        # An empty variable list leaves the same stock call available.
+        # A nonempty list still requires independent variable binding.
         compare(originals[301], None, "SELECT public.f1(42)", "43")
+        compare(originals[301], None, "SELECT public.f1(42)", "43", context={"rawModeVariables": []})
         for form in (originals[301], canonical(originals[301])):
             call = direct(form, ["--schema", str(path)])
             assert call["bodyContext"]["site"] == "call"
             assert symbolic_body(call)["diagnostic"]["code"] == "routine_polymorphic_invocation"
         compare(originals[301], None, boundary="routine_polymorphic_invocation",
-                context={"rawModeVariables": []})
+                context={"rawModeVariables": ["v"]})
         compare(originals[323], ["int4range","integer","numeric"], "SELECT f1(int4range(1,2),1,2.5)",
                 state="42883")
         compare("CREATE FUNCTION test(x anyelement) RETURNS anyelement LANGUAGE SQL AS 'SELECT $1'",

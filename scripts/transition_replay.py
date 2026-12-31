@@ -38,13 +38,16 @@ def execute(db, query):
 
 
 def replay(description, indices, generated, pins, prior, expected, observe, inspect, controls, *,
-           cluster=local_cluster, direct_check=direct, spelling_check=None):
+           cluster=local_cluster, direct_check=direct, spelling_check=None, list_syntax=None):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()
+    # Historical parsers represented comma-separated FROM items as CROSS JOIN.
+    # Only the spelling and AST pins differ for the new list syntax.
+    pair_pin, tree_pin = pins[:2] if args.baseline or list_syntax is None else list_syntax
     binary = sha256(args.binary.read_bytes()).hexdigest()
     upstream = corpus()
     tests = probes() + probes(True)
@@ -57,7 +60,7 @@ def replay(description, indices, generated, pins, prior, expected, observe, insp
         pairs = [(i, q, d["canonical"]) for i, q, d in zip(indices + generated, inputs, docs, strict=True)]
         rows = [doc["static"] for doc in docs]
         # Check every SQL spelling before executing any of the DDL.
-        require(digest(pairs) == pins[0] and digest([d["ast"] for d in docs]) == pins[1], "unreviewed SQL")
+        require(digest(pairs) == pair_pin and digest([d["ast"] for d in docs]) == tree_pin, "unreviewed SQL")
         require(digest(rows if args.baseline else [prior(r) for r in rows]) == pins[2], "prior report changed")
         if spelling_check is None:
             require(paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), inputs)[1] == rows, "raw variables")
@@ -83,7 +86,7 @@ def replay(description, indices, generated, pins, prior, expected, observe, insp
     require(sha256(args.binary.read_bytes()).hexdigest() == binary, "executable changed")
     counts = dict(Counter(r["status"] for r in rows[:len(indices)]))
     result = dict(baseline=args.baseline, counts=counts, parserSha256=binary, postgres=160015,
-                  pairSha256=pins[0], treeSha256=pins[1], nativeSha256=live,
+                  pairSha256=pair_pin, treeSha256=tree_pin, nativeSha256=live,
                   records=records, generated=supplementary)
     if args.report_json:
         args.report_json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")

@@ -35,6 +35,8 @@ mutual
       return (← read? source fuel q).lift (fun _ h => derived h)
     | fuel+1, some (.derivedAnonymous q ..) => do
       return (← read? source fuel q).lift (fun _ h => anonymous h)
+    | fuel+1, some (.join .cross l r .comma) => do
+      return (← from? source fuel (some (.join .cross l r .none))).lift (fun _ h => commaProduct h)
     | fuel+1, some (.join .cross l r .none) => do
       if ok : independentSide r then
         if let some left := from? source fuel (some l) then
@@ -44,10 +46,10 @@ mutual
         return (← from? source fuel (some l)).lift (fun _ h => functionLeft ok h)
       none
     | fuel+1, some (.join _ l r cond) => do
-      if hf : cond ≠ .none then
+      if hf : cond ≠ .none ∧ cond ≠ .comma then
         if let some left := from? source fuel (some l) then
-          return left.lift (fun _ h => (joined hf h).1)
-        return (← from? source fuel (some r)).lift (fun _ h => (joined hf h).2)
+          return left.lift (fun _ h => (joined hf.1 hf.2 h).1)
+        return (← from? source fuel (some r)).lift (fun _ h => (joined hf.1 hf.2 h).2)
       none
     | _, _ => none
 

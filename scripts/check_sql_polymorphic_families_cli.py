@@ -21,6 +21,13 @@ from check_postgresql_grammar_cli import require
 # cover the exact calls, including failures outside the certified domains.
 REVIEWED = "db2bdc2be57036abcd03ce4f56ee90bedfa07424490102a6a88a47b93710b57a"
 OBSERVATIONS = "5dcc8b06f2ddf11843a1654b87f9da67b361d361cca5a70b4963ac426ec03815"
+# Keep the archived SQL reports verifiable. Only the canonical hash of
+# arrays.sql:554 (unnest2) changed when the printer preserved FROM commas.
+UNNEST2_SOURCE = "48517fb0face326d8cb4921caa7df41b10e5b1ac90ec9b1de445c257798a0c6d"
+UNNEST2_CROSS = "bd88ae197ecac9d761e3fd6089018f9aa7d22ea97b5cf865b9f239a74a2f3089"
+UNNEST2_COMMA = "c66ad1b9a7a9b17ee86de1c3c47211d3eaff9d7d27bb2527ca78860932784c16"
+COMMA_REVIEWED = "e5f6ee7f1e0eb749fedd285e3f243c2b2696d2269c853f30c1dabc2a5e7bb011"
+COMMA_OBSERVATIONS = "c25e7cf3448373283e445f978897fbeb4fd7142d49a7a913eb4700cb448fe070"
 EXPECTED = {"broad": 68, "arithmetic": 22, "member/00000": 601, "widerSuccess/00000": 20,
             "widerRejected/42883": 54, "widerRejected/42P13": 3}
 SCOPE = ("All listed input vectors, in declared input order, with fully supplied arguments, packed variadics "
@@ -1235,13 +1242,24 @@ def counts(records):
     return totals
 
 
-def reviewed(sql):
+def canonical_pin(reference, *, baseline=False):
+    """Replay a declaration from the archived source inventory against a live parser."""
+    original = reference["canonicalSha256"]
+    if reference["sqlSha256"] == UNNEST2_SOURCE:
+        require(original == UNNEST2_CROSS, "changed archived unnest2 spelling")
+        if not baseline:
+            return UNNEST2_COMMA
+    return original
+
+
+def reviewed(sql, *, current=False):
     selected = population(sql, "sql")
-    require(digest(encoded([[r["sqlSha256"], r["canonicalSha256"]] for r in selected])) == REVIEWED,
-            "changed SQL family source or rendering")
+    cohort = digest(encoded([[r["sqlSha256"], r["canonicalSha256"]] for r in selected]))
+    require(cohort == COMMA_REVIEWED or (not current and cohort == REVIEWED),
+            ("changed SQL family source or rendering", cohort))
     require([r for r in sql["definitions"] if "initialPolymorphicFamily" in r] == selected,
             "unexpected or missing certificate outside the deferred cohort")
-    return selected
+    return selected, COMMA_OBSERVATIONS if cohort == COMMA_REVIEWED else OBSERVATIONS
 
 
 def definition(row):
@@ -1270,7 +1288,8 @@ def validate(sql, report, sql_sha256=None):
                 "mixed family receipt provenance")
         records = report["occurrences"]
         programs = []
-        for row, record in zip(reviewed(sql), records, strict=True):
+        selected, expected = reviewed(sql)
+        for row, record in zip(selected, records, strict=True):
             definition(row)
             require(row["body"] == "typed" and row["definitionBody"] == "polymorphic-raw-body"
                     and unbound(row)["contract"] == "unsupported" and row["contractProfile"] == "sqlean-pg16-routine-body-v0.1"
@@ -1292,7 +1311,7 @@ def validate(sql, report, sql_sha256=None):
         totals = counts(records)
         require(encoded(totals) == encoded(report["counts"]) == encoded(EXPECTED), "changed SQL family totals")
         receipt = digest(encoded(records))
-        require(receipt == report["observationsSha256"] == OBSERVATIONS, "changed SQL family observations")
+        require(receipt == report["observationsSha256"] == expected, ("changed SQL family observations", receipt))
         causes = Counter(f["cause"] for r in records for f in r["broadDecisions"]["refutations"])
         return {"occurrences": len(records), "vectors": sum(len(r["calls"]) for r in records),
                 "symbolicBodies": len(programs), "symbolicBodyCalls": sum(r["broadDecisions"]["validCount"] for r in programs),
@@ -1460,6 +1479,32 @@ def check_guarded_values(conn, binary):
     return len(controls)
 
 
+def check_coalesce_bindings(conn, binary, form, contract):
+    """The seven equal-type calls are decidable without a direct projection proof."""
+    calls = [dict(types=[t, t], expectedRecord=None) for t in ELEMENTS]
+    analysis = dict(broadVectors=calls, broadDecisions=dict(
+        count=len(calls), validCount=len(calls), accepted=calls, refutations=[]))
+    item, = json.loads(subprocess.check_output([binary, "--postgres-typed"], input=form.encode(),
+                                               timeout=30))["statements"]
+    for reply, status, evidence in (
+            (item["static"]["bodyAssurance"], "valid", "declarative-derivation"),
+            (contract, "valid", "declarative-derivation"),
+            (assurance(binary, form, "checked"), "checked", "checker-acceptance")):
+        family = reply["polymorphicFamily"]
+        require(reply["stage"] == "sql-body" and reply["status"] == status and reply["evidence"] == evidence
+                and reply["controlBody"] == dict(rule="stock-bindings", analysis=analysis)
+                and reply["priorDiagnostic"]["code"] == "routine_polymorphic_invocation"
+                and "familyContext" not in reply and family["domain"] == "broad" and family["scope"] == SCOPE
+                and all(family[k] == v for k, v in analysis.items())
+                and all(family[k] is None for k in ("parametricProjection", "outputShape", "symbolicBody")),
+                ("unexpected COALESCE bindings", form, reply))
+    for t in ELEMENTS:
+        native = observe(conn, form, f"SELECT * FROM sqlean_probe(NULL::{t}, {literal(t)})")
+        expected = "t" if t == "boolean" else VALUES[t].strip("'")
+        require(native == dict(sqlstate="00000", fields=[["sqlean_probe", t]], rows=[[expected]]),
+                ("COALESCE binding", form, t, native))
+
+
 def check_controls(conn, binary, schema):
     """Exercise substitutions outside the product and ensure unproved cases stay open."""
     def success(type_name, value):
@@ -1499,6 +1544,9 @@ def check_controls(conn, binary, schema):
         forms = (source, item["canonical"])
         for form in forms:
             implicit = invocation(assurance(binary, form, "contract"))
+            if body == "SELECT coalesce($1,$2)":
+                check_coalesce_bindings(conn, binary, form, implicit)
+                continue
             rule = implicit.get("polymorphicFamily", {}).get("parametricProjection")
             shape = implicit.get("polymorphicFamily", {}).get("outputShape")
             program = implicit.get("polymorphicFamily", {}).get("symbolicBody")
@@ -1542,7 +1590,7 @@ def main():
     source = json.loads(path.read_text())
     require(source["binarySha256"] == hashes[0] and source["definitionReplay"]["postgresSha256"] == hashes[1]
             and source["postgresCommit"] == COMMIT, "mixed SQL family replay inputs")
-    selected = reviewed(source)
+    selected, _ = reviewed(source, current=True)
     records = []
     with connection(args) as pg, TemporaryDirectory() as tmp, psycopg.connect(
             host=pg[pg.index("-h")+1], user=pg[pg.index("-U")+1], dbname="postgres", autocommit=True) as conn:

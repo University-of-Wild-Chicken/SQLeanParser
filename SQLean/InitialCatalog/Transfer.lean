@@ -297,7 +297,8 @@ private def integerRows (q : Advanced.Query) : Option (List MaterializationContr
     let count := (spans.map Span.count).foldl max 0
     guard (count * spans.length * 11 ≤ 131072)
     return (List.range count).map fun i => spans.map fun span => atIndex span i
-  | some (.join .cross l r .none) =>
+  | some (.join .cross l r .none)
+  | some (.join .cross l r .comma) =>
     guard (items == [.all none none])
     let (a,false) ← rangeSource l | none
     let (b,false) ← rangeSource r | none

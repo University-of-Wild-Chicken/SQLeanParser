@@ -22,7 +22,9 @@ from check_initial_database_transitions_cli import local_cluster
 from check_postgresql_grammar_cli import require
 from check_session_setting_pairs_cli import snapshot
 
-REVIEWED = "59c399723b2a45bc5b52af5b6c920e569f0b42f18234447df1651261f1699d19"
+# The failed-transaction cohort includes one comma-separated DECLARE.
+LEGACY_REVIEWED = "59c399723b2a45bc5b52af5b6c920e569f0b42f18234447df1651261f1699d19"
+REVIEWED = "eee04442fad927c123130dee7419c69a7fa75a48b838d44e0a7e6ded72c7bcf4"
 AGGREGATES = [
     "SELECT count(*) FROM people",
     "SELECT sum(id) AS total FROM people",
@@ -297,7 +299,7 @@ def main():
     kinds = Counter(row[0] for row in seen)
     print("Cursor sessions", len(seen), dict(sorted(native.items())), "open", len(seen) - sum(native.values()),
           "corrections", 5, "groups", dict(sorted(kinds.items())), digest(seen))
-    require(digest(seen) == REVIEWED, "cursor coverage drift")
+    require(digest(seen) == (LEGACY_REVIEWED if args.baseline else REVIEWED), "cursor coverage drift")
 
 
 if __name__ == "__main__":

@@ -347,8 +347,14 @@ def check(conn, binary, explicit, before_obligations=False):
                 key = "existing_" + key
             controls[key] += 1
             checks.append([sql, canonical, observations[0], expected["profile"], expected["status"]])
-    require(decisions == {"valid": 15, "invalid": 39} and
-            digest(records) == "643bad20448984dccad7833b63f977c335f589e5006a9b3acf3296875e38cc8e",
+    # The historical binary rendered five comma lists as explicit CROSS JOINs.
+    if before_obligations:
+        observed_sha = "643bad20448984dccad7833b63f977c335f589e5006a9b3acf3296875e38cc8e"
+        controls_sha = "9befbdede41418086cecd5fb80e2dd6d3039eb27cfe08280783157b4c42e9da0"
+    else:
+        observed_sha = "7f43767a3fa0eceb67de1d8e691fa5642cd2e111e59a6debd14fe4b232a86881"
+        controls_sha = "d888e808760272ac89532a8ed47e8bd4af7bc01fec42fa3a443f398a483a4f14"
+    require(decisions == {"valid": 15, "invalid": 39} and digest(records) == observed_sha,
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
     # Recheck both complete prior reports after independently checking
     # only the four additional contracts. Keep the raw reports pinned too.
@@ -377,7 +383,7 @@ def check(conn, binary, explicit, before_obligations=False):
                 digest(explicit_controls) == "a354ae88f1ac27f593f943dd38409b550a28953e93fbb588b4bf139e1667bc07",
                 ("Explicit binding requirements changed", digest(saved), digest(explicit_controls)))
     require(controls == {"valid": 17, "invalid": 38, "existing_invalid": 2} and
-            digest(checks) == "9befbdede41418086cecd5fb80e2dd6d3039eb27cfe08280783157b4c42e9da0",
+            digest(checks) == controls_sha,
             ("Guard decisions changed", controls, digest(checks)))
     return dict(queries=dict(decisions), controls=dict(controls), spellings=2 * (len(records) + len(checks)),
                 facts=size, facts_sha256=digest(metadata), observed_sha256=digest(records),

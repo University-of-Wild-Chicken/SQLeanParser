@@ -51,6 +51,10 @@ PINS = (
     "82a6663e0170bb32e93fefe2141f24993706a58dfb260b90bb96f338c4d52ebe",
     "80f5c6b2fe6d2b3cdd32d21c9b4e08abfe84b45445ad8df99a63dcc949952453",
 )
+LIST_SYNTAX = (
+    "1f4bda9c594c3c2e8274fff6e05d0f53c478e2e965e1fd00ad1227c45e4f6a13",
+    "2f81aef7f4fd53f692fa4f6c76dd7e86018aa0f2cce18c55c80f0b92aab6a493",
+)
 CHECKED = "b01ce370249bd1a86878ba681d3480736d73542b3fa898f4ada9e1b594812817"
 
 
@@ -238,4 +242,5 @@ def controls(args, db, path):
 
 
 if __name__ == "__main__":
-    replay(__doc__, INDICES, [], PINS, previous, changed(), observe, inspect, controls, direct_check=both_tiers)
+    replay(__doc__, INDICES, [], PINS, previous, changed(), observe, inspect, controls, direct_check=both_tiers,
+           list_syntax=LIST_SYNTAX)

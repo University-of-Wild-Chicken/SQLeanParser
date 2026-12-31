@@ -1,0 +1,41 @@
+{
+  "binarySha256": "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130",
+  "cohorts": {
+    "closed": {
+      "invalid": 7,
+      "unsupported": 11,
+      "valid": 13
+    },
+    "overload": {
+      "unsupported": 1
+    },
+    "pg_attribute": {
+      "unsupported": 1
+    },
+    "pg_class": {
+      "unsupported": 1
+    },
+    "tables": {
+      "invalid": 4,
+      "unsupported": 9,
+      "valid": 13
+    }
+  },
+  "contexts": 60,
+  "contextsSha256": "7be5e35b418a03a25da0fd87bc104940c44bb4e21be9374376fae4b50dc98997",
+  "counts": {
+    "invalid": 11,
+    "unsupported": 23,
+    "valid": 26
+  },
+  "directAssuranceChecks": 240,
+  "driverSha256": "c3cf063f56f1a47a6079bbf8f2c8fa5fc4d6561360e5b309423c2598f9639ad0",
+  "nativeChecks": 120,
+  "nativeSha256": "c973062737430f3b67812d4a6b6aace3348a36b189422cb1750db5bfaf7efc0e",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "716aa872d3e11934d2e24688f0b2af314b9e228a3054dffcc2f87541be232e57",
+  "rollbackIntoExecutions": 4,
+  "serverVersion": 160015,
+  "syntaxSha256": "d65b4c53488a7afc37888600542d8649cccd3c883828d3b07100466343cdf912",
+  "typedChecks": 120
+}

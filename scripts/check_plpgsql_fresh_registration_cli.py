@@ -23,6 +23,7 @@ NAMES = dict(creationSchema="public", namespaces=["public", "pg_temp"], searchPa
 REGISTRY = dict(searchPath=["public"], definitions=[])
 ENV = dict(tables=[], tableNamespace=NAMES, routineRegistry=REGISTRY)
 PIN = "5e58f0534f434bcf54395291c9b00021ee46667e3240b5d9e2d47a556df1a327"
+LIST_PIN = "9c81800f369e633a2f913b22a8dbf2db8cd062edff55881ccf47072b341ecbc0"
 NATIVE = "ad84ed55ff1ee7f903430450052dcebb2af6922a75e1114da148ef787f1f0417"
 BODIES = "155a1064f7112d5f87ef663cebd730c836fffec6652840aeaeaa787c9b2c14f8"
 UNAFFECTED = "0a046a3d9d80ff4cb76d99da916381a9068af9b17affa44027ce6c1411f792fa"
@@ -100,7 +101,8 @@ def replay(args, path, db):
     with ThreadPoolExecutor(max_workers=3) as pool:
         original = list(pool.map(parse, (texts[i] for i in ids)))
         pairs = [(i, texts[i], item["canonical"]) for i, item in zip(ids, original, strict=True)]
-        require(digest(pairs) == PIN, "review new PL/pgSQL sources and canonical forms before execution")
+        require(digest(pairs) == (PIN if args.baseline else LIST_PIN),
+                "review new PL/pgSQL sources and canonical forms before execution")
         forms = list(pool.map(parse, (f for _, _, f in pairs)))
     results, bodies = [], []
     for (i, sql, form), left, right in zip(pairs, original, forms, strict=True):

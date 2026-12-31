@@ -74,7 +74,11 @@ def reviewed(args, path):
     fresh = typed(args.binary, path, inputs, None)
     variables = typed(args.binary, path, inputs, dict(EMPTY, rawModeVariables=[]))
     explicit = typed(args.binary, path, inputs, EMPTY)
-    require(digest([r["static"] for r in variables[::2]]) == PRIOR, "raw variables profile changed")
+    # Recover the earlier obligations from the independent relation
+    # control. Empty variable lists now preserve the first-use decision.
+    previous = [dict(v["static"], bodyAssurance=o["static"]["bodyAssurance"])
+                for v, o in zip(variables[::2], other[::2], strict=True)]
+    require(digest(previous) == PRIOR, "prior trigger plans changed")
     for i, (k, pair) in enumerate(zip(keys, forms, strict=True)):
         origin = docs[i]
         for j, sql in enumerate(pair, 2*i):
@@ -87,7 +91,7 @@ def reviewed(args, path):
             pending = supplied["bodyAssurance"]
             require(supplied["status"] == pending["status"] == "unsupported" and
                     "bodyContext" not in pending, (k, supplied))
-            require(variables[j]["static"] == dict(entry, bodyAssurance=pending), ("prior plan changed", k))
+            require(variables[j]["static"] == entry, ("empty variable list changed trigger judgment", k))
             check_body(k, entry, pending, fresh[j]["static"], args.baseline)
     return dict(zip(keys, forms, strict=True))
 

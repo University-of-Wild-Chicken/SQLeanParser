@@ -18,7 +18,7 @@ from check_polymorphic_targets_cli import format_name
 from check_polymorphic_values_cli import queries
 from check_postgresql_cli import sql_identifier
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import REVIEWED, assurance, definition, observe
+from check_sql_polymorphic_families_cli import REVIEWED, assurance, canonical_pin, definition, observe
 from extract_statement_corpus import statement_spans
 
 
@@ -44,7 +44,8 @@ LINES = {
 PRIOR_OPEN = {(56, 797), (58, 1012), (60, 1036), (60, 1037), (61, 1051), (63, 1080),
         (66, 1118), (66, 1119), (67, 1132), (67, 1133), (68, 389), (72, 423), (73, 542), (74, 557)}
 QUALIFIED = "ee15a2db9301c91b060fddd78bff78840c1a90bf4825895765bc1e8a40914b05"
-INPUTS = "c6d48194215d72a22a4f1fc688f54b2315a8e8cf3d88ea3dd30301227b48c1b0"
+LEGACY_INPUTS = "c6d48194215d72a22a4f1fc688f54b2315a8e8cf3d88ea3dd30301227b48c1b0"
+INPUTS = "c5f801e4d014f188e7875266a3ad238629762bd8da0c65a3e8cf9d664cccaccf"
 RESULTS = "1b5c40dd0cecfaa73d72bc51cc6d80ce2d71c094c6909fc3caa9b779f5b892b9"
 KEYS = ("routineLookup", "namedCall", "selectedCall", "procedureCall", "declaredRange",
         "rangeProjection", "recordCall", "routineBodySkipped", "diagnostic", "inputConversions", "recordMismatch")
@@ -56,7 +57,7 @@ def statements(source):
     return [(text.count("\n", 0, a) + 1, text[a:b]) for a, b in statement_spans(text)]
 
 
-def corpus(binary):
+def corpus(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     require(len(rows) == 90 and digest(encoded([[r["sqlSha256"], r["canonicalSha256"]]
             for r in rows])) == REVIEWED, "reviewed SQL definitions changed")
@@ -69,7 +70,7 @@ def corpus(binary):
         source = definition(row)
         info = typed(binary, source)
         canonical = info["canonical"]
-        require(digest(canonical.encode()) == row["canonicalSha256"] and
+        require(digest(canonical.encode()) == canonical_pin(row, baseline=baseline) and
                 typed(binary, canonical)["ast"] == info["ast"], source)
         proc = info["static"]["outputRoutine"]
         name = proc["name"]
@@ -238,9 +239,10 @@ def main():
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--local-bin", type=Path, required=True)
     args = parser.parse_args()
-    cases = list(corpus(args.binary))
+    input_pin = LEGACY_INPUTS if args.baseline else INPUTS
+    cases = list(corpus(args.binary, baseline=args.baseline))
     require(len(cases) == 188 and 186 == len({(forms[1], query) for _, _, forms, _, _, query in cases}) and
-            digest(encoded(cases)) == INPUTS, ("caller inputs changed", len(cases), digest(encoded(cases))))
+            digest(encoded(cases)) == input_pin, ("caller inputs changed", len(cases), digest(encoded(cases))))
     qualified = [q for c in cases if (q := explicit(c))]
     require(sum(bool(c[1]) for c in cases) == 159 and PRIOR_OPEN <= {c[:2] for c in cases} and
             len(qualified) == 39 and digest(encoded(qualified)) == QUALIFIED, "changed caller groups")

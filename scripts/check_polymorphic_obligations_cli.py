@@ -24,18 +24,22 @@ from check_invocation_supplements_cli import ORIGINAL, SOURCES, source
 from check_polymorphic_source_calls import COMMIT, population
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import assurance, definition
+from check_sql_polymorphic_families_cli import (
+    UNNEST2_COMMA, UNNEST2_CROSS, UNNEST2_SOURCE, assurance, definition,
+)
 from sql_family_context import invocation
 
 BASE = ROOT / "docs/corpus/typed-coverage-v0.37/sql-source-bodies.json"
 # These pins include the complete MAX partitions for the two packed bodies
-# and their controls. The upstream 90-declaration digest is unchanged.
+# and their controls. The upstream and native records embed printed SQL.
 LEGACY = [
     "2f8f5c1d37a5708238c12bbc014cd36f77e4a627f759aa138fcf7746e17ac583",
     "243ffbe1ba03b99c081410d1d15daac740b73d7ae3586161219ba3ee34ea59f9",
     "a5d78caa3dc84f762ecddd44ce63b72a01addc28be4f0b834f8e427fcf6bd99b",
 ]
 NATIVE = "225d4615f43470bef241e51906a1c5ab4614813f1d13e05f8e938dc6d0c98445"
+COMMA_UPSTREAM = "99f141dd26d169e4d9e14842da3ab67f2054cddc5f4a9b91849cd2ef03153157"
+COMMA_NATIVE = "d3768cbc7f9cd0944db30878c1cd3813b93ceadd4501d04ef1b4393ba7fa41ed"
 EXPECTED = "9216b0d1a223501277101bd127700237471a65eaa9b6eda800f53e9df5a9c239"
 
 # Five controls gained separate creation and first-use judgments. The two
@@ -256,10 +260,21 @@ def capture(binary, tmp):
     return validate(samples, controls)
 
 
+def spelling_pins(samples):
+    """Pair the complete CLI and Parse/Describe hashes for each unnest2 spelling."""
+    record, _ = samples[12 + 3]
+    require(hashlib.sha256(record["q"].encode()).hexdigest() == UNNEST2_SOURCE, "changed unnest2 source")
+    rendered = hashlib.sha256(record["c"].encode()).hexdigest()
+    if rendered == UNNEST2_CROSS:
+        return LEGACY, NATIVE
+    require(rendered == UNNEST2_COMMA, ("changed unnest2 spelling", rendered))
+    return [LEGACY[0], COMMA_UPSTREAM, LEGACY[2]], COMMA_NATIVE
+
+
 def validate(samples, controls):
     records = [r for r, _ in samples]
     digests = [digest(records[:12]), digest(records[12:]), digest([r for r, _ in controls])]
-    require(digests == LEGACY, ("changed prior API or fixture", digests))
+    require(digests == spelling_pins(samples)[0], ("changed prior API or fixture", digests))
     require(len(controls) == 18 and all((proof is not None) == (i < 10)
                                       for i, (_, proof) in enumerate(controls)), "control boundary changed")
     for i, (record, proof) in enumerate(samples):
@@ -383,7 +398,7 @@ def native(conn, samples):
             require(native[0] == native[1] == expected, (bodies, slots, expected, native))
             records.append([bodies, slots, native[0]])
             totals[expected[0]] += 1
-    require(digest(records) == NATIVE, ("changed native bindings", digest(records)))
+    require(digest(records) == spelling_pins(samples)[1], ("changed native bindings", digest(records)))
     return dict(native_sha256=digest(records), bindings=dict(totals), spellings=2 * len(records))
 
 

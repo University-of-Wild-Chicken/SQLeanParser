@@ -1,4 +1,5 @@
 import SQLean.RoutineContract.InputCalls
+import SQLean.RoutineContract.ConcreteInvocation
 import SQLean.RoutineContract.RangeProjection
 import SQLean.ExplainContract.Spec
 
@@ -27,10 +28,10 @@ structure Request (r : Routine) (doc : Json) (source : String) where
   child : Advanced.Statement
   read : Advanced.parse (renderPostgres (.query query)) = .ok child
   same : (child == .query query) = true
-  selection : SearchPath.Selection r
+  selection : ConcreteInvocation.Selection r
     (doc.setObjVal! "routineNamedCall" (toJson (renderPostgres (.query query)))) (renderPostgres (.query query))
-  call : Call r selection.sql
-  selected : selection.request.uniform? = some (.ok call)
+  call : Call r selection.base.sql
+  selected : selection.base.request.uniform? = some (.ok call)
   inputs : InputCalls.Evaluation (doc.setObjVal! "routineNamedCall"
     (toJson (renderPostgres (.query query)))) call
   arguments : ∀ e ∈ call.cmd.arguments, ∃ value, Literal.HasValue e value
@@ -41,7 +42,8 @@ structure Request (r : Routine) (doc : Json) (source : String) where
   properties : functionBehavior r = .ok behavior
   set : ∃ t, effectiveResult r = .setOf t
 
-def request? (r : Routine) (doc : Json) (source : String) : Option (Request r doc source) := do
+def request? (r : Routine) (doc : Json) (source : String) (installed := false) :
+    Option (Request r doc source) := do
   guard ((doc.getObjVal? "routineNamedCall").toOption == some (toJson source))
   match parsed : Advanced.parse source, properties : functionBehavior r, set : effectiveResult r with
   | .ok (.explain opts query), .ok behavior, .setOf t =>
@@ -54,8 +56,11 @@ def request? (r : Routine) (doc : Json) (source : String) : Option (Request r do
         match read : Advanced.parse inner with
         | .ok child =>
           if same : child == .query query then
-            let selection ← SearchPath.select? r (doc.setObjVal! "routineNamedCall" (toJson inner)) inner
-            match selected : selection.request.uniform? with
+            let selection ← ConcreteInvocation.select? r (doc.setObjVal! "routineNamedCall" (toJson inner)) inner
+            -- Only the standalone rule supplies a separate installation
+            -- certificate for an already qualified child.
+            guard (installed || selection.witness.isNone)
+            match selected : selection.base.request.uniform? with
             | some (.ok call) =>
               guard ((recordRange? r call.tree).isSome || (declaredRange? r call.tree).isSome)
               -- Restrict every written argument to the literal grammar,
@@ -69,7 +74,7 @@ def request? (r : Routine) (doc : Json) (source : String) : Option (Request r do
                   obtain ⟨v,known⟩ := Option.isSome_iff_exists.mp (List.all_eq_true.mp safe.1 e member)
                   exact ⟨v,Literal.sound known⟩
                 return ⟨original,raw,opts,query,parsed,table,s.items,simple,child,read,same,selection,call,
-                  selected,← InputCalls.evaluate? selection call,args,safe.2.1,safe.2.2.1,safe.2.2.2,
+                  selected,← InputCalls.evaluate? selection.base call,args,safe.2.1,safe.2.2.1,safe.2.2.2,
                   behavior,properties,⟨t,set⟩⟩
               none
             | _ => none

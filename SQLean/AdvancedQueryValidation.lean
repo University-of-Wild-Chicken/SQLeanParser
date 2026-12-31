@@ -920,7 +920,7 @@ an explicit validation error. Parameter declarations are supplied by the caller.
           ensure (booleanPredicate predicate type) "JOIN ON requires Boolean predicate"
           appendScopes (if kind == .right || kind == .full then nullableScope left else left)
             (if kind == .left || kind == .full then nullableScope right else right)
-        | .none =>
+        | .none | .comma =>
           ensure (kind == .cross) "non-CROSS JOIN requires a join condition"
           pure unextended
         | .using names =>
@@ -1087,7 +1087,10 @@ an explicit validation error. Parameter declarations are supplied by the caller.
       | .namedWindows s ds es =>
         ensure (NamedWindow.inert ds && es.isEmpty) "This window declaration needs window binding"
         checkSelect fuel schema params outer s query.orderBy query.locking
-      | .fetchWithTies q => checkQueryTypes fuel schema params outer q
+      | .fetchWithTies q =>
+        let columns ← checkQueryTypes fuel schema params outer q
+        ensure (q.limit != some .null) "WITH TIES cannot be specified with a NULL count"
+        return columns
       | .values _ => invalid "VALUES requires the independent query contract"
       | .select select => checkSelect fuel schema params outer select query.orderBy query.locking
       | .set op all left right =>

@@ -43,7 +43,8 @@ private def geometryOperator (e : Advanced.Expr) : Option QueryLookup.Error := d
 on the left have a common type. For EXISTS, also verify the outer target. -/
 private def geometrySource (s : Advanced.Select) : Option QueryLookup.Error := do
   let (left,child) ← match s.source,s.items,s.whereClause with
-    | some (.join .cross lhs (.derived q n [] true) .none),_,_ => do
+    | some (.join .cross lhs (.derived q n [] true) .none),_,_
+    | some (.join .cross lhs (.derived q n [] true) .comma),_,_ => do
       guard (TableNamespace.idOK n)
       pure (lhs,q)
     | some lhs,[.expression .countAll _],some (.exists q) => some (lhs,q)
@@ -220,7 +221,8 @@ private def addressScope (cte : Advanced.CTE) : Advanced.From → Option Scope
   | .table n alias [] none => do
     guard (n == cte.name && alias.all TableNamespace.idOK)
     return Scope.ofCTE n alias (← addressSeed cte)
-  | .join .cross left (.rangeFunction (.call p args) alias cols _ false) .none => do
+  | .join .cross left (.rangeFunction (.call p args) alias cols _ false) .none
+  | .join .cross left (.rangeFunction (.call p args) alias cols _ false) .comma => do
     let scope ← addressScope cte left
     let fields ← addressCall scope p args
     let n ← alias <|> builtinName p

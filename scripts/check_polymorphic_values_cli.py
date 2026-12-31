@@ -15,16 +15,17 @@ from check_polymorphic_targets_cli import format_name
 from check_postgresql_cli import sql_identifier
 from sql_family_context import invocation
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import (REVIEWED, assurance, definition, literal,
+from check_sql_polymorphic_families_cli import (REVIEWED, assurance, canonical_pin, definition, literal,
                                                observe, vectors)
 
 
-PAIRS = "eca756e6acb7ea3e56266a7e61dc555670043c17d1529bf4da051f99f6357dee"
+LEGACY_PAIRS = "eca756e6acb7ea3e56266a7e61dc555670043c17d1529bf4da051f99f6357dee"
+PAIRS = "ca70e4748ba4df5a277dba461e2f9155522da38194f0c9fbf3a803c298f5e1a1"
 OBSERVATIONS = "93687a53153ea0dcc1e68df90940d3e7a06c63acc39b3c17cf9ea0eb0af4b04c"
 EXPECTED = {"00000": 181, "42703": 6, "42804": 6, "42846": 6, "42883": 12, "42P01": 6}
 
 
-def declarations(binary):
+def declarations(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     require(len(rows) == 90 and digest(encoded([[r["sqlSha256"], r["canonicalSha256"]]
             for r in rows])) == REVIEWED, "reviewed SQL population changed")
@@ -36,7 +37,7 @@ def declarations(binary):
         src = definition(row)
         info = typed(binary, src)
         canonical = info["canonical"]
-        require(digest(canonical.encode()) == row["canonicalSha256"] and
+        require(digest(canonical.encode()) == canonical_pin(row, baseline=baseline) and
                 typed(binary, canonical)["ast"] == info["ast"], src)
         proc = info["static"]["outputRoutine"]
         if proc["kind"] == "p":
@@ -259,13 +260,14 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results, counts, seen = [], [], Counter(), set()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db, ThreadPoolExecutor(max_workers=4) as pool:
         args.pool = pool
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
         controls(args, path)
-        for i, forms, proc in declarations(args.binary):
+        for i, forms, proc in declarations(args.binary, baseline=args.baseline):
             if i == 48:
                 strict_controls(args, db, path, forms)
             if i in {1, 37, 48, 57, 73, 84}:
@@ -285,9 +287,10 @@ def main():
                 results.append(result)
                 counts[result[0]] += 1
     require(len(pairs) == len({(p[2], p[4]) for p in pairs}) == 217 and len({p[2] for p in pairs}) == 82
-            and digest(encoded(pairs)) == PAIRS, (len(pairs), digest(encoded(pairs))))
+            and digest(encoded(pairs)) == input_pin, (len(pairs), digest(encoded(pairs))))
     require(counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS, (counts, digest(encoded(results))))
-    print("VALUES callers", len(pairs), len({p[2] for p in pairs}), dict(sorted(counts.items())), PAIRS, OBSERVATIONS)
+    print("VALUES callers", len(pairs), len({p[2] for p in pairs}), dict(sorted(counts.items())),
+          input_pin, OBSERVATIONS)
 
 
 if __name__ == "__main__":

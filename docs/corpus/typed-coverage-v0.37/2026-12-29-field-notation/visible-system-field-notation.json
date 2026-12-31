@@ -1,0 +1,80 @@
+{
+  "argumentViewChecks": 28,
+  "argumentViewsSha256": "dda71db9cae366ed4db85c6ce13d524f0a01d2e57f0aafc8175377acc37e9532",
+  "assuranceChecks": 1148,
+  "baselineSha256": "7b8595d98d4174b060328339ab4e8fc758c3b3bd4ee70d280c40fa0b37798a4b",
+  "binarySha256": "209c1ff26b2021b6921767f36056276ab8496a666ac4f36f70c682c567d260c6",
+  "bindingsSha256": "1233f83d60004dc0c8a0e8806e569f82cdcf338a5dd5b4990a531eb9bc42e3a8",
+  "canonicalStateDifferences": 0,
+  "contexts": 1536,
+  "contextsSha256": "c496f18362c7be62225b3c603da0785a58542a420ea5000de09f051595afbfba",
+  "deferred": 0,
+  "distinctSources": 768,
+  "driverSha256": "ac4be99081abba8cc6d77f5da3fa08a451d38d7dea5624bb4ed2888e98d93141",
+  "enriched": 11,
+  "enrichedStates": {
+    "42702": 11
+  },
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 3072,
+  "nativeSha256": "f93cc80ea9a7961ac5badd62505075cb9be6fb0fc8faf437b760c22aa55d0b0c",
+  "nativeStates": {
+    "00000": 405,
+    "42702": 276,
+    "42703": 192,
+    "42803": 88,
+    "42804": 458,
+    "42883": 117
+  },
+  "notationDriverSha256": "b6837156f5036b7737b5d3750795b8d58869abfbce866e7b6f24a0dd27a940d2",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "fd9025ce31eacc03af0362ff374c24d1af4dd02c9335b7e6a550d0231421c7ab",
+  "priorCanonicalStateDifferences": 0,
+  "priorReasons": {
+    "correlated_exists": 154,
+    "function_signature": 54,
+    "system_column": 66,
+    "whole_row_function": 2
+  },
+  "priorReportsSha256": "cf4feb2c6befb0c391e32426bc64a4636323abb04277616d41783f79d71e54a1",
+  "reportsSha256": "f5891163c2bcd8feee360061b4433cbb4d9e932483be3c63841d0249896cbe66",
+  "resolvedByCall": {
+    "abs": 46,
+    "pg_catalog.count": 42,
+    "pg_catalog.pg_typeof": 40,
+    "pg_catalog.quote_literal": 48,
+    "public.sys_score": 50,
+    "sys_score": 50
+  },
+  "resolvedByCategory": {
+    "computedDirect": 2,
+    "duplicateDirect": 13,
+    "duplicateExists": 168,
+    "ordinaryDirect": 93
+  },
+  "resolvedContextsSha256": "344c43cbf07b32800d52d4ff827358e4bf40be4ab458a8e763a0bd4c15ec4319",
+  "resolvedStates": {
+    "00000": 83,
+    "42702": 181,
+    "42883": 12
+  },
+  "retainedContextsSha256": "1d086967b6051f7ffe1b4984c17653a89733438fbf193646efcb96c31978b2ca",
+  "retainedReportsSha256": "f40ebabaa8dcffab1cc0f7c8c744c48fac7027e66bef8230601461a4bf5b2527",
+  "retainedStates": {
+    "00000": 322,
+    "42702": 95,
+    "42703": 192,
+    "42803": 88,
+    "42804": 458,
+    "42883": 105
+  },
+  "rowChecks": 810,
+  "scopeDriverSha256": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "fa6dcf3a236a6eb89d67dd9189bf03073a840dcce26cd87ea145fd8e294b71d5",
+  "surveyDriverSha256": "0ae090939a3b4fa53af6f12979ab6fd93a810c2ef35daec347aab461632ace9e",
+  "syntaxSha256": "d7ca58157ee91732200cfcc830a72bfd8ebeda658d3e7b32e790e1ce8b53f83e",
+  "typedChecks": 3072,
+  "viewChecks": 810
+}

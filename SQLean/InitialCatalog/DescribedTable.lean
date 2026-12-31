@@ -41,8 +41,9 @@ private def slotChanges (s : Advanced.Select) : Option (List (Name × String)) :
 
 private def settings (s : Advanced.Select) : Option (List (Name × String)) := do
   let some (.join .cross (.rangeFunction (.call showAll []) (some r) [] _ false)
-      (.rangeFunction (.call flags [.column (some ref) "name" none]) (some f) [] _ false) .none) :=
+      (.rangeFunction (.call flags [.column (some ref) "name" none]) (some f) [] _ false) sep) :=
     s.source | none
+  guard (sep matches .none | .comma)
   guard (s.whereClause.isNone && builtinName showAll == some "pg_show_all_settings" &&
     builtinName flags == some "pg_settings_get_flags" && ref == r && r != f &&
     [r,f].all TableNamespace.idOK &&
@@ -66,7 +67,8 @@ private def internalChar : Advanced.Expr → Bool
 private def filenodes (s : Advanced.Select) : Option (List (Name × String)) := do
   let some (.join .cross (.table "pg_class" none [] ns)
       (.rangeFunction (.call fn [.column none "reltablespace" none,
-        .call get [.column none "oid" none]]) (some alias) [] _ false) .none) := s.source | none
+        .call get [.column none "oid" none]]) (some alias) [] _ false) sep) := s.source | none
+  guard (sep matches .none | .comma)
   guard (ns.all (· == "pg_catalog") && builtinName fn == some "pg_filenode_relation" &&
     builtinName get == some "pg_relation_filenode" && TableNamespace.idOK alias && alias != "pg_class" &&
     !PgCatalogContract.Relation.pgClass.fields.any (·.name == alias) &&

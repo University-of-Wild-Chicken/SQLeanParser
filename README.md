@@ -15,6 +15,118 @@ The public CLI selects a statement-specific profile with `--assurance contract`.
 
 The [production-pair replay](docs/postgresql-16-typed-coverage.md#production-pairs) checks 18,429 generated inputs across the six PostgreSQL parser modes. The public parser handles all 16,453 native successes. The [adjacent rule audit](docs/production-pair-boundary.md) adds 93 accepted fragments. Across both generated sets, 20,985 positional pairs have grammar witnesses, including 19,624 seen on PostgreSQL-accepted inputs. With the stated fresh catalog, stock types and empty PL/pgSQL environment, all 16,450 nonempty inputs receive static decisions. Three scripts are empty. A [separate replay](docs/corpus/typed-coverage-v0.37/2026-12-23-sequences-and-roles/fresh-static-replay.json) gives static decisions for every nonempty success among 12,413 distinct raw-action inputs and 2,512 production witnesses in those contexts. The full-source replay produces typed ASTs for all 37,385 native-accepted statements among 37,807 distinct SQL slices from 286 upstream files. The initial catalog decides all 37,385 of those statements, with 9,570 positive judgments and 27,815 rejections. The [body comparison](docs/postgresql-16-typed-coverage.md#sql-and-plpgsql-definitions) separates registration, first use and conditional judgments. [Whole-source results](docs/postgresql-16-typed-coverage.md#whole-source-replay)
 
+The [plan replay](docs/corpus/typed-coverage-v0.37/2026-12-31-plan-inputs/README.md)
+decides 303 of 327 EXPLAIN statements with nine supplied tables and
+all 327 when the caller also supplies an empty user routine registry.
+With that registry and an explicit transaction state, the
+[cursor replay](docs/corpus/typed-coverage-v0.37/2026-12-30-plans-and-bodies/README.md)
+decides all 55 cursor declarations. A separate check resolves 197 PL/pgSQL body
+occurrences with empty table and variable lists.
+
+The [supplied-table replay](docs/corpus/typed-coverage-v0.37/2026-12-29-regression-scopes/README.md)
+checks 557 PostgreSQL regression SELECTs. SQLean decides 506 with nine
+table descriptors and 554 when the caller also declares an empty user
+routine registry. Both counts refer to the same queries. The three
+remaining cases in the second configuration involve a named composite
+type and two PostgreSQL internal errors on grouped joins.
+
+The [standalone target replay](docs/corpus/typed-coverage-v0.37/2026-12-29-installed-targets/README.md)
+adds 2,360 static decisions for calls in SELECT lists, calls over
+VALUES and EXPLAIN queries with supplied functions. It also corrects
+14 cases where an option error hid a failure in the query being
+explained. The replay checks which function PostgreSQL selects when
+a supplied function shares a name with a built-in.
+
+The [installed function replay](docs/corpus/typed-coverage-v0.37/2026-12-29-installed-queries/README.md)
+adds 13,894 decisions for standalone SELECTs over SQL and PL/pgSQL
+functions in FROM. The checker follows the visible columns through
+filters, grouping, ordering and pagination. It distinguishes a call
+skipped by `LIMIT 0` from a call that raises an error.
+
+A standalone SELECT or CALL can use a supplied routine registry to
+check supported polymorphic SQL and PL/pgSQL calls. The
+[caller replay](docs/corpus/typed-coverage-v0.37/2026-12-29-polymorphic-callers/README.md)
+resolves 2,467 previously unsupported query and registry combinations.
+It checks the argument types and output columns of each call separately.
+
+The [field-notation replay](docs/corpus/typed-coverage-v0.37/2026-12-29-field-notation/README.md)
+adds 3,192 static decisions, including 1,350 SQL and PL/pgSQL bodies.
+PostgreSQL 16.15 confirms 947 acceptances and 2,245 rejections.
+The checker now follows partial column aliases, resolves duplicate
+field names and checks grouping when a projected call uses a derived row.
+
+The [correlated call replay](docs/corpus/typed-coverage-v0.37/2026-12-29-correlated-calls/README.md)
+adds 1,040 static decisions, including 432 SQL and PL/pgSQL bodies.
+The checker distinguishes physical system columns, ordinary fields and
+functions applied to whole rows. It uses the query that owns a
+`count` argument to check whether the aggregate is allowed there.
+PostgreSQL 16.15 agrees with 398 acceptances and 642 rejections.
+
+The [correlated query replay](docs/corpus/typed-coverage-v0.37/2026-12-29-correlated-system/README.md)
+adds 3,168 static decisions for `EXISTS` and `NOT EXISTS` in queries,
+SQL routines and PL/pgSQL bodies. Each resolved system-column argument
+identifies its relation and the number of query levels to its owner.
+These results assume supplied tables, routines and search paths.
+
+The [comma join replay](docs/corpus/typed-coverage-v0.37/2026-12-29-join-lists/README.md)
+adds 1,512 decisions across direct queries and SQL and PL/pgSQL bodies.
+The PostgreSQL parser now retains comma-separated `FROM` items in the typed AST and
+printed SQL. This preserves the distinction between an ambiguous system
+column in `FROM t a, t b` and a missing one in `FROM t a CROSS JOIN t b`.
+
+The [join replay](docs/corpus/typed-coverage-v0.37/2026-12-29-system-joins/README.md)
+adds 5,616 static decisions for calls on system columns, including 2,592
+SQL and PL/pgSQL bodies. PostgreSQL 16.15 accepts 2,814 and rejects
+2,802 with matching SQLSTATEs. The checker tracks which table supplies
+each argument and which fields can be null after an outer join.
+
+The [window and FILTER replay](docs/corpus/typed-coverage-v0.37/2026-12-29-system-windows/README.md)
+adds 5,198 static decisions for calls on system columns, including 2,592
+SQL and PL/pgSQL bodies. PostgreSQL 16.15 accepts 2,626 of these cases
+and rejects 2,572 with matching SQLSTATEs.
+
+The [grouping sets and DISTINCT replay](docs/corpus/typed-coverage-v0.37/2026-12-29-grouping-sets/README.md)
+resolves 6,108 additional static checks with supplied catalogs. PostgreSQL
+16.15 accepts 3,190 and rejects 2,918. These include 2,592 SQL and PL/pgSQL
+bodies. The checker tracks which expressions appear in every grouping
+set and when a primary key permits a reference to another column.
+
+The [grouping replay](docs/corpus/typed-coverage-v0.37/2026-12-29-system-grouping/README.md)
+resolves 7,680 previously unsupported checks, including 2,268 SQL and
+PL/pgSQL bodies. It tracks selected functions and input columns across
+grouping keys, output aliases, aggregate arguments and sort expressions.
+
+The [system column overload replay](docs/corpus/typed-coverage-v0.37/2026-12-29-system-applications/README.md)
+resolves 16,190 previously unsupported checks, including 1,260 SQL and
+PL/pgSQL bodies. It covers application routines competing with built-ins,
+function-style casts and polymorphic returns. The grouping replay resolves
+all 18 separate `GROUP BY` controls from that checkpoint.
+
+The [system column replay](docs/corpus/typed-coverage-v0.37/2026-12-29-system-arguments/README.md)
+resolves 30,178 previously unsupported static checks, including 1,044 SQL
+and PL/pgSQL bodies. It covers all six system columns as single arguments
+to 3,104 stock routine or type names. The later overload replay resolves
+the 14 controls involving application signatures and shadowed types.
+
+The [row projection and record replay](docs/corpus/typed-coverage-v0.37/2026-12-29-row-projections/README.md)
+resolves 10,547 previously unsupported contexts, including all eleven
+controls left open by the two row call replays below. The checker
+distinguishes a projected column from a routine call and validates
+anonymous record arguments against the selected table type. The later
+system column replay resolves the 11,198 calls left open here.
+
+The [built-in row call replay](docs/corpus/typed-coverage-v0.37/2026-12-29-stock-row-calls/README.md)
+checks all 2,694 PostgreSQL 16.15 routine names with a single table row
+as the argument. It resolves 12,386 previously unsupported static checks
+across queries and nine forms of SQL and PL/pgSQL bodies. A call such as
+`pg_catalog.array_agg(m.*)` retains the table identity in its array result.
+
+The [explicit row call replay](docs/corpus/typed-coverage-v0.37/2026-12-29-composite-calls/README.md)
+resolves 86,672 previously unsupported static checks on 32,561 distinct SQL
+texts with supplied tables and routine registries. In `f(m)`, a column
+named `m` takes priority over the table alias. In `f(m.*)`, the argument
+is the whole row. These checks include 360 SQL and PL/pgSQL body contexts.
+
 The [composite argument tests](docs/corpus/typed-coverage-v0.37/2026-12-29-composite-lookup/README.md)
 resolve 22,441 previously unsupported checks, including 3,258 routine
 body checks. When `m` names a table with no exposed `to_json` column,

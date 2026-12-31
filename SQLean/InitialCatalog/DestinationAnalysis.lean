@@ -184,7 +184,8 @@ private def source (q : Advanced.Query) (data : Bool) : Option Outcome := do
     return .ok [⟨"bpchar","bpchar",Int.ofNat (n + 4),some "default"⟩]
   let .select s := q.body | none
   guard (s == {items := s.items, source := s.source, whereClause := s.whereClause})
-  if let some (.join .cross l r .none) := s.source then
+  if let some (.join .cross l r sep) := s.source then
+    guard (sep matches .none | .comma)
     guard (s.whereClause.isNone && s.items == [.all none none])
     let a ← sourceField l
     let b ← sourceField r

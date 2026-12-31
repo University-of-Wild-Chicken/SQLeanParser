@@ -366,9 +366,9 @@ mutual
         checkName alias; checkNames columns; combine [inspectQuery query]
     | .join kind left right condition =>
         match kind, condition with
-        | .cross, .none => pure ()
+        | .cross, .none | .cross, .comma => pure ()
         | .cross, _ => invalid "representation.cross-join" "CROSS JOIN cannot carry a condition"
-        | _, .none => invalid "representation.join-condition" "non-CROSS JOIN needs ON, USING, or NATURAL"
+        | _, .none | _, .comma => invalid "representation.join-condition" "non-CROSS JOIN needs ON, USING, or NATURAL"
         | _, .using names =>
             if names.isEmpty then invalid "representation.using" "USING columns must be nonempty"
             else checkNames names

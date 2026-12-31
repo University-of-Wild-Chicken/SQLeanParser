@@ -95,20 +95,61 @@ def namesBounded (scope : SelectContract.Scope) : Bool :=
   scope.relations.all fun r => (!r.visible || NominalContract.nameOK r.name) &&
     r.columns.all (fun c => NominalContract.nameOK c.name)
 
-/-- A plain JOIN has a single top-level columns namespace, whose ordinary
-row never gains the hidden columns of its inputs. This rule does not apply
-to comma lists. The current AST also uses CROSS for comma, so neither
-spelling contributes a negative judgment here. -/
-def hidden (s : Advanced.Select) (scope : SelectContract.Scope) : Bool := Id.run do
-  let some (.join k _ _ _) := s.source | return false
-  let .expression (.column none n none) _ :: _ := s.items | return false
-  return k != .cross && (attribute? n).isSome && !scope.output.any (·.name == n) &&
-    (scope.matchingRelations n).isEmpty
+/-- Only top-level tables contribute implicit attributes. An explicit
+join contributes its result columns, while each FROM list item contributes
+a separate column namespace. A renamed table column may mask a physical
+attribute on that same table, so leave such lists to a more detailed rule. -/
+def exposed : Advanced.From → Option (List Name)
+  | .table n alias [] _ => some [alias.getD n]
+  | .join .cross left right .comma => do return (← exposed left) ++ (← exposed right)
+  | .join .. | .derived .. | .derivedAnonymous ..
+  | .decorated _ (.alias ..) _ | .decorated _ (.usingAlias _) _ => some []
+  | _ => none
 
-theorem cross_preserved {s : Advanced.Select} (h : s.source = some (.join .cross l r c)) :
-    hidden s scope = false := by
-  simp [hidden,h]
-  split <;> rfl
+theorem exposed_list (hl : exposed l = some a) (hr : exposed r = some b) :
+    exposed (.join .cross l r .comma) = some (a ++ b) := by
+  simp [exposed,hl,hr]
+
+theorem exposed_cross : exposed (.join .cross l r .none) = some [] := by
+  simp [exposed]
+
+inductive Lookup where
+  | missing
+  | ambiguous
+  | table (alias : Name)
+  | ordinary (column : OutputColumn)
+
+/-- PostgreSQL checks each input for an ordinary or implicit attribute
+before considering a whole-row name. Visible output columns can conflict
+with implicit system attributes from a different list item. -/
+def lookup? (scope : SelectContract.Scope) (bare : List Name) (n : Name) : Option Lookup := do
+  let _ ← attribute? n
+  match bare, scope.output.filter (·.name == n) with
+  | [], [] =>
+    guard ((scope.matchingRelations n).isEmpty)
+    return .missing
+  | [alias], [] => return .table alias
+  | [], [col] => return .ordinary col
+  | _,_ => return .ambiguous
+
+theorem ambiguous_tables (attr : attribute? n = some t) :
+    lookup? sc (a :: b :: more) n = some .ambiguous := by
+  simp [lookup?,attr]
+
+def first? (s : Advanced.Select) (scope : SelectContract.Scope) : Option Lookup := do
+  let some source@(.join ..) := s.source | none
+  let .expression (.column none n none) _ :: _ := s.items | none
+  lookup? scope (← exposed source) n
+
+def single? (s : Advanced.Select) (scope : SelectContract.Scope) : Option Field := do
+  let [.expression (.column none n none) label] := s.items | none
+  guard (label.all NominalContract.nameOK && s.whereClause.isNone)
+  match ← first? s scope with
+  | .table alias =>
+    hiddenField? scope (.expression (.column (some alias) n none) label)
+  | .ordinary col =>
+    return .regular {col with name := label.getD n}
+  | _ => none
 
 def plain? (q : Advanced.Query) : Option Advanced.Select := do
   let .select s := q.body | none
@@ -149,6 +190,8 @@ structure Context (p : Profile) (cat : Catalog) (params : SelectContract.Paramet
 inductive Outcome where
   | typed (fields : List Field)
   | hidden
+  | ambiguous
+  | single (field : Field)
   | predicate (state : String)
 
 inductive PredicateFailure (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv)
@@ -169,7 +212,12 @@ inductive Judgment (p : Profile) (cat : Catalog) (params : SelectContract.Parame
       (predicate : PredicateValidCore (QueryValid p cat params) p params [] scope s.whereClause pred)
       (ordered : ParameterOrder (uses ++ src ++ pred)) : Judgment p cat params q (.typed out) (uses ++ src ++ pred)
   | missing (ctx : Context p cat params q s scope src)
-      (first : hidden s scope = true) : Judgment p cat params q .hidden src
+      (first : first? s scope = some .missing) : Judgment p cat params q .hidden src
+  | ambiguous (ctx : Context p cat params q s scope src)
+      (first : first? s scope = some .ambiguous) : Judgment p cat params q .ambiguous src
+  | single (ctx : Context p cat params q s scope src)
+      (bound : single? s scope = some col)
+      (ordered : ParameterOrder src) : Judgment p cat params q (.single col) src
 
   | predicate (ctx : Context p cat params q s scope src)
       (projection : Projection p cat params scope s.items out uses)
@@ -277,6 +325,14 @@ inductive SQLBody (p : Profile) (cat : Catalog) (r : Routine) : Option String �
       (query : Judgment p cat (RoutineContract.parameters r) q (.typed out) uses)
       (numbered : RoutineContract.nativeUses uses = true)
       (fit : fits? t out = some false) : SQLBody p cat r (some "42P13")
+  | ambiguous (form : function? cat r = some (q,t))
+      (query : Judgment p cat (RoutineContract.parameters r) q .ambiguous uses)
+      (numbered : RoutineContract.nativeUses uses = true) : SQLBody p cat r (some "42702")
+  | single (form : function? cat r = some (q,t))
+      (query : Judgment p cat (RoutineContract.parameters r) q (.single field) uses)
+      (numbered : RoutineContract.nativeUses uses = true)
+      (system : physical field = true) (fit : fits? t [field] = some ok) :
+      SQLBody p cat r (if ok then none else some "42P13")
   | fallback (form : function? cat r = some (q,t))
       (query : Judgment p cat (RoutineContract.parameters r) q .hidden uses)
       (numbered : RoutineContract.nativeUses uses = true)

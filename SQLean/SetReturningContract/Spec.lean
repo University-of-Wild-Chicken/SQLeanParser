@@ -110,11 +110,12 @@ inductive Valid (p : Profile) (cat : Catalog) (params : SelectContract.Parameter
       (source : SourceValid p cat params env src scope sourceUses)
       (projection : Items p cat params env scope items output projectionUses)
       (predicate : PredicateValidCore (QueryValid p cat params) p params env scope filterExpr predicateUses)
+      (sort : OrdersValidCore (QueryValid p cat params) p params env scope items output false orders sortUses)
       (limitOk : PaginationValidCore (QueryValid p cat params) p params env limit limitUses)
       (offsetOk : PaginationValidCore (QueryValid p cat params) p params env offset offsetUses) :
-      Valid p cat params env ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,[],limit,offset,[],offsetFirst⟩
-        output (if offsetFirst then projectionUses ++ sourceUses ++ predicateUses ++ offsetUses ++ limitUses
-          else projectionUses ++ sourceUses ++ predicateUses ++ limitUses ++ offsetUses)
+      Valid p cat params env ⟨.select ⟨items,src,filterExpr,[],none,false,[]⟩,[],false,orders,limit,offset,[],offsetFirst⟩
+        output (projectionUses ++ sourceUses ++ predicateUses ++ sortUses ++
+          (if offsetFirst then offsetUses ++ limitUses else limitUses ++ offsetUses))
 
 structure Certificate (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv) (q : Advanced.Query) where
   output : List OutputColumn

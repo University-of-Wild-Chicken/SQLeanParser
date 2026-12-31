@@ -18,8 +18,8 @@ from check_postgresql_grammar_cli import require
 EMPTY = {"tables": []}
 LINES = {"system_functions.sql": {100, 253, 259, 265, 285, 291, 303, 314, 322, 331, 372},
          "information_schema.sql": {54, 63, 70, 79, 94, 109, 129, 140, 155, 170}}
-PAIRS = "1e7f786473443b177af27b2b3651c3c37ad116a7a374040b386cfbd50a5c038d"
-NATIVE = "f82944d5d7ed178ab2f1a8d95bc5ba1b90e9f140781310a17c6517d54b717a25"
+PAIRS = "aacd77cc935ac8865f6d5d9c858d7a95d19ed0e5d1bed8e9a4abf78d185f073f"
+NATIVE = "0e9e396e033f946a220c2a3169684cf66d392f0d65f09288fddbecaea9ba8ad5"
 CONTROLS = [
     ("wal_delta(pg_lsn,pg_lsn) RETURNS numeric LANGUAGE SQL IMMUTABLE STRICT COST 2 RETURN $1-$2", "00000"),
     ("project_oid(pg_attribute,pg_type) RETURNS oid LANGUAGE SQL "
@@ -84,12 +84,9 @@ def native(db, texts, docs):
         code, row, body = observe(db, name, sql)
         rendered_code, rendered, rendered_body = observe(db, name, canonical)
         require(code == expected == rendered_code and row == rendered, (name, expected, code, rendered_code))
-        # ts_debug's comma-separated ranges render as an explicit CROSS JOIN.
-        # Preserve both native deparses and do not claim text equality for that pair.
-        different = file == "system_functions.sql" and number == 331
-        require((body != rendered_body) == different, (file, number, body, rendered_body))
-        if different:
-            require(" CROSS JOIN " not in body and " CROSS JOIN " in rendered_body, name)
+        # The printed ts_debug body must preserve the comma-separated
+        # range functions, just as the other bodies preserve their sources.
+        require(body == rendered_body, (file, number, body, rendered_body))
         if file != "control":
             schema = "pg_catalog" if file == "system_functions.sql" else "information_schema"
             matches = [(dict(p, schema="public"), b) for p, b in observations(db, schema, name)
@@ -190,7 +187,7 @@ def main():
         args.report_json.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PostgreSQL 16.15 verified 21 inline SQL registrations and 9 controls "
           "in both spellings, catalog profiles and assurance levels. "
-          "One deparsed body changes comma syntax to CROSS JOIN.")
+          "Every stored body has the same native deparse.")
 
 
 if __name__ == "__main__":

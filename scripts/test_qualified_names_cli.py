@@ -251,17 +251,21 @@ class QualifiedNamesCliTests(unittest.TestCase):
 
         def response(args, status, tier, *, profile):
             if status != "valid":
-                self.assertIsNone(profile)
+                if "AS ctid" in args[-1]:
+                    self.assertEqual(profile, "sqlean-pg16-base-projection-v0.1")
+                else:
+                    self.assertIsNone(profile)
                 return {}
             self.assertEqual(profile, "sqlean-pg16-base-projection-v0.1")
             name = args[-1].split()[1]
-            return {"outputColumns": [dict(name=name, type=descriptors[name], nullable=False)],
+            typ = "int32" if "CROSS JOIN" in args[-1] else descriptors[name]
+            return {"outputColumns": [dict(name=name, type=typ, nullable=False)],
                     "externalConditions": ["ordinary table"]}
 
         with patch.object(checker, "assert_report", side_effect=response) as report:
             self.assertEqual(checker.boundaries(), 25)
         self.assertEqual([sum(call.args[1] == status for call in report.call_args_list)
-                          for status in ("invalid", "unsupported", "valid")], [12, 6, 7])
+                          for status in ("invalid", "unsupported", "valid")], [13, 4, 8])
         script, states = checker.boundary_script()
         self.assertEqual(states, ["42P09", "42P09", "42P01", "42P01", "42P01", "42712",
                                   "42712", "42712", "0A000", "42P01", "42P01", "42703",
@@ -273,9 +277,9 @@ class QualifiedNamesCliTests(unittest.TestCase):
         for expression in descriptors:
             self.assertIn((f"SELECT {expression} FROM qa.users", "valid", "00000"),
                           checker.BOUNDARIES)
-        self.assertIn(("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "unsupported", "42702"),
+        self.assertIn(("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "invalid", "42702"),
                       checker.BOUNDARIES)
-        self.assertIn(("SELECT ctid FROM qa.users CROSS JOIN (SELECT 1 AS ctid) d", "unsupported", "00000"),
+        self.assertIn(("SELECT ctid FROM qa.users CROSS JOIN (SELECT 1 AS ctid) d", "valid", "00000"),
                       checker.BOUNDARIES)
         self.assertTrue(script.endswith("ROLLBACK;"))
 

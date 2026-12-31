@@ -83,7 +83,8 @@ def scoped? (r : Routine) : Option (List Name × List Advanced.SelectItem) := do
   guard (limit.isNone || (limit matches some (.literal (.int 1))))
   match src with
   | none => return ([],items)
-  | some (.join .cross a b .none) =>
+  | some (.join .cross a b .none)
+  | some (.join .cross a b .comma) =>
     let (x,i) ← generator r a
     let (y,j) ← generator r b
     guard (x != y && i != j)

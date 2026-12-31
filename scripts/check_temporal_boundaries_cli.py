@@ -18,7 +18,7 @@ from check_local_fixture_coverage import FIRST_INSTANT, inputs
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
 
-PIN = "571dc6a8369c4b88e8a26abaf00bd25d971c20ed8c74c1098949dc3e978d4ff6"
+PIN = "64f83f2a6468a589cec07a4f91895524b060d7d33f6ee89d9a3b59ba35d20d8e"
 CALLS = {"s3617", "s3802", "s3819"} | {f"s{i}" for i in range(3806, 3812)}
 CALLS_PIN = "1e2506f1aa03f5ee0fe29c2946ae0d219fc5341cc77f1f2e8b20ae5c546db33f"
 EXTRA = [

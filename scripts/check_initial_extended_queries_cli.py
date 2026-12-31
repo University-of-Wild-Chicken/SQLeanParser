@@ -372,7 +372,7 @@ def check(conn, binary, explicit):
             controls[key] += 1
             checks.append([sql, canonical, observations[0], expected["profile"], expected["status"]])
     require(decisions == {"valid": 15, "invalid": 21} and
-            digest(records) == "bb28dd9a1bc6f3de2ede7810f6f0cad629f6c93a220f82abd80d28f974a54be2",
+            digest(records) == "71b8b645143c1a2e68b272d1014b4b28988e0229b60f7f0b54fa7836ca5c8a1c",
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
     competing_quote_ident(conn, binary, explicit.with_name("visible.json"), *records[1])
     missing_relations(conn, binary, explicit, stock[1], saved[1]["externalConditions"])
@@ -404,7 +404,7 @@ def check(conn, binary, explicit):
             digest(historical) == "6301af5c8f017cd194e1dad1adad4c20d8963a14cc5903b2dbc6f5bc3d4e8b6c",
             ("Explicit catalog behavior changed", digest(prior), digest(historical)))
     require(controls == {"valid": 14, "invalid": 23, "existing_valid": 2, "existing_invalid": 3} and
-            digest(checks) == "710d77cad6f6d4cde24234b11fabcd6314e41b5a4e128816ac8e0ecee558b389",
+            digest(checks) == "d6152c7a4bda1d614125d2b74f77398281981a47256801061d530bec3e03c22d",
             ("Guard decisions changed", controls, digest(checks)))
     return dict(queries=dict(decisions), controls=dict(controls), spellings=2 * (len(records) + len(checks)),
                 facts=sizes, facts_sha256=digest(metadata), observed_sha256=digest(records),

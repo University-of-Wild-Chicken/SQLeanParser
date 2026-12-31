@@ -12,7 +12,9 @@ from check_assurance_cli import EXE
 from check_definition_prerequisites_cli import code
 from check_domain_production_pairs_cli import digest, typed
 from check_initial_database_transitions_cli import local_cluster
-from check_plpgsql_fresh_registration_cli import ENV, NAMES, NATIVE, PIN, REGISTRY, ROWS, direct, indices, native
+from check_plpgsql_fresh_registration_cli import (
+    ENV, LIST_PIN, NAMES, NATIVE, PIN, REGISTRY, ROWS, direct, indices, native,
+)
 from check_postgresql_grammar_cli import require
 from check_select_dependencies_cli import corpus
 from check_stock_call_inputs_cli import ids
@@ -20,7 +22,11 @@ from check_stock_call_inputs_cli import ids
 EMPTY = {"tables": []}
 PROFILE = "sqlean-pg16-language-routines-v0.1"
 TREES = "5238ed1a9602aa06d35ecc3495307ad7d91db4eda99c07474ea6bb98d0a2892b"
+# The parser preserves the four comma joins in definitions 3360, 3604 and 26519.
+LIST_TREES = "b3590db77151d3eb99cc511212db2150c663eaab1ee5a35b365835eb31f5d9fc"
 PRIOR = "c6a5c4191e8da69d8e729200be8b7a324ed7ec7a01e3764869de5483e02e42d9"
+PREDECESSOR = "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130"
+CURRENT_VARS = "4beb6c47ed1bffa221ce298b4d6d50806ead5562d4cdc5711076dc7d91b517dd"
 PRIOR_VARS = "2685035f5aa1e64da7ccd72c6e37f91012513c74e1e8811bfd216e05b647c89f"
 BODIES = "030f80222f9d3fbd972795b522bc99b2a19f6209e069933d7fe6c59a6b1121a3"
 BOUND = "fc91c3c41803da2a5dcbd18ee8f144be909f84cb5e9c007e8472c2e985c58ee5"
@@ -118,13 +124,38 @@ def replay(args, path, db):
         verify_changed([(i, doc["static"]) for i, doc in zip(reviewed, docs, strict=True) if i in HELD])
     forms = [item["canonical"] for item in docs]
     triples = list(zip(reviewed, source, forms, strict=True))
-    require(digest(triples) == PIN and digest([item["ast"] for item in docs]) == TREES,
+    expected = (PIN, TREES) if args.baseline else (LIST_PIN, LIST_TREES)
+    require((digest(triples), digest([item["ast"] for item in docs])) == expected,
             "Review all statements before executing the pinned definitions")
     rendered = typed(args.binary, path, forms, EMPTY)
     bound = typed(args.binary, path, source, ENV)
     registrations = [{k: v for k, v in r["static"].items() if k != "bodyAssurance"} for r in bound]
     require(digest(registrations) == BOUND, "closed registry changed")
-    with_vars = typed(args.binary, path, source, dict(EMPTY, rawModeVariables=[]))
+    raw = dict(EMPTY, rawModeVariables=[])
+    with_vars = typed(args.binary, path, source, raw)
+    if args.prior_binary:
+        from plpgsql_body_context import symbolic_body
+        require(sha256(args.prior_binary.read_bytes()).hexdigest() == PREDECESSOR, "wrong predecessor")
+        old = typed(args.prior_binary, path, source, raw)
+        require([r["canonical"] for r in old] == forms and
+                [r["ast"] for r in old] == [r["ast"] for r in docs], "predecessor syntax changed")
+        restored = []
+        resolved = Counter()
+        for i, prior, now, ordinary in zip(reviewed, old, with_vars, docs, strict=True):
+            before, after = prior["static"], now["static"]
+            if before["bodyAssurance"]["status"] == "unsupported":
+                require(dict(before, bodyAssurance=after["bodyAssurance"]) == after, (i, "creation changed"))
+                resolved[after["bodyAssurance"]["status"]] += 1
+            else:
+                require(before == after, (i, "previous decision changed"))
+            if i == 26601:
+                # tg_hslot_biu acquired a separate stock compilation proof
+                # after the original registration inventory was recorded.
+                require(before["bodyAssurance"]["routineAnalysis"]["sqlstate"] == "42601", before)
+                before = dict(before, bodyAssurance=symbolic_body(ordinary["static"]["bodyAssurance"]))
+            restored.append(previous(before))
+        require(digest(restored) == PRIOR_VARS and resolved == {"valid": 124, "invalid": 71},
+                ("changed prior raw-variable inventory", resolved))
     path.write_text(json.dumps(EMPTY))
     records, legacy, legacy_vars, observations = [], [], [], []
     body_counts = Counter()
@@ -136,10 +167,16 @@ def replay(args, path, db):
         require(row["stage"] == "plpgsql-creation" and body["stage"] == "plpgsql-body" and
                 right["canonical"] == form and right["ast"] == doc["ast"] and
                 right["static"] == row, (i, "round trip"))
-        # The extra raw variable list historically changes 84 nested first-call
-        # reports. It must never change the enclosing registration action.
+        # An empty variable list preserves registration. The one prior
+        # compilation proof has a different stage but the same SQLSTATE.
         var_body = variable["static"]["bodyAssurance"]
         require(dict(row, bodyAssurance=var_body) == variable["static"], (i, "variable list changed registration"))
+        if not args.baseline:
+            if i == 26601:
+                require(var_body["stage"] == "plpgsql-compilation" and
+                        code(var_body) == code(row["bodyAssurance"]) == "postgresql.42601", (i, var_body))
+            else:
+                require(variable["static"] == row, (i, "empty variable list changed first use"))
         legacy_vars.append(previous(variable["static"]))
         actual = native(db, sql)
         require(actual == native(db, form), (i, actual))
@@ -167,7 +204,7 @@ def replay(args, path, db):
                             bodySha256=digest(body), static={k: v for k, v in row.items() if k != "bodyAssurance"}))
     require(digest(observations) == NATIVE and not db.execute(ROWS).fetchall(), "native registrations or rollback")
     legacy = [dict(r, bodyAssurance=symbolic_body(r["bodyAssurance"])) for r in legacy]
-    require(digest(legacy) == PRIOR and digest(legacy_vars) == PRIOR_VARS and
+    require(digest(legacy) == PRIOR and digest(legacy_vars) == (PRIOR_VARS if args.baseline else CURRENT_VARS) and
             digest([r["bodyAssurance"] for r in legacy]) == BODIES,
             ("prior compact registration or invocation changed", digest(legacy)))
     require(body_counts == {"valid": 179, "invalid": 115, "unsupported": 131}, body_counts)
@@ -236,6 +273,7 @@ def controls(args, path, db):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
+    parser.add_argument("--prior-binary", type=Path)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--report-json", type=Path)
@@ -255,7 +293,9 @@ def main():
     counts = Counter(r["static"]["status"] for r in records)
     if args.report_json:
         report = dict(parserSha256=binary, baseline=args.baseline, postgres=160015, counts=counts,
-                      pairSha256=PIN, treeSha256=TREES, nativeSha256=NATIVE, bodySha256=BODIES, records=records)
+                      pairSha256=PIN if args.baseline else LIST_PIN,
+                      treeSha256=TREES if args.baseline else LIST_TREES,
+                      nativeSha256=NATIVE, bodySha256=BODIES, records=records)
         args.report_json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("494 PL/pgSQL declarations with ordinary-role compiler and native replay", dict(counts))
 

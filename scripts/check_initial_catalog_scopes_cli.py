@@ -417,7 +417,7 @@ def check(conn, binary, explicit):
             controls[key] += 1
             checks.append([sql, canonical, observations[0], expected["profile"], expected["status"]])
     require(decisions == {"valid": 51, "invalid": 67} and
-            digest(records) == "68b15a6f20249a80a8800297ae08a78d9c3a8e5727f502c7a4313599b8d4f571",
+            digest(records) == "3a1c7bcec758f76b8ec32309cfb82b90629b6df38a4f80513c33ed0b947d2ac0",
             ("Unexpected PostgreSQL decisions", decisions, digest(records)))
     # Keep the exact prior reports outside the new SELECT refutations.
     missing = {102: ["public", "items"], 111: ["app", "sample"]}

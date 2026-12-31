@@ -2214,7 +2214,7 @@ mutual
       if ← eat "," then
         let right ← fromAtom fuel
         let right ← joinTail fuel right
-        commaTail fuel (.join .cross left right .none)
+        commaTail fuel (.join .cross left right .comma)
       else pure left
 
   private def joinTail : Nat → From → Parser From

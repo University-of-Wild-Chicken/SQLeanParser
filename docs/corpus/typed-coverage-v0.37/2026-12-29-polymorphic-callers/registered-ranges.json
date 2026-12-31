@@ -1,0 +1,89 @@
+{
+  "anonymous": {
+    "contexts": 418,
+    "distinctSources": 338,
+    "installations": 6,
+    "nativeSha256": "6d63f8a90ccfa3983f80e11ce2d038d53e7bc180aa8adb4b949281d387933124",
+    "reportsSha256": "5698e9a14c392d9b4d2ddc5446703224083afc16f6a81b5ba58909ada32f9891",
+    "sqlstates": {
+      "00000": 125,
+      "42601": 64,
+      "42701": 38,
+      "42804": 43,
+      "42883": 67,
+      "42P10": 2,
+      "42P13": 77,
+      "42P16": 2
+    },
+    "stages": {
+      "argument-resolution": 43,
+      "body": 77,
+      "bound": 111,
+      "candidate-lookup": 55,
+      "name-lookup": 12,
+      "notation": 12,
+      "record-descriptor": 94,
+      "strict-bypass": 14
+    }
+  },
+  "assuranceChecks": 3740,
+  "binarySha256": "46493d4bd3cdaed2278c660023677aac543d1e8810d6935a4dcc43622849195e",
+  "contexts": 935,
+  "declared": {
+    "contexts": 489,
+    "distinctSources": 409,
+    "installations": 80,
+    "nativeSha256": "2bcdf151a0f78dc8696993958f2a6d7309c84d717cffb0eb3db3779923864264",
+    "reportsSha256": "7dbd4bf2ca64f6c3568044b8610edaa69ec1abdcf41eb5c4d4b1506c2ede9aba",
+    "sqlstates": {
+      "00000": 243,
+      "42601": 80,
+      "42704": 2,
+      "42804": 4,
+      "42883": 80,
+      "42P10": 80
+    },
+    "stages": {
+      "bound": 234,
+      "name-lookup": 80,
+      "output-resolution": 2,
+      "range-binding": 160,
+      "row-transfer": 4,
+      "strict-bypass": 9
+    }
+  },
+  "distinctSources": 770,
+  "driverSha256": "acdad9225acc98c316c108547ba24491e717a57e721f0fbe3ad3379164a15f30",
+  "inferred": {
+    "contexts": 28,
+    "distinctSources": 23,
+    "installations": 6,
+    "nativeSha256": "351c986aa653b76f01b49b8ee7f24ce8d097d7b06102c4aba0d3a3af46165479",
+    "reportsSha256": "d39858d5c0c20cad2059781adeb4f9c4ee0b431e312af843d8cb6d194a000461",
+    "sqlstates": {
+      "00000": 28
+    },
+    "stages": {
+      "record-target": 28
+    }
+  },
+  "inputsSha256": "fc28c29f549c1052e2a43ba6f5128ab44fee59c1e723fff4d1bbf23334ff702a",
+  "installations": 86,
+  "nativeChecks": 1870,
+  "nativeSha256": "2b19cdc6e36c334a31d6dbbceef1450d2e44e70fa906472eec3681983d7360c3",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "e3b64fcaa9fac821fde63bba5b2f94187adf3c64661ebf83ba80c01888538f80",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 396,
+    "42601": 144,
+    "42701": 38,
+    "42704": 2,
+    "42804": 47,
+    "42883": 147,
+    "42P10": 82,
+    "42P13": 77,
+    "42P16": 2
+  },
+  "typedChecks": 1870
+}

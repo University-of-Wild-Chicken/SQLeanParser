@@ -12,15 +12,16 @@ from check_initial_database_transitions_cli import local_cluster
 from check_polymorphic_obligations_cli import BASE, typed
 from check_polymorphic_source_calls import digest, encoded, population
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import (REVIEWED, assurance, definition, observe, vectors,
+from check_sql_polymorphic_families_cli import (REVIEWED, assurance, canonical_pin, definition, observe, vectors,
                                                literal, command)
 
 
-PAIRS = "c46680c7471e7095fc359c370b6937ff31524b492def2e76b2d16818da8e8beb"
+LEGACY_PAIRS = "c46680c7471e7095fc359c370b6937ff31524b492def2e76b2d16818da8e8beb"
+PAIRS = "d9cc31ac499cea757daf1abbe7d2960d857ef65d7478ff0389a1a17333e9d542"
 EXPECTED = {"00000": 243, "42601": 80, "42704": 2, "42804": 4, "42883": 80, "42P10": 80}
 
 
-def functions(binary):
+def functions(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     require(digest(encoded([[r["sqlSha256"], r["canonicalSha256"]] for r in rows])) == REVIEWED,
             "upstream declaration population changed")
@@ -32,7 +33,7 @@ def functions(binary):
         seen.add(row["canonicalSha256"])
         item = typed(binary, source)
         form = item["canonical"]
-        require(hashlib.sha256(form.encode()).hexdigest() == row["canonicalSha256"], source)
+        require(hashlib.sha256(form.encode()).hexdigest() == canonical_pin(row, baseline=baseline), source)
         proc = item["static"]["outputRoutine"]
         if proc["kind"] == "p" or proc["result"] == 2249 and not proc.get("parameterLayout"):
             continue
@@ -233,16 +234,17 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     totals, inputs = Counter(), []
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db:
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
-        for forms, proc in functions(args.binary):
+        for forms, proc in functions(args.binary, baseline=args.baseline):
             for call in cases(proc):
                 inputs.append((forms[1], call))
                 totals[compare(args, db, path, forms, proc, call)] += 1
         controls(args, db, path)
-    require(len(inputs) == len(set(inputs)) and digest(encoded(inputs)) == PAIRS, "changed FROM cases")
+    require(len(inputs) == len(set(inputs)) and digest(encoded(inputs)) == input_pin, "changed FROM cases")
     require(len({f for f, _ in inputs}) == 80 and totals == EXPECTED, totals)
     print("SQL FROM pairs", len(inputs), dict(sorted(totals.items())))
 

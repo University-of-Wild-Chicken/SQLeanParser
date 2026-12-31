@@ -17,12 +17,39 @@ from table_creation_catalog import namespace_sql
 
 # Pin the upstream definitions and the exact SQL passed to PostgreSQL.
 DEFINITIONS = "bf50e82157249e7966aa5a501b5770e5194371c0fce6a812670d8cebfe995b11"
-RENDERINGS = "28d87ea8acc343a24250bd12a2a560a41c9423beeb85df3b24f9c9d6415715a4"
+RENDERINGS = "ebd046723ab13ae91bbd1f982cbd2ec7ae1681ad49ae6b3850bb0bddaf3d7c47"
+PRIOR_RENDERINGS = "28d87ea8acc343a24250bd12a2a560a41c9423beeb85df3b24f9c9d6415715a4"
+# These three routine bodies use a comma-separated FROM list in the source.
+# The older printer emitted a left-associated CROSS JOIN instead.
+FROM_LISTS = {
+    ("fast_default.sql", 10): ['"pg_class" AS "c"', '"pg_namespace" AS "s"'],
+    ("fast_default.sql", 22): ['"m"', '"pg_class" AS "c"', '"pg_namespace" AS "s"'],
+    ("plpgsql.sql", 1054): ['"hub" AS "h"', '"hslot" AS "hs"'],
+}
 LOCALS = "842fcbfdcd63cf200224ba4293c7d9abf8fa26db377680b86d986233aaf973e7"
 LOCAL_RENDERINGS = "44fea333f5e0ab610b4f1334ca7ef687c6e2645296ca8655485ec71daa186601"
 SITES = {"hstore.sql": [387], "domain.sql": [666, 679, 709],
          "plpgsql.sql": [337, 2192, 2686, 2696, 3025, 3199, 4350, 4357, 4372, 4380]}
 SCHEMAS = ["S 1", "addr_nsp", "fkpart11", "regress_seg_schema", "schema_two"]
+
+
+def prior_renderings(rows, rendered):
+    """Project just the three reviewed lists for the historical digest."""
+    previous = rendered.copy()
+    for i, (file, line, source) in enumerate(rows):
+        key = Path(file).name, line
+        if key not in FROM_LISTS:
+            continue
+        tables = FROM_LISTS[key]
+        current = "FROM " + ", ".join(tables) + " WHERE"
+        unquoted = current.replace('"', '').lower().replace(" as ", " ")
+        require(unquoted in " ".join(source.lower().split()).replace(" as ", " ")
+                and rendered[i].count(current) == 1, ("changed FROM list", key))
+        joined = tables[0]
+        for table in tables[1:]:
+            joined = f"({joined} CROSS JOIN {table})"
+        previous[i] = rendered[i].replace(current, f"FROM {joined} WHERE")
+    return previous
 
 
 def pairs(binary, path, rows, state, pin=None):
@@ -31,6 +58,8 @@ def pairs(binary, path, rows, state, pin=None):
     rendered = [x["canonical"] for x in a]
     if pin:
         require(digest(rendered) == pin, "PL/pgSQL canonical inputs changed")
+    if pin == RENDERINGS:
+        require(digest(prior_renderings(rows, rendered)) == PRIOR_RENDERINGS, "changed earlier routine spellings")
     b = typed(binary, path, rendered, state)
     for (f, n, q), x, y in zip(rows, a, b, strict=True):
         if "doBlock" in x["ast"]:
@@ -39,7 +68,8 @@ def pairs(binary, path, rows, state, pin=None):
                 compiled = doc.pop("inlineCompilation")
                 require(compiled["stage"] == "plpgsql-inline-compilation" and compiled["source"] and
                         compiled["status"] == "invalid" and compiled["diagnostic"] == doc["diagnostic"], compiled)
-        require(x["ast"] == y["ast"] and x["static"] == y["static"], (f, n, q, x["static"], y["static"]))
+        require(x["canonical"] == y["canonical"] and x["ast"] == y["ast"] and x["static"] == y["static"],
+                (f, n, q, x["static"], y["static"]))
         yield n, (q, x["canonical"]), x
 
 

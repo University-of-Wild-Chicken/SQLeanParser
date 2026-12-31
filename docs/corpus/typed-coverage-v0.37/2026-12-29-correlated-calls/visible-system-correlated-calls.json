@@ -1,0 +1,79 @@
+{
+  "argumentViewChecks": 226,
+  "assuranceChecks": 2480,
+  "baselineSha256": "9d7fb10a6d96afbc139dad7770a304a1553657d675c52421e2e732ad9c61d7f6",
+  "binarySha256": "fd9025ce31eacc03af0362ff374c24d1af4dd02c9335b7e6a550d0231421c7ab",
+  "bindingsSha256": "b6d728dbf70d330237c78d07737e49076233bf03d44c0c40d392f7bef4ef1282",
+  "canonicalStateDifferences": 0,
+  "contexts": 5376,
+  "contextsSha256": "4224707254ec542989e796af37cd989dcd8e34910d1b1785e7a5f663a05e6a67",
+  "correlatedDriverSha256": "9f819e99f794e2dc0c4f00dc13d43aaddfadad2cb3fe6e833253da62017fdf9a",
+  "deferred": 0,
+  "distinctSources": 2688,
+  "driverSha256": "b9b4e39169207cc7b623cfd6fefa77be774cb74872aaf03ac14cede2e2ecd9a1",
+  "enriched": 54,
+  "enrichedStates": {
+    "42804": 50,
+    "42883": 4
+  },
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 10752,
+  "nativeSha256": "d28fe6c41ba082cc6ee88a6e9d05352b3381548bf9d6046213bef8efc2cdb084",
+  "nativeStates": {
+    "00000": 462,
+    "42702": 128,
+    "42703": 672,
+    "42803": 106,
+    "42804": 785,
+    "42883": 583,
+    "42P01": 2640
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "ce0a5dc9d7ccae9a12b97e27c005d05d86dc38cfa18259fe67a02d4a9cbd9bb7",
+  "priorCanonicalStateDifferences": 0,
+  "priorReasons": {
+    "correlated_exists": 212,
+    "function_signature": 245,
+    "relation_source": 53,
+    "system_column": 28,
+    "whole_row_function": 28
+  },
+  "priorReportsSha256": "47c7401d58d668310291b679f6387532842c56bcf8843aaeb1719d072251dbe0",
+  "reportsSha256": "995763b6187d26618b58f9ae9b2f14e5f864e4ab493d79268f4f7712fea47f7d",
+  "resolvedByCall": {
+    "abs({})": 36,
+    "nosuchfun({})": 54,
+    "pg_catalog.count({})": 242,
+    "pg_catalog.pg_typeof({})": 18,
+    "pg_catalog.quote_literal({})": 54,
+    "public.sys_score({})": 54,
+    "sys_score({})": 54,
+    "sys_score({})::text": 54
+  },
+  "resolvedContextsSha256": "72250ea9c0ea22af65b7a91b6db7699557791d301373b7ea4651f70aba34cb21",
+  "resolvedStates": {
+    "00000": 86,
+    "42803": 106,
+    "42804": 265,
+    "42883": 109
+  },
+  "retainedContextsSha256": "91cbe841f542d1a064de5ebfc65f1debf9e36cf04e754b33ff831dfdc63e927f",
+  "retainedReportsSha256": "3bcd49469ca0263627ddd31e3154c72f2fb19db48bf72b55423095dc44c3b4bf",
+  "retainedStates": {
+    "00000": 376,
+    "42702": 128,
+    "42703": 672,
+    "42804": 520,
+    "42883": 474,
+    "42P01": 2640
+  },
+  "rowChecks": 172,
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "2b5c61ec6bb9e247dfce80b3e28c47843c9796f13066c6cd3834393e826a39d2",
+  "surveyDriverSha256": "a5ad168d9ecc14c31e0b363c37118d0b70b152d2759940023804e8f2e33f654f",
+  "syntaxSha256": "f5f3fc872d70f91d248c97c300335bb937a4ee68dabbb8a5f85d64e8adb7b287",
+  "typedChecks": 10752,
+  "viewChecks": 1240,
+  "viewsSha256": "003d4c156cecf71005c7a6a93a983870735f56e01924fe01c43b3a0a9f851f50"
+}

@@ -253,6 +253,7 @@ mutual
       cases condition with
       | none => simp only [translateJoinCondition, sourceSql_translated pg left, sourceSql_translated pg right]
       | natural => simp only [translateJoinCondition, sourceSql_translated pg left, sourceSql_translated pg right]
+      | comma => simp only [translateJoinCondition, sourceSql_translated pg left, sourceSql_translated pg right]
       | «using» names => simp only [translateJoinCondition, sourceSql_translated pg left, sourceSql_translated pg right]
       | on expr => simp only [translateJoinCondition, sourceSql_translated pg left,
           sourceSql_translated pg right, exprSql_translated pg expr]

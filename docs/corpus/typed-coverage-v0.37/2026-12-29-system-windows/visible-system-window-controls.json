@@ -1,0 +1,126 @@
+{
+  "assuranceChecks": 2196,
+  "binarySha256": "41d62d4db97c8418b1dca03f9eb137b359b01bc6c604240190cbb92b7b777c43",
+  "contexts": 553,
+  "contextsSha256": "2c8fc6f92ebb1c807dbd21eb6045da6f057b8ac04a6bcb7d580a7e166685449d",
+  "correctedPriorErrors": [
+    {
+      "index": 370,
+      "nativeState": "42703",
+      "previousState": "42P20",
+      "sql": "SELECT lag(sys_score(m.ctid)) OVER (w ORDER BY m.i) FROM public.measurements AS m WINDOW w AS (ORDER BY m.missing)"
+    },
+    {
+      "index": 374,
+      "nativeState": "42703",
+      "previousState": "42P20",
+      "sql": "SELECT lag(sys_score(m.ctid)) OVER (w PARTITION BY m.i) FROM public.measurements AS m WINDOW w AS (ORDER BY m.missing)"
+    },
+    {
+      "index": 375,
+      "nativeState": "42703",
+      "previousState": "42P20",
+      "sql": "SELECT lag(sys_score(m.ctid)) OVER (w ORDER BY m.missing) FROM public.measurements AS m WINDOW w AS (ORDER BY m.i)"
+    },
+    {
+      "index": 376,
+      "nativeState": "42703",
+      "previousState": "42P20",
+      "sql": "SELECT lag(sys_score(m.ctid)) OVER (w ORDER BY m.missing) FROM public.measurements AS m WINDOW w AS (ORDER BY m.i ROWS CURRENT ROW)"
+    },
+    {
+      "index": 378,
+      "nativeState": "42703",
+      "previousState": "42P20",
+      "sql": "SELECT lag(sys_score(m.ctid)) OVER (w ORDER BY m.missing) FROM public.measurements AS m WINDOW w AS (ORDER BY m.missing)"
+    }
+  ],
+  "decided": 549,
+  "deferred": 0,
+  "deferredStates": {},
+  "driverSha256": "a901fb70efd2f3ceb86be179c236e2c60cb4d3adbc005fb21271c7eddc7c0fb2",
+  "edgeDriverSha256": "42265c80b51dfeda905d9bf09b8d949ab641edf10b0cc44583af5f78dfd2d112",
+  "grammarControls": {
+    "contexts": 4,
+    "errors": [
+      {
+        "index": 123,
+        "parser": "base_yyparse",
+        "position": 42,
+        "sql": "SELECT lag(sys_score(m.ctid)) OVER (ROWS 1 FOLLOWING) FROM public.measurements AS m",
+        "state": "42P20"
+      },
+      {
+        "index": 124,
+        "parser": "base_yyparse",
+        "position": 42,
+        "sql": "SELECT lag(sys_score(m.ctid)) OVER (ROWS UNBOUNDED FOLLOWING) FROM public.measurements AS m",
+        "state": "42P20"
+      },
+      {
+        "index": 125,
+        "parser": "base_yyparse",
+        "position": 66,
+        "sql": "SELECT lag(sys_score(m.ctid)) OVER (ROWS BETWEEN CURRENT ROW AND 1 PRECEDING) FROM public.measurements AS m",
+        "state": "42P20"
+      },
+      {
+        "index": 126,
+        "parser": "base_yyparse",
+        "position": 68,
+        "sql": "SELECT lag(sys_score(m.ctid)) OVER (GROUPS BETWEEN 1 FOLLOWING AND 1 PRECEDING) FROM public.measurements AS m",
+        "state": "42P20"
+      }
+    ],
+    "nativeChecks": 4,
+    "parserChecks": 8
+  },
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 1098,
+  "nativeSha256": "5f0eddff698ec6d906770820abd77b86571e1339903a01d0073215f7aedac98e",
+  "nativeStates": {
+    "00000": 157,
+    "0A000": 27,
+    "22003": 3,
+    "22P02": 3,
+    "42703": 77,
+    "42704": 11,
+    "42803": 72,
+    "42804": 29,
+    "42883": 34,
+    "42P10": 24,
+    "42P20": 112
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "d8924f93de4ec7bdc2d515d25d1d02486f28d16c1e70c0173221a8e90ebac749",
+  "priorReportsSha256": "ed479ee3ce5ab4f98ad778cd2a4186e1578f5aec0402b4d88f161a506d8c067b",
+  "reportsSha256": "61bd72f57ebd721c3b1ac2bb2b661e1f532d88d5958ff943533274849544c5be",
+  "resolvedStates": {
+    "00000": 153,
+    "0A000": 27,
+    "22003": 3,
+    "22P02": 3,
+    "42703": 59,
+    "42704": 7,
+    "42803": 64,
+    "42804": 21,
+    "42883": 34,
+    "42P10": 23,
+    "42P20": 104
+  },
+  "retainedStates": {
+    "00000": 4,
+    "42703": 13,
+    "42704": 4,
+    "42803": 8,
+    "42804": 8,
+    "42P10": 1,
+    "42P20": 8
+  },
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "280a2d75261890f8a7612df398e39e85197c4716516fbaeed31667d6bf99254f",
+  "syntaxSha256": "855a3a7e10fd2650cafa1869bf0258fd51aa523410c180d518a5e066c4ae5d05",
+  "typedChecks": 1098,
+  "typedContexts": 549
+}

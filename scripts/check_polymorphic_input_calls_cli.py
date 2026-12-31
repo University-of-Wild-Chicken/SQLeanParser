@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from check_assurance_cli import EXE
 from check_initial_database_transitions_cli import local_cluster
 from check_polymorphic_obligations_cli import typed
-from check_polymorphic_search_path_cli import (INPUTS, KEYS, PRIOR_OPEN, context, corpus, pending,
+from check_polymorphic_search_path_cli import (INPUTS, LEGACY_INPUTS, KEYS, PRIOR_OPEN, context, corpus, pending,
                                                reports, verify_fields)
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
@@ -68,9 +68,10 @@ def probes(i):
             yield f"SELECT * FROM array_to_set({actual}) AS t({descriptor})"
 
 
-def pairs(binary):
-    rows = list(corpus(binary))
-    require(digest(encoded(rows)) == INPUTS, "changed regression declarations or callers")
+def pairs(binary, *, baseline=False):
+    rows = list(corpus(binary, baseline=baseline))
+    require(digest(encoded(rows)) == (LEGACY_INPUTS if baseline else INPUTS),
+            "changed regression declarations or callers")
     seen = set()
     for row in rows:
         i, line, forms, installed, name, query = row
@@ -172,7 +173,7 @@ def main():
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--local-bin", type=Path, required=True)
     args = parser.parse_args()
-    cases = list(pairs(args.binary))
+    cases = list(pairs(args.binary, baseline=args.baseline))
     require(digest(encoded(cases)) == PAIRS and len(cases) == len({(c[2][1], c[5]) for c in cases}) and
             {c[:2] for c in cases if c[1]} == PRIOR_OPEN, (len(cases), digest(encoded(cases))))
     results, counts, seen = [], Counter(), set()

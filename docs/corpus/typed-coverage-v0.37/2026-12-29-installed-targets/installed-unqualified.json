@@ -1,0 +1,353 @@
+{
+  "assuranceChecks": 6892,
+  "binarySha256": "783e1dcd2b121ac85496e9a0bec225b33de82fd830c24afa952a8abe243230f2",
+  "boundaryControls": 12,
+  "cohorts": {
+    "targets": {
+      "resolvedInvalid": 415,
+      "resolvedValid": 472,
+      "retainedInvalid": 210,
+      "retainedValid": 216
+    },
+    "values": {
+      "resolvedInvalid": 22,
+      "resolvedValid": 351,
+      "retainedInvalid": 33,
+      "retainedValid": 4
+    }
+  },
+  "contexts": 1723,
+  "contextsSha256": "d71f91e39c65a4057ecf6e9040a5ac75f07a6d367558d1531f7b9e87ea528176",
+  "counts": {
+    "resolvedInvalid": 437,
+    "resolvedValid": 823,
+    "retainedInvalid": 243,
+    "retainedValid": 220,
+    "unsupported": 0
+  },
+  "distinctSources": 1358,
+  "driverSha256": "8c69cf014fd4a05b15b4c7d36449bf9f56e4e41434399618ab42db04f1ca84c2",
+  "inputsSha256": "c1e6edbc72e96f45bcd16e6ac0fc524945ade12e953fb562e94666e0d58270d7",
+  "installations": 103,
+  "nativeChecks": 3446,
+  "nativeSha256": "3159e1e77c1c2dd5f2e51cba55f10e1d9b71cd8fdaddcadcb6536f0dce66e5e0",
+  "newlyCheckedStockUnnest": 4,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "5ea57e7ac1bb2fabac83227c69d86b72a8c0f31700ebabde9c7e7ab98b5f462b",
+  "priorReportsSha256": "62d4a59602a7fc9d1914d811dd287d9437a917d1af1b5dbebba6467b9ff44a7b",
+  "reportsSha256": "ddc19d581a144a92fb12ad279ae88f44ce4fa37a776a53e9193eb6e7a1e00547",
+  "retainedPairsSha256": "4739e5951c38357799d3b256aef436dc2ffb5407cd322662bffcc15b989e6573",
+  "retainedSha256": "a8ad740cbffeb3d03ac64d4c257cb2cbe206c78f8cb6375a0121de1f9da84f8a",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 1031,
+    "22000": 3,
+    "22003": 9,
+    "42601": 104,
+    "42703": 9,
+    "42704": 18,
+    "42804": 56,
+    "42846": 6,
+    "42883": 476,
+    "42P01": 9,
+    "54023": 2
+  },
+  "staticStates": {
+    "00000": 1043,
+    "42601": 104,
+    "42703": 9,
+    "42704": 18,
+    "42804": 56,
+    "42846": 6,
+    "42883": 476,
+    "42P01": 9,
+    "54023": 2
+  },
+  "staticallyValidWithExecutionError": {
+    "22000": 3,
+    "22003": 9
+  },
+  "stockSelections": [
+    {
+      "index": 69,
+      "name": "concat",
+      "public": "42883",
+      "reason": "variadic-any",
+      "schema": "pg_catalog",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 70,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 71,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 72,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 73,
+      "name": "concat",
+      "public": "42804",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "42804",
+      "stock": "00000"
+    },
+    {
+      "index": 74,
+      "name": "concat",
+      "public": "42804",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "42804",
+      "stock": "00000"
+    },
+    {
+      "index": 75,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 76,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 77,
+      "name": "concat",
+      "public": "42883",
+      "reason": "variadic-any",
+      "schema": "pg_catalog",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 78,
+      "name": "concat",
+      "public": "42704",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "42704",
+      "stock": "00000"
+    },
+    {
+      "index": 79,
+      "name": "concat",
+      "public": "42704",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "42704",
+      "stock": "00000"
+    },
+    {
+      "index": 80,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 81,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 82,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 83,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 84,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 85,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 86,
+      "name": "concat",
+      "public": "42883",
+      "reason": "no-match",
+      "schema": null,
+      "sqlstate": "42883",
+      "stock": "42883"
+    },
+    {
+      "index": 87,
+      "name": "concat",
+      "public": "42804",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "42804",
+      "stock": "42883"
+    },
+    {
+      "index": 88,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 89,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 90,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 91,
+      "name": "concat",
+      "public": "42883",
+      "reason": "no-match",
+      "schema": null,
+      "sqlstate": "42883",
+      "stock": "42883"
+    },
+    {
+      "index": 774,
+      "name": "unnest",
+      "public": "42883",
+      "reason": "no-match",
+      "schema": null,
+      "sqlstate": "42883",
+      "stock": "42883"
+    },
+    {
+      "index": 984,
+      "name": "concat",
+      "public": "42883",
+      "reason": "no-match",
+      "schema": null,
+      "sqlstate": "42883",
+      "stock": "42883"
+    },
+    {
+      "index": 1557,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 1558,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 1559,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    },
+    {
+      "index": 1560,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 1561,
+      "name": "concat",
+      "public": "00000",
+      "reason": "explicit-array",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "42883"
+    },
+    {
+      "index": 1562,
+      "name": "concat",
+      "public": "00000",
+      "reason": "exact-text",
+      "schema": "public",
+      "sqlstate": "00000",
+      "stock": "00000"
+    }
+  ],
+  "syntaxSha256": "c92e07579fb44ce7fbd5b2b81161c8f4294f1d7d10547127844f3c4e2be46b75",
+  "typedChecks": 3446
+}

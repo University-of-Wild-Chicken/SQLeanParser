@@ -129,7 +129,8 @@ private def cursor? (c : CursorDeclaration) : Option Result := do
     guard (idOK n)
     return ⟨"unbound-column",some "42703",Json.mkObj [("column",toJson n)],false⟩
   | some (.table n none [] ns) => missing ⟨n,ns,none⟩ .range
-  | some (.join .cross (.derived left alias [col] false) (.table n none [] ns) .none) =>
+  | some (.join .cross (.derived left alias [col] false) (.table n none [] ns) .none)
+  | some (.join .cross (.derived left alias [col] false) (.table n none [] ns) .comma) =>
     let .values [[.literal (.int v)]] := left.body | none
     guard (idOK alias && idOK col && v ≤ 2147483647 && left == {body := left.body : Advanced.Query})
     missing ⟨n,ns,none⟩ .range

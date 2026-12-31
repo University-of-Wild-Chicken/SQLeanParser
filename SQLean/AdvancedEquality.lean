@@ -258,6 +258,8 @@ mutual
       exact decidable_of_iff (a0 = b0) (by simp only [JoinCondition.using.injEq])
     case natural.natural =>
       exact isTrue rfl
+    case comma.comma =>
+      exact isTrue rfl
   termination_by sizeOf a
   decreasing_by all_goals (simp_all <;> omega)
 

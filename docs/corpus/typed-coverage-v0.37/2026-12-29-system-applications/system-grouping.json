@@ -1,0 +1,34 @@
+{
+  "binarySha256": "32e27fc4686c6cb2ada81c3ced2c5b7a4bede0fceac552972cdcc2fa5872694d",
+  "contexts": 3480,
+  "decidedStates": {},
+  "deferred": 3480,
+  "deferredStates": {
+    "00000": 792,
+    "42601": 44,
+    "42703": 44,
+    "42725": 14,
+    "42803": 244,
+    "42804": 6,
+    "42809": 44,
+    "42883": 2248,
+    "42P10": 44
+  },
+  "distinctSources": 174,
+  "driverSha256": "7d8ed0bdd11c546304e195c80c6912a0d9f5e571c43377f66a7c85cc4323ce48",
+  "groupControlsSha256": "dba63ade00651d15b7464857d50950ca7f1df6a713ad2a2a8b86bd4db78a2145",
+  "includedControls": 18,
+  "nativeChecks": 6960,
+  "nativeSha256": "48f60954112df0595fe7fd7eb03cfb88db93a6871519004d7c64bf39523a5a26",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {
+    "function_signature": 240,
+    "group_by": 3000,
+    "group_key": 240
+  },
+  "reportsSha256": "0f675a5918cb65757a8705e152f7c8a2874b2f590f73f2e3765039f44fc4dba1",
+  "serverVersion": 160015,
+  "sourcesSha256": "49971dd1851fe7d951faf954318efb6b1bc68c03e17a1123d3d5910f3e23d47b",
+  "syntaxSha256": "794df028647ca62def909d8a78d0cfd3e2b7707fea755dfca7003aa842e0a586",
+  "typedChecks": 6960
+}

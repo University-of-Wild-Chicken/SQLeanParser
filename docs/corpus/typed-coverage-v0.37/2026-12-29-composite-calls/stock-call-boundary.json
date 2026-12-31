@@ -1,0 +1,3157 @@
+{
+  "binarySha256": "96b513c7c9d0283684dbbccb92d5ee5f3f8b32aa4b1d035bc1ecbd2f0b8f3f10",
+  "cases": {
+    "any_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "any_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatible_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatible_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatible_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatible_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatiblenonarray_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatiblenonarray_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatiblenonarray_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anycompatiblenonarray_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anyelement_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anyelement_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anyelement_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anyelement_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anynonarray_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anynonarray_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anynonarray_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "anynonarray_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "array_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "array_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "array_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "array_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "concat(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "concat(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "concat(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "concat(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "count(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "count(m)::text": {
+      "diagnostic": "aggregate",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "count(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "count(m.*)::text": {
+      "diagnostic": "aggregate",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "cume_dist(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "cume_dist(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "cume_dist(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "cume_dist(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "dense_rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "dense_rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "dense_rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "dense_rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "first_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "first_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "first_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "first_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "hash_record(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "hash_record(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "hash_record(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "hash_record(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg_strict(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg_strict(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg_strict(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_agg_strict(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_array(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_array(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_array(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_array(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_object(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_object(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_object(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "json_build_object(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg_strict(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg_strict(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg_strict(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_agg_strict(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_array(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_array(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_array(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_array(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_object(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_object(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_object(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "jsonb_build_object(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lag(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lag(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lag(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lag(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "last_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "last_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "last_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "last_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lead(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lead(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lead(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "lead(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "mode(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "mode(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "mode(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "mode(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nonnulls(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nonnulls(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nonnulls(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nonnulls(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nulls(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nulls(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nulls(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "num_nulls(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "percent_rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "percent_rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "percent_rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "percent_rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"",
+        "typeIdentity": {
+          "array": false,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.any_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatible_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatible_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatible_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatible_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatiblenonarray_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatiblenonarray_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatiblenonarray_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anycompatiblenonarray_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anyelement_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anyelement_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anyelement_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anyelement_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anynonarray_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anynonarray_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anynonarray_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.anynonarray_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.array_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.array_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.array_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.array_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.concat(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.concat(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.concat(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.concat(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.count(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.count(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.count(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.count(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.cume_dist(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.cume_dist(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.cume_dist(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.cume_dist(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.dense_rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.dense_rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.dense_rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.dense_rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.first_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.first_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.first_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.first_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.hash_record(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.hash_record(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.hash_record(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.hash_record(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg_strict(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg_strict(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg_strict(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_agg_strict(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_array(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_array(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_array(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_array(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_object(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_object(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_object(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.json_build_object(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg_strict(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg_strict(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg_strict(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_agg_strict(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_array(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_array(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_array(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_array(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_object(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_object(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_object(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.jsonb_build_object(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lag(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lag(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lag(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lag(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.last_value(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.last_value(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.last_value(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.last_value(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lead(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lead(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lead(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.lead(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.mode(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.mode(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.mode(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.mode(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nonnulls(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nonnulls(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nonnulls(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nonnulls(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nulls(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nulls(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nulls(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.num_nulls(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.percent_rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.percent_rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.percent_rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.percent_rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_collation_for(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_collation_for(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_collation_for(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_collation_for(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_compression(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_compression(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_compression(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_compression(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_size(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_size(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_size(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_column_size(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_typeof(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_typeof(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_typeof(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.pg_typeof(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_literal(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_literal(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_literal(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_literal(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_nullable(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_nullable(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_nullable(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.quote_nullable(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_send(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_send(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_send(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.record_send(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.row_to_json(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.row_to_json(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.row_to_json(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.row_to_json(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_json(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_json(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_json(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_json(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_jsonb(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_jsonb(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_jsonb(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_catalog.to_jsonb(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_collation_for(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_collation_for(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_collation_for(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_collation_for(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_compression(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_compression(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_compression(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_compression(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_size(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_size(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_size(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_column_size(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_typeof(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_typeof(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_typeof(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "pg_typeof(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_literal(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_literal(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_literal(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_literal(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_nullable(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_nullable(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_nullable(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "quote_nullable(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "rank(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "rank(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "rank(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "rank(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "42809"
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_out(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_out(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_out(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "cstring",
+        "typeOid": 2275
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_out(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_send(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_send(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_send(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "bytea",
+        "typeOid": 17
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "record_send(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "row_to_json(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "row_to_json(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "row_to_json(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "row_to_json(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_json(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_json(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_json(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "json",
+        "typeOid": 114
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_json(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_jsonb(m)": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_jsonb(m)::text": {
+      "diagnostic": "whole_row_reference",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_jsonb(m.*)": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "jsonb",
+        "typeOid": 3802
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    },
+    "to_jsonb(m.*)::text": {
+      "diagnostic": "pg_scalar_operands",
+      "native": {
+        "sqlstate": "00000",
+        "type": "text",
+        "typeOid": 25
+      },
+      "outcome": "deferred",
+      "status": "unsupported"
+    }
+  },
+  "context": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "i",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "name": "flag",
+            "nullable": true,
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "exposeUnqualified": true,
+        "name": "measurements",
+        "schema": "public"
+      }
+    ]
+  },
+  "contexts": 320,
+  "deferredReasons": {
+    "aggregate": 2,
+    "pg_scalar_operands": 159,
+    "whole_row_reference": 159
+  },
+  "differences": {},
+  "driverSha256": "049418b582479951be672951ce5af393ed16389fc6bc8cf696bc13a388e20b4c",
+  "inventorySha256": "173f30b5064bb75b570a957ba244f8748c44143efea59ec0a8215760a348ef1c",
+  "names": 40,
+  "nativeChecks": 640,
+  "nativeSha256": "2d66cb8a3c962c7a1632efff2a635bd3e7c31cebc5cfc48465e9d6dc66d164ff",
+  "nativeStates": {
+    "00000": 248,
+    "42809": 72
+  },
+  "outcomes": {
+    "deferred": 320
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "76d76bb0e1df889df988267143fabc694a71fec30ab476f6b45041441d4eaa2c",
+  "serverVersion": 160015,
+  "sourcesSha256": "de8d33ee35177da8330be95a0d0f8d951f3bdcfa31a834e12ea916213f6e069a",
+  "syntaxSha256": "594816112185890630e9a61e740fc602009a7773bcebf2c8860add53584604ba",
+  "template": "SELECT {} AS v FROM public.measurements AS m",
+  "typedChecks": 640,
+  "viewChecks": 496
+}

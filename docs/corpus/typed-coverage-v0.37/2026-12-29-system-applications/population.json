@@ -1,0 +1,110 @@
+{
+  "combined": {
+    "contexts": 161495,
+    "distinctSources": 84704,
+    "resolved": 155973,
+    "resolvedStates": {
+      "00000": 106278,
+      "42702": 20,
+      "42703": 6,
+      "42725": 2734,
+      "42803": 82,
+      "42804": 81,
+      "42809": 1256,
+      "42846": 82,
+      "42883": 45434
+    },
+    "retained": 5522
+  },
+  "contexts": 18390,
+  "contextsSha256": "ac7fa1690bf0be1e8a8411f6a641ed324c846df0b03ecd59ac067bab2b8f422a",
+  "deferred": 0,
+  "distinctSources": 1118,
+  "groups": {
+    "visible-system-application-bodies": {
+      "contexts": 1260,
+      "contextsSha256": "3c839898c60f010edc21ad3c0e1b558f374754b6d61cef87f9be3d917c5bfe4c",
+      "distinctSources": 333,
+      "resolvedStates": {
+        "00000": 954,
+        "42725": 90,
+        "42883": 216
+      },
+      "retainedStates": {}
+    },
+    "visible-system-application-expressions": {
+      "contexts": 396,
+      "contextsSha256": "026d769edff7731ba9be5d130b1dea288f1eccaea4b151317711427a1cd87280",
+      "distinctSources": 132,
+      "resolvedStates": {
+        "00000": 313,
+        "42725": 10,
+        "42803": 54,
+        "42804": 1,
+        "42883": 18
+      },
+      "retainedStates": {}
+    },
+    "visible-system-applications": {
+      "contexts": 2520,
+      "contextsSha256": "1716446758e5936ff796f644b477b32e475b8b69279e27ba2cc9f86c44d1a6f8",
+      "distinctSources": 126,
+      "resolvedStates": {
+        "00000": 896,
+        "42725": 40,
+        "42883": 856
+      },
+      "retainedStates": {
+        "00000": 364,
+        "42883": 364
+      }
+    },
+    "visible-system-competition": {
+      "contexts": 13048,
+      "contextsSha256": "c9632d32a616fa9c55eb90b0748eb9644240f13ee3f7cbc5a5245967644ffd83",
+      "distinctSources": 466,
+      "resolvedStates": {
+        "00000": 8660,
+        "42725": 2402,
+        "42809": 546
+      },
+      "retainedStates": {
+        "00000": 1152,
+        "42809": 288
+      }
+    },
+    "visible-system-overloads": {
+      "contexts": 1166,
+      "contextsSha256": "f6a66321622014c8d986982b1310ded23c70c3ed1ccb20f9efac1f053d798a08",
+      "distinctSources": 61,
+      "resolvedStates": {
+        "00000": 498,
+        "42725": 107,
+        "42809": 26,
+        "42883": 503
+      },
+      "retainedStates": {
+        "42883": 32
+      }
+    }
+  },
+  "resolved": 16190,
+  "resolvedStates": {
+    "00000": 11321,
+    "42725": 2649,
+    "42803": 54,
+    "42804": 1,
+    "42809": 572,
+    "42883": 1593
+  },
+  "retained": 2200,
+  "retainedStates": {
+    "00000": 1516,
+    "42809": 288,
+    "42883": 396
+  },
+  "separateGroupControls": {
+    "contextsSha256": "dba63ade00651d15b7464857d50950ca7f1df6a713ad2a2a8b86bd4db78a2145",
+    "deferred": 18
+  }
+}

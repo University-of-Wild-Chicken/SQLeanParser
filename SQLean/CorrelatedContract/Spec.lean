@@ -81,12 +81,14 @@ where
 
 def localFrom : Option Advanced.From → Bool
   | none | some (.table ..) => true
-  | some (.join .cross a b .none) | some (.join .inner a b (.on _)) => tableTree a && tableTree b
+  | some (.join .cross a b .none)
+  | some (.join .cross a b .comma) | some (.join .inner a b (.on _)) => tableTree a && tableTree b
   | _ => false
 where
   tableTree : Advanced.From → Bool
     | .table .. => true
-    | .join .cross a b .none | .join .inner a b (.on _) => tableTree a && tableTree b
+    | .join .cross a b .none
+    | .join .cross a b .comma | .join .inner a b (.on _) => tableTree a && tableTree b
     | _ => false
 
 /-- In an EXISTS target, ordinary columns can refer to an enclosing

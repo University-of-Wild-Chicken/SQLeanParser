@@ -77,7 +77,7 @@ mutual
           | .using _ => category == "using_joins"
           | .natural => category == "natural_joins"
           | .on expr => advancedExprFeature category fuel expr
-          | .none => false
+          | .none | .comma => false
 end
 
 private def advancedCategory (category source : String) (params : Advanced.ParameterEnv)

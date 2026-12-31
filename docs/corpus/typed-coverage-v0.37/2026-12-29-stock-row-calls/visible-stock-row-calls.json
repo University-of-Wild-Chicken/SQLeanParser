@@ -1,0 +1,329 @@
+{
+  "assuranceChecks": 1328,
+  "baselineSha256": "6ef7ae90eaaa0df41ba90e9af82fdf1fb46ce16f5b7142f346454f7dcc902687",
+  "binarySha256": "90b21773db1e626f067585e4ab4a9a8f1ac37894a683076392a5e8fe20f5f199",
+  "collationChecks": 288,
+  "contexts": 332,
+  "controls": {
+    "context": {
+      "routineRegistry": {
+        "definitions": [
+          "CREATE FUNCTION public.array_agg(public.measurements) RETURNS integer LANGUAGE SQL AS $$ SELECT 1 $$",
+          "CREATE FUNCTION public.pg_column_size(public.readings) RETURNS integer LANGUAGE SQL AS $$ SELECT 2 $$"
+        ],
+        "searchPath": [
+          "public"
+        ]
+      },
+      "tables": [
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "flag",
+              "nullable": true,
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "n",
+              "nullable": true,
+              "type": "smallint"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "measurements",
+          "schema": "public"
+        },
+        {
+          "columns": [
+            {
+              "name": "i",
+              "nullable": true,
+              "type": "integer"
+            },
+            {
+              "name": "flag",
+              "nullable": true,
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "nullable": true,
+              "type": "text"
+            },
+            {
+              "name": "n",
+              "nullable": true,
+              "type": "smallint"
+            }
+          ],
+          "exposeUnqualified": true,
+          "name": "readings",
+          "schema": "public"
+        }
+      ]
+    },
+    "contexts": 12,
+    "deferred": 1,
+    "nativeSha256": "65fa08bd403c948c69a9a503e4dd422e81b72a1f2c11a5a9501ed30d4dad9b05",
+    "observations": {
+      "calledColumn": {
+        "collation": null,
+        "field": {
+          "argument": "row",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "column": {
+        "argumentColumn": 1,
+        "checked": "rejected",
+        "contract": "valid",
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "exact": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": null,
+          "inputs": [
+            "\"public\".\"measurements\""
+          ],
+          "kind": "function",
+          "name": "array_agg",
+          "qualifier": "m",
+          "result": "integer",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockOid": null,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "group": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "42803"
+      },
+      "missing": {
+        "sqlstate": "42883"
+      },
+      "otherTable": {
+        "collation": null,
+        "field": {
+          "argument": "row",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_column_size",
+          "qualifier": "m",
+          "resultOid": 23,
+          "stockOid": 1269,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "qualified": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": "pg_catalog",
+          "inputOid": 2776,
+          "kind": "aggregate",
+          "name": "array_agg",
+          "qualifier": "m",
+          "resultOid": 2277,
+          "stockOid": 2335,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "\"public\".\"measurements\"[]",
+        "typeIdentity": {
+          "array": true,
+          "name": "measurements",
+          "schema": "public"
+        }
+      },
+      "sameTable": {
+        "collation": null,
+        "field": {
+          "argument": "row",
+          "callSchema": null,
+          "inputs": [
+            "\"public\".\"readings\""
+          ],
+          "kind": "function",
+          "name": "pg_column_size",
+          "qualifier": "m",
+          "result": "integer",
+          "schema": "public",
+          "searchPath": [
+            "pg_catalog",
+            "public"
+          ],
+          "stockOid": null,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "int32",
+        "typeOid": 23
+      },
+      "sourceSchema": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": "pg_catalog",
+          "inputOid": 2276,
+          "kind": "function",
+          "name": "pg_typeof",
+          "qualifier": "measurements",
+          "resultOid": 2206,
+          "sourceSchema": "public",
+          "stockOid": 1619,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "regtype",
+        "typeOid": 2206
+      },
+      "star": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "systemStar": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "ctid",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "00000",
+        "type": "bigint",
+        "typeOid": 20
+      },
+      "where": {
+        "collation": null,
+        "field": {
+          "argument": "star",
+          "callSchema": null,
+          "inputOid": 2276,
+          "kind": "aggregate",
+          "name": "count",
+          "qualifier": "m",
+          "resultOid": 20,
+          "stockOid": 2147,
+          "variadic": false
+        },
+        "sqlstate": "42803"
+      }
+    },
+    "priorReportsSha256": "4a8827a742c247f2d65d358a4392574beb4063dcb76a26fff1c3b9e3f1503583",
+    "reportsSha256": "0c7f4a3273c1b760e2b63493007d53117cf1102bbfb270681b0796b0b6e3de67",
+    "resolvedStates": {
+      "00000": 6,
+      "42803": 2
+    },
+    "retainedValid": 3,
+    "sourcesSha256": "681ce74e8562419b38172962b1659b775d4b1011dbf95a1b9a258eff2f946905",
+    "statements": {
+      "calledColumn": "SELECT count(m) AS v FROM public.measurements AS m(count,flag,label,n)",
+      "column": "SELECT count(m) AS v FROM public.measurements AS m(m,flag,label,n)",
+      "exact": "SELECT array_agg(m.*) AS v FROM public.measurements AS m",
+      "group": "SELECT count(m.*), m.i FROM public.measurements AS m",
+      "missing": "SELECT public.count(m.*) AS v FROM public.measurements AS m",
+      "otherTable": "SELECT pg_column_size(m) AS v FROM public.measurements AS m",
+      "qualified": "SELECT pg_catalog.array_agg(m.*) AS v FROM public.measurements AS m",
+      "sameTable": "SELECT pg_column_size(m) AS v FROM public.readings AS m",
+      "sourceSchema": "SELECT pg_catalog.pg_typeof(public.measurements.*) AS v FROM public.measurements",
+      "star": "SELECT count(m.*) AS v FROM public.measurements AS m(m,flag,label,n)",
+      "systemStar": "SELECT count(ctid.*) AS v FROM public.measurements AS ctid",
+      "where": "SELECT m.i FROM public.measurements AS m WHERE count(m.*) > 0"
+    },
+    "syntaxSha256": "e8814a411b7fb70d8c341b2e92043f56b9046f7d7bb1ac09e0cb98a85bc0f685",
+    "viewChecks": 20,
+    "witnessChecks": 2
+  },
+  "deferred": 1,
+  "driverSha256": "245cf2f7b85be9dea37fa364ab3d701419a97bee9853c472fdf5442fad86472a",
+  "nativeChecks": 664,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "96b513c7c9d0283684dbbccb92d5ee5f3f8b32aa4b1d035bc1ecbd2f0b8f3f10",
+  "resolvedInvalid": 74,
+  "resolvedValid": 254,
+  "retainedValid": 3,
+  "serverVersion": 160015,
+  "stock": {
+    "collationChecks": 288,
+    "contexts": 320,
+    "names": 40,
+    "nativeSha256": "2d66cb8a3c962c7a1632efff2a635bd3e7c31cebc5cfc48465e9d6dc66d164ff",
+    "priorReportsSha256": "76d76bb0e1df889df988267143fabc694a71fec30ab476f6b45041441d4eaa2c",
+    "reportsSha256": "64a16922cfefee9f755f81156d6834bcc23df52520e27daf9c151cf0ae5c1f64",
+    "resolvedStates": {
+      "00000": 248,
+      "42809": 72
+    },
+    "sourcesSha256": "de8d33ee35177da8330be95a0d0f8d951f3bdcfa31a834e12ea916213f6e069a",
+    "syntaxSha256": "594816112185890630e9a61e740fc602009a7773bcebf2c8860add53584604ba",
+    "viewChecks": 496
+  },
+  "typedChecks": 664,
+  "viewChecks": 516,
+  "witnessChecks": 2
+}

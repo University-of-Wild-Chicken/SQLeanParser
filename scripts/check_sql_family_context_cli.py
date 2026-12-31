@@ -10,7 +10,7 @@ from check_assurance_cli import EXE, ROOT
 from check_initial_database_transitions_cli import local_cluster
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import (
-    COMMIT, REVIEWED, SCOPE, assurance, check_body, command, definition, digest, encoded,
+    COMMIT, REVIEWED, SCOPE, assurance, canonical_pin, check_body, command, definition, digest, encoded,
     first_failure, observe, population, supplied, vectors,
 )
 from check_sql_polymorphic_projection_cli import SUPPORTED_BODIES
@@ -21,6 +21,8 @@ PIN = ROOT / "docs/corpus/typed-coverage-v0.37/sql-source-bodies.json"
 # Both spellings, in source order, before lifting the initial body judgment.
 # Covers the entire CREATE result, raw body check, family and conditional contract.
 PRESERVED = "707797b4c95ca9fab43cb0f8ea7f0409c585abde8fe4d382c33bacf6b928c404"
+# Only the printed unnest2 declaration's outputRoutine.source changed.
+COMMA_PRESERVED = "a690f85916fbd178c7cef5f321662cc551a3e27fe62d2508e9923d9bf420d926"
 
 NATIVE = "fb27b40720f167d0fa23966efdce53574690174f4eee364d50787f4f738eda74"
 
@@ -84,11 +86,12 @@ def inspect_form(args, path, sql, item, index):
     return [creation, item["definitionBody"], family, pending["staticContract"]]
 
 
-def spellings(binary, source, reference=None):
+def spellings(binary, source, reference=None, *, baseline=False):
     first, = typed_script(binary, source)["statements"]
     canonical = first["canonical"]
     if reference:
-        require(digest(canonical.encode()) == reference["canonicalSha256"], ("changed spelling", source))
+        require(digest(canonical.encode()) == canonical_pin(reference, baseline=baseline),
+                ("changed spelling", source))
     second, = typed_script(binary, canonical)["statements"]
     require(all(first[k] == second[k] for k in ("ast", "definitionBody", "canonical")), source)
     return (source, canonical), (first, second)
@@ -251,14 +254,16 @@ def main():
         path.write_text('{"tables":[]}')
         for row in selected:
             index = pin["definitions"].index(row)
-            forms, items = spellings(args.binary, definition(row), row)
+            forms, items = spellings(args.binary, definition(row), row, baseline=args.baseline)
             pair = [inspect_form(args, path, sql, item, index) for sql, item in zip(forms, items, strict=True)]
             require(pair[0][2:] == pair[1][2:], ("changed family", index))
             preserved.append(pair)
             proc, family = pair[0][0]["outputRoutine"], pair[0][2]
             records.append(dict(index=index, source=row["source"], line=row["line"],
                                 context=partition(proc, family), calls=probe(db, forms, proc, family)))
-        require(digest(encoded(preserved)) == PRESERVED, "changed CREATE, raw body, family or caller contract")
+        receipt = digest(encoded(preserved))
+        require(receipt == (PRESERVED if args.baseline else COMMA_PRESERVED),
+                ("changed CREATE, raw body, family or caller contract", receipt))
         extra = controls(args, db, path)
     totals = Counter(r["context"]["policy"] for r in records)
     totals.update(c["kind"] for r in records for c in r["calls"])
@@ -270,7 +275,7 @@ def main():
         require(args.report_json.resolve() not in {p.resolve() for p in inputs}, "refusing to overwrite inputs")
         report = dict(parserSha256=hashes[0], postgresSha256=hashes[1], sourceReportSha256=hashes[2],
                       serverVersion=160015, postgresCommit=COMMIT, baseline=args.baseline, controls=extra,
-                      preservedSha256=PRESERVED, observationsSha256=NATIVE, counts=totals, occurrences=records)
+                      preservedSha256=receipt, observationsSha256=NATIVE, counts=totals, occurrences=records)
         args.report_json.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("Initial SQL families", "baseline unsupported" if args.baseline else "conditional bodies",
           dict(totals), f"{extra} separate controls")

@@ -75,7 +75,8 @@ private def seriesAliases : Advanced.From → Option (List Name)
   | .rangeFunction (.call path _) (some n) [] false false => do
     guard (builtinName path == some "generate_series" && aName n)
     return [n]
-  | .join .cross l r .none => do
+  | .join .cross l r .none
+  | .join .cross l r .comma => do
     return (← seriesAliases l) ++ (← seriesAliases r)
   | _ => none
 

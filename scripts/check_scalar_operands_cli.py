@@ -27,6 +27,10 @@ PINS = (
     "16138a1d858e67126576a011b9af69a20bb4e2751636ab3f009d5b324a2e4893",
     "9361b0205aa5b573ef750f4dd06a79ea096999f92d45960a38fa66b3b92f45f3",
 )
+LIST_SYNTAX = (
+    "db24b79c9d2554097dbdd4448285b39402a4e28e3ebd0b9ce7763b020863675a",
+    "c0c784f88928032c272432359b44e37eecc429b0c964c10f9416a10eceefc86f",
+)
 
 
 def direct_check(binary, path, pairs, rows):
@@ -175,4 +179,4 @@ def controls(args, cluster, path):
 
 if __name__ == "__main__":
     replay(__doc__, INDICES, [], PINS, previous, changed(), observe, inspect, controls,
-           cluster=private, direct_check=direct_check)
+           cluster=private, direct_check=direct_check, list_syntax=LIST_SYNTAX)

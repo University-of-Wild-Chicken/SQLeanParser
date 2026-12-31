@@ -198,6 +198,7 @@ mutual
     cases condition with
     | none => simp only [translateJoinCondition]
     | natural => simp only [translateJoinCondition]
+    | comma => simp only [translateJoinCondition]
     | «using» names => simp only [translateJoinCondition]
     | on expr => simp only [translateJoinCondition, translateExpr_idempotent expr]
   termination_by sizeOf condition

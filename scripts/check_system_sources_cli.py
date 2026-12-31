@@ -26,6 +26,10 @@ PINS = (
     "f2c938c0882f625f91cdd2dba82f6c96618e1ddf36ad2647daafc03213542efc",
     "68a16246562c650c69504d943b78b449d08aec163c84fcbf6f52998d412d814f",
 )
+LIST_SYNTAX = (
+    "47c0f02e934fff08a1efbd041bdb440e219a816db9022e85359939df97f41b36",
+    "b260fff51a5bf516cc9331fecc02b31d01e10e149d4b952e137c4d59efe49ec8",
+)
 OIDS = {'"char"': 18, "aclitem": 1033, "bit(32)": 1560, "bool": 16, "name": 19,
         "oid": 26, "regclass": 2205, "regproc": 24, "regtype": 2206, "smallint": 21,
         "text": 25, "varchar": 1043, "varchar(3)": 1043}
@@ -138,4 +142,5 @@ def controls(args, db, path):
 
 
 if __name__ == "__main__":
-    replay(__doc__, INDICES, [], PINS, previous, changed(), observe, inspect, controls, direct_check=both_tiers)
+    replay(__doc__, INDICES, [], PINS, previous, changed(), observe, inspect, controls, direct_check=both_tiers,
+           list_syntax=LIST_SYNTAX)

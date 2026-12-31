@@ -1,0 +1,69 @@
+{
+  "assuranceChecks": 3120,
+  "binarySha256": "a2879c570e2ebf1403833614c357bba1e238b3ca5681ad00a878605b556697fb",
+  "bindingsSha256": "1c3db5fde1ee4f695abcb516961f0e7062a00db1c55e697bca5a49871a336eaa",
+  "contexts": 780,
+  "contextsSha256": "abd7dd33ada404d6341c58a84175dce202973fb1b07d692f18d0a306895acdd4",
+  "deferred": 0,
+  "distinctSources": 312,
+  "driverSha256": "62dd1ba55f615543e58eecaa2206afb71a55d2e5962c69353330f381722cd8b3",
+  "groups": {
+    "aliases": {
+      "00000": 60,
+      "42703": 10,
+      "42803": 80,
+      "42P10": 40
+    },
+    "duplicates": {
+      "00000": 40,
+      "42702": 60,
+      "42803": 10
+    },
+    "identity": {
+      "00000": 100,
+      "42803": 140,
+      "42804": 10
+    },
+    "precedence": {
+      "42702": 10,
+      "42703": 100,
+      "42803": 10,
+      "42804": 30,
+      "42883": 80
+    }
+  },
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 1560,
+  "nativeSha256": "1a5e7955cc24244422fdc29d38bf29bb6c8100206119a0301bf9b68a69c09674",
+  "nativeStates": {
+    "00000": 200,
+    "42702": 70,
+    "42703": 110,
+    "42803": 240,
+    "42804": 40,
+    "42883": 80,
+    "42P10": 40
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "32e27fc4686c6cb2ada81c3ced2c5b7a4bede0fceac552972cdcc2fa5872694d",
+  "priorReasons": {
+    "group_by": 780
+  },
+  "priorReportsSha256": "2e131f75e50fe4bb53436c7c99d7f448763a0ee1bdd13a13351294b3d32bd1ce",
+  "reportsSha256": "f660369931d9fcb75f4017381b66bcd220c2e859167ae64d5add7f5d34aed00c",
+  "resolvedStates": {
+    "00000": 200,
+    "42702": 70,
+    "42703": 110,
+    "42803": 240,
+    "42804": 40,
+    "42883": 80,
+    "42P10": 40
+  },
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "27e2ba94b2fe5747d8dd943c49f94e9da7e6df95eae1ffc24305f76a2293881d",
+  "storedCallProbes": 70,
+  "syntaxSha256": "2f2e94675d5f86b015710d3b93206516a37411fba4060125472bcb368f002de7",
+  "typedChecks": 1560
+}

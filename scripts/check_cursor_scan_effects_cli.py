@@ -86,14 +86,16 @@ def direct(binary, path, source, row):
 
 
 def reviewed(args, path):
-    from check_cursor_dependencies_cli import corpus, PINS
+    from check_cursor_dependencies_cli import corpus, LEGACY_CURSOR_SQL, PINS
     texts = corpus()[0]
     left = typed(args.binary, path, texts, EMPTY)
     forms = [row["canonical"] for row in left]
     right = typed(args.binary, path, forms, EMPTY)
-    require(digest([(i, q, forms[i]) for i, q in enumerate(texts)]) == PINS[0][0] and
-            digest([row["ast"] for row in left]) ==
-            "101c3a745c41b9a6281a057930d95c37ed3ee3216c0c53eec5c0d405c443f677", "cursor spelling or AST drift")
+    spelling_pin = LEGACY_CURSOR_SQL if args.baseline else PINS[0][0]
+    ast_pin = ("101c3a745c41b9a6281a057930d95c37ed3ee3216c0c53eec5c0d405c443f677" if args.baseline else
+               "db6413b2af194f3843225653362ab4364ab61bb02d6db3be86885eb58c5a25ad")
+    require(digest([(i, q, forms[i]) for i, q in enumerate(texts)]) == spelling_pin and
+            digest([row["ast"] for row in left]) == ast_pin, "cursor spelling or AST drift")
     from check_cursor_declaration_cli import previous, spelling
     if not args.baseline:
         require(sum("cursorDeclaration" in a["static"] for a in left) == 13, "standalone portal overlap")

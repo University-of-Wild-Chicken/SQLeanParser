@@ -74,14 +74,15 @@ def record_calls(key):
         yield f"SELECT count(*) FROM {fn} AS t(i int,v int) GROUP BY t"
 
 
-def population(binary):
-    for lang, forms, proc, line in declarations(binary):
+def population(binary, *, baseline=False):
+    for lang, forms, proc, line in declarations(binary, baseline=baseline):
         yield lang, forms, calls(proc, line)
     for key, source, canon in record_declarations(binary):
         yield "record", (source, canon), record_calls(key)
 
 
-PAIRS = "2479efbc8402d9430c0b0a3e846f82a8de9d8865730ecc66e95d0a26e6abe7dc"
+LEGACY_PAIRS = "2479efbc8402d9430c0b0a3e846f82a8de9d8865730ecc66e95d0a26e6abe7dc"
+PAIRS = "d0ea661a4a1e0b73a125c639441e9b69cadf7843f70118a90780c31c82e71152"
 OBSERVATIONS = "0c09d008c7ed627148b87e98cc6f44774baf3ecdd49195a0e1ec4303eb3a4dcd"
 EXPECTED = {'sql': {'00000': 880,
          '42703': 320,
@@ -225,6 +226,7 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results = [], []
     counts = {lang: Counter() for lang in EXPECTED}
     seen = {lang: set() for lang in EXPECTED}
@@ -233,17 +235,17 @@ def main():
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
         controls(args, db, path)
-        for lang, forms, queries in population(args.binary):
+        for lang, forms, queries in population(args.binary, baseline=args.baseline):
             for call in queries:
                 pairs.append([lang, *forms, call])
                 result = compare(args, db, path, forms, call, seen[lang])
                 results.append(result)
                 counts[lang][result[0]] += 1
-    require(len(pairs) == len(set(map(tuple, pairs))) == 2871 and digest(encoded(pairs)) == PAIRS,
+    require(len(pairs) == len(set(map(tuple, pairs))) == 2871 and digest(encoded(pairs)) == input_pin,
             ("changed aggregate callers", len(pairs), digest(encoded(pairs))))
     require(len({p[2] for p in pairs}) == 105 and counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS,
             (counts, digest(encoded(results))))
-    print("Aggregate callers", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, PAIRS)
+    print("Aggregate callers", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, input_pin)
 
 
 if __name__ == "__main__":

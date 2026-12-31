@@ -1,0 +1,129 @@
+{
+  "combined": {
+    "contexts": 175863,
+    "distinctSources": 87440,
+    "resolved": 169761,
+    "resolvedStates": {
+      "00000": 112282,
+      "42601": 92,
+      "42702": 110,
+      "42703": 322,
+      "42725": 2784,
+      "42803": 3163,
+      "42804": 184,
+      "42809": 1300,
+      "42846": 82,
+      "42883": 48472,
+      "42P10": 970
+    },
+    "retained": 6102
+  },
+  "contexts": 6688,
+  "contextsSha256": "c31ab47f9d69cb6179b21305d97033cbfd9489df2737137d110aa80050b9ae22",
+  "deferred": 0,
+  "distinctSources": 1360,
+  "groups": {
+    "visible-system-distinct": {
+      "contexts": 400,
+      "contextsSha256": "4ad2f9387eb5423fb86338dd3e68687c1eee0ee2c7299a29c287fbaca76b75c6",
+      "distinctSources": 160,
+      "resolvedStates": {
+        "00000": 200,
+        "42702": 20,
+        "42803": 30,
+        "42P10": 150
+      },
+      "retainedStates": {}
+    },
+    "visible-system-grouping-keys": {
+      "contexts": 2016,
+      "contextsSha256": "28cfd1f2c050f747b045c848e5727462d3d17794004814cd18b9d02235cde60b",
+      "distinctSources": 252,
+      "resolvedStates": {
+        "00000": 768,
+        "42803": 1248
+      },
+      "retainedStates": {}
+    },
+    "visible-system-grouping-sets": {
+      "contexts": 1680,
+      "contextsSha256": "38e0e2a000063e35119759e64ddbcba0796fd77b189e3995e1c423f014879377",
+      "distinctSources": 84,
+      "resolvedStates": {
+        "00000": 440,
+        "42803": 88,
+        "42883": 484,
+        "42P10": 88
+      },
+      "retainedStates": {
+        "42883": 580
+      }
+    },
+    "visible-system-grouping-sets-bodies": {
+      "contexts": 2592,
+      "contextsSha256": "d15c846421ad4fd5600abb87c257ca933ca6314c7adafc394783dd4556586723",
+      "distinctSources": 864,
+      "resolvedStates": {
+        "00000": 1782,
+        "42803": 324,
+        "42P10": 486
+      },
+      "retainedStates": {}
+    }
+  },
+  "resolved": 6108,
+  "resolvedStates": {
+    "00000": 3190,
+    "42702": 20,
+    "42803": 1690,
+    "42883": 484,
+    "42P10": 724
+  },
+  "retained": 580,
+  "retainedStates": {
+    "42883": 580
+  },
+  "separateMaskControls": {
+    "assuranceChecks": 52,
+    "contexts": 13,
+    "contextsSha256": "32b2614e2f429355d7b0b0f755241b6a20dcc09d2ccd4eacdf7ca59f81b5a154",
+    "nativeChecks": 26,
+    "nativeStates": {
+      "00000": 6,
+      "42803": 6,
+      "54023": 1
+    },
+    "typedChecks": 26
+  },
+  "separateNormalizedKeyControls": {
+    "contexts": 96,
+    "contextsSha256": "b28e84885e2804040fefa55f68245065aa3f9e285b6ce7f55ce4b76c23320bcb",
+    "nativeChecks": 192,
+    "typedChecks": 192
+  },
+  "separatePrimaryKeyControls": {
+    "contexts": 6,
+    "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+    "deferred": 6,
+    "nativeChecks": 24,
+    "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+  },
+  "separateRetainedKeyControls": {
+    "assuranceChecks": 768,
+    "contexts": 192,
+    "contextsSha256": "ac21b785d88fd41be2af148f29a01c3f65f5c6f25f5b9fd46ca1fbfcb356c99b",
+    "nativeChecks": 384,
+    "nativeStates": {
+      "42703": 96,
+      "42803": 96
+    },
+    "typedChecks": 384
+  },
+  "separateSubtotalControls": {
+    "assuranceChecks": 28,
+    "contexts": 7,
+    "contextsSha256": "80cbec70802348cb7db72df6b2dd9443b68ddb32fd6f750f0a8a80675d4dd7f0",
+    "nativeChecks": 14,
+    "typedChecks": 14
+  }
+}

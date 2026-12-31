@@ -227,6 +227,7 @@ mutual
     | .using columns => node "using" [
         ("columns", toJson columns)]
     | .natural => node "natural"
+    | .comma => node "comma"
   termination_by sizeOf value
   decreasing_by all_goals (simp_all <;> omega)
 

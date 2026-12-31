@@ -18,8 +18,8 @@ from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance, command, observe, vectors
 
 
-def declarations(binary):
-    for forms, proc in functions(binary):
+def declarations(binary, *, baseline=False):
+    for forms, proc in functions(binary, baseline=baseline):
         yield "sql", forms, proc, None
     for line, forms, proc in pl_declarations(binary):
         yield "plpgsql", forms, proc, line
@@ -72,7 +72,8 @@ def queries(proc, line):
                 yield "SELECT " + target + " FROM " + name + "(" + actuals + ") AS t(a0)"
 
 
-PAIRS = "caf04343c8e8ffc50388501b87cb8c6b086a8c81964e52dd37c43903a0811943"
+LEGACY_PAIRS = "caf04343c8e8ffc50388501b87cb8c6b086a8c81964e52dd37c43903a0811943"
+PAIRS = "bdd4a5711ecf373781e96658daf6c1c12cc30276e6be9db857fb1eed24638ee8"
 OBSERVATIONS = "dcbc080a1a2ed0eeb203ac40e2b3177dcb63e6ef36ac3ea3555a5522bfe69eb8"
 EXPECTED = {
     "sql": {"00000": 810, "42703": 169, "42P01": 160, "42702": 160, "42P10": 80, "42883": 80, "54011": 1},
@@ -185,6 +186,7 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results = [], []
     counts = {lang: Counter() for lang in EXPECTED}
     seen = {lang: set() for lang in EXPECTED}
@@ -192,16 +194,17 @@ def main():
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
         controls(args, path, db)
-        for lang, forms, proc, line in declarations(args.binary):
+        for lang, forms, proc, line in declarations(args.binary, baseline=args.baseline):
             for call in dict.fromkeys(queries(proc, line)):
                 pairs.append([lang, *forms, call])
                 result = compare(args, path, db, forms, call, seen[lang])
                 counts[lang][result[0]] += 1
                 results.append(result)
-    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == PAIRS, "changed projection cases")
+    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == input_pin,
+            "changed projection cases")
     require(len({p[2] for p in pairs}) == 98 and counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS,
             (counts, digest(encoded(results))))
-    print("Range projections", len(pairs), {lang: dict(sorted(v.items())) for lang, v in counts.items()}, PAIRS)
+    print("Range projections", len(pairs), {lang: dict(sorted(v.items())) for lang, v in counts.items()}, input_pin)
 
 
 if __name__ == "__main__":

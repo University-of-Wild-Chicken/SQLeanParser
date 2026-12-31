@@ -72,14 +72,15 @@ def record_calls(key):
         yield f"SELECT t.* FROM ROWS FROM ({fn} AS (i int,v int)) AS t(a,a) ORDER BY a"
 
 
-def population(binary):
-    for lang, forms, proc, line in declarations(binary):
+def population(binary, *, baseline=False):
+    for lang, forms, proc, line in declarations(binary, baseline=baseline):
         yield lang, forms, calls(proc, line)
     for key, source, canon in record_declarations(binary):
         yield "record", (source, canon), record_calls(key)
 
 
-PAIRS = "c49ef07a0d12fda69b2220c9e6b888ad95e234ac21ef014cb6222435f2d62699"
+LEGACY_PAIRS = "c49ef07a0d12fda69b2220c9e6b888ad95e234ac21ef014cb6222435f2d62699"
+PAIRS = "793357e2937850527e92036f0f4b588764ec52c18f507e80e416f1ce6e954d40"
 OBSERVATIONS = "e416ef32cf818282b1959c6b2750fb4cf1b938e06601e80c6b3a4aa1aba02047"
 EXPECTED = {
     "sql": {"00000": 480, "42P10": 320, "42703": 240, "42804": 160, "42601": 80, "42P01": 80, "42702": 80},
@@ -255,6 +256,7 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results = [], []
     counts = {lang: Counter() for lang in EXPECTED}
     seen = {lang: set() for lang in EXPECTED}
@@ -263,7 +265,7 @@ def main():
         path = Path(tmp) / "schema.json"
         controls(args, db, path)
         checked_rows = False
-        for lang, forms, queries in population(args.binary):
+        for lang, forms, queries in population(args.binary, baseline=args.baseline):
             if lang == "sql" and "function unnest(" in forms[0]:
                 row_checks(args, db, path, forms)
                 checked_rows = True
@@ -273,10 +275,11 @@ def main():
                 results.append(result)
                 counts[lang][result[0]] += 1
     require(checked_rows, "missing unnest row comparison")
-    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == PAIRS, "ORDER BY caller drift")
+    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == input_pin,
+            "ORDER BY caller drift")
     require(len({p[2] for p in pairs}) == 105 and counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS,
             (counts, digest(encoded(results))))
-    print("Range ordering", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, PAIRS)
+    print("Range ordering", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, input_pin)
 
 
 if __name__ == "__main__":

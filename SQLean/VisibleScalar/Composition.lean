@@ -1,5 +1,5 @@
+import SQLean.VisibleScalar.SystemCall
 import SQLean.InitialCatalog.Routines
-import SQLean.VisibleScalar.RowField
 
 /-! Compositional checking of scalar calls under a supplied routine path.
 The derivation follows PostgreSQL's order of analysis. Every function
@@ -14,6 +14,8 @@ inductive Role where
   | scalar
   | predicate
   | sort
+  | maskArgument
+  deriving DecidableEq
 
 structure Slot where
   expr : E
@@ -96,15 +98,40 @@ structure Occurrence (s : Snapshot) (scope : SelectContract.Scope) where
   application : visibleApplication s term = some call
   proof : Invocation s scope (direct term) call
 
+/-- In an explicitly grouped expression a stock aggregate on an
+ordinary input can occur beside a call on a system column. Check the
+argument in the original FROM scope, including its collation. -/
+def stockAggregate (s : Snapshot) (scope : SelectContract.Scope) : E → Bool
+  | .countAll => !s.allNames.contains "count"
+  | .aggregate fn (.column q n ns) _ =>
+    !s.allNames.contains (AggregateContract.name fn) &&
+      ((scope.columns q ns).filter (·.name == n)).length == 1
+  | _ => false
+
+structure StockAggregate (s : Snapshot) (scope : SelectContract.Scope) where
+  term : E
+  available : stockAggregate s scope term = true
+  column : OutputColumn
+  valid : AggregateContract.BareValid .basicV37 [] [] scope [] term column []
+
 inductive Event (s : Snapshot) (scope : SelectContract.Scope) where
+  | mask
+  | maskLimit
+  | stock (binding : StockAggregate s scope)
   | routine (binding : Occurrence s scope)
   | field (binding : RowField.Binding s scope)
+  | missingRow (binding : RowField.Missing s scope)
+  | projection (binding : RowField.Projection s scope)
+  | converted (binding : RowField.Converted s scope)
+  | system (binding : SystemCall.Binding s scope)
   | named (binding : RowField.Named s scope)
   | recordCast (binding : RowField.RecordCast s scope)
   | printed (term : E) (checked : RowField.rowText scope term = true)
 
 def Event.aggregate {s scope} : Event s scope → Bool
+  | .stock _ | .mask => true
   | .field binding => binding.declaration.kind == .aggregate
+  | .system binding => binding.aggregate
   | _ => false
 
 /-- Keep the explicit expression as well as its type. Bare strings and
@@ -131,6 +158,30 @@ def standIn (col : OutputColumn) : E :=
   let seed := if col.collation == some .c && col.type.base.defaultCollation != some .c
     then Advanced.Expr.cast .null (RoutineContract.storedOidType .name) else .null
   .cast seed (RoutineContract.storedOidType col.type.base)
+
+/-- COUNT has a non-null bigint result. The literal only witnesses
+its type for the enclosing expression and is never executed as a count. -/
+def aggregateValue (col : OutputColumn) : E :=
+  if col.type.nullable then standIn col
+  else .cast (.literal (.int 0)) (RoutineContract.storedOidType col.type.base)
+
+def stockAggregate? (s : Snapshot) (scope : SelectContract.Scope) (e : E) :
+    Option (StockAggregate s scope) := do
+  if available : stockAggregate s scope e = true then
+    match shape : e with
+    | .countAll => return ⟨_,available,_,shape.symm ▸ AggregateContract.BareValid.star⟩
+    | .aggregate fn arg distinct =>
+      let x ← type? scope arg
+      let base := (projectedType x.type).base
+      match result : AggregateContract.signature fn base with
+      | none => none
+      | some t =>
+        if ok : x.uses = [] ∧ AggregateContract.comparable distinct base t x.derivation = true then
+          return ⟨_,available,_,shape.symm ▸ AggregateContract.BareValid.arg
+            (ok.1 ▸ x.valid) x.collationValid result ok.2⟩
+        none
+    | _ => none
+  else none
 
 def expectedCollation (col : OutputColumn) : CollationDerivation :=
   match col.collation with
@@ -224,11 +275,55 @@ inductive Step (s : Snapshot) (scope : SelectContract.Scope) (e : E) (args : Lis
       (error : r.proof.decision = .reject code) :
       Step s scope e args (.error code) [.routine r]
 
+/-- GROUPING transforms its arguments in the input namespace. Whether
+each transformed argument is a grouping key is a later query-level
+obligation. A mask can carry up to 31 bits of a non-null int4. -/
+def maskArgs? (e : E) (inFilter := false) : Option (List Slot) :=
+  match e with
+  | .pgScalar (.groupingValue n) args =>
+    if n == args.length && n > 0 then some (args.map (⟨·,.maskArgument,inFilter⟩)) else none
+  | _ => none
+
+def maskFailure (slot : Slot) (calls : Trace s scope) : Option String :=
+  if slot.inFilter || calls.any Event.aggregate then some "42803"
+  else none
+
+def maskType : E := .literal (.int 0)
+
 /- A failure carries only occurrences through the failing node, in
 analysis order. No type is assigned to its unexamined siblings. -/
 mutual
   inductive Visits (s : Snapshot) (scope : SelectContract.Scope) : Slot →
       Answer Value → Trace s scope → Prop where
+    | hiddenMask (role : slot.role = .maskArgument)
+        (bound : SystemAttributeContract.hiddenField? scope (.expression slot.expr none) =
+          some (.system table label name attr false)) :
+        Visits s scope slot (.ok ⟨slot.expr,none,true⟩) []
+    | maskLimit (shape : maskArgs? slot.expr slot.inFilter = some args)
+        (excess : args.length > 31) :
+        Visits s scope slot (.error "54023") [.maskLimit]
+    | maskChild (shape : maskArgs? slot.expr slot.inFilter = some args)
+        (bounded : ¬args.length > 31)
+        (bad : Sequence s scope args (.error code) calls) :
+        Visits s scope slot (.error code) calls
+    | maskError (shape : maskArgs? slot.expr slot.inFilter = some args)
+        (bounded : ¬args.length > 31)
+        (checked : Sequence s scope args (.ok vs) calls)
+        (bad : maskFailure slot calls = some code) :
+        Visits s scope slot (.error code) calls
+    | mask (shape : maskArgs? slot.expr slot.inFilter = some args)
+        (bounded : ¬args.length > 31)
+        (checked : Sequence s scope args (.ok vs) calls)
+        (ok : maskFailure slot calls = none)
+        (typed : Typed scope maskType) (int4 : typed.type = some ⟨.int32,false⟩) :
+        Visits s scope slot (.ok ⟨maskType,typed.type,false⟩) (calls ++ [.mask])
+    | aggregate (r : StockAggregate s scope) (atNode : r.term = slot.expr)
+        (allowed : slot.inFilter = false) (c : Typed scope (aggregateValue r.column))
+        (same : c.type = some r.column.type) (effect : c.derivation = expectedCollation r.column) :
+        Visits s scope slot (.ok ⟨aggregateValue r.column,c.type,false⟩) [.stock r]
+    | forbidden (r : StockAggregate s scope) (atNode : r.term = slot.expr)
+        (filter : slot.inFilter = true) :
+        Visits s scope slot (.error "42803") [.stock r]
     | children (shape : frame? slot.expr = some f)
         (stop : Sequence s scope (f.children slot) (.error code) calls) :
         Visits s scope slot (.error code) calls
@@ -242,6 +337,29 @@ mutual
         (c : Typed scope (standIn col)) (same : c.type = some col.type)
         (effect : c.derivation = expectedCollation col) :
         Visits s scope slot (.ok ⟨standIn col,some col.type,r.declaration.kind == .scalar⟩) [.field r]
+    | missingRow (r : RowField.Missing s scope) (atNode : r.term = slot.expr) :
+        Visits s scope slot (.error "42883") [.missingRow r]
+    | system (r : SystemCall.Binding s scope) (atNode : r.term = slot.expr)
+        (resolved : r.outcome slot.inFilter = some (.ok col))
+        (c : Typed scope (standIn col)) (same : c.type = some col.type)
+        (effect : c.derivation = expectedCollation col) :
+        Visits s scope slot (.ok ⟨standIn col,some col.type,!r.aggregate⟩) [.system r]
+    | systemError (r : SystemCall.Binding s scope) (atNode : r.term = slot.expr)
+        (error : r.outcome slot.inFilter = some (.error code)) :
+        Visits s scope slot (.error code) [.system r]
+    | projection (p : RowField.Projection s scope) (atNode : p.term = slot.expr)
+        (single : p.rest = []) (c : Typed scope p.column) :
+        Visits s scope slot (.ok ⟨p.column,c.type,true⟩) [.projection p]
+    | duplicate (p : RowField.Projection s scope) (atNode : p.term = slot.expr) (tie : p.rest ≠ []) :
+        Visits s scope slot (.error "42702") [.projection p]
+    | converted (r : RowField.Converted s scope) (atNode : r.term = slot.expr)
+        (resolved : r.conversion.outcome = some (.ok col))
+        (c : Typed scope (standIn col)) (same : c.type = some col.type)
+        (effect : c.derivation = expectedCollation col) :
+        Visits s scope slot (.ok ⟨standIn col,some col.type,true⟩) [.converted r]
+    | conversionError (r : RowField.Converted s scope) (atNode : r.term = slot.expr)
+        (error : r.conversion.outcome = some (.error code)) :
+        Visits s scope slot (.error code) [.converted r]
     | wrongField (r : RowField.Binding s scope) (atNode : r.term = slot.expr)
         (error : r.outcome slot.inFilter = some (.error code)) :
         Visits s scope slot (.error code) [.field r]
@@ -329,10 +447,39 @@ private def sequence? (visit : (slot : Slot) → Option (Checked (Visits s scope
         return ⟨_,_,.next p fits rest.proof⟩
       | .outside => none
 
-private def visit? (s : Snapshot) (scope : SelectContract.Scope) :
+private def visit? (grouped : Bool) (s : Snapshot) (scope : SelectContract.Scope) :
     (fuel : Nat) → (slot : Slot) → Option (Checked (Visits s scope slot))
   | 0, _ => none
   | fuel+1, slot => do
+    if grouped then
+      if role : slot.role = .maskArgument then
+        match hidden : SystemAttributeContract.hiddenField? scope (.expression slot.expr none) with
+        | some (.system _ _ _ _ false) => return ⟨_,_,.hiddenMask role hidden⟩
+        | _ => pure ()
+      match shape : maskArgs? slot.expr slot.inFilter with
+      | some args =>
+        -- PostgreSQL checks the bit width before resolving any argument.
+        if bounded : args.length > 31 then return ⟨_,_,.maskLimit shape bounded⟩
+        else
+          let ⟨answer,calls,steps⟩ ← sequence? (visit? grouped s scope fuel) args
+          match answer,steps with
+          | .error _,steps => return ⟨_,_,.maskChild shape bounded steps⟩
+          | .ok _,steps =>
+            match problem : maskFailure slot calls with
+            | some _ => return ⟨_,_,.maskError shape bounded steps problem⟩
+            | none =>
+              let c ← type? scope maskType
+              if int4 : c.type = some ⟨.int32,false⟩ then return ⟨_,_,.mask shape bounded steps problem c int4⟩
+              failure
+      | none => pure ()
+      if let some r := stockAggregate? s scope slot.expr then
+        if atNode : r.term = slot.expr then
+          if forbidden : slot.inFilter = true then return ⟨_,_,.forbidden r atNode forbidden⟩
+          else
+            let c ← type? scope (aggregateValue r.column)
+            if ok : c.type = some r.column.type ∧ c.derivation = expectedCollation r.column then
+              return ⟨_,_,.aggregate r atNode (by simpa using forbidden) c ok.1 ok.2⟩
+        failure
     if text : RowField.rowText scope slot.expr = true then
       let col := RowField.column .text
       let c ← type? scope (standIn col)
@@ -361,6 +508,18 @@ private def visit? (s : Snapshot) (scope : SelectContract.Scope) :
           none
         | none => none
       else none
+    else if let some r := RowField.converted? s scope slot.expr then
+      if atNode : r.term = slot.expr then
+        match result : r.conversion.outcome with
+        | some (.error _) => return ⟨_,_,.conversionError r atNode result⟩
+        | some (.ok col) =>
+          let c ← type? scope (standIn col)
+          if same : c.type = some col.type then
+            if effect : c.derivation = expectedCollation col then
+              return ⟨_,_,.converted r atNode result c same effect⟩
+          none
+        | none => none
+      else none
     else if let some r := RowField.bind? s scope slot.expr then
       if atNode : r.term = slot.expr then
         match result : r.outcome slot.inFilter with
@@ -373,11 +532,32 @@ private def visit? (s : Snapshot) (scope : SelectContract.Scope) :
           none
         | none => none
       else none
+    else if let some p := RowField.projection? s scope slot.expr then
+      if atNode : p.term = slot.expr then
+        if single : p.rest = [] then
+          return ⟨_,_,.projection p atNode single (← type? scope p.column)⟩
+        else return ⟨_,_,.duplicate p atNode single⟩
+      none
+    else if let some r := RowField.missing? s scope slot.expr then
+      if atNode : r.term = slot.expr then return ⟨_,_,.missingRow r atNode⟩
+      none
+    else if let some r := SystemCall.bind? s scope slot.expr then
+      if atNode : r.term = slot.expr then
+        match result : r.outcome slot.inFilter with
+        | some (.error _) => return ⟨_,_,.systemError r atNode result⟩
+        | some (.ok col) =>
+          let c ← type? scope (standIn col)
+          if same : c.type = some col.type then
+            if effect : c.derivation = expectedCollation col then
+              return ⟨_,_,.system r atNode result c same effect⟩
+          none
+        | none => none
+      else none
     else
       match shape : frame? slot.expr with
       | none => none
       | some f =>
-        let ⟨result,_,steps⟩ ← sequence? (visit? s scope fuel) (f.children slot)
+        let ⟨result,_,steps⟩ ← sequence? (visit? grouped s scope fuel) (f.children slot)
         match result,steps with
         | .error _,steps => return ⟨_,_,.children shape steps⟩
         | .ok args,steps =>
@@ -387,20 +567,37 @@ private def visit? (s : Snapshot) (scope : SelectContract.Scope) :
             let step ← step? s scope term args
             return ⟨_,_,.node shape steps lift step.proof⟩
 
-/-- Ordinary table references and literal VALUES cannot introduce
-another unresolved call. Their row descriptor and column aliases
+/-- Analyze a clause in the same scope, retaining all bindings through
+the first error. A bare GROUP BY or ORDER BY name must first pass the
+separate SQL92 namespace check. -/
+def analyze? (s : Snapshot) (scope : SelectContract.Scope) (slots : List Slot) (grouped := false) :
+    Option (Checked (Sequence s scope slots)) :=
+  sequence? (visit? grouped s scope 256) slots
+
+/-- Ordinary table references, equality joins of qualified columns and
+literal VALUES cannot introduce another unresolved call. Their row descriptor and column aliases
 are certified by checkSource before expression analysis. -/
 def permittedSource : Option Advanced.From → Bool
   | none | some (.table ..) => true
+  | some (.join .inner (.table ..) (.table ..)
+      (.on (.binary .eq (.column (some _) ..) (.column (some _) ..)))) => true
   | some (.derived ⟨.values rows,[],false,[],none,none,[],false⟩ _ _ false)
   | some (.derivedAnonymous ⟨.values rows,[],false,[],none,none,[],false⟩ false) =>
     rows.all fun row => row.all fun e => (e matches .literal _ | .decimal _ | .null)
   | _ => false
 
-private def target? : Advanced.SelectItem → Option (Slot × Name)
+/-- An aggregate spelling resolved as an ordinary row call supplies a
+strong function label, including through casts and the ELSE arm of CASE. -/
+private def rowCallLabel : E → Option Name
+  | .countAll => some "count"
+  | .aggregate fn _ _ => some (AggregateContract.name fn)
+  | .cast a _ | .caseExpr _ _ (some a) => rowCallLabel a
+  | _ => none
+
+def target? : Advanced.SelectItem → Option (Slot × Name)
   | .expression e label => do
     guard (label.all TableNamespace.idOK)
-    return (operand e,outputName e label)
+    return (operand e,outputName e (label.orElse fun _ => rowCallLabel e))
   | _ => none
 
 /-- ORDER BY compares the original target expressions. Two distinct
@@ -431,10 +628,10 @@ def sortConflict? (s : Snapshot) (q : Q) : Option Bool := do
 
 /-- Preserve inferred names from the original targets. A replacement
 cast must not change the name consulted by ORDER BY. -/
-def queryFrame? (q : Q) : Option (Option Advanced.From × Frame Q) := do
+def queryFrame? (q : Q) (checkedSource := false) : Option (Option Advanced.From × Frame Q) := do
   let ⟨.select ⟨items,source,whereClause,[],none,false,[]⟩,[],false,orders,none,none,[],false⟩ := q
     | none
-  guard (!items.isEmpty && items.length ≤ 1664 && orders.length ≤ 1 && permittedSource source)
+  guard (!items.isEmpty && items.length ≤ 1664 && orders.length ≤ 1 && (checkedSource || permittedSource source))
   let targets ← items.mapM target?
   let slots := targets.map Prod.fst ++ whereClause.toList.map (fun e => Slot.mk e .predicate true) ++
     orders.map fun o => ⟨o.expr,.sort,false⟩
@@ -450,9 +647,9 @@ def queryFrame? (q : Q) : Option (Option Advanced.From × Frame Q) := do
 or sort key therefore groups the entire input. Check references only
 after binding the complete SELECT, including the original sort names.
 The WHERE clause reads the input rows before aggregation. -/
-def groupedResult (q : Q) (calls : Trace s scope) (values : List Value)
+def groupedProjection (q : Q) (hasAggregate : Bool) (values : List Value)
     (cols : List OutputColumn) : Decision := Id.run do
-  unless calls.any Event.aggregate do return .project cols
+  unless hasAggregate do return .project cols
   if (values.take cols.length).any Value.free then return .reject "42803"
   match q.orderBy with
   | [] => return .project cols
@@ -461,6 +658,10 @@ def groupedResult (q : Q) (calls : Trace s scope) (values : List Value)
   | _ =>
     if values.getLast?.any Value.free then return .reject "42803"
   return .project cols
+
+def groupedResult (q : Q) (calls : Trace s scope) (values : List Value)
+    (cols : List OutputColumn) : Decision :=
+  groupedProjection q (calls.any Event.aggregate) values cols
 
 inductive Judgment (s : Snapshot) (catalog : Catalog) (scope : SelectContract.Scope) (q : Q) (f : Frame Q) :
     Trace s scope → Decision → Prop where
@@ -486,18 +687,40 @@ def absentSource (catalog : Catalog) : Option Advanced.From → Bool
         (ns.isSome && t.schema.isNone && t.name == n))
   | _ => false
 
+/-- A declaration outside the ordinary scalar judgment cannot be dropped
+by an enclosing call. Require a complete system-argument derivation for
+every affected function name. Field notation can also denote a call. -/
+def registrySafe (s : Snapshot) (scope : SelectContract.Scope) : Nat → E → Bool
+  | 0, _ => false
+  | fuel+1, e =>
+    if (SystemCall.bind? s scope e).isSome || stockAggregate s scope e then true else
+    if let some args := maskArgs? e then
+      args.all (fun a => registrySafe s scope fuel a.expr)
+    else
+    let clear := fun n => !s.extended.any (·.name == n)
+    let safe := match e with
+      | .call [n] _ | .column _ n _ => clear n
+      | .call ["pg_catalog",_] _ => true
+      | .call .. | .pgScalar .. | .aggregate .. => false
+      | _ => true
+    safe && (frame? e).any (fun f => f.slots.all (fun t => registrySafe s scope fuel t.expr))
+
+def registryClosed (s : Snapshot) (scope : SelectContract.Scope) (f : Frame Q) : Bool :=
+  s.extended.isEmpty || f.slots.all (fun t => registrySafe s scope 256 t.expr)
+
 inductive Analysis (s : Snapshot) (catalog : Catalog) (q : Q) (source : Option Advanced.From)
     (f : Frame Q) : (scope : SelectContract.Scope) → Trace s scope → Decision → Prop where
   | missing (absent : absentSource catalog source = true) :
       Analysis s catalog q source f .empty [] (.reject "42P01")
   | scoped {scope : SelectContract.Scope} {calls : Trace s scope} {decision : Decision}
       (fromValid : SourceValid .basicV37 catalog [] [] source scope [])
+      (registry : registryClosed s scope f = true)
       (valid : Judgment s catalog scope q f calls decision) :
       Analysis s catalog q source f scope calls decision
 
 structure Certificate (schema : String) (q : Q) where
   snapshot : Snapshot
-  supplied : decode schema = some snapshot
+  supplied : decodeIncludingSystem schema = some snapshot
   catalog : Catalog
   tables : Advanced.decodeCatalogJson schema = .ok catalog
   environment : EnvironmentEvidence .basicV37 catalog []
@@ -511,19 +734,19 @@ structure Certificate (schema : String) (q : Q) where
 
 def check? (schema : String) (q : Q) : Option (Certificate schema q) := do
   let .ok _ := RenderContract.inspectQuery q | none
-  match supplied : decode schema, tables : Advanced.decodeCatalogJson schema, shape : queryFrame? q with
+  match supplied : decodeIncludingSystem schema, tables : Advanced.decodeCatalogJson schema, shape : queryFrame? q with
   | some s,.ok catalog,some (source,frame) =>
     let ⟨env⟩ ← (checkEnvironment .basicV37 catalog []).toOption
     if absent : absentSource catalog source then
       return ⟨s,supplied,catalog,tables,env,source,frame,shape,.empty,[],_,.missing absent⟩
     let src ← (checkSource 1024 .basicV37 catalog [] [] source).toOption
-    if closed : src.uses = [] then
-      let ⟨result,calls,steps⟩ ← sequence? (visit? s src.scope 256) frame.slots
+    if closed : src.uses = [] ∧ registryClosed s src.scope frame = true then
+      let ⟨result,calls,steps⟩ ← analyze? s src.scope frame.slots
       match result,steps with
       | .error code,steps =>
         guard (!calls.isEmpty || (source.isSome && ["42703","42P01","42702"].contains code))
         return ⟨s,supplied,catalog,tables,env,source,frame,shape,src.scope,calls,_,
-          .scoped (closed ▸ src.valid) (.reject steps)⟩
+          .scoped (closed.1 ▸ src.valid) closed.2 (.reject steps)⟩
       | .ok values,steps =>
         guard (!calls.isEmpty)
         match lift : frame.fill (values.map Value.term) with
@@ -534,11 +757,11 @@ def check? (schema : String) (q : Q) : Option (Certificate schema q) := do
           | some true =>
             let c ← (SelectContract.checkQuery .basicV37 catalog [] {lifted with orderBy := []}).toOption
             return ⟨s,supplied,catalog,tables,env,source,frame,shape,src.scope,calls,_,
-              .scoped (closed ▸ src.valid) (.ambiguous steps lift order c.valid)⟩
+              .scoped (closed.1 ▸ src.valid) closed.2 (.ambiguous steps lift order c.valid)⟩
           | some false =>
             let c ← (SelectContract.checkQuery .basicV37 catalog [] lifted).toOption
             return ⟨s,supplied,catalog,tables,env,source,frame,shape,src.scope,calls,_,
-              .scoped (closed ▸ src.valid) (.project order steps lift c.valid)⟩
+              .scoped (closed.1 ▸ src.valid) closed.2 (.project order steps lift c.valid)⟩
     else none
   | _,_,_ => none
 

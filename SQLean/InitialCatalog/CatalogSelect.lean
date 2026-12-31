@@ -1051,7 +1051,7 @@ private def ranges (extended : Bool) (derived : Sources → Advanced.Query → C
         need (!v.aggregate)
         boolean v
         pure v.free
-      | .none => do need (k == .cross); pure []
+      | .none | .comma => do need (k == .cross); pure []
       | _ => outside
     let right := if k == .left then nullable b.rows else b.rows
     return ⟨a.rows ++ right,a.heaps ++ b.heaps,a.remote ++ b.remote ++ keys⟩
@@ -1287,8 +1287,10 @@ def supplemental (q : Advanced.Query) : Bool := Id.run do
       .expression (.call ["current_schema"] []) _) ||
       (Advanced.queryTableReferences 1024 q).any (fun (ns,n) =>
         ns.all (· == "pg_catalog") && relationNames.contains n)
-  return s.source.any (· matches .join .cross
-    (.derived ⟨.values [_],[],false,[],none,none,[],false⟩ _ _ false) (.derived _ _ _ true) .none)
+  return s.source.any fun
+    | .join .cross (.derived ⟨.values [_],[],false,[],none,none,[],false⟩ _ _ false) (.derived _ _ _ true) sep =>
+      (sep matches .none | .comma)
+    | _ => false
 
 private def analyze (extended : Bool) (q : Advanced.Query) : Check Projection := do
   if let .select s := q.body then

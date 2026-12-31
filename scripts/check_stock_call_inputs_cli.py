@@ -52,6 +52,11 @@ class Cohort:
     checked: str
     preserved: str
     current: str
+    list_forms: str | None = None
+
+    def forms_pin(self, historical):
+        """Earlier binaries printed comma-separated FROM lists as CROSS JOINs."""
+        return self.forms if historical or self.list_forms is None else self.list_forms
 
 
 COMPACT = Cohort(
@@ -89,6 +94,7 @@ ROUTINES = Cohort(
     "fb7d5619d38aa54efde30844349b103e505c5769e0ab7ca0baa106c89793f105",
     "7e988476c39402235734fd99f929548de7393d24644a8be4f1899348bcac629c",
     "c56272cf3f2db0c056578aeedc160c03b5b66cfe6b4efdc9c43c4678b024f144",
+    list_forms="483c1c0673c83faeb2119e8c58a976fa182d6faaee7d0e4de402c2e891dd47d6",
 )
 OBJECTS = Cohort(
     SEARCH,
@@ -199,7 +205,10 @@ def replay(args, path, db, texts, group, label):
     queries = [texts[i] for i in ids]
     forms, rows = paired(args.binary, path, group.schema, queries)
     triples = list(zip(ids, queries, forms, strict=True))
-    require(digest(triples) == group.forms, (label, "SQL spelling drift"))
+    historical = (args.baseline or args.before_required_calls or args.before_obligations or
+                  args.before_search or args.before_range_actions or args.before_casts or
+                  args.before_bindings or args.before_range)
+    require(digest(triples) == group.forms_pin(historical), (label, "SQL spelling drift"))
     held = [(i, r) for i, r in zip(ids, rows, strict=True) if i in group.held]
     pin = group.preserved
     unchanged = held

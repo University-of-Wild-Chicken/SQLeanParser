@@ -518,7 +518,7 @@ private def ranges (env : Rows) (level : Nat) (parents : List Frame)
     let rows := left.rows ++ right.rows
     unless distinct rows do return ← reject "42712"
     let onKeys ← match cond with
-      | .none => do need (k == .cross); pure []
+      | .none | .comma => do need (k == .cross); pure []
       | .on e => do
         need (k == .inner)
         let f : Frame := {level,rows}

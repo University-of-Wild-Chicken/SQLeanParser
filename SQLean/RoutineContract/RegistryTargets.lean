@@ -52,7 +52,7 @@ structure Stored (i : ConcreteInvocation.Installation r doc caller) where
   source : String
   selected : matchingSources r i.registry texts = [source]
 
-private def stored? (i : ConcreteInvocation.Installation r doc caller) : Option (Stored i) := do
+def stored? (i : ConcreteInvocation.Installation r doc caller) : Option (Stored i) := do
   match decoded : CallContract.decodeState doc.compress with
   | .ok (some (reg,texts)) =>
     have same : reg = i.registry := by
@@ -65,7 +65,7 @@ private def stored? (i : ConcreteInvocation.Installation r doc caller) : Option 
     | _ => none
   | _ => none
 
-private def compile? (s : State) (parsed : Advanced.parse src = .ok (.routine r)) :
+def compile? (s : State) (parsed : Advanced.parse src = .ok (.routine r)) :
     Option (Compilation src r s) := do
   let tree ← (PostgresGrammar.parse src).toOption
   let ⟨raw⟩ ← requireProof

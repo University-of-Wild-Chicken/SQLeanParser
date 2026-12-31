@@ -7,6 +7,13 @@ namespace SQLean.RenderContract
 open Advanced SelectContract
 set_option maxHeartbeats 1000000
 
+private theorem rawNullCount_translated (q : Advanced.Query) :
+    rawNullCount q.limit = rawNullCount (translateParameters q).limit := by
+  rw [translateParameters]
+  cases q.limit with
+  | none => simp [rawNullCount]
+  | some e => cases e <;> simp [translateExpr, rawNullCount]
+
 @[simp] theorem array_origin_translated (expr : Advanced.Expr) :
     arrayOrigin (translateExpr expr) = arrayOrigin expr := by
   cases expr with
@@ -582,7 +589,13 @@ theorem xml_tail_translated (route : XmlTail l r earlier x) :
     simp only [translateSource,translateJoinCondition] at ih ⊢
     exact .nested ih
 
-set_option maxHeartbeats 2000000 in
+/-- A comma derivation first visits its ordinary product with the same
+tree size. The second component decreases exactly on that step. -/
+private def listPhase : Option Advanced.From → Fin 2
+  | some (.join _ _ _ .comma) => 1
+  | _ => 0
+
+set_option maxHeartbeats 3000000 in
 mutual
   /-- The complete source derivation survives translation: ON predicates retain
   their child scope, outer joins retain exact output nullability, USING/NATURAL
@@ -596,6 +609,10 @@ mutual
       exact query_valid_translated childValid
     cases valid with
     | empty => exact SourceValid.empty
+    | joinAlias bound plain good aliases =>
+      simp only [Option.map_some, translateSource]
+      exact .joinAlias (by simpa only [Option.map_some, translateSource] using source_valid_translated bound)
+        plain good aliases
     | usingAlias bound fresh =>
       simpa [translateSource,translateJoinCondition] using SourceValid.usingAlias
         (by simpa [translateSource,translateJoinCondition] using source_valid_translated bound) fresh
@@ -610,6 +627,10 @@ mutual
     | cte resolved aliasValid columnsValid aliasRequired =>
         simpa only [Option.map_some, translateSource, List.map_nil] using
           SourceValid.cte resolved aliasValid columnsValid aliasRequired
+    | comma product =>
+        simp only [Option.map_some, translateSource, translateJoinCondition]
+        exact .comma (by simpa only [Option.map_some, translateSource, translateJoinCondition] using
+          source_valid_translated product)
     | cross leftValid rightValid namespaces =>
         simpa only [Option.map_some, translateSource, translateJoinCondition, List.map_append] using
           SourceValid.cross (source_valid_translated leftValid) (source_valid_translated rightValid)
@@ -664,8 +685,10 @@ mutual
     | derived queryValid aliasValid columnsValid nonLateral =>
         simpa only [Option.map_some, translateSource] using
           SourceValid.derived (query_valid_translated queryValid) aliasValid columnsValid nonLateral
-  termination_by 2 * sizeOf source
-  decreasing_by all_goals (simp_all <;> omega)
+  termination_by 2 * sizeOf source + (listPhase source).val
+  decreasing_by
+    all_goals simp_wf
+    all_goals first | omega | simp [listPhase] at * <;> omega
 
   /-- Every internal query derivation retains its complete occurrence list,
   including recursively nested derived sources. No child restarts numbering. -/
@@ -683,11 +706,12 @@ mutual
         simp only [translate_window_body,List.map_nil] at *
         apply QueryValid.inertWindows inert
         simpa only [translateQueryBody] using transferred
-    | @fetchTies _ q _ _ sorted count locks child =>
+    | @fetchTies _ q _ _ sorted count nonNull locks child =>
         rw [translate_fetch_query]
         apply QueryValid.fetchTies (q := translateParameters q)
         · rw [translateParameters]; simpa using sorted
         · rw [translateParameters]; cases eq : q.limit <;> simp_all
+        · rw [← rawNullCount_translated]; exact nonNull
         · rw [translateParameters]; exact locks
         · exact query_valid_translated child
     | @basic ctes env visible cteUses scope sourceUses output selectUses pending whereUses orderBy orderUses limit limitUses
@@ -795,11 +819,12 @@ mutual
         simp only [translate_window_body,List.map_nil] at *
         apply SetOperandValid.inertWindows inert
         simpa only [translateQueryBody] using transferred
-    | @fetchTies _ q _ _ sorted count locks child =>
+    | @fetchTies _ q _ _ sorted count nonNull locks child =>
         rw [translate_fetch_query]
         apply SetOperandValid.fetchTies (q := translateParameters q)
         · rw [translateParameters]; simpa using sorted
         · rw [translateParameters]; cases eq : q.limit <;> simp_all
+        · rw [← rawNullCount_translated]; exact nonNull
         · rw [translateParameters]; exact locks
         · exact set_operand_valid_translated child
     | @basic ctes env visible cteUses scope sourceUses output selectUses pending whereUses orderBy orderUses limit limitUses

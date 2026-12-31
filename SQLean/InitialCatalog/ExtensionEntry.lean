@@ -218,14 +218,14 @@ private def keyTest : E :=
   let key : E := .concat (.concat (col "my_schema") (text ".")) (replaceSchema "oldproc")
   eq (col "oid") (.call ["to_regprocedure"] [key])
 
-private def bulk (rows : List (List E)) : Update :=
+private def bulk (rows : List (List E)) (sep : JoinCondition) : Update :=
   let source : Advanced.From := .rangeFunction names (some "typ") [] false false
   let lateral : Advanced.Query := {body := .select {
     items := [.expression aggregate (some "newtypes")],source := some source}}
   {table := "pg_proc",schema := some "pg_catalog",
    assignments := [⟨"proargtypes",vector⟩,⟨"pronargs",len⟩],
    fromSource := some (.join .cross (.derived {body := .values rows} "update_data" ["oldproc","newtypestext"])
-     (.derived lateral "ls" [] true) .none),
+     (.derived lateral "ls" [] true) sep),
    whereClause := some keyTest}
 
 /-- Column types in the fixed VALUES/LATERAL scope. The sentinel gives
@@ -279,25 +279,26 @@ inductive AssignmentType : Name → Nat → Nat → Prop where
   | int4ToInt2 : AssignmentType "pronargs" 23 21
 
 inductive BulkTyped : Update → List Change → Prop where
-  | intro : (u == bulk rows) = true → readRows? rows = some changes →
+  | intro : (sep = JoinCondition.none ∨ sep = .comma) → (u == bulk rows sep) = true → readRows? rows = some changes →
       Projection keyTest 16 → Projection vector 30 → AssignmentType "proargtypes" 30 30 →
       Projection len 23 → AssignmentType "pronargs" 23 21 → BulkTyped u changes
 
 /-- pronargs is int2. The stock int4-to-int2 assignment cast is checked
 separately, and every non-null array is bounded by FUNC_MAX_ARGS. -/
-private theorem bulkTyped {u rows changes} (h : (u == bulk rows) = true)
+private theorem bulkTyped {u rows changes sep} (separator : sep = JoinCondition.none ∨ sep = .comma)
+    (h : (u == bulk rows sep) = true)
     (values : readRows? rows = some changes) : BulkTyped u changes := by
   have a : Projection (col "newtypes") 2211 :=
     .lateral (.collect (.regtype (.replace (.element (.unnest .textArray)) .schema)))
-  exact .intro h values (.oidEq (.procedure (.concat (.concat .schema .textValue) (.replace .old .schema))))
+  exact .intro separator h values (.oidEq (.procedure (.concat (.concat .schema .textValue) (.replace .old .schema))))
     (.asVector (.joinText (.asOids a))) .vector (.length a) .int4ToInt2
 
 private def changes? (u : Update) : Option {cs // BulkTyped u cs} := do
-  let some (.join .cross (.derived q _ _ _) _ .none) := u.fromSource | none
+  let some (.join .cross (.derived q _ _ _) _ sep) := u.fromSource | none
   let .values rows := q.body | none
-  if h : u == bulk rows then
+  if h : (sep = JoinCondition.none ∨ sep = .comma) ∧ (u == bulk rows sep) = true then
     match values : readRows? rows with
-    | some cs => return ⟨cs,bulkTyped h values⟩
+    | some cs => return ⟨cs,bulkTyped h.1 h.2 values⟩
     | none => none
   none
 

@@ -885,10 +885,12 @@ mutual
     | .derivedAnonymous query lateral => (if lateral then "LATERAL " else "") ++ paren (querySql pg query)
     | .derived query alias columns lateral => (if lateral then "LATERAL " else "") ++
       paren (querySql pg query) ++ " AS " ++ quoteName alias ++ (if columns.isEmpty then "" else nameList columns)
-    | .join kind left right condition => paren (sourceSql pg left ++ " " ++
+    | .join kind left right condition =>
+      if condition matches .comma then sourceSql pg left ++ ", " ++ sourceSql pg right
+      else paren (sourceSql pg left ++ " " ++
       (match condition with | .natural => "NATURAL " | _ => "") ++ joinSql kind ++ " " ++ sourceSql pg right ++
       (match condition with
-       | .none | .natural => ""
+       | .none | .natural | .comma => ""
        | .on expr => " ON " ++ exprSql pg expr
        | .using names => " USING " ++ nameList names))
   termination_by sizeOf source
@@ -1565,9 +1567,11 @@ private def statisticsSourceSql : StatisticsSource → String
       (sample.map (fun s => " TABLESAMPLE " ++ String.intercalate "." (s.method.map quoteName) ++
         paren (comma (s.arguments.map (exprSql true))) ++ (s.repeatable.map (fun e => " REPEATABLE " ++ paren (exprSql true e))).getD "")).getD ""
   | .grouped src alias cols => statisticsSourceSql src ++ " AS " ++ quoteName alias ++ (if cols.isEmpty then "" else nameList cols)
-  | .join kind l r cond => paren (statisticsSourceSql l ++ " " ++ (if cond matches .natural then "NATURAL " else "") ++
+  | .join kind l r cond =>
+    if cond matches .comma then statisticsSourceSql l ++ ", " ++ statisticsSourceSql r
+    else paren (statisticsSourceSql l ++ " " ++ (if cond matches .natural then "NATURAL " else "") ++
       joinSql kind ++ " " ++ statisticsSourceSql r ++ match cond with
-        | .none | .natural => ""
+        | .none | .natural | .comma => ""
         | .on e => " ON " ++ exprSql true e
         | .using ns => " USING " ++ nameList ns)
 

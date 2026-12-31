@@ -91,6 +91,22 @@ class RelationAuditTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             gate.cohort(rows)
 
+    def test_live_replay_requires_the_complete_current_rendering(self):
+        archived = self.source["rows"]
+        current = copy.deepcopy(archived)
+        for row in current[:2]:
+            row["canonical"] = row["canonical"].replace("SELECT", "select")
+        mixed = [current[0], *archived[1:]]
+        pairs = sorted((gate.sha(row["sql"]), row) for row in current[:4])
+        with patch.object(gate, "BINDING_PAIRS", gate.pair_hash(pairs)):
+            self.assertEqual(len(gate.registry(current)), 4)
+            with self.assertRaises(AssertionError):
+                gate.registry(archived)
+            self.assertEqual(len(gate.registry(archived, allow_archived=True)), 4)
+            for allow_archived in (False, True):
+                with self.assertRaises(AssertionError):
+                    gate.registry(mixed, allow_archived=allow_archived)
+
     def test_receipt_identity_and_native_observations(self):
         for key in ("registrySha256", "vendoredReportSha256", "parserSha256", "postgresSha256",
                     "sourceJsonSha256", "serverVersion", "postgresCommit"):
@@ -174,6 +190,12 @@ class RelationAuditTests(unittest.TestCase):
         with patch.object(gate, "previous_queries", return_value=[(key, row)]), \
                 patch.object(gate, "OPEN_NATIVE", gate.snapshot([record])):
             self.assertEqual(gate.validate_queries(self.source, report)["remainingByNativeSqlstate"], {"00000": 1})
+            with patch.object(gate, "OPEN_LIST_PAIRS", gate.pair_hash([(key, row)])):
+                # The matching legacy receipt digest cannot authorize the new rendering.
+                with self.assertRaisesRegex(AssertionError, "changed paired"):
+                    gate.validate_queries(self.source, report)
+                with patch.object(gate, "OPEN_LIST_NATIVE", gate.snapshot([record])):
+                    self.assertEqual(gate.validate_queries(self.source, report)["pairsSha256"], gate.OPEN_LIST_NATIVE)
             row["emptyCatalogContract"] = self.source["rows"][0]["emptyCatalogContract"]
             with self.assertRaisesRegex(AssertionError, "missing or extra"):
                 gate.validate_queries(self.source, report)

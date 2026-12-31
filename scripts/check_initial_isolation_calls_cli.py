@@ -47,7 +47,7 @@ VARIANTS = [
     ("SELECT pg_notification_queue_usage() > -1 AS pending", [3296]),
     ("SELECT pg_advisory_xact_lock(22,77), 2 AS k", [3093]),
 ]
-REVIEWED = "99a1521ab8bfdda60fa7a2b3b3cd92fcba822396de8b024eda3033527c1f28cd"
+REVIEWED = "17375bb11f5d47645b1f15a73977436e5983c7b4177d305df6350d5e9fd45d7a"
 TYPES = {16: "bool", 20: "bigint", 23: "int32", 25: "text", 2205: "regclass", 2278: "void"}
 
 

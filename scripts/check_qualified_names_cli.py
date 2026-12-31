@@ -99,8 +99,8 @@ BOUNDARIES = [
     ("SELECT cmin FROM qa.users", "valid", "00000"),
     ("SELECT cmax FROM qa.users", "valid", "00000"),
     ("SELECT tableoid FROM qa.users", "valid", "00000"),
-    ("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "unsupported", "42702"),
-    ("SELECT ctid FROM qa.users CROSS JOIN (SELECT 1 AS ctid) d", "unsupported", "00000"),
+    ("SELECT ctid FROM qa.users, (SELECT 1 AS ctid) d", "invalid", "42702"),
+    ("SELECT ctid FROM qa.users CROSS JOIN (SELECT 1 AS ctid) d", "valid", "00000"),
     ("SELECT d.absent FROM (SELECT qa.users.id FROM qa.users) d", "unsupported", "42703"),
     ("SELECT d.id FROM (SELECT qa.users.id AS id, qa.users.id AS id FROM qa.users) d", "invalid", "42702"),
 ]
@@ -108,16 +108,20 @@ BOUNDARIES = [
 
 def boundaries():
     for sql, status, _ in BOUNDARIES:
-        profile = "sqlean-pg16-base-projection-v0.1" if status == "valid" else None
+        projection = status == "valid" or sql.startswith("SELECT ctid FROM ")
+        profile = "sqlean-pg16-base-projection-v0.1" if projection else None
         result = assert_report(["--assurance", "contract", "--schema", str(FIXTURES / "schema.json"), sql],
                                status, "contract", profile=profile)
         if status == "valid":
             column, = result["outputColumns"]
             name, typ = column["name"], column["type"]
-            assert name == sql.split()[1] and typ == {
+            # A CROSS JOIN exposes the derived integer field instead of
+            # including the physical table's hidden tuple identifier.
+            expected = "int32" if "AS ctid" in sql else {
                 "users": '"qa"."users"', "ctid": "tid", "tableoid": "oid",
                 "xmin": "xid", "xmax": "xid", "cmin": "cid", "cmax": "cid",
-            }[name], result
+            }[name]
+            assert name == sql.split()[1] and typ == expected, result
             assert not result["outputColumns"][0]["nullable"] and result["externalConditions"], result
     return len(BOUNDARIES)
 

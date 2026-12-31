@@ -202,7 +202,7 @@ def main():
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db:
         require(db.info.server_version == 160015, "expected PostgreSQL 16.15")
         path = Path(tmp) / "schema.json"
-        for lang, proc, forms in declarations(args.binary):
+        for lang, proc, forms in declarations(args.binary, baseline=args.baseline):
             if proc["name"] == "dfunc" and proc.get("argumentNames") and not args.baseline:
                 boundaries(args, path, forms)
             seen = set()

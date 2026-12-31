@@ -1,0 +1,83 @@
+{
+  "binarySha256": "a2879c570e2ebf1403833614c357bba1e238b3ca5681ad00a878605b556697fb",
+  "byForm": {
+    "aggregate": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "column": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "cube": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "distinct": {
+      "unsupported": 120
+    },
+    "distinctMismatch": {
+      "unsupported": 120
+    },
+    "distinctOn": {
+      "unsupported": 120
+    },
+    "distinctOrder": {
+      "unsupported": 120
+    },
+    "empty": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "mask": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "ordinary": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "rollup": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "sets": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "setsHaving": {
+      "invalid": 58,
+      "unsupported": 62
+    },
+    "setsSort": {
+      "invalid": 58,
+      "unsupported": 62
+    }
+  },
+  "contexts": 1680,
+  "contextsSha256": "38e0e2a000063e35119759e64ddbcba0796fd77b189e3995e1c423f014879377",
+  "decidedStates": {
+    "42883": 580
+  },
+  "deferred": 1100,
+  "deferredStates": {
+    "00000": 440,
+    "42803": 88,
+    "42883": 484,
+    "42P10": 88
+  },
+  "distinctSources": 84,
+  "driverSha256": "8a64bd8c9768dca8f476f326574be1064a60ef132b931ebff7d2afff2caf8c90",
+  "groupingDriverSha256": "8803981975440f4c64454944fb22ea046535fad188428e285d13ca6968de1870",
+  "nativeChecks": 3360,
+  "nativeSha256": "72f9fd9437a3b4451d818303b0140cdb49582e09b297b1700f659b97a28dc8bc",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {
+    "group_by": 1100
+  },
+  "reportsSha256": "ce06f2d410146804cc9e7cefe13bfad28a209b341ec9e7635cb14e431356a081",
+  "serverVersion": 160015,
+  "sourcesSha256": "d0669e4d02f7505b73ac85fc542bd01cc043245d93d2f1533953b45316fc6b03",
+  "syntaxSha256": "1784f44a46e8e3227deaa3e56ae3fbaa83d442a7d314cb3cc6852d42bfe91816",
+  "typedChecks": 3360
+}

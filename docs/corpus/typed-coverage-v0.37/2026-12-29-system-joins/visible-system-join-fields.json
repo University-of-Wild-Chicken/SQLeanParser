@@ -1,0 +1,37 @@
+{
+  "assuranceChecks": 1536,
+  "binarySha256": "02952f5096a34131f3d30a2822237280ab0661c75ae4796a37f0239b2bd3bf70",
+  "bindingsSha256": "a3389ef5533cadee539eef81096dce6c998ca507dea4b4f858e9486c6a126606",
+  "contexts": 384,
+  "contextsSha256": "3ce34cad9286ef1f19a906295f8e308956b135d2d69e248b0e840073ca841402",
+  "deferred": 0,
+  "distinctSources": 96,
+  "driverSha256": "72bee398524f2e5e290d3f357c44856d87c8e009be5f69da9fa3caa6ae67f28c",
+  "edgeDriverSha256": "1c9dcbe954d35162ebb5a163f38d8a9ffafa8832f91960e741d254df4aefc0fe",
+  "innerCallChecks": 48,
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 768,
+  "nativeSha256": "d3f6926a198105f5151b953abf676796c40e10b1578f53dd6b49c93ba7706cb6",
+  "nativeStates": {
+    "00000": 384
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "41d62d4db97c8418b1dca03f9eb137b359b01bc6c604240190cbb92b7b777c43",
+  "priorReasons": {
+    "whole_row_function": 384
+  },
+  "priorReportsSha256": "c4e4070d65e421563a41dc03d09347fdeae83d7372e49d5ce00eb331960473a2",
+  "reportsSha256": "a01f6f380a938b8fd2a56aa7651db2e8c31e95b2c914d30e63b7a518cb7bff52",
+  "resolvedStates": {
+    "00000": 384
+  },
+  "rowChecks": 768,
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "b2b49e68934e30d06fb20fb9a3baa1dae9b89604eb7bf3ac36323fe5da17fd55",
+  "surveyDriverSha256": "e06d5fc10f2135caecf2dc41e84f50d339ff3541fe0ca66872e38476e10e8a21",
+  "syntaxSha256": "57e7bbeabe65ea926b3236c301abb8f82bd2862ea2bca9f9081004e5ac7d1b2d",
+  "typedChecks": 768,
+  "viewChecks": 768,
+  "viewsSha256": "1d5af90b55770c194b728d7ec3bd3565e332b1b2e3f9013255204caa370f3fb8"
+}

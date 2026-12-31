@@ -1,0 +1,933 @@
+{
+  "aggregateLevelSurvey": {
+    "contexts": 4708,
+    "decided": 4708,
+    "deferred": 0,
+    "resolved": 3710,
+    "resolvedStates": {
+      "00000": 16,
+      "42803": 2496,
+      "42804": 1168,
+      "42883": 30
+    },
+    "retained": 998
+  },
+  "artifacts": {
+    "README.md": "db20f27a576ee8bd6476c1ebdf74d8d63f54a84e94ff99f03eb40e55113377c2",
+    "polymorphic-target-callers.json": "34cae684e97514162312ad9e9ee71e327f0fa6495f89394e61649cd983a0b250",
+    "population.json": "023486129e06a1332349206befcb85d27fb3ed4de89f4efd4bb7f4baf82ec104",
+    "supplied-statements.json": "86b64f3e5ff334a7699716c9123ba1f0b70f3ecee3322079c5966e727d3b9422",
+    "system-field-groups.json": "f7c4151e63cee76d9f290a7c9334bd6e3b3da59ed57cb37a0604edbb7f0fce44",
+    "visible-system-duplicate-fields.json": "358f1d1f4ac07b5de14d526ba6d0ad869110854db2335f48e927a0eb8ed0b75f",
+    "visible-system-field-notation-bodies.json": "3c1f1d6d2d88242d89a1518f43f68c47485f5a95ad87a4f024a6575732677994",
+    "visible-system-field-notation.json": "c4199119aa1bed63a2f983e4e35f5d40dadc89c7e025edbd7d7e6b14bc06deb0"
+  },
+  "baseCommit": "d2de6d22bdb7df66e1e622ba39f9fc6ebf2c34bb",
+  "binarySha256": "209c1ff26b2021b6921767f36056276ab8496a666ac4f36f70c682c567d260c6",
+  "build": {
+    "jobs": 3421,
+    "leanTests": "passed",
+    "scopeTests": "passed",
+    "warningsAsErrors": true
+  },
+  "coalesceRegression": {
+    "result": "42",
+    "spellings": 2,
+    "stock": [
+      "integer",
+      "bigint",
+      "numeric",
+      "boolean",
+      "text",
+      "json",
+      "date"
+    ],
+    "supplied": [
+      "jsonb",
+      "jsonb"
+    ]
+  },
+  "contexts": 5478,
+  "currentScopeControls": {
+    "assuranceChecks": 72,
+    "byForm": {
+      "comma": {
+        "canonicalState": "42702",
+        "code": "postgresql.42702",
+        "sourceState": "42702",
+        "status": "invalid"
+      },
+      "outsideOn": {
+        "canonicalState": "42P01",
+        "code": "postgresql.42P01",
+        "sourceState": "42P01",
+        "status": "invalid"
+      },
+      "systemUsing": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      }
+    },
+    "canonicalStateDifferences": 0,
+    "contexts": 18,
+    "contextsSha256": "4fd8300080c4df66ec6d83582ad921fcc63c136d4fc9c9e7d852a7d26656f687",
+    "decidedStates": {
+      "42702": 6,
+      "42703": 6,
+      "42P01": 6
+    },
+    "deferred": 0,
+    "deferredStates": {},
+    "genericRejections": 0,
+    "nativeChecks": 36,
+    "recordsSha256": "d2593dedc73f4883fb8864374019eb683557507ef90cf62e26d4af18aa390743",
+    "typedChecks": 36
+  },
+  "deferred": 0,
+  "enriched": 227,
+  "executables": {
+    ".lake/build/bin/sqlean": "209c1ff26b2021b6921767f36056276ab8496a666ac4f36f70c682c567d260c6",
+    ".lake/build/bin/sqlean_pg_grammar": "98fa3ea148f902a96fad9e1f6a1dd935d326c42f39e24dff76f85f8820b94b89",
+    ".lake/build/bin/sqlean_scope_tests": "48c3c2fc6723449855ea80e7f5e4b5400f8eb26cbde4315f8f06298d706c102a",
+    ".lake/build/bin/sqlean_tests": "acb6899322f60593b418a0ed5479c3d4b48a6c95a836951bad722c978a9b0985"
+  },
+  "fieldGroups": {
+    "contexts": 1520,
+    "decided": 1520,
+    "deferred": 0,
+    "fieldNotationOverlap": {
+      "contexts": 40,
+      "deferred": 0,
+      "resolved": 11,
+      "retained": 29
+    },
+    "resolved": 998,
+    "resolvedStates": {
+      "00000": 488,
+      "42702": 72,
+      "42703": 100,
+      "42803": 298,
+      "42804": 12,
+      "42883": 12,
+      "42P01": 16
+    },
+    "retained": 522
+  },
+  "fixtures": 89,
+  "focusedIntegrationTests": {
+    "scripts/audit_polymorphic_target_callers.py": "7e61d2fbd9641a647debead0727ae1f86b041da40624a23b60ff8d95747ea4fd",
+    "scripts/audit_visible_system_aggregate_levels.py": "c320f9b36a0b635c729cb9f1d673034eec5fef5e8cf4c75a0e5c7729ae0e0eb3",
+    "scripts/audit_visible_system_correlated.py": "a5ad168d9ecc14c31e0b363c37118d0b70b152d2759940023804e8f2e33f654f",
+    "scripts/audit_visible_system_field_groups.py": "c3bfe617903f1f5a7f70465d5660fa40b87bbb04f584d37bc5edda84cc27c56e",
+    "scripts/audit_visible_system_join_lists.py": "45087bc55b938115ec2721aafcb56d92fba87556b6d52f0268c84d71ebdb14e1",
+    "scripts/audit_visible_system_joins.py": "e06d5fc10f2135caecf2dc41e84f50d339ff3541fe0ca66872e38476e10e8a21",
+    "scripts/audit_visible_system_windows.py": "d589883e9e414f425d77c82cca44419a150e422c62d49b5441120c91e038aef8",
+    "scripts/audit_visible_tableoid_calls.py": "6fceb262432f519c839afd6e5508642265b70b37aa30facfee1f7efeaaa359aa",
+    "scripts/check_array_json_bodies_cli.py": "37b65a7aa166ea61150dfb234eb2895fd128c41d649e2f0fd7b4fd528cfac8b4",
+    "scripts/check_array_subquery_cli.py": "f76a531e92820b5ab949f8f6f500d12ac37d2e72d7b2c567dd11a4e02f40fce6",
+    "scripts/check_correlated_exists_cli.py": "ba3f9a667a30dbe5d2b2f7283651b4cb386fcb6364da20376ab688a3e2aeb995",
+    "scripts/check_dynamic_obligations_cli.py": "0d289e33a9efd4e9ee554542fb0851b6beb97724368b1ed2b89a611565b1de90",
+    "scripts/check_exact_builtins_cli.py": "84955b2407a606b9c4deeb104d1e4d0470a1c76f03bbe24fe0755a7e7529e32c",
+    "scripts/check_extension_sql_definitions_cli.py": "a245766b915bed761411f57a8b8c9dbde70b8bfb55bfea9b70e7eb6c9af66325",
+    "scripts/check_fresh_static_replay.py": "434def4004a1a3f11dd1a05f2e06f74db07a55b1065874a332969c9a81d0c271",
+    "scripts/check_guarded_utility_syntax_cli.py": "cf1a7959372fe09ec75902e718a221cf4e559fe5ca4f37a15ca0c500622bbfa3",
+    "scripts/check_information_sql_bodies_cli.py": "9380e6f3c0bdb130fc33795cbabd57923fbdae47eb038193cac11649c4d11f92",
+    "scripts/check_initial_extended_queries_cli.py": "e81f5aff0c30eaf9711ac45b9ae66400f4a69aa25ec249c7e9cca1b8787f5882",
+    "scripts/check_initial_relation_audit_cli.py": "3df1c4f5a1cc2b5acaa531a769cd31fd4bb0e0b36f714f47b39898efd1f9f8b4",
+    "scripts/check_initial_scalar_boundaries_cli.py": "f0d6b626608307fdbdb1aac674989407df8ed33cca2c9418bf4687ba50d87908",
+    "scripts/check_initial_scalar_calls_cli.py": "49a58e5c42e63d11ca862f403d180d988f4e273d393654dd5a013cc8183602ab",
+    "scripts/check_initial_sql_definitions_cli.py": "e4dc40bcb92f125f38ac5eda019030b6f9b8762577bcf71747199623491997de",
+    "scripts/check_invocation_supplements_cli.py": "7391c14b186bc4be76c84ccd306a5791caf667a367f8bc11132a0f9b0bf90402",
+    "scripts/check_join_contract_cli.py": "638d555e7c3a347c7ac32597950024061fc387233b1670486c3327e10f0d950c",
+    "scripts/check_language_routines_cli.py": "0791cf4a55c298c83814d2071d861e28c1fdfcbaeed3013c15c16f3cfa2ae659",
+    "scripts/check_lateral_cli.py": "fa82e0f9d170e610afe7d307ca70db5a74021b89d140937ebac4fcf8512337de",
+    "scripts/check_literal_statement_coverage.py": "e7507b7ad754af26008c82f1c0e8362fd4e0f41bfc14752594c61453b10d597c",
+    "scripts/check_local_fixture_coverage.py": "64fa05675ea19dc82ef0c246d45717817d40be3aa3fd8ff0a83192fb521c416f",
+    "scripts/check_merged_join_cli.py": "b96bd8efc1de7ded147503dc8339cee853d71123643a9272c99b993e23753a7c",
+    "scripts/check_plpgsql_catalog_bodies_cli.py": "40d51c161f60beb56565ecca077d09ad8b481a6eef7ce9a2315fc731de527806",
+    "scripts/check_plpgsql_polymorphic_entry_cli.py": "1672fb5bc58954b4dbd715a165a8161045b2d59db5a1ce831224429b3da96624",
+    "scripts/check_plpgsql_polymorphic_projection_cli.py": "5d23d13dc10f76b3d79969251b76f6414f495887ac165612c31beb7b99ffff51",
+    "scripts/check_plpgsql_polymorphic_return_cli.py": "b44eeb5b44e276581e8b26c7046ec9f3115fb3d64140a6d77c8b2ec2b866c39d",
+    "scripts/check_plpgsql_source_bodies.py": "e83d73cf144933121a6d02fa3d1e68f3b0cfb20f5a6ef1bc0a8f7328994a5425",
+    "scripts/check_polymorphic_obligations_cli.py": "e9c945832e96197a0048400c93cad9174c6201a99635f0585e25f7cf7c3bbcde",
+    "scripts/check_polymorphic_routine_bodies_cli.py": "7f25a6f5291ebe20ea19c68ddd164bd591b3a63e5d437b628f06467c628f82b8",
+    "scripts/check_polymorphic_source_calls.py": "4746d7786812244f5b50622617ce3676365fc3e968921ba4d26364e28859a268",
+    "scripts/check_postgresql_production_pairs_cli.py": "787089408921d445c8b40d8f98822ceaae08c36e801fa236bd36d5d98414be79",
+    "scripts/check_postgresql_static_progress.py": "9d893a381c5a4cd8eb11a3516ae47d8b24072d0214a5630252df1fb869064c78",
+    "scripts/check_quantified_subqueries_cli.py": "f07fa3afd16a21b0efc93706d77e1ba84ec97660fe449a278a5fee056aee4d8a",
+    "scripts/check_row_in_subqueries_cli.py": "b67699e6e898bd79d31c690f2dca6d158f1840a4c7f075258a4d94658a080e06",
+    "scripts/check_sql_additional_invocations_cli.py": "06d34a4fdbe50720a08f4e151847f50d6a2c644e8645e7a2df762b29a3b5331c",
+    "scripts/check_sql_entry_vectors_cli.py": "779771d72b5e8ef82271be34e524ee2503157dd0e777f35a3e0010dda1cd60c7",
+    "scripts/check_sql_family_context_cli.py": "5cd37512ade7f9fc6f81a00bbdda164d82fd1f75cf22f66ecf81069930144a53",
+    "scripts/check_sql_polymorphic_containers_cli.py": "40c44b24e2faff75e71cbb2ee3c7b673d5e214723c08b8100adf310919445c83",
+    "scripts/check_sql_polymorphic_families_cli.py": "50b215570e78a0ebe5c6ba6ac56d696676e5cc0cf096a4e6e4eddbcde5122559",
+    "scripts/check_sql_polymorphic_frames_cli.py": "3964b5b4e7bdee08919c300212b59e103f2881a98e338c28528bae3d2977f60c",
+    "scripts/check_sql_polymorphic_operators_cli.py": "707b2170e323b90ccd1663aa79b0a57af27286c86fd6a3096021b1dc8c3fa6a4",
+    "scripts/check_sql_polymorphic_projection_cli.py": "6c63a338b7e7ba03265e6e87650f9a31216333d881803f0634f1c358e73e45d2",
+    "scripts/check_sql_source_bodies.py": "334dace9eacb127b606357a42d9910be88b7aa3ced2b77431132d82a81f6e13a",
+    "scripts/check_stock_routine_entry_cli.py": "8291b3acf494b58c37391380b8adea3310a5aa3be5be32f9226cf2cd87511cb3",
+    "scripts/check_subqueries_cli.py": "5e840b9642cbde344bbe7633e8c9f8f7dd77f20e004dada28354e05ae6fe6adf",
+    "scripts/check_substring_cli.py": "c4124fca779dfb41399b268b6b9b6dfc770d2e094ae1103a7311b46bf2154355",
+    "scripts/check_supplied_scalar_calls_cli.py": "2f374de1685dc0683f5e6cfb1597006aff5900197b5ab591e3be7705008a8075",
+    "scripts/check_vendored_postgresql_cli.py": "06a2ae1b9548b88ab57a8a0f3dad605aee50dcbd486e838dda41e4c6b77a52c3",
+    "scripts/check_visible_additional_cli.py": "f1c57cc8057f5fb01764b6b48d8403e8388c0a31bb8ef71fb9d9e05a6f192ed0",
+    "scripts/check_visible_compound_cli.py": "6b416207f95848b53e630050f7f3b8cedde6c74c9b43f2d28ec1dcec5152fe6c",
+    "scripts/check_visible_derived_row_calls_cli.py": "96f3ff0d8059cf809e25608c0117ce179193bd46c9bee30fb753da1823785c1f",
+    "scripts/check_visible_expression_bodies_cli.py": "f15fad14b71b0e3de6d6fbc861d4458a71a0aeb9af0a151adaa5974cf098c5ed",
+    "scripts/check_visible_expressions_cli.py": "63b4f302c7043c744c47750b22a52a6eab6ca403fef647ae032c5d983af267c8",
+    "scripts/check_visible_implicit_cli.py": "e6b36aa87bfa6a844a9517043b8ba1184f6dd1a4ab4df6661f037c36fa2d92b4",
+    "scripts/check_visible_literal_bodies_cli.py": "b2ed26d0bf4a3c8eceab3bff4bea86a54279727d891eb9ab99cde6f3a4fcccc8",
+    "scripts/check_visible_nominal_bodies_cli.py": "a737d336c3b7692efe9a34f811cef8ef4e4782b01919d9125153da27093b3758",
+    "scripts/check_visible_nominal_fields_cli.py": "14b294e1275600e84a5c85875b338156bf8b0d8f5e5768d2e69e6321a1f7794b",
+    "scripts/check_visible_row_bodies_cli.py": "01ee548866c6f26e557aee32aab3cef51b4c14a5051085d6ef9a3f305bb371c2",
+    "scripts/check_visible_row_call_bodies_cli.py": "9917f753e827bee5b1b315f405b937d224b6a97407d656ca3a82322c18adcdec",
+    "scripts/check_visible_row_calls_cli.py": "58a54d455829e37e2ca6c2a64b7f82690f09bb28e94956e26f7aa6f7dbcb431a",
+    "scripts/check_visible_row_coercions_cli.py": "c157df100eee3d47c8c4e496270552312fa750194cf63b034c2241524ea3a5fa",
+    "scripts/check_visible_row_fields_cli.py": "48fd995db23d0948fae5781441e41df4bf1474e97cbf4ac70f6bc88239e7af80",
+    "scripts/check_visible_row_projections_cli.py": "0f0d55428fb0d578f23d07a5f6f06181df7e0fec0d3d71fa4ff50d8bdccbe82c",
+    "scripts/check_visible_row_results_cli.py": "a604bec6ae7f18fd83441d19a516ab804366cc5e55eb4719beed2fd80105328a",
+    "scripts/check_visible_scalar_catalog_cli.py": "6c0bf2127956ab53707a4e771e3f559443155ddd10f9378859e7017a985f7a69",
+    "scripts/check_visible_scalar_paths_cli.py": "2c21a739d3e1b01fb4052637ff0ae4bd5a31b85a375d62dd08ef23fa3aa40b4d",
+    "scripts/check_visible_stock_row_call_bodies_cli.py": "645f6e25b40920d21e2a8ec5921b9636ff1420bca0d57f2a8e957c862b15201a",
+    "scripts/check_visible_stock_row_calls_cli.py": "9ffdea01ec5a8459a4f4bb07e63099b3ffca4911c562b58707a75f3f64d8b4ec",
+    "scripts/check_visible_stock_row_misses_cli.py": "c4e5f339ef2af705fcc9d23e5ac2b1f2606cfa1c74013fe6b94ea702e9091661",
+    "scripts/check_visible_system_application_bodies_cli.py": "ac356fac901b2aa5285839dcb12f19a0ec12010adc01ee76a5cb31ff83c26b48",
+    "scripts/check_visible_system_application_expressions_cli.py": "204ed751a4efb49c76ecc8acb523988d506cce74e1896ff2aac9ae7ae7217ec7",
+    "scripts/check_visible_system_applications_cli.py": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+    "scripts/check_visible_system_call_bodies_cli.py": "cf0b266714f6744ba57db6aa605fd1bd4ae1821b4fb23994c129475c92e839d3",
+    "scripts/check_visible_system_competition_cli.py": "07296b61d5fb8b2ab2eb27e22cc4c6f9cf0a4af81ef92ff6414cbd15f8635282",
+    "scripts/check_visible_system_correlated_bodies_cli.py": "e5756036e9561c4e1769720d8c7aad71dfa76ceb431b41261f3b0fd57a9dcffe",
+    "scripts/check_visible_system_correlated_call_bodies_cli.py": "8333af2cf10e93d0de9044072a983b9c99ddf9b25e0a6fb39856a584cded918e",
+    "scripts/check_visible_system_correlated_calls_cli.py": "b9b4e39169207cc7b623cfd6fefa77be774cb74872aaf03ac14cede2e2ecd9a1",
+    "scripts/check_visible_system_correlated_cli.py": "9f819e99f794e2dc0c4f00dc13d43aaddfadad2cb3fe6e833253da62017fdf9a",
+    "scripts/check_visible_system_correlated_notation_cli.py": "b6837156f5036b7737b5d3750795b8d58869abfbce866e7b6f24a0dd27a940d2",
+    "scripts/check_visible_system_correlated_scopes_cli.py": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+    "scripts/check_visible_system_distinct_cli.py": "7e2c71232ed3a8678a17ffb1de3a7d2dc1ef5b27a0fc319f9f980f3dc738f918",
+    "scripts/check_visible_system_duplicate_fields_cli.py": "1431b45ac480f47e074f314aaf003cda898ac351a4f81e11b67cc12ba90a9585",
+    "scripts/check_visible_system_expressions_cli.py": "497b38e40e9e573a59cbadf665e979e466775b755f5baefdee2a4a3965586883",
+    "scripts/check_visible_system_field_notation_bodies_cli.py": "fea60146719cfaf87f12f57c098846b3bea96302d9bb67f72b3f6f1647cf8795",
+    "scripts/check_visible_system_field_notation_cli.py": "ac4be99081abba8cc6d77f5da3fa08a451d38d7dea5624bb4ed2888e98d93141",
+    "scripts/check_visible_system_grouping_aggregates_cli.py": "212a430a712e7db5508a573dbfb69f95aa7ebbab0fabe921e49ce5a1547e1601",
+    "scripts/check_visible_system_grouping_bodies_cli.py": "b6ec4dd40f1835477efade271b96e90eefbbef761790155033e0fadd7eff025f",
+    "scripts/check_visible_system_grouping_cli.py": "8803981975440f4c64454944fb22ea046535fad188428e285d13ca6968de1870",
+    "scripts/check_visible_system_grouping_edges_cli.py": "62dd1ba55f615543e58eecaa2206afb71a55d2e5962c69353330f381722cd8b3",
+    "scripts/check_visible_system_grouping_keys_cli.py": "554b03588a393ab9e6ed8f8ff1c938a90a55774ec1076f20b452636ba0f8e076",
+    "scripts/check_visible_system_grouping_sets_bodies_cli.py": "b8227538fb56e5e9eae710490156be7e863256546c5390523700129c5ed17fae",
+    "scripts/check_visible_system_grouping_sets_cli.py": "d5072e85325c44f1ade6058950648decb42df234c3ed60f2a36ccb5d1d3b23fb",
+    "scripts/check_visible_system_join_bodies_cli.py": "ffe74c656734bfe5c1e5da3e6ce43be1b065bce93cde78a8c0933543eb4fcf4f",
+    "scripts/check_visible_system_join_edges_cli.py": "1c9dcbe954d35162ebb5a163f38d8a9ffafa8832f91960e741d254df4aefc0fe",
+    "scripts/check_visible_system_join_fields_cli.py": "72bee398524f2e5e290d3f357c44856d87c8e009be5f69da9fa3caa6ae67f28c",
+    "scripts/check_visible_system_join_list_bodies_cli.py": "7942def06bf45d94cd948d1d2148ff703b24430b479470858e9f2a7cc71eed34",
+    "scripts/check_visible_system_join_lists_cli.py": "5dcd2d7746b2884ee048d15ef14c2b960c21eae53b5a56c176ee2b29b7c8d81e",
+    "scripts/check_visible_system_joins_cli.py": "3ee8d2223f881723c178c8c51c84d964027e40bda569b28ab94314351f2e1692",
+    "scripts/check_visible_system_overloads_cli.py": "5c492f6959df26e18a34bb92a643d172ea51109642eb235b0e3635f714a5c3ff",
+    "scripts/check_visible_system_row_calls_cli.py": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+    "scripts/check_visible_system_siblings_cli.py": "7bc2003d24f35622bb95062f3d6af8fff54f8526f380053fb5b213c3194701b1",
+    "scripts/check_visible_system_window_bodies_cli.py": "12042f8bb41b69156113192dada678003ab5ed43fb4442b3fb6c0b0e6efe6483",
+    "scripts/check_visible_system_window_controls_cli.py": "a901fb70efd2f3ceb86be179c236e2c60cb4d3adbc005fb21271c7eddc7c0fb2",
+    "scripts/check_visible_system_window_edges_cli.py": "42265c80b51dfeda905d9bf09b8d949ab641edf10b0cc44583af5f78dfd2d112",
+    "scripts/check_visible_system_windows_cli.py": "1305993e5b7b0ba00d43dc65a7aeecfd83089048c97c96f517f8f7dbed9a62c3",
+    "scripts/check_visible_table_expressions_cli.py": "06c70ac3b05d4cf1881652f57d6e0f9edd1b240e162cbe88dae22d1ac7196e1c",
+    "scripts/check_visible_unknown_cli.py": "83850458bf67ba60867516b5c066fbc19bd4069cdfd9a49a6ff25a33b19620d6",
+    "scripts/check_visible_variadic_cli.py": "16185b2f6d78d2c6eab569a1ae226586000034c7148c259254c96ef30f3f38dd",
+    "scripts/check_visible_wider_cli.py": "809eed2dc9017805ddcb44783f485d42f00f80ae87634dfb4abe74de6ff08724",
+    "scripts/generate_postgresql_oid_stock.py": "99e34408dacc6b02e3193f53292f63766d5a93179747ba75a80ae4a411ada9c2",
+    "scripts/generate_postgresql_system_stock.py": "28ad6a7865d66cb5a794110c2cf914fe076869a987c103873be27ba460401133"
+  },
+  "implementation": {
+    ".github/workflows/ci.yml": "a4a5a5c12c21ac4f47e74160ca2c00f6f1599da87d7e84b8ea2e6d2c75c5622a",
+    "Main.lean": "38b626745d3e28510b38eb4521b5d4df016c1e5a096f95d59cb78ea075d13fe3",
+    "README.md": "76ebf229069cd1bd036791232743f7b02301de1e675cd45354f6adf78450019f",
+    "SQLean/AdvancedEquality.lean": "e036fab68ecfc26b9f72152114e8ecfd367e7f00e4302526104b4e94c2faba2a",
+    "SQLean/AdvancedParser.lean": "b5111a08ca04ec579a099ad3692b32cf253132b7792e1a9daa682c3d1cd241d9",
+    "SQLean/AdvancedPretty.lean": "8d1e38d62612aea137187608da2d0fe05ea91469708b147d688f024ba8d14d6b",
+    "SQLean/AdvancedQueryValidation.lean": "0cf9777d6e062c31695ece19788aad0c2979a6bd9fd590e585466bb77e57e19f",
+    "SQLean/AdvancedSyntax.lean": "31800f60d6d059288f73fd3316661da6972c3cc1f05505e0bb26d4abce88a046",
+    "SQLean/CopyContract/Spec.lean": "b91f80258e5b16a46a45df86a35981ba38429523fd106a4622b698e5756ec004",
+    "SQLean/CopyContract/TargetLookup.lean": "8352e4c951c12a15eee0c974dd943702005a906ee1d81cdc8cade63965826633",
+    "SQLean/CorrelatedContract/Spec.lean": "264f0876f2187114742802a3d879b6532a0ce384c07872b6c460afd70040c4dc",
+    "SQLean/InitialCatalog/CatalogSelect.lean": "15a2b7927170ae42de392f98e41af7b0751cf05d4bc936a8b6f27cc243d594ac",
+    "SQLean/InitialCatalog/DescribedTable.lean": "425f6c3dac9c1c700d62b9495780112916dcc4e92dc4106b8262091a119ef81c",
+    "SQLean/InitialCatalog/DestinationAnalysis.lean": "753a952245902237ca32604ac4e2e3ff278670c061c5a24236225c1096617835",
+    "SQLean/InitialCatalog/ExtensionEntry.lean": "918f3210ecc9fb588769c95b07858dd38756804c5f368b9a0169e46d3170c101",
+    "SQLean/InitialCatalog/IsolationCalls.lean": "faccf6772325d9f105d55584ea72bc55bee58d8d0d5080cc10c80c46c8c072af",
+    "SQLean/InitialCatalog/LookupInputs.lean": "4ee796ce64575fe62ff9dc339f28772b1bbdd5f56cd9daa3ba4dafc8cabcb73d",
+    "SQLean/InitialCatalog/MaterializationRegistration.lean": "2dc4aa30fc5bef7daa4923e31b0c8bfd576ba42b7de1f97c10254b7b0472fb8b",
+    "SQLean/InitialCatalog/PreparedQueries.lean": "bb46a971a88aafc47894ef4421c76f5edb0b6dbfb431f9b8035c2c2b2a893a58",
+    "SQLean/InitialCatalog/QueryScopes.lean": "2a6c634179d4ff88ba63782bd7dbcd8999a075cf9ad76d9087259de7a517145d",
+    "SQLean/InitialCatalog/RecordSource.lean": "d695fb8121087913166022fbc6e993fa12450afed1d292f97db0640a1679f903",
+    "SQLean/InitialCatalog/SystemRelations.lean": "444ecd429820aae41730fe35d55f998c59db32b138279b68d6cfa2adcea7476b",
+    "SQLean/InitialCatalog/TableCalls.lean": "784e3f7e8f196abf42e9a1b4b2e6b7352e9aa9f8ff0a401ebe0a36e123652277",
+    "SQLean/InitialCatalog/TargetAnalysis.lean": "08f2a7c33edbb5e0827220c552621966f93de32299f94e116e39f21f060445ac",
+    "SQLean/InitialCatalog/Transfer.lean": "fcfff24c43e763b7eca1147e5f4f154f3147bdc21e000bb84cba80b5623d383f",
+    "SQLean/LateralContract/Checker.lean": "a0aad8bea5ae85f3af3491ba38cf7ebaf5db3e7a0c9de649e4ccde31effa4c97",
+    "SQLean/LateralContract/Spec.lean": "477bea1dda3987a769e304b680746247605255a486b82f4a5dfa774efd6050f6",
+    "SQLean/PostgresGrammar/TypedModes/AstJson.lean": "5ec2e9befa17d9de0a892e8039bef2dd38b10ac58fb0908a390b9f76f0dfd09e",
+    "SQLean/RecordContract.lean": "70d87dd4d1958167e893714b58f19ceba5da99df07cb6985f4b4428a42920379",
+    "SQLean/RenderContract/Admissibility.lean": "bb7764a9847afc8fec07de577da6b8efb9f428a15627abbf28baa924e3ed8b8e",
+    "SQLean/RenderContract/RecursionPreservation.lean": "7b0fba30311f1a18c3ccaa4a368ac1474116543a2d131bc043a6ef331d9d5b8a",
+    "SQLean/RenderContract/SQLiteSerializationProofs.lean": "3342dacec8ad9053e44ffa522671c8dee2bf9477d3d57eb13296fb1366b6eea5",
+    "SQLean/RenderContract/SerializationProofs.lean": "40acb839b8f5b618ab1db3d90ae24c5a06f55e29e72c8758e4364fe105abbaba",
+    "SQLean/RenderContract/Translation.lean": "e33daf959e9b03fc23cec89be044ce47510a20825f89bb6d51f0125b7ee7db8e",
+    "SQLean/RenderContract/TranslationProofs.lean": "129c4188053a52a1b285524df24f8c7952308939eef7de5f9b28edabbb9eb241",
+    "SQLean/RenderContract/ValidityPreservation.lean": "fcf615a5a12d8e9437dc06beb205260b4511a154aa9511eac936fe44286fa491",
+    "SQLean/RoutineContract/CatalogSQL.lean": "280ecd71eb9900e86c24cb617904456c9dcd9fbe57f476ad6bf5792e3e0db00d",
+    "SQLean/RoutineContract/GuardedBody.lean": "1838b1ba564ec8dbaae887e86a4bca5a6b89c87d491a2692ec50eb0f24ef2432",
+    "SQLean/RoutineContract/GuardedOutput.lean": "0383a458dcab4eeb4897eedc2175e17ad20cc25fa75f983dc6f7bd331bffa3f5",
+    "SQLean/RoutineContract/Spec.lean": "d271c474dc8e40d83454a3e7aa28cd9d0fc0643e04144642fecffd7fa872051b",
+    "SQLean/SQLitePretty.lean": "1b01e3a3b0320769c6ff8d6f6989a33b4f9c56746d0da32ce94b3e746c1d48a0",
+    "SQLean/SelectContract/CallBindings.lean": "8556d7c636f1274afda1f343c9ed492482965725b645501bdb217af194fdff42",
+    "SQLean/SelectContract/Checker.lean": "d0aa64fc77802f03928fdf021a3129df518c49dcc0b75617bfe5b529804026e5",
+    "SQLean/SelectContract/ScalarOperands.lean": "4da0b7b7a0a57403865608be8db20e32abc9c4d5c0d59b39d5fa1aef9d92e31d",
+    "SQLean/SelectContract/Spec.lean": "b4be3bde089881d5f50fd209896e20554671b58113d36e9293c78c65bed546cd",
+    "SQLean/SystemAttributeContract/Checker.lean": "b4843945ddde87612ab17131b79d43db157baa7b2e779ef767a4feab55d3e872",
+    "SQLean/SystemAttributeContract/Spec.lean": "16d2f183e3e34ebdbc33b64f533ac9edeaecad9e1c612948cdb3c928eb77308f",
+    "SQLean/VisibleScalar/Body.lean": "121f77636172aa82bb45b120147318b2096182815f62ef369756e0e9f32a05fe",
+    "SQLean/VisibleScalar/Composition.lean": "f8b55e4b65b5cfb20cc5b59e956b63bf299553ab2fd7a764721c7b27d9378d28",
+    "SQLean/VisibleScalar/Correlated.lean": "e773b6eac911f74124363df8f27d70abacda123d26dddfaff45dcc41c2fb51e0",
+    "SQLean/VisibleScalar/DerivedArgument.lean": "3fd231f52dac9357bc11cf3e7fbc01ddd9fb404ac3ab1e104528712a6a58acf0",
+    "SQLean/VisibleScalar/Grouping.lean": "e6d4b5b51186f1db74cb73a27ac3c5de253a9487238da0cc797fd9fa308f2c05",
+    "SQLean/VisibleScalar/Join.lean": "da1538c704892df75a73c4b7bd579937f1ec39bc76e93dd008f0fcb9736e95a4",
+    "SQLean/VisibleScalar/JoinFields.lean": "c5e739af036e43462f7aa887063798692dfb2b9c59a63e0e581c94959c6f5a51",
+    "SQLean/VisibleScalar/JoinPlan.lean": "e5e2eb7bada890ff953047f3b6ff1dfb1617ec6c8e11b8b6aaf75b88a68e244f",
+    "SQLean/VisibleScalar/KeyMetadata.lean": "beb5568e75d27e8985d273c4df31233e463a1a1d8c41046893dd06ef5a481144",
+    "SQLean/VisibleScalar/Lookup.lean": "dfd2a28d1432e9367841a86ea54664d4b45f6e0beebf9f8df8fce9f2e3c69c2b",
+    "SQLean/VisibleScalar/OidStock.lean": "683db297a0c332b7d44cbbf8eefa99be8efe678bb396943048e5cbc9abff262f",
+    "SQLean/VisibleScalar/RowConversion.lean": "a38112e0a6667f78d853969619c72737f2cb1a1d362144274b9a36f3f20f430e",
+    "SQLean/VisibleScalar/RowField.lean": "3a5211c0f2cb1895052d2b43640b3a622b65bff0348bcfa31c006a870e078a69",
+    "SQLean/VisibleScalar/RowResult.lean": "9fa322224686194d54ec8f115beb2f1560b45c86f040eb1b07b627f90f9db9f4",
+    "SQLean/VisibleScalar/SystemCall.lean": "a1fadbe0490125fc52e21e0e042017d05fcb8535e94cb683e3fea91abdc30a46",
+    "SQLean/VisibleScalar/SystemStock.lean": "e87bcf43ee6e7462c2ca57d9bdc530e3795bb7292d53715ea246c9517826106a",
+    "SQLean/VisibleScalar/Window.lean": "295e97ca7d1d063af7b6a5d02cc0f37b1fe8230402efbe1890662c3245b8b049",
+    "SQLean/VisibleScalar/WindowPlan.lean": "18654f5e1d0e050bd987f92e51e95d1cdf92bfdcbf7821487a18d21e47e8fc74",
+    "SQLean/WindowContract/Spec.lean": "328b063ce1817574b5b6ceeee7c80a1ffe384900936133e25129085071dd3533",
+    "Tests/AdvancedCorpus.lean": "8a8bf8b6183ea6688445673b1ddff9ddbf0f3a55d682d978fa0de853fef6508e",
+    "Tests/DialectRendering.lean": "de394200b2222f4df075fc9f7d150a81298d5113d754c908004276140ed31e95",
+    "Tests/QualifiedNamesContract.lean": "fe686dddc29ff7fbf5c1fe242a71a3ae6964e1be1015089610309448b6065f12",
+    "docs/corpus/typed-coverage-v0.37/README.md": "ddf3ed5e2cadd80f1dc826c781431c7efd79c1f47b323163b29e43058caf5b9c",
+    "docs/postgresql-16-typed-coverage.md": "f1fd2a645c509894eab8bec21b125b89e91e98d58a51052fdfa54816bd681f4d",
+    "scripts/audit_polymorphic_target_callers.py": "7e61d2fbd9641a647debead0727ae1f86b041da40624a23b60ff8d95747ea4fd",
+    "scripts/audit_visible_row_call_names.py": "4ef6f83b46765652308c33a1650e12b52bf42e3650848d0f2503cd78b5fb8f86",
+    "scripts/audit_visible_stock_row_calls.py": "049418b582479951be672951ce5af393ed16389fc6bc8cf696bc13a388e20b4c",
+    "scripts/audit_visible_system_aggregate_levels.py": "c320f9b36a0b635c729cb9f1d673034eec5fef5e8cf4c75a0e5c7729ae0e0eb3",
+    "scripts/audit_visible_system_applications.py": "85f9d437cd5e9ffa37dcecefc2659190f198be9ab4c10ea92a8333abb2802cb8",
+    "scripts/audit_visible_system_correlated.py": "a5ad168d9ecc14c31e0b363c37118d0b70b152d2759940023804e8f2e33f654f",
+    "scripts/audit_visible_system_field_groups.py": "c3bfe617903f1f5a7f70465d5660fa40b87bbb04f584d37bc5edda84cc27c56e",
+    "scripts/audit_visible_system_field_notation.py": "0ae090939a3b4fa53af6f12979ab6fd93a810c2ef35daec347aab461632ace9e",
+    "scripts/audit_visible_system_grouping.py": "7d8ed0bdd11c546304e195c80c6912a0d9f5e571c43377f66a7c85cc4323ce48",
+    "scripts/audit_visible_system_grouping_sets.py": "8a64bd8c9768dca8f476f326574be1064a60ef132b931ebff7d2afff2caf8c90",
+    "scripts/audit_visible_system_join_lists.py": "45087bc55b938115ec2721aafcb56d92fba87556b6d52f0268c84d71ebdb14e1",
+    "scripts/audit_visible_system_joins.py": "e06d5fc10f2135caecf2dc41e84f50d339ff3541fe0ca66872e38476e10e8a21",
+    "scripts/audit_visible_system_windows.py": "d589883e9e414f425d77c82cca44419a150e422c62d49b5441120c91e038aef8",
+    "scripts/audit_visible_tableoid_calls.py": "6fceb262432f519c839afd6e5508642265b70b37aa30facfee1f7efeaaa359aa",
+    "scripts/check_call_actions_cli.py": "fe7c7995b620cc63e7561660bca186762fa6dd36d2281d4215e1023b7d4d430c",
+    "scripts/check_call_bindings_cli.py": "0f68944997bf3b1024f1a1eba57b3b7f5a460016995ac054e7ae02334c4c0ddc",
+    "scripts/check_call_resolution_cli.py": "aa0c51c7476ce4aca2cd8661f80669404e9c0920f479725b33ea2d1d92129e70",
+    "scripts/check_cast_actions_cli.py": "6252174eab3a333762ce0fae674d085925f11479a8f8c9738c476d2725beaa1a",
+    "scripts/check_catalog_projection_cli.py": "62a437421eada7de3d3a161d05b1ac0cd31ece55e0caf9e6c1a987b20f653b7c",
+    "scripts/check_catalog_sql_bodies_cli.py": "88ad858ea4cc3e05d00ffc5d4ef332f4b89e0f83623359574ff43b1db11a0139",
+    "scripts/check_cursor_dependencies_cli.py": "7a14934c15dc11b20e8fa8a6cab6dc4c4f569c4058bbbcd6d87fb797e3b2f606",
+    "scripts/check_cursor_scan_effects_cli.py": "606c7b069529ca65a8ce3f401bbc1da75f856069f62b7207aa39ea2afc40805d",
+    "scripts/check_cursor_session_cli.py": "118fcae578a94bde2b97c4f076c7be2564508c632c28eed4197c0870902276da",
+    "scripts/check_definition_prerequisites_cli.py": "952b69e6435890e0b8505dcf44f1cc3b0d2ccae4c58332043a9d8de3e0af65a5",
+    "scripts/check_empty_raw_expressions_cli.py": "c489d10cd7b69414b82574dbba51032d9e9eb4445e35f8978eb6cfbc40c5dc73",
+    "scripts/check_expression_resolution_cli.py": "9c289d967f4d93501ba7a07c58c66dfae64aa8b26ca06d620464ca09b23dda9a",
+    "scripts/check_extension_projection_cli.py": "443bc39913099f58dee0c6afe5272c5edb89ab170b290a6b893e0b740de90826",
+    "scripts/check_extension_sql_definitions_cli.py": "a245766b915bed761411f57a8b8c9dbde70b8bfb55bfea9b70e7eb6c9af66325",
+    "scripts/check_identity_sequence_options_cli.py": "c10f37d656eac8ff2aaba440996ec2e21690ac1816f098c9f4b4e5b9a5af7814",
+    "scripts/check_initial_catalog_inputs_cli.py": "1be216568aca290dd048a07553a1c20788c0243c3a49b8e7ee5a0e275cd73979",
+    "scripts/check_initial_catalog_scopes_cli.py": "58661c5d92df2831c2274ab980b3b429478303c7f125870cecf9c7bb7a4417b9",
+    "scripts/check_initial_destination_analysis_cli.py": "a4c42cdbaab4c9cab7a91ac29ed8f5c45d7c687b03c45598447ce46aa69b15a4",
+    "scripts/check_initial_extended_queries_cli.py": "e81f5aff0c30eaf9711ac45b9ae66400f4a69aa25ec249c7e9cca1b8787f5882",
+    "scripts/check_initial_extension_lookup_cli.py": "0a16a028b6a9a1dce74b7a72392edde0c1779fcb20d992b70d0135b5baad2b58",
+    "scripts/check_initial_installed_sql_cli.py": "19336c76ab2aff711ff9123252ae552b603344072f8a6bae6240e4c9d46dfb3a",
+    "scripts/check_initial_isolation_calls_cli.py": "773a515ee3caabc8e5006685e6368250c964492ea16f175e05a92a35b0d01186",
+    "scripts/check_initial_pl_inline_cli.py": "f79219ff27d5adf77ad12880c6eb63e164d26d1596f71f95c74c6d3fb70b2933",
+    "scripts/check_initial_query_scopes_cli.py": "24d2c55ab3fd2580143def56e9e4c9e563fb0f0bdae332f6b846ba6d22f8c764",
+    "scripts/check_initial_relation_audit_cli.py": "3df1c4f5a1cc2b5acaa531a769cd31fd4bb0e0b36f714f47b39898efd1f9f8b4",
+    "scripts/check_initial_session_cli.py": "97a4258b76db3519a19cf6c5a1e41a50e43d2fa8f1da45e3e889642af6a94114",
+    "scripts/check_initial_standalone_calls_cli.py": "a64a7c84dbecb708714a01d3491fbd259cf7a61df9375f6caa36545d9cb806cf",
+    "scripts/check_initial_standalone_destinations_cli.py": "59dc8f693844e73e4f32caa8cfb3b063b11663d2d71f06f808e186ad46f67bfd",
+    "scripts/check_initial_transfer_cli.py": "f30d4ae251cc8d5888e766e2513abac821547463f9474a7967f3217023a731fa",
+    "scripts/check_invocation_supplements_cli.py": "7391c14b186bc4be76c84ccd306a5791caf667a367f8bc11132a0f9b0bf90402",
+    "scripts/check_materialization_transitions_cli.py": "49fd68efab4590b8e31e005c0f7b28d9155f5027c8864d7f1e1b62da4c37cd15",
+    "scripts/check_plpgsql_fresh_registration_cli.py": "6dbd57403cd74406ab594b6e1795b0f5d7508e7185fa3a3e177317829f1bbf36",
+    "scripts/check_plpgsql_view_inspections_cli.py": "442530e67056d48108d978e118f662bf236a02ca634500721bd1e65420a1af1a",
+    "scripts/check_polymorphic_aggregates_cli.py": "9d2331ec3d06e409f1ae164784e763da410be6576990c6aef9d1a739c7114954",
+    "scripts/check_polymorphic_distinct_on_cli.py": "d7694e24f3d13109056deae27a69d1b2d1d6b15dc46988df48b24fba47961aa7",
+    "scripts/check_polymorphic_explain_cli.py": "e61a421138c57aae446d1cf07f4e0ea6a6b76071ce50eab0c41ffc23ab9f637f",
+    "scripts/check_polymorphic_filters_cli.py": "1c94e8cbb2e81085f2a04a33c1df589dde1e9901bbb866c52e83be73091d79e6",
+    "scripts/check_polymorphic_from_cli.py": "5d3d3df7f4c32551fb9d80ab60e1edaf52cee42c00a49ac47bd328293a1d83ce",
+    "scripts/check_polymorphic_grouping_cli.py": "4d8419414a12560f719b9efd01c4632b1288374558b6b7ec1513fde167d1880f",
+    "scripts/check_polymorphic_helper_calls_cli.py": "c3f3fdfaa73428b8ce758523f0d63e1044e58cd978f45bcd1c0a13e042033d93",
+    "scripts/check_polymorphic_input_calls_cli.py": "a67f39286e0d6fb25e4f3da887c2ce958f6e2e947f6f48b24fc00f6982775402",
+    "scripts/check_polymorphic_mixed_values_cli.py": "c3460a04e5b1ffcefafda43fe265361065c2a5c96ccc6f9b51fee746f77bc7e2",
+    "scripts/check_polymorphic_named_cli.py": "6c3d85c041edc2809765bf9459d4a3c9627701dbcc4a341ce2876ff2d039f747",
+    "scripts/check_polymorphic_nulls_cli.py": "845933b790a0c54a1e5e1e00d137592a8a5e9a8991480000aaedfbfd120d756e",
+    "scripts/check_polymorphic_obligations_cli.py": "e9c945832e96197a0048400c93cad9174c6201a99635f0585e25f7cf7c3bbcde",
+    "scripts/check_polymorphic_order_cli.py": "d02b53739c19ac343c45f35ac06019209558caa5f8290a8bd7afb3dda71f539a",
+    "scripts/check_polymorphic_pagination_cli.py": "40a84de62b442a602534b0e7f1fe2d30e379eace2161fcd524de1dfd87d7a44d",
+    "scripts/check_polymorphic_predicates_cli.py": "7be19d9b8459afbd1a042f172bd4ae9008e909f644977896b5d0df7ac9b6a37a",
+    "scripts/check_polymorphic_projection_cli.py": "6396331933301f97b6503bf26289928fec95e157603f6570d58062c1aed3ea80",
+    "scripts/check_polymorphic_search_path_cli.py": "41b867fdfb96d86271f9eb962f761fb32608679268e2b3ae3263e344d50b7f36",
+    "scripts/check_polymorphic_target_list_cli.py": "0dd177a1ae343a6d244cc2be9f26b7964a7a89f1ea5f2594f2e8e80737a9a95c",
+    "scripts/check_polymorphic_targets_cli.py": "f6cbba4b031af11e9d2093d56f646db7c48bf085b2cadcc981ea3a57e9d3f677",
+    "scripts/check_polymorphic_values_cli.py": "b6208191a8997f32edcb95143f8c8f74c4078e5af63db944b28e1ce9d79b9d44",
+    "scripts/check_postgresql_bootstrap_cli.py": "457717f0a1f524a615015afcb43787841732de7b0bd3263deb5e9d2786905750",
+    "scripts/check_postgresql_extension_coverage.py": "3d8262f2abc31246ae3724b59b95299a9c2044c35fcf1ef7e236eaa1932a0e96",
+    "scripts/check_postgresql_static_progress.py": "9d893a381c5a4cd8eb11a3516ae47d8b24072d0214a5630252df1fb869064c78",
+    "scripts/check_qualified_names_cli.py": "7626f614601838dac2b93fcfac9de5d84ca8b9f30614b6a01f280f40336f8289",
+    "scripts/check_range_actions_cli.py": "a1ec5d4d2e41f7204a0ccee4f0a758e377e3709e64ff13ee4aef8079d3d5df77",
+    "scripts/check_range_projection_cli.py": "d86762cce96b2a844335dc33d9d9cf92516a5156d969dfa29772cc51beb4f580",
+    "scripts/check_required_calls_cli.py": "fec095546d441f219ae6ff7dba041c5bc6e773e3cc67bcb4403478fa4578da20",
+    "scripts/check_required_types_cli.py": "4c12cc098c49e717a16b36e221cbb0633e95782e7a02e829914896632ab2408e",
+    "scripts/check_scalar_operands_cli.py": "7176c163c57a2c9bfe4169d62c7887db4e0eed22e71b398f864511fe0f98539e",
+    "scripts/check_schema_materialization_cli.py": "fd6cc2058495aa2ed076dc06984c1c0b4e2a6ad6ebd9ec3a8fb0e866461de9cb",
+    "scripts/check_scoped_inputs_cli.py": "b5a1c4bf0d6e632bc8b6dd10391ef2ac66221757095cfa09602c36bff80ae38c",
+    "scripts/check_select_dependencies_cli.py": "4b8e6daeecd4358bd2826aeec53c43dc2ddd4671a68b40c35aa636c8695dd67c",
+    "scripts/check_select_obligations_cli.py": "f0d07cfc4bc170ccba10ff31f41a850517b50fcdb71601193f9f16a9ef5493d0",
+    "scripts/check_select_requirements_cli.py": "c027a38d614f321ef482106fe189ea716e4f771e26d53e9b29580e7d226b131a",
+    "scripts/check_sql_family_context_cli.py": "5cd37512ade7f9fc6f81a00bbdda164d82fd1f75cf22f66ecf81069930144a53",
+    "scripts/check_sql_polymorphic_containers_cli.py": "40c44b24e2faff75e71cbb2ee3c7b673d5e214723c08b8100adf310919445c83",
+    "scripts/check_sql_polymorphic_families_cli.py": "50b215570e78a0ebe5c6ba6ac56d696676e5cc0cf096a4e6e4eddbcde5122559",
+    "scripts/check_sql_session_commands_cli.py": "b4ffc969aca0366c503a18a68d0e79ae0115f31bf0230d49a2f4b85d4059a3d9",
+    "scripts/check_stock_call_inputs_cli.py": "e567ad9b4babdc62785e164df5d7e37cf1bb0c252a9625a17d33bd60d03461c4",
+    "scripts/check_system_attributes_cli.py": "e682810b35a365ef871427f37b8aea2419fdfc04765f9bc348d973c9ef72666c",
+    "scripts/check_system_sources_cli.py": "b64560bad6ef8a6e5aba5e6603b2d331b7f28807d3d7eae2efd434607eb1eacf",
+    "scripts/check_table_source_lookup_cli.py": "d53553abc971e2eee6be087a09b414b111fb9d2831f30eb7a8e3a3006beaef25",
+    "scripts/check_temporal_boundaries_cli.py": "2a8e9c52ea9526a7e8ffb5c9d79f976518b0deafbd8cb1d09584065b46365ffe",
+    "scripts/check_visible_derived_row_calls_cli.py": "96f3ff0d8059cf809e25608c0117ce179193bd46c9bee30fb753da1823785c1f",
+    "scripts/check_visible_row_call_bodies_cli.py": "9917f753e827bee5b1b315f405b937d224b6a97407d656ca3a82322c18adcdec",
+    "scripts/check_visible_row_call_population.py": "cacd2b7e26612e1c1d033f4f47b712bb8e4d0fad178f7441535f2cf49a920565",
+    "scripts/check_visible_row_calls_cli.py": "58a54d455829e37e2ca6c2a64b7f82690f09bb28e94956e26f7aa6f7dbcb431a",
+    "scripts/check_visible_row_projection_population.py": "9aa6307fde8179c8f55283021f0968196627b32e4de7aa827802bfe8026861d6",
+    "scripts/check_visible_row_projections_cli.py": "0f0d55428fb0d578f23d07a5f6f06181df7e0fec0d3d71fa4ff50d8bdccbe82c",
+    "scripts/check_visible_stock_row_call_bodies_cli.py": "645f6e25b40920d21e2a8ec5921b9636ff1420bca0d57f2a8e957c862b15201a",
+    "scripts/check_visible_stock_row_calls_cli.py": "9ffdea01ec5a8459a4f4bb07e63099b3ffca4911c562b58707a75f3f64d8b4ec",
+    "scripts/check_visible_stock_row_misses_cli.py": "c4e5f339ef2af705fcc9d23e5ac2b1f2606cfa1c74013fe6b94ea702e9091661",
+    "scripts/check_visible_stock_row_population.py": "dcd4d4219fc5d8525d57df20817fe3bc6b783cbc0b1df186736df9b8f4e3d8ea",
+    "scripts/check_visible_system_application_bodies_cli.py": "ac356fac901b2aa5285839dcb12f19a0ec12010adc01ee76a5cb31ff83c26b48",
+    "scripts/check_visible_system_application_expressions_cli.py": "204ed751a4efb49c76ecc8acb523988d506cce74e1896ff2aac9ae7ae7217ec7",
+    "scripts/check_visible_system_application_population.py": "4fa8933d3f610c334a4eac24786911c6aed8aabcd1473a39805b37a7b4db306a",
+    "scripts/check_visible_system_applications_cli.py": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+    "scripts/check_visible_system_argument_population.py": "5b7ea7657cef30b6dd4486e0bdea8b611b6aca518d378fe622a5f72c43a12eea",
+    "scripts/check_visible_system_call_bodies_cli.py": "cf0b266714f6744ba57db6aa605fd1bd4ae1821b4fb23994c129475c92e839d3",
+    "scripts/check_visible_system_competition_cli.py": "07296b61d5fb8b2ab2eb27e22cc4c6f9cf0a4af81ef92ff6414cbd15f8635282",
+    "scripts/check_visible_system_correlated_bodies_cli.py": "e5756036e9561c4e1769720d8c7aad71dfa76ceb431b41261f3b0fd57a9dcffe",
+    "scripts/check_visible_system_correlated_call_bodies_cli.py": "8333af2cf10e93d0de9044072a983b9c99ddf9b25e0a6fb39856a584cded918e",
+    "scripts/check_visible_system_correlated_call_population.py": "9b0ea86b3ca401b24318bf8612184c29a9161c5f1fe40129b15fb481d2751bdf",
+    "scripts/check_visible_system_correlated_calls_cli.py": "b9b4e39169207cc7b623cfd6fefa77be774cb74872aaf03ac14cede2e2ecd9a1",
+    "scripts/check_visible_system_correlated_cli.py": "9f819e99f794e2dc0c4f00dc13d43aaddfadad2cb3fe6e833253da62017fdf9a",
+    "scripts/check_visible_system_correlated_notation_cli.py": "b6837156f5036b7737b5d3750795b8d58869abfbce866e7b6f24a0dd27a940d2",
+    "scripts/check_visible_system_correlated_population.py": "d9b70fa8c7587771aa91e2e433e4a6e46b246d70ce9b2150274c3d432ee05b10",
+    "scripts/check_visible_system_correlated_scopes_cli.py": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+    "scripts/check_visible_system_distinct_cli.py": "7e2c71232ed3a8678a17ffb1de3a7d2dc1ef5b27a0fc319f9f980f3dc738f918",
+    "scripts/check_visible_system_duplicate_fields_cli.py": "1431b45ac480f47e074f314aaf003cda898ac351a4f81e11b67cc12ba90a9585",
+    "scripts/check_visible_system_expressions_cli.py": "497b38e40e9e573a59cbadf665e979e466775b755f5baefdee2a4a3965586883",
+    "scripts/check_visible_system_field_notation_bodies_cli.py": "fea60146719cfaf87f12f57c098846b3bea96302d9bb67f72b3f6f1647cf8795",
+    "scripts/check_visible_system_field_notation_cli.py": "ac4be99081abba8cc6d77f5da3fa08a451d38d7dea5624bb4ed2888e98d93141",
+    "scripts/check_visible_system_field_notation_population.py": "c890a2fa1c4610686b940d804c496563c554ae67bc448adbabffdd003cc3e2c4",
+    "scripts/check_visible_system_grouping_aggregates_cli.py": "212a430a712e7db5508a573dbfb69f95aa7ebbab0fabe921e49ce5a1547e1601",
+    "scripts/check_visible_system_grouping_bodies_cli.py": "b6ec4dd40f1835477efade271b96e90eefbbef761790155033e0fadd7eff025f",
+    "scripts/check_visible_system_grouping_cli.py": "8803981975440f4c64454944fb22ea046535fad188428e285d13ca6968de1870",
+    "scripts/check_visible_system_grouping_edges_cli.py": "62dd1ba55f615543e58eecaa2206afb71a55d2e5962c69353330f381722cd8b3",
+    "scripts/check_visible_system_grouping_keys_cli.py": "554b03588a393ab9e6ed8f8ff1c938a90a55774ec1076f20b452636ba0f8e076",
+    "scripts/check_visible_system_grouping_population.py": "9613f96cf511eb799a649562943ed95b377d0cef52bf024d5dff1867e36125c2",
+    "scripts/check_visible_system_grouping_sets_bodies_cli.py": "b8227538fb56e5e9eae710490156be7e863256546c5390523700129c5ed17fae",
+    "scripts/check_visible_system_grouping_sets_cli.py": "d5072e85325c44f1ade6058950648decb42df234c3ed60f2a36ccb5d1d3b23fb",
+    "scripts/check_visible_system_grouping_sets_population.py": "3a2c380eb0bb5a5a1502e943c0afce3a5792e9713824c7569a52273d6214a5c3",
+    "scripts/check_visible_system_join_bodies_cli.py": "ffe74c656734bfe5c1e5da3e6ce43be1b065bce93cde78a8c0933543eb4fcf4f",
+    "scripts/check_visible_system_join_edges_cli.py": "1c9dcbe954d35162ebb5a163f38d8a9ffafa8832f91960e741d254df4aefc0fe",
+    "scripts/check_visible_system_join_fields_cli.py": "72bee398524f2e5e290d3f357c44856d87c8e009be5f69da9fa3caa6ae67f28c",
+    "scripts/check_visible_system_join_list_bodies_cli.py": "7942def06bf45d94cd948d1d2148ff703b24430b479470858e9f2a7cc71eed34",
+    "scripts/check_visible_system_join_list_population.py": "e2e0b1ee96013b46eb7a77c72a8f40df949033306ebcfa980015cb8f93b5f08f",
+    "scripts/check_visible_system_join_lists_cli.py": "5dcd2d7746b2884ee048d15ef14c2b960c21eae53b5a56c176ee2b29b7c8d81e",
+    "scripts/check_visible_system_join_population.py": "9a9fa37514dc5da4d6229a4d0896da0aaeee0ee751e551ab0a0676e9adf0036c",
+    "scripts/check_visible_system_joins_cli.py": "3ee8d2223f881723c178c8c51c84d964027e40bda569b28ab94314351f2e1692",
+    "scripts/check_visible_system_overloads_cli.py": "5c492f6959df26e18a34bb92a643d172ea51109642eb235b0e3635f714a5c3ff",
+    "scripts/check_visible_system_row_calls_cli.py": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+    "scripts/check_visible_system_siblings_cli.py": "7bc2003d24f35622bb95062f3d6af8fff54f8526f380053fb5b213c3194701b1",
+    "scripts/check_visible_system_window_bodies_cli.py": "12042f8bb41b69156113192dada678003ab5ed43fb4442b3fb6c0b0e6efe6483",
+    "scripts/check_visible_system_window_controls_cli.py": "a901fb70efd2f3ceb86be179c236e2c60cb4d3adbc005fb21271c7eddc7c0fb2",
+    "scripts/check_visible_system_window_edges_cli.py": "42265c80b51dfeda905d9bf09b8d949ab641edf10b0cc44583af5f78dfd2d112",
+    "scripts/check_visible_system_window_population.py": "3a9a0dcc3a0057a4ba6206b548029e2eba44441b839328ee532746d0dfb3f200",
+    "scripts/check_visible_system_windows_cli.py": "1305993e5b7b0ba00d43dc65a7aeecfd83089048c97c96f517f8f7dbed9a62c3",
+    "scripts/check_window_sources_cli.py": "812594737127ef9563ead6794a7338e9ec8638a5e5fc0f88c073c8110762bb39",
+    "scripts/generate_postgresql_oid_stock.py": "99e34408dacc6b02e3193f53292f63766d5a93179747ba75a80ae4a411ada9c2",
+    "scripts/generate_postgresql_system_stock.py": "28ad6a7865d66cb5a794110c2cf914fe076869a987c103873be27ba460401133",
+    "scripts/test_initial_relation_audit.py": "5e4cfa2705948b2b3e2cabf515791699f5f3b38fa87fb96d66e63c7334baef30",
+    "scripts/test_qualified_names_cli.py": "f208c4115bbff71e69ccf043a6b69d4ecd8d60cf1946b1300162900a4c1d0a72",
+    "scripts/transition_replay.py": "591165067b17417600cbbe8f957f107c5bb40b489e0c7764ea7ff1d0ec0ad62e"
+  },
+  "inventoryMutationTests": [
+    [
+      "visible-system-field-notation",
+      "nativeStates"
+    ],
+    [
+      "visible-system-field-notation",
+      "retainedStates"
+    ],
+    [
+      "visible-system-field-notation",
+      "retainedReportsSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "resolvedContextsSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "priorReasons"
+    ],
+    [
+      "visible-system-field-notation",
+      "resolvedByCall"
+    ],
+    [
+      "visible-system-field-notation",
+      "priorCanonicalStateDifferences"
+    ],
+    [
+      "visible-system-field-notation",
+      "baselineSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "surveyDriverSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "retainedContextsSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "argumentViewChecks"
+    ],
+    [
+      "visible-system-field-notation",
+      "enriched"
+    ],
+    [
+      "visible-system-field-notation",
+      "resolvedByCategory"
+    ],
+    [
+      "visible-system-field-notation",
+      "argumentViewsSha256"
+    ],
+    [
+      "visible-system-field-notation",
+      "enrichedStates"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "rowChecks"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "viewsSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "viewChecks"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "byMode"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "priorReportsSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "sourcesSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "bindingsSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "scopesDriverSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "postgresSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "qualifiedViewChecks"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "enrichedStates"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "resolvedContextsSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "stages"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "descriptorChecks"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "nativeStages"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "conflictingAstGroups"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "syntaxSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "contextsSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "driverSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "assuranceChecks"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "nativeChecks"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "typedChecks"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "priorBinarySha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "nativeSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "binarySha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "resolvedStates"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "canonicalStateDifferences"
+    ],
+    [
+      "visible-system-field-notation",
+      "reportsSha256"
+    ],
+    [
+      "visible-system-duplicate-fields",
+      "reportsSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "reportsSha256"
+    ],
+    [
+      "visible-system-field-notation-bodies",
+      "innerReportsSha256"
+    ]
+  ],
+  "newDecisions": 3192,
+  "polymorphicTargets": {
+    "inputsSha256": "61e0cc767c2a05f486f79505fafb92efd311ec50055c5e626574011fa7b62439",
+    "invocation": {
+      "unsupported": 3,
+      "valid": 3
+    },
+    "pairs": 6,
+    "reportsSha256": "c6e8277816a8d463146c8253ce0096abee574788ae6787ea9767d087389dc40f",
+    "standalone": {
+      "unsupported": 6
+    }
+  },
+  "postCleanup": {
+    "identicalReports": [
+      "polymorphic-target-callers",
+      "system-field-groups",
+      "system-aggregate-levels",
+      "system-correlated",
+      "system-join-lists",
+      "system-joins",
+      "system-windows",
+      "sql-polymorphic-families",
+      "visible-system-windows",
+      "visible-system-joins",
+      "visible-system-join-lists",
+      "visible-system-join-list-bodies",
+      "visible-system-correlated",
+      "visible-system-correlated-scopes",
+      "visible-system-correlated-bodies",
+      "visible-system-correlated-calls",
+      "visible-system-correlated-notation",
+      "visible-system-correlated-call-bodies",
+      "visible-system-field-notation",
+      "visible-system-duplicate-fields",
+      "visible-system-field-notation-bodies"
+    ],
+    "invocationSupplements": "passed",
+    "isolationStatements": 2339,
+    "polymorphicContainers": "passed",
+    "remainingLeanIntermediates": 0,
+    "typedSmokeChecks": 252
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "previousDeferred": 276,
+  "priorBinarySha256": "fd9025ce31eacc03af0362ff374c24d1af4dd02c9335b7e6a550d0231421c7ab",
+  "priorFieldNotationSurvey": {
+    "contexts": 1536,
+    "decided": 1260,
+    "deferred": 276,
+    "deferredStates": {
+      "00000": 83,
+      "42702": 181,
+      "42883": 12
+    }
+  },
+  "reportSha256": {
+    "extensions-full": "f8961c044ea58d4fe359645216c8acb9ba95304c3d095b620469ebcc27e8bbdf",
+    "fresh-static-replay": "690d3bcb915c8c0cb0a96dd9c351b91008cbcffa5c3082b152caff99df51a561",
+    "initial-relation-audit": "f93c96f988fabc89707a7fffc8bb3256a371c1a6ed37ada534342aafb33481c9",
+    "isolation-full": "400c8a7de4a916aa34af4ce922676398440f6a527d1556fafbbe378d5ae83448",
+    "plpgsql-source-bodies": "0a96abc69668ceee30f497e8e3b9b3b51c579c0bea54a2966b6b3a103ce047c0",
+    "postgresql-static-progress": "3af4ef01588daa9e03f5eb8e6fb510e959e2cf6f5adc5b112bf24b3b8816ac1a",
+    "postgresql-vendored-statements": "7d001e430dfe6741ab6bdf0aafcc351848a4d6ba93fa3bcb8e757eb6cb798b0c",
+    "production-pairs": "b714e1f33abc297058ba5e91b88c5666ec6828e9de277994f77b190590215845",
+    "row-call-after": "75e9b03f3bbcbe9aea33b634d71405c93a9c27fdc343ad0fd49635d49f8f14fa",
+    "sql-polymorphic-families": "1dca297ec6c814d3dbb1f71a7471567d6874aa37c69900ee8e4ed4bb0e590f80",
+    "sql-source-bodies": "47edaf791b11c4d390b296ed7c3f0c7c0c269dc4f0b9b76f335a629300cb5cce",
+    "visible-row-call-bodies": "21de3996430c110fb4a2edc2c73c625a442457a42c321c3eb3238356d40d1edb",
+    "visible-row-calls": "46feeaca8670d410c719eb0ddfc9e0e0eb442908e0c8f63f75a732646563c134"
+  },
+  "resolvedStates": {
+    "00000": 947,
+    "42702": 1423,
+    "42703": 216,
+    "42883": 246,
+    "42P01": 360
+  },
+  "retained": 2286,
+  "scope": "Local verification of the modified working tree on PostgreSQL 16.15",
+  "serverVersion": 160015,
+  "sqlFamilies": {
+    "counts": {
+      "arithmetic": 22,
+      "broad": 68,
+      "member/00000": 601,
+      "widerRejected/42883": 54,
+      "widerRejected/42P13": 3,
+      "widerSuccess/00000": 20
+    },
+    "observationsSha256": "c25e7cf3448373283e445f978897fbeb4fd7142d49a7a913eb4700cb448fe070"
+  },
+  "supplementalSurvey": {
+    "contexts": 5376,
+    "decided": 5376,
+    "deferred": 0,
+    "deferredContextsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "deferredStates": {},
+    "reasons": {}
+  },
+  "supplementaryControls": {
+    "separateLabelControls": {
+      "assuranceChecks": 96,
+      "contexts": 24,
+      "contextsSha256": "9300a6a152464b3664b24e4f717870359a1c6c9ae8f67379b7008ccf79dac8bc",
+      "nativeChecks": 48,
+      "nativeStates": {
+        "00000": 12,
+        "42804": 12
+      },
+      "reportsSha256": "a5d2b7fe7bf48c922ed71ca7f85614a64c88c36c99e5ff573c53f7b30f0a9d1f",
+      "typedChecks": 48
+    },
+    "separateMaskControls": {
+      "assuranceChecks": 52,
+      "contexts": 13,
+      "contextsSha256": "32b2614e2f429355d7b0b0f755241b6a20dcc09d2ccd4eacdf7ca59f81b5a154",
+      "nativeChecks": 26,
+      "nativeStates": {
+        "00000": 6,
+        "42803": 6,
+        "54023": 1
+      },
+      "typedChecks": 26
+    },
+    "separateNormalizedKeyControls": {
+      "contexts": 96,
+      "contextsSha256": "b28e84885e2804040fefa55f68245065aa3f9e285b6ce7f55ce4b76c23320bcb",
+      "nativeChecks": 192,
+      "typedChecks": 192
+    },
+    "separatePrimaryKeyControls": {
+      "contexts": 6,
+      "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+      "deferred": 6,
+      "nativeChecks": 24,
+      "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+    },
+    "separateRetainedKeyControls": {
+      "assuranceChecks": 768,
+      "contexts": 192,
+      "contextsSha256": "ac21b785d88fd41be2af148f29a01c3f65f5c6f25f5b9fd46ca1fbfcb356c99b",
+      "nativeChecks": 384,
+      "nativeStates": {
+        "42703": 96,
+        "42803": 96
+      },
+      "typedChecks": 384
+    },
+    "separateRetainedWindowControls": {
+      "assuranceChecks": 480,
+      "contexts": 120,
+      "contextsSha256": "16a085c6d9270f9b4d062252d114f26bf86f4ce0dfe3261bd739c78b0b80b8f2",
+      "nativeChecks": 240,
+      "nativeStates": {
+        "42704": 48,
+        "42P20": 72
+      },
+      "reportsSha256": "237fd79952fc7f7c292defa1a2865bb8268d7ac810c8f773680a5701b234f668",
+      "typedChecks": 240
+    },
+    "separateScopeControls": {
+      "assuranceChecks": 72,
+      "byForm": {
+        "comma": {
+          "canonicalState": "42703",
+          "code": "system_column",
+          "sourceState": "42702",
+          "status": "unsupported"
+        },
+        "outsideOn": {
+          "canonicalState": "42P01",
+          "code": "postgresql.42P01",
+          "sourceState": "42P01",
+          "status": "invalid"
+        },
+        "systemUsing": {
+          "canonicalState": "42703",
+          "code": "postgresql.42703",
+          "sourceState": "42703",
+          "status": "invalid"
+        }
+      },
+      "canonicalStateDifferences": 6,
+      "contexts": 18,
+      "contextsSha256": "4fd8300080c4df66ec6d83582ad921fcc63c136d4fc9c9e7d852a7d26656f687",
+      "decidedStates": {
+        "42703": 6,
+        "42P01": 6
+      },
+      "deferred": 6,
+      "deferredStates": {
+        "42702": 6
+      },
+      "genericRejections": 0,
+      "nativeChecks": 36,
+      "recordsSha256": "e9712eb014e67d364d2d2acaec84287bcb95e02622f663541a72bf1eca8e9960",
+      "typedChecks": 36
+    },
+    "separateSubtotalControls": {
+      "assuranceChecks": 28,
+      "contexts": 7,
+      "contextsSha256": "80cbec70802348cb7db72df6b2dd9443b68ddb32fd6f750f0a8a80675d4dd7f0",
+      "nativeChecks": 14,
+      "typedChecks": 14
+    }
+  },
+  "trust": {
+    "allowedFoundationalAxioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inputInventorySha256": "cff7b3995500f08ff3ee0c739ed6f20d653e0214660e3de6a043f036b0fd84c9",
+    "leanVersion": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "scope": "source-policy-and-compiled-axiom-dependencies",
+    "status": "passed"
+  },
+  "trustInputs": 1715,
+  "unchangedExceptBinary": [
+    "system-aggregate-levels",
+    "system-correlated",
+    "visible-system-correlated-calls",
+    "visible-system-correlated-notation",
+    "visible-system-correlated-call-bodies",
+    "visible-system-correlated-scopes",
+    "visible-system-correlated",
+    "visible-system-correlated-bodies",
+    "system-joins",
+    "visible-system-joins",
+    "system-join-lists",
+    "visible-system-join-lists",
+    "visible-system-join-list-bodies",
+    "extensions-full",
+    "isolation-full",
+    "visible-system-windows",
+    "visible-system-window-bodies",
+    "visible-system-window-edges",
+    "visible-system-window-controls",
+    "system-windows",
+    "visible-system-grouping-sets",
+    "visible-system-grouping-sets-bodies",
+    "visible-system-grouping-keys",
+    "visible-system-distinct",
+    "visible-system-grouping",
+    "visible-system-grouping-bodies",
+    "visible-system-grouping-edges",
+    "visible-system-grouping-aggregates",
+    "visible-system-application-expressions",
+    "visible-row-projections",
+    "visible-derived-row-calls",
+    "visible-row-calls",
+    "visible-stock-row-calls",
+    "visible-stock-row-misses",
+    "visible-stock-row-call-bodies",
+    "visible-row-call-bodies",
+    "row-call-after",
+    "visible-nominal-fields",
+    "visible-nominal-bodies",
+    "visible-row-coercions",
+    "visible-row-fields",
+    "visible-row-bodies",
+    "visible-row-results",
+    "visible-table-expressions",
+    "visible-system-join-bodies",
+    "visible-system-join-edges",
+    "visible-system-join-fields",
+    "visible-system-row-calls",
+    "visible-system-siblings",
+    "visible-system-call-bodies",
+    "visible-tableoid-calls",
+    "visible-system-expressions",
+    "visible-system-applications",
+    "visible-system-competition",
+    "visible-system-overloads",
+    "visible-system-application-bodies"
+  ],
+  "unchangedRows": {
+    "staticProgress": 21247,
+    "supplied": 37385,
+    "vendored": 37807
+  },
+  "unittests": 1629
+}

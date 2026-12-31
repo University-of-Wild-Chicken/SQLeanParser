@@ -1,0 +1,93 @@
+{
+  "assuranceChecks": 1440,
+  "binarySha256": "96b513c7c9d0283684dbbccb92d5ee5f3f8b32aa4b1d035bc1ecbd2f0b8f3f10",
+  "contexts": 360,
+  "deferred": 0,
+  "driverSha256": "9917f753e827bee5b1b315f405b937d224b6a97407d656ca3a82322c18adcdec",
+  "nativeChecks": 720,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "priorDeferred": 360,
+  "priorReasons": {
+    "function_signature": 144,
+    "pg_scalar_operands": 108,
+    "whole_row_reference": 108
+  },
+  "profiles": {
+    "implicit": {
+      "nativeSha256": "3c5b1de57080ad77bfcef9db64360aeb0043465e4a28fff4672edb1bba0a60cc",
+      "priorReportsSha256": "adf0bb6b6cde7e45c8a07f750d7dc33b91a1f82f6ef8886b85307704ab0d23e7",
+      "reportsSha256": "d90a19e2c984c960d5d0f4172df475ad74acf27a35f6297999e00e94b54ddbdc",
+      "searchPath": [
+        "pg_catalog",
+        "public"
+      ],
+      "transitions": {
+        "function_signature/00000": 36,
+        "function_signature/42804": 36,
+        "pg_scalar_operands/00000": 36,
+        "pg_scalar_operands/42725": 18,
+        "whole_row_reference/00000": 36,
+        "whole_row_reference/42725": 18
+      }
+    },
+    "publicFirst": {
+      "nativeSha256": "0dc317efedeae138e1cf4791638da1a17ccf6d2dc1940d864b2eb2f9ee9dc60a",
+      "priorReportsSha256": "adf0bb6b6cde7e45c8a07f750d7dc33b91a1f82f6ef8886b85307704ab0d23e7",
+      "reportsSha256": "b8ee704cd8ccec65f8347a6421044260b3ee312e1e2b36b5ab3434f46cb55c38",
+      "searchPath": [
+        "public",
+        "pg_catalog"
+      ],
+      "transitions": {
+        "function_signature/00000": 36,
+        "function_signature/42804": 36,
+        "pg_scalar_operands/00000": 36,
+        "pg_scalar_operands/42725": 18,
+        "whole_row_reference/00000": 36,
+        "whole_row_reference/42725": 18
+      }
+    }
+  },
+  "programs": 180,
+  "resolvedInvalid": 144,
+  "resolvedValid": 216,
+  "serverVersion": 160015,
+  "sourcesSha256": "75deee004c0eb043720ee024979c6a773084400da3a2d51e2edb61f47b9365c1",
+  "stages": {
+    "do/00000": 24,
+    "do/42725": 8,
+    "do/42804": 8,
+    "plpgsql-function/00000": 24,
+    "plpgsql-function/42725": 8,
+    "plpgsql-function/42804": 8,
+    "plpgsql-procedure/00000": 24,
+    "plpgsql-procedure/42725": 8,
+    "plpgsql-procedure/42804": 8,
+    "sql-atomic-function/00000": 24,
+    "sql-atomic-function/42725": 8,
+    "sql-atomic-function/42804": 8,
+    "sql-atomic-procedure/00000": 24,
+    "sql-atomic-procedure/42725": 8,
+    "sql-atomic-procedure/42804": 8,
+    "sql-atomic-return/00000": 24,
+    "sql-atomic-return/42725": 8,
+    "sql-atomic-return/42804": 8,
+    "sql-procedure/00000": 24,
+    "sql-procedure/42725": 8,
+    "sql-procedure/42804": 8,
+    "sql-return/00000": 24,
+    "sql-return/42725": 8,
+    "sql-return/42804": 8,
+    "sql-string/00000": 24,
+    "sql-string/42725": 8,
+    "sql-string/42804": 8
+  },
+  "states": {
+    "00000": 216,
+    "42725": 72,
+    "42804": 72
+  },
+  "syntaxSha256": "d3edb9d063db5d42ef4687123df9b36a71c2eeeadf7bdfab88a2087f5ac5b085",
+  "typedChecks": 720
+}

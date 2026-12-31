@@ -1,0 +1,68 @@
+{
+  "assuranceChecks": 5252,
+  "binarySha256": "783e1dcd2b121ac85496e9a0bec225b33de82fd830c24afa952a8abe243230f2",
+  "cohorts": {
+    "named": {
+      "resolvedInvalid": 156,
+      "resolvedValid": 131,
+      "retainedInvalid": 129,
+      "retainedValid": 123
+    },
+    "pl": {
+      "resolvedInvalid": 42,
+      "resolvedValid": 94,
+      "retainedInvalid": 208,
+      "retainedValid": 216
+    },
+    "var": {
+      "resolvedInvalid": 41,
+      "resolvedValid": 57,
+      "retainedInvalid": 51,
+      "retainedValid": 65
+    }
+  },
+  "contexts": 1313,
+  "contextsSha256": "d35ce84efe89607b3ac05ada53988c03f7b717f1c7f6c153850f625f4245f112",
+  "counts": {
+    "resolvedInvalid": 239,
+    "resolvedValid": 282,
+    "retainedInvalid": 388,
+    "retainedValid": 404
+  },
+  "distinctSources": 993,
+  "driverSha256": "213044e4f379bd558df711afa6df4b0b2046450d011a99ac1b3cee36a3791ce6",
+  "inputsSha256": "5045ac01299c7644327db3705a72328379191e8dd5d30eb0f27cb34a35bc4231",
+  "installations": 103,
+  "nativeChecks": 2626,
+  "nativeSha256": "ddc96f268da28ab029f98b3199ef4a24ec0f072ee7180cbb9ac6f388f5541c14",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "5ea57e7ac1bb2fabac83227c69d86b72a8c0f31700ebabde9c7e7ab98b5f462b",
+  "priorReportsSha256": "04b98576680b04ec5888ef910a622183d729a33101ad9caedaf4f4e3a1bf41b7",
+  "reportsSha256": "9a7c10fd6e6e673c2fba68ac69b1193ce01e9a6d150276ce7d09d0e67d7d17ed",
+  "retainedSha256": "05fd645103e6e629387146a7b5f8977a7c65281c0071f03fdca5ee37a7aafc94",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 674,
+    "22000": 3,
+    "22003": 9,
+    "42601": 104,
+    "42704": 18,
+    "42804": 47,
+    "42883": 456,
+    "54023": 2
+  },
+  "staticStates": {
+    "00000": 686,
+    "42601": 104,
+    "42704": 18,
+    "42804": 47,
+    "42883": 456,
+    "54023": 2
+  },
+  "staticallyValidWithExecutionError": {
+    "22000": 3,
+    "22003": 9
+  },
+  "syntaxSha256": "4ae1db53e4b79e5f25c05479e4c28e713ce549007b61a9112df1ce43f60e9581",
+  "typedChecks": 2626
+}

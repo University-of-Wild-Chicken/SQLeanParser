@@ -1,0 +1,193 @@
+{
+  "canonicalStateDifferences": 0,
+  "combined": {
+    "contexts": 188295,
+    "distinctSources": 90602,
+    "resolved": 182087,
+    "resolvedStates": {
+      "00000": 118088,
+      "0A000": 436,
+      "42601": 92,
+      "42702": 800,
+      "42703": 1330,
+      "42725": 2784,
+      "42803": 3393,
+      "42804": 256,
+      "42809": 1506,
+      "42846": 82,
+      "42883": 51574,
+      "42P01": 306,
+      "42P10": 994,
+      "42P20": 446
+    },
+    "retained": 6208
+  },
+  "contexts": 1560,
+  "contextsSha256": "873cbf910aea806303e531a9d0a992708add8a38e2a2190f78c6c5e316fa56d2",
+  "deferred": 0,
+  "distinctSources": 780,
+  "groups": {
+    "visible-system-join-list-bodies": {
+      "contexts": 1296,
+      "contextsSha256": "eeef9553fa9a5fc87cc1691047b0e5dc71f318f08557ba1f32ed040bac58f41b",
+      "distinctSources": 648,
+      "resolvedStates": {
+        "00000": 324,
+        "42702": 324,
+        "42703": 324,
+        "42883": 324
+      },
+      "retainedStates": {}
+    },
+    "visible-system-join-lists": {
+      "contexts": 168,
+      "contextsSha256": "0064d52273c33377cf24f6bacc8add1a95a7d473b3b9404e075636aad0e41b1f",
+      "distinctSources": 84,
+      "resolvedStates": {
+        "00000": 24,
+        "42702": 72,
+        "42703": 24,
+        "42883": 24
+      },
+      "retainedStates": {
+        "00000": 6,
+        "42702": 12,
+        "42883": 6
+      }
+    },
+    "visible-system-join-lists-mixed": {
+      "contexts": 96,
+      "contextsSha256": "0583b45e6d64e4df9eb0a08d8a9b794fd0798fcd6c30e4f4d8f14b908b2f21f5",
+      "distinctSources": 48,
+      "resolvedStates": {
+        "00000": 18,
+        "42702": 12,
+        "42703": 24,
+        "42883": 18
+      },
+      "retainedStates": {
+        "00000": 6,
+        "42883": 6,
+        "42P01": 12
+      }
+    }
+  },
+  "includedScopeControls": 6,
+  "priorCanonicalStateDifferences": 1140,
+  "reportsSha256": "8ef5fcf8f4b52570017741d509d8c914b2f673470f62d41f2b60c572cbe5303f",
+  "resolved": 1512,
+  "resolvedStates": {
+    "00000": 366,
+    "42702": 408,
+    "42703": 372,
+    "42883": 366
+  },
+  "retained": 48,
+  "retainedStates": {
+    "00000": 12,
+    "42702": 12,
+    "42883": 12,
+    "42P01": 12
+  },
+  "scopeControlIds": [
+    "0d514ab634b0599d9f4e015a54b5bd294c2eaa5c15f416978ddb1dcd7f2b1ff2",
+    "1459418e8d182addc3ee80292b901642def2547d357a18e633c99c1e7770ae63",
+    "14fae181e404e1a884ff575826e955f39140be905c9085f2306cba80c6502065",
+    "4982bacf798a9db937021d198eaaaa2a3a3522da4e43113ad8e5f36b764ef73f",
+    "6609b369d0604e5b217f32ad7b1f844cea818563510b00299bbf3640f8c38f9b",
+    "f9556eaeefa558b076b86e3745b522c55073e6952f3ea7fe1a96d2e2d5e8051f"
+  ],
+  "separateMaskControls": {
+    "assuranceChecks": 52,
+    "contexts": 13,
+    "contextsSha256": "32b2614e2f429355d7b0b0f755241b6a20dcc09d2ccd4eacdf7ca59f81b5a154",
+    "nativeChecks": 26,
+    "nativeStates": {
+      "00000": 6,
+      "42803": 6,
+      "54023": 1
+    },
+    "typedChecks": 26
+  },
+  "separateNormalizedKeyControls": {
+    "contexts": 96,
+    "contextsSha256": "b28e84885e2804040fefa55f68245065aa3f9e285b6ce7f55ce4b76c23320bcb",
+    "nativeChecks": 192,
+    "typedChecks": 192
+  },
+  "separatePrimaryKeyControls": {
+    "contexts": 6,
+    "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+    "deferred": 6,
+    "nativeChecks": 24,
+    "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+  },
+  "separateRetainedKeyControls": {
+    "assuranceChecks": 768,
+    "contexts": 192,
+    "contextsSha256": "ac21b785d88fd41be2af148f29a01c3f65f5c6f25f5b9fd46ca1fbfcb356c99b",
+    "nativeChecks": 384,
+    "nativeStates": {
+      "42703": 96,
+      "42803": 96
+    },
+    "typedChecks": 384
+  },
+  "separateRetainedWindowControls": {
+    "assuranceChecks": 480,
+    "contexts": 120,
+    "contextsSha256": "16a085c6d9270f9b4d062252d114f26bf86f4ce0dfe3261bd739c78b0b80b8f2",
+    "nativeChecks": 240,
+    "nativeStates": {
+      "42704": 48,
+      "42P20": 72
+    },
+    "reportsSha256": "237fd79952fc7f7c292defa1a2865bb8268d7ac810c8f773680a5701b234f668",
+    "typedChecks": 240
+  },
+  "separateScopeControls": {
+    "assuranceChecks": 72,
+    "byForm": {
+      "comma": {
+        "canonicalState": "42703",
+        "code": "system_column",
+        "sourceState": "42702",
+        "status": "unsupported"
+      },
+      "outsideOn": {
+        "canonicalState": "42P01",
+        "code": "postgresql.42P01",
+        "sourceState": "42P01",
+        "status": "invalid"
+      },
+      "systemUsing": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      }
+    },
+    "canonicalStateDifferences": 6,
+    "contexts": 18,
+    "contextsSha256": "4fd8300080c4df66ec6d83582ad921fcc63c136d4fc9c9e7d852a7d26656f687",
+    "decidedStates": {
+      "42703": 6,
+      "42P01": 6
+    },
+    "deferred": 6,
+    "deferredStates": {
+      "42702": 6
+    },
+    "genericRejections": 0,
+    "nativeChecks": 36,
+    "recordsSha256": "e9712eb014e67d364d2d2acaec84287bcb95e02622f663541a72bf1eca8e9960",
+    "typedChecks": 36
+  },
+  "separateSubtotalControls": {
+    "assuranceChecks": 28,
+    "contexts": 7,
+    "contextsSha256": "80cbec70802348cb7db72df6b2dd9443b68ddb32fd6f750f0a8a80675d4dd7f0",
+    "nativeChecks": 14,
+    "typedChecks": 14
+  }
+}

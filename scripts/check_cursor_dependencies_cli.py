@@ -53,11 +53,15 @@ GENERATED_OUTSIDE = "f47d939080a719d89d04981f9dbd5fd42a86ee2c4dc653b34c984273cf5
 OPEN_MOVES = "99f3e90db51a75b6318cce6b3496be561a9ae6c10e460d6252c0fbc9f7e9a8bb"
 CLOSED_MOVES = "07919b4b1db00250108d2b9c341463566f9cc0ab983d4ff324193d9b6381af67"
 
+# The historical modes predate distinct FROM lists. Declarations 47–49
+# used to print "uctest a, uctest b" as an explicit CROSS JOIN.
+LEGACY_CURSOR_SQL = "e6f02fc7c4ac773475fa5f114f5938964602f75f5e6c1cae3affc0b8f63abda8"
+
 # For each group, bind the SQL and both spellings before any native dispatch,
 # prior reports, retained reports, name paths and PostgreSQL SQLSTATEs.
 PINS = [
     (
-        "e6f02fc7c4ac773475fa5f114f5938964602f75f5e6c1cae3affc0b8f63abda8",
+        "d7c4d67d12aa437c16db27469346c7c8c8bd21c1dea6292ad3c475bdf9af9b81",
         "6d028fcf793594b8ce9752f6811423a65cfde8f7400bf1bc2e9de988a4a514ac",
         "274bc51b0fe73c4b83fd25b1df1b8714d4a77dc83ed7c046ba4b9bb74db8ccf8",
         "fe9291729583302c91070644427fde35c7a7793c5b3c989627dd207bf174eb77",
@@ -211,7 +215,9 @@ def replay(args, path, db, cases, decisions, pins):
         require((forms, rows) == paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), texts),
                 "empty raw variables changed resolution")
     items = list(zip(ids, texts, forms, strict=True))
-    require(digest(items) == pins[0], "unreviewed query or sequence SQL")
+    historical = args.baseline or args.before_moves or args.before_scans or args.before_creations
+    spelling = LEGACY_CURSOR_SQL if decisions is DECLARATIONS and historical else pins[0]
+    require(digest(items) == spelling, "unreviewed query or sequence SQL")
     kept = [(i, row) for i, row in zip(ids, rows, strict=True) if i not in decisions]
     check_schema_moves = decisions is SEQUENCES and not args.baseline
     if decisions is DECLARATIONS and not (args.baseline or args.before_moves or args.before_scans):

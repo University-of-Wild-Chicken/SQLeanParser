@@ -1,0 +1,246 @@
+{
+  "assuranceChecks": 2000,
+  "binarySha256": "0ca80eedda6a3e8b31d909ea5854b6da95c4873fe364d9af3a44cf27b91f2e30",
+  "candidatesSha256": "6b2bbdb7871a6142697b9df5a24da0dd1d114f746880bc760c298acd476dd7a4",
+  "collationsSha256": "06c2702182bb9ec1d9ff6c4c7b2a5f821011281a880d1c83dccdc0b3282bc2c3",
+  "context": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "i",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "name": "flag",
+            "nullable": true,
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "exposeUnqualified": true,
+        "name": "measurements",
+        "schema": "public"
+      }
+    ]
+  },
+  "contexts": 6208,
+  "deferred": 0,
+  "driverSha256": "6fceb262432f519c839afd6e5508642265b70b37aa30facfee1f7efeaaa359aa",
+  "families": {
+    "absent": 5732,
+    "cast": 34,
+    "exact": 292,
+    "implicit": 78,
+    "polymorphic": 72
+  },
+  "generatorSha256": "99e34408dacc6b02e3193f53292f63766d5a93179747ba75a80ae4a411ada9c2",
+  "names": 3104,
+  "namesSha256": "223af3b97f268e96c3ac3429ef020b61e5bc4664ccd7074ee6645a7f3343961c",
+  "nativeChecks": 12416,
+  "nativeSha256": "6b857d59fa43667a88d78773e38600cd4e06347e509a710c274ec7e0d74db70a",
+  "nativeStates": {
+    "00000": 458,
+    "42809": 18,
+    "42883": 5732
+  },
+  "outputTypes": [
+    {
+      "contexts": 38,
+      "oid": 16,
+      "type": "bool"
+    },
+    {
+      "contexts": 26,
+      "oid": 17,
+      "type": "bytea"
+    },
+    {
+      "contexts": 4,
+      "oid": 19,
+      "type": "name"
+    },
+    {
+      "contexts": 132,
+      "oid": 20,
+      "type": "bigint"
+    },
+    {
+      "contexts": 18,
+      "oid": 23,
+      "type": "int32"
+    },
+    {
+      "contexts": 2,
+      "oid": 24,
+      "type": "regproc"
+    },
+    {
+      "contexts": 50,
+      "oid": 25,
+      "type": "text"
+    },
+    {
+      "contexts": 14,
+      "oid": 26,
+      "type": "oid"
+    },
+    {
+      "contexts": 10,
+      "oid": 114,
+      "type": "json"
+    },
+    {
+      "contexts": 18,
+      "oid": 701,
+      "type": "double precision"
+    },
+    {
+      "contexts": 2,
+      "oid": 1009,
+      "type": "text[]"
+    },
+    {
+      "contexts": 2,
+      "oid": 1028,
+      "type": "oid[]"
+    },
+    {
+      "contexts": 2,
+      "oid": 1042,
+      "type": "bpchar"
+    },
+    {
+      "contexts": 2,
+      "oid": 1043,
+      "type": "varchar"
+    },
+    {
+      "contexts": 14,
+      "oid": 1184,
+      "type": "timestamp with time zone"
+    },
+    {
+      "contexts": 2,
+      "oid": 2202,
+      "type": "regprocedure"
+    },
+    {
+      "contexts": 2,
+      "oid": 2203,
+      "type": "regoper"
+    },
+    {
+      "contexts": 2,
+      "oid": 2204,
+      "type": "regoperator"
+    },
+    {
+      "contexts": 8,
+      "oid": 2205,
+      "type": "regclass"
+    },
+    {
+      "contexts": 4,
+      "oid": 2206,
+      "type": "regtype"
+    },
+    {
+      "contexts": 12,
+      "oid": 2249,
+      "type": "record"
+    },
+    {
+      "contexts": 34,
+      "oid": 2275,
+      "type": "cstring"
+    },
+    {
+      "contexts": 40,
+      "oid": 2278,
+      "type": "void"
+    },
+    {
+      "contexts": 2,
+      "oid": 3734,
+      "type": "regconfig"
+    },
+    {
+      "contexts": 2,
+      "oid": 3769,
+      "type": "regdictionary"
+    },
+    {
+      "contexts": 10,
+      "oid": 3802,
+      "type": "jsonb"
+    },
+    {
+      "contexts": 2,
+      "oid": 4089,
+      "type": "regnamespace"
+    },
+    {
+      "contexts": 2,
+      "oid": 4096,
+      "type": "regrole"
+    },
+    {
+      "contexts": 2,
+      "oid": 4191,
+      "type": "regcollation"
+    }
+  ],
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "priorDeferred": 6208,
+  "priorReasons": {
+    "backend_arguments": 4,
+    "system_column": 6204
+  },
+  "priorReportsSha256": "f6b8795faa4013f8149ade9be854d50af93ca0a0ec25bac9e3d59eaf25f996b7",
+  "renderedSha256": "ece59bb0e63d548f1a4fdc767b47d863b1d19c4f6940b6cbfcf9a2ddd812ab2c",
+  "reportsSha256": "686f91820cc8deaa39457ff98e2aeacee71f40e822644d02f1281cc01e091aba",
+  "resolvedInvalid": 5750,
+  "resolvedValid": 458,
+  "sample": [
+    "_int4",
+    "abs",
+    "age",
+    "cid",
+    "lower",
+    "pg_advisory_xact_lock",
+    "pg_class",
+    "pg_notify",
+    "record",
+    "sum",
+    "tid",
+    "unnest"
+  ],
+  "serverVersion": 160015,
+  "sourcesSha256": "0ee73dc345ada9967e3aae7fdc37e58b8b1fc61f91b620caf73446cd833c160d",
+  "syntaxSha256": "7d1ce25a3d7a00122f09934b8ff16598cd8ed4662cffc689ec5800b95b2b426c",
+  "typeOnlyNames": 410,
+  "typeOnlyStates": {
+    "00000": 20,
+    "42883": 800
+  },
+  "typedChecks": 12416,
+  "viewChecks": 916
+}

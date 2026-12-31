@@ -24,13 +24,32 @@ PIN = "aabc76b3c10ea0352d5ceb93328761dc62d2afa99e6b1bfed0cef01639b7c5bc"
 # These bind the full population, including the 404 previously decided
 # bodies and every ordinary-role registration, to the preceding checkpoint.
 BEFORE = "d341575cdf00d7132d1b43dec48b55ca40ed4970a21860d8ed883577420632c7"
-SPELLINGS = "b0d343199e9198366ca97a40c7906a37f435d996bf75c66035cc7f587ad11f1a"
+# The renderer preserves comma-separated FROM items in six bodies outside
+# the 181 selected sites (brin, brin_bloom, brin_multi, fast_default twice,
+# plpgsql). Both spellings register successfully. BEFORE is unchanged.
+SPELLINGS = "58d5045942528adc253897c555eff0a6c815eeaf73681fdced4725b1e8ae02ed"
 STOCK = {"call", "trigger", "event"}
 # Full script reports for the same 181 definitions before the additional
 # stock declaration check. Both richer contexts share the second digest.
 RAW_BEFORE = "c70a9c2fefb0354a411f0b84f292da8e4a37b36a4034aac33b14da71f60d184a"
 SUPPLIED_BEFORE = "be349f380bfae0c474782136f5cf9d7db17d432e863a4e7a01e6c92bd189d2d4"
 SLOT_TRIGGER = "4cde35a8d641c13c64d63d76a4125cc419455644d45a54b60720076fa8de5e4b"
+
+# Both spellings of all 585 occurrences on the preceding executable.
+RAW = dict(tables=[], rawModeVariables=[])
+PREDECESSOR = "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130"
+PRIOR_RAW = ["798490857901b27033f69fd37dd824202b5765e2eb210792703591b4c615379a",
+             "417515abc1df10c45d840e6b4ebfe4b10581026688dc5e5c90772fcdfc8bd6e3"]
+RETAINED = ["c3192a51792e0592cd17cf2969e525edd78f603c7e815d58284adde53308fcfd",
+            "2dfefad1542c87b6f21212eed5faad8cb64ad10306e4cc98a5a9c8b99e56e983"]
+RAW_SYNTAX = "aa476188910ab526be1681ad1745e39419fb524088521ee0a6b2ccc2402ee437"
+RAW_INDICES = "b2fa429cf324c4a0b80ba1e3ca67885effd79e58b0f9c3044cf7da8f5eee12fe"
+EMPTY_DIRECT = "3c51d9d08ec02b1da71d379b812eb40709568bfd57a5546010690fb535fea807"
+# Earlier raw-variable reports omitted the static plan for these families.
+NO_RAW_PLAN = {"domain-input", "row-result", "scalar-input", "local-type", "foreach-array",
+               "cursor-consumer", "plpgsql-polymorphic", "compile-binding", "composite-input"}
+# 17 additional first uses outside the original 181 body contexts.
+ADDITIONAL = {115, 157, 158, 159, 191, 239, 242, 243, 245, 246, 247, 249, 257, 258, 416, 487, 573}
 
 
 def digest(value):
@@ -186,29 +205,120 @@ def slot_compilation(binary, path, pair, row, script):
     return dict(script, bodyAssurance=prior)
 
 
+def raw_controls(binary, path, texts, forms):
+    # Supplying other metadata must never turn an empty variable list into
+    # permission to discard that metadata. Include a competing f1 signature.
+    chosen = [3, 115, 157, 239, 242, 416, 487]
+    inputs = [items[i] for items in (texts, forms) for i in chosen]
+    definitions = ["CREATE FUNCTION public.f1(i int) RETURNS int LANGUAGE SQL AS 'SELECT i'"]
+    observed = []
+    for extra in (dict(rawModeVariables=["v"]), dict(typeNamespaces=["public"]),
+                  dict(routineRegistry=dict(searchPath=["public"], definitions=[])),
+                  dict(routineRegistry=dict(searchPath=["public"], definitions=definitions)),
+                  dict(tables=[dict(name="occupied", columns=[dict(name="x", type="int")])])):
+        schema = dict(RAW, **extra)
+        reports = [r["static"] for r in typed(binary, path, inputs, schema)]
+        assert reports[:len(chosen)] == reports[len(chosen):]
+        assert all(r["bodyAssurance"]["status"] == "unsupported" and
+                   "bodyContext" not in r["bodyAssurance"] for r in reports)
+        observed.append([schema, reports[:len(chosen)]])
+    assert digest(observed) == "8f16da9ef5cb761482102b3c8e5d458cd590b5b18ac4624ea951c8b6369f8023"
+    return len(chosen) * len(observed)
+
+
+def raw_replay(args, path, rows, files, pool):
+    # Index by occurrence. Two source texts occur twice in this population.
+    texts = [files[r["source"]].read_bytes().decode()[r["startChar"]:r["endChar"]] for r in rows]
+    assert all(sha256(s.encode()).hexdigest() == r["sqlSha256"] for s, r in zip(texts, rows, strict=True))
+    source = typed(args.binary, path, texts, RAW)
+    forms = [s["canonical"] for s in source]
+    assert digest([[s["ast"], s["canonical"]] for s in source]) == RAW_SYNTAX
+    printed = typed(args.binary, path, forms, RAW)
+    changed = [i for i, row in enumerate(rows) if i in ADDITIONAL or
+               ("bodyContext" in row["emptyCatalogContract"] and row["sqlSha256"] != SLOT_TRIGGER)]
+    assert digest(changed) == RAW_INDICES and len(changed) == 197
+    distinct = len({rows[i]["sqlSha256"] for i in changed})
+    assert distinct == 195
+    prior, current = [], []
+    for j, (items, inputs) in enumerate(((source, texts), (printed, forms))):
+        reports = [s["static"] for s in items]
+        retained = [[i, r] for i, r in enumerate(reports) if i not in changed]
+        assert len(retained) == 388 and digest(retained) == RETAINED[j]
+        if args.prior_binary:
+            before = [s["static"] for s in typed(args.prior_binary, path, inputs, RAW)]
+            assert digest(before) == PRIOR_RAW[j]
+            assert [i for i, r in enumerate(before) if r.get("bodyAssurance", r)["status"] == "unsupported"] == changed
+            assert [[i, r] for i, r in enumerate(before) if i not in changed] == retained
+            for i in changed:
+                assert dict(before[i], bodyAssurance=reports[i]["bodyAssurance"]) == reports[i], i
+        counts = Counter(r.get("bodyAssurance", r)["status"] for r in reports)
+        assert counts == {"valid": 340, "invalid": 245}, counts
+        current.append(digest(reports))
+
+    for i, (row, orig, back) in enumerate(zip(rows, source, printed, strict=True)):
+        assert orig["ast"] == back["ast"] and orig["canonical"] == back["canonical"], i
+        if "inlineCompilation" in orig["static"]:
+            # The inline compiler records the actual source bytes. The
+            # retained digests above check each spelling independently.
+            assert dict(orig["static"], inlineCompilation=back["static"]["inlineCompilation"]) == back["static"]
+        else:
+            assert orig["static"] == back["static"], i
+        if "bodyContext" not in row["emptyCatalogContract"]:
+            continue
+        script = orig["static"]
+        if row["sqlSha256"] == SLOT_TRIGGER:
+            prior.append(slot_compilation(args.binary, path, (texts[i], forms[i]), row, script))
+        else:
+            body = script["bodyAssurance"]
+            compare(row, body)
+            pending = symbolic_body(body)
+            if body["bodyContext"]["kind"] in NO_RAW_PLAN:
+                del pending["staticContract"]
+            prior.append(dict(script, bodyAssurance=pending))
+    assert digest(prior) == RAW_BEFORE
+
+    def direct(i):
+        script = source[i]["static"]
+        expected = rows[i]["emptyCatalogContract"]
+        body = script["bodyAssurance"]
+        assert script == dict(expected["creationAssurance"], bodyAssurance=body)
+        assert body["status"] == expected["status"] and body["stage"] == "plpgsql-body"
+        answers = []
+        for sql in (texts[i], forms[i]):
+            left, right = [assurance(args.binary, sql, tier, path) for tier in ("contract", "checked")]
+            assert left == dict(body, creationAssurance=expected["creationAssurance"])
+            assert right["status"] == {"valid": "checked", "invalid": "rejected"}[left["status"]]
+            assert right.get("diagnostic") == left.get("diagnostic")
+            assert right["creationAssurance"]["stage"] == "plpgsql-creation"
+            answers.append([left, right])
+        assert answers[0] == answers[1], i
+        return [i, answers[0]]
+
+    answers = list(pool.map(direct, changed))
+    # This digest includes both registration objects, both body derivations,
+    # and all displayed conditions from the prior empty-table profile.
+    assert digest(answers) == EMPTY_DIRECT
+    resolved = Counter(pair[0]["status"] for _, pair in answers)
+    assert resolved == {"valid": 124, "invalid": 73}
+    controls = raw_controls(args.binary, path, texts, forms)
+    return dict(schema=RAW, occurrences=len(rows), resolved=resolved, counts=counts,
+                resolvedIndices=changed, resolvedDistinct=distinct, retained=388,
+                priorBinarySha256=PREDECESSOR, priorStaticSha256=PRIOR_RAW,
+                staticSha256=current, retainedSha256=RETAINED, syntaxSha256=RAW_SYNTAX,
+                directSha256=EMPTY_DIRECT, directChecks=4 * len(answers), richerControls=controls)
+
+
 def supplied_contexts(binary, path, pairs, rows):
-    # An empty variable list permits a conditional stock compilation. A
-    # supplied variable or namespace retains every earlier deferral.
-    for extra in (dict(rawModeVariables=[]), dict(rawModeVariables=["v"]), dict(typeNamespaces=["public"])):
-        compact = extra == dict(rawModeVariables=[])
+    for extra in (dict(rawModeVariables=["v"]), dict(typeNamespaces=["public"])):
         schema = dict(tables=[], **extra)
         source = typed(binary, path, [sql for sql, _ in pairs], schema)
         canonical = typed(binary, path, [form for _, form in pairs], schema)
-        prior = []
         for row, pair, item, rendered in zip(rows, pairs, source, canonical, strict=True):
             assert item["canonical"] == pair[1]
             assert all(item[k] == rendered[k] for k in ("canonical", "ast", "static")), row["sqlSha256"]
-            script = item["static"]
-            body = script["bodyAssurance"]
-            assert "bodyContext" not in body
-            if compact and row["sqlSha256"] == SLOT_TRIGGER:
-                prior.append(slot_compilation(binary, path, pair, row, script))
-            else:
-                assert body["status"] == "unsupported", (pair[1], extra, body)
-                prior.append(script)
-        counts = Counter(item["static"]["bodyAssurance"]["status"] for item in source)
-        assert counts == ({"invalid": 1, "unsupported": 180} if compact else {"unsupported": 181}), counts
-        assert digest(prior) == (RAW_BEFORE if compact else SUPPLIED_BEFORE), extra
+            body = item["static"]["bodyAssurance"]
+            assert "bodyContext" not in body and body["status"] == "unsupported", (pair[1], extra, body)
+        assert digest([item["static"] for item in source]) == SUPPLIED_BEFORE, extra
 
 
 def observation(row):
@@ -224,6 +334,7 @@ def observation(row):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
+    parser.add_argument("--prior-binary", type=Path)
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--plpgsql-report", type=Path, required=True)
     parser.add_argument("--report-json", type=Path)
@@ -231,6 +342,8 @@ def main():
     report = json.loads(args.plpgsql_report.read_bytes())
     binary = sha256(args.binary.read_bytes()).hexdigest()
     assert report["binarySha256"] == binary
+    if args.prior_binary:
+        assert sha256(args.prior_binary.read_bytes()).hexdigest() == PREDECESSOR
     rows = reviewed(report)
     files = {name: path for name, path, _ in vendored_sources()}
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=4) as pool:
@@ -242,6 +355,7 @@ def main():
                  if r["emptyCatalogContract"]["bodyContext"]["site"] in ("extension", "composite-target")}
         assert cases.keys() == {"extension", "composite-target"}
         supplied_contexts(args.binary, schema, pairs, rows)
+        variables = raw_replay(args, schema, report["definitions"], files, pool)
         specialized_controls(args, schema, cases)
     sites = Counter(r["emptyCatalogContract"]["bodyContext"]["site"] for r in rows)
     assert sites == {"call": 61, "trigger": 66, "event": 6, "compilation": 8, "row": 18,
@@ -250,7 +364,8 @@ def main():
     if args.report_json:
         args.report_json.write_text(json.dumps(dict(binarySha256=binary, populationSha256=PIN,
             previousContractsSha256=BEFORE, canonicalSha256=SPELLINGS, sites=sites,
-            decisions=[observation(r) for r in rows]), indent=2) + "\n")
+            emptyVariables=variables, decisions=[observation(r) for r in rows]), indent=2) + "\n")
+    print("Empty raw variable list", variables["counts"], "resolved", variables["resolved"])
     print("PL/pgSQL body contexts on both spellings and assurance tiers", dict(sites))
 
 

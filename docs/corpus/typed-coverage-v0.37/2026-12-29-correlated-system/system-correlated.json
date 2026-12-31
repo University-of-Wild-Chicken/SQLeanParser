@@ -1,0 +1,1189 @@
+{
+  "binarySha256": "ce0a5dc9d7ccae9a12b97e27c005d05d86dc38cfa18259fe67a02d4a9cbd9bb7",
+  "bySearchPath": {
+    "pg_catalog": {
+      "decidedStates": {
+        "00000": 94,
+        "42702": 64,
+        "42703": 336,
+        "42804": 220,
+        "42883": 380,
+        "42P01": 1320
+      },
+      "deferredStates": {
+        "00000": 27,
+        "42803": 53,
+        "42804": 112,
+        "42883": 82
+      },
+      "diagnostics": {
+        "correlated_exists": 109,
+        "function_signature": 109,
+        "postgresql.42702": 64,
+        "postgresql.42703": 336,
+        "postgresql.42804": 188,
+        "postgresql.42883": 380,
+        "postgresql.42P01": 1320,
+        "predicate_type": 32,
+        "relation_source": 28,
+        "system_column": 14,
+        "whole_row_function": 14
+      },
+      "reasons": {
+        "correlated_exists": 109,
+        "function_signature": 109,
+        "relation_source": 28,
+        "system_column": 14,
+        "whole_row_function": 14
+      },
+      "statuses": {
+        "invalid": 2320,
+        "unsupported": 274,
+        "valid": 94
+      }
+    },
+    "public": {
+      "decidedStates": {
+        "00000": 282,
+        "42702": 64,
+        "42703": 336,
+        "42804": 300,
+        "42883": 94,
+        "42P01": 1320
+      },
+      "deferredStates": {
+        "00000": 59,
+        "42803": 53,
+        "42804": 153,
+        "42883": 27
+      },
+      "diagnostics": {
+        "correlated_exists": 103,
+        "function_signature": 136,
+        "postgresql.42702": 64,
+        "postgresql.42703": 336,
+        "postgresql.42804": 282,
+        "postgresql.42883": 94,
+        "postgresql.42P01": 1320,
+        "predicate_type": 18,
+        "relation_source": 25,
+        "system_column": 14,
+        "whole_row_function": 14
+      },
+      "reasons": {
+        "correlated_exists": 103,
+        "function_signature": 136,
+        "relation_source": 25,
+        "system_column": 14,
+        "whole_row_function": 14
+      },
+      "statuses": {
+        "invalid": 2114,
+        "unsupported": 292,
+        "valid": 282
+      }
+    }
+  },
+  "canonicalSha256": "894d10755b77d2f569e5b62e5846988edb1fb441badf1609e52365e226d553d0",
+  "canonicalStateDifferences": 0,
+  "contexts": 5376,
+  "contextsSha256": "4224707254ec542989e796af37cd989dcd8e34910d1b1785e7a5f663a05e6a67",
+  "correlatedDriverSha256": "9f819e99f794e2dc0c4f00dc13d43aaddfadad2cb3fe6e833253da62017fdf9a",
+  "decided": 4810,
+  "decidedStates": {
+    "00000": 376,
+    "42702": 128,
+    "42703": 672,
+    "42804": 520,
+    "42883": 474,
+    "42P01": 2640
+  },
+  "deferred": 566,
+  "deferredByCall": {
+    "abs({})": 36,
+    "nosuchfun({})": 54,
+    "pg_catalog.count({})": 242,
+    "pg_catalog.pg_typeof({})": 18,
+    "pg_catalog.quote_literal({})": 54,
+    "public.sys_score({})": 54,
+    "sys_score({})": 54,
+    "sys_score({})::text": 54
+  },
+  "deferredByCallee": {
+    "abs": 36,
+    "nosuchfun": 54,
+    "pg_catalog.count": 242,
+    "pg_catalog.pg_typeof": 18,
+    "pg_catalog.quote_literal": 54,
+    "public.sys_score": 54,
+    "sys_score": 108
+  },
+  "deferredContextsSha256": "72250ea9c0ea22af65b7a91b6db7699557791d301373b7ea4651f70aba34cb21",
+  "deferredGroups": [
+    {
+      "callee": "public.sys_score",
+      "contexts": 12,
+      "example": {
+        "context": "3a92ba6af96d4265f6c44d547caa1f83d48ec436df64435b436b4d7e8ae502ae",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE public.sys_score(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2034,
+        2082,
+        2130,
+        2178,
+        2226,
+        2322,
+        4722,
+        4770,
+        4818,
+        4866,
+        4914,
+        5010
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 6,
+      "example": {
+        "context": "4773b2610cc0ce68784eb4fd258983c3210c3fb763ce49558fd43bf4807e3ccf",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE sys_score(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2032,
+        2080,
+        2128,
+        2176,
+        2224,
+        2320
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "abs",
+      "contexts": 6,
+      "example": {
+        "context": "6749b35382926898af8898686205c8f5f2f2b13cba84306075a6455c771f5f6e",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE abs(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        4727,
+        4775,
+        4823,
+        4871,
+        4919,
+        5015
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 134,
+      "example": {
+        "context": "802c22f160ed8b5d945ac9e9615285da115512060e6515737328d781f54e9113",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE pg_catalog.count(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        6,
+        14,
+        62,
+        198,
+        246,
+        254,
+        302,
+        350,
+        366,
+        398,
+        462,
+        510,
+        558,
+        590,
+        606,
+        638,
+        654,
+        686,
+        702,
+        734,
+        798,
+        846,
+        894,
+        926,
+        942,
+        974,
+        990,
+        1358,
+        1374,
+        1406,
+        1470,
+        1518,
+        1566,
+        1598,
+        1614,
+        1646,
+        1662,
+        1694,
+        1710,
+        1742,
+        1806,
+        1854,
+        1902,
+        1934,
+        1950,
+        1982,
+        1998,
+        2030,
+        2038,
+        2078,
+        2086,
+        2134,
+        2182,
+        2230,
+        2270,
+        2318,
+        2326,
+        2366,
+        2382,
+        2414,
+        2478,
+        2526,
+        2574,
+        2606,
+        2622,
+        2654,
+        2670,
+        2694,
+        2702,
+        2750,
+        2886,
+        2934,
+        2942,
+        2990,
+        3038,
+        3054,
+        3086,
+        3150,
+        3198,
+        3246,
+        3278,
+        3294,
+        3326,
+        3342,
+        3374,
+        3390,
+        3422,
+        3486,
+        3534,
+        3582,
+        3614,
+        3630,
+        3662,
+        3678,
+        4046,
+        4062,
+        4094,
+        4158,
+        4206,
+        4254,
+        4286,
+        4302,
+        4334,
+        4350,
+        4382,
+        4398,
+        4430,
+        4494,
+        4542,
+        4590,
+        4622,
+        4638,
+        4670,
+        4686,
+        4718,
+        4726,
+        4766,
+        4774,
+        4822,
+        4870,
+        4918,
+        4958,
+        5006,
+        5014,
+        5054,
+        5070,
+        5102,
+        5166,
+        5214,
+        5262,
+        5294,
+        5310,
+        5342,
+        5358
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.pg_typeof",
+      "contexts": 12,
+      "example": {
+        "context": "bbfea8da4c2ad966fa21e54d7faf778d7db37c745d592deb54fadb49c97fe4a1",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE pg_catalog.pg_typeof(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2037,
+        2085,
+        2133,
+        2181,
+        2229,
+        2325,
+        4725,
+        4773,
+        4821,
+        4869,
+        4917,
+        5013
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.quote_literal",
+      "contexts": 12,
+      "example": {
+        "context": "a55f1b22a0312208ceb3b5ba9e863f95d20ced177f68edcc7f1212a649dd1a8f",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE pg_catalog.quote_literal(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2036,
+        2084,
+        2132,
+        2180,
+        2228,
+        2324,
+        4724,
+        4772,
+        4820,
+        4868,
+        4916,
+        5012
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 6,
+      "example": {
+        "context": "01b9ff3cbb574758919daf41b7e82f032d077c334d3595b96be14d193a6c5ae2",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE sys_score(d.ctid)::text) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2033,
+        2081,
+        2129,
+        2177,
+        2225,
+        2321
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "nosuchfun",
+      "contexts": 12,
+      "example": {
+        "context": "a423dbb47794d68c2fc3753a648cbbe96c191f64a09714295176bcc1112281e0",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE nosuchfun(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        2035,
+        2083,
+        2131,
+        2179,
+        2227,
+        2323,
+        4723,
+        4771,
+        4819,
+        4867,
+        4915,
+        5011
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 12,
+      "example": {
+        "context": "c95f0840ebc0e06cc2df8a1f7c970033cf0a1de818a1788bec59a613fb6496ab",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 WHERE sys_score(d.ctid)) FROM public.measurements AS a, (SELECT 1 AS ctid) AS d"
+      },
+      "indices": [
+        4720,
+        4721,
+        4768,
+        4769,
+        4816,
+        4817,
+        4864,
+        4865,
+        4912,
+        4913,
+        5008,
+        5009
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "abs",
+      "contexts": 5,
+      "example": {
+        "context": "d2efdd18b4b7f8cdf9af8a9fdcbb1fa92871d820ac40ce47e98f2a77f48bce50",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS i) AS ctid WHERE abs(ctid)) FROM public.measurements AS a CROSS JOIN public.measurements AS b"
+      },
+      "indices": [
+        967,
+        1303,
+        1639,
+        1975,
+        2647
+      ],
+      "reason": "function_signature",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "public.sys_score",
+      "contexts": 36,
+      "example": {
+        "context": "6ae584ebd77672b6d98d5f9acb64a8f7e1e6151595013711cc674de8841ea995",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE public.sys_score(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        146,
+        154,
+        482,
+        490,
+        818,
+        826,
+        962,
+        1490,
+        1498,
+        1634,
+        1826,
+        1834,
+        1970,
+        2162,
+        2170,
+        2498,
+        2506,
+        2642,
+        2834,
+        2842,
+        3170,
+        3178,
+        3506,
+        3514,
+        3650,
+        4178,
+        4186,
+        4322,
+        4514,
+        4522,
+        4658,
+        4850,
+        4858,
+        5186,
+        5194,
+        5330
+      ],
+      "reason": "function_signature",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 18,
+      "example": {
+        "context": "67d7b3a955f0849cb83cff510e924f2524df82950354e3598be33400db95edf7",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        144,
+        152,
+        480,
+        488,
+        816,
+        824,
+        960,
+        1488,
+        1496,
+        1632,
+        1824,
+        1832,
+        1968,
+        2160,
+        2168,
+        2496,
+        2504,
+        2640
+      ],
+      "reason": "function_signature",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 36,
+      "example": {
+        "context": "9cdbaf344c450d5143ad0cd067c1a5ee955824a8637df5bddd3ed8e8444647d6",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE pg_catalog.count(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        150,
+        158,
+        486,
+        494,
+        822,
+        830,
+        966,
+        1494,
+        1502,
+        1638,
+        1830,
+        1838,
+        1974,
+        2166,
+        2174,
+        2502,
+        2510,
+        2646,
+        2838,
+        2846,
+        3174,
+        3182,
+        3510,
+        3518,
+        3654,
+        4182,
+        4190,
+        4326,
+        4518,
+        4526,
+        4662,
+        4854,
+        4862,
+        5190,
+        5198,
+        5334
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42803"
+    },
+    {
+      "callee": "abs",
+      "contexts": 22,
+      "example": {
+        "context": "ee3a1b2721bd65dc0c78363aad42634bd9432b3ca934faf5b530359fb0055e45",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE abs(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        151,
+        159,
+        487,
+        495,
+        823,
+        831,
+        1159,
+        1167,
+        1495,
+        1503,
+        1831,
+        1839,
+        2039,
+        2087,
+        2135,
+        2167,
+        2175,
+        2183,
+        2231,
+        2327,
+        2503,
+        2511
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 2,
+      "example": {
+        "context": "84e0f0696252b733034776096a04397a46b339f41d8f7fe5a7e75075cd170070",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS i) AS ctid WHERE pg_catalog.count(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        294,
+        2982
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.quote_literal",
+      "contexts": 36,
+      "example": {
+        "context": "af8ac97f9835b17095f5ac0d614f1aa01f4f0fdeafe2de75be4ded3e36114914",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE pg_catalog.quote_literal(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        148,
+        156,
+        484,
+        492,
+        820,
+        828,
+        964,
+        1492,
+        1500,
+        1636,
+        1828,
+        1836,
+        1972,
+        2164,
+        2172,
+        2500,
+        2508,
+        2644,
+        2836,
+        2844,
+        3172,
+        3180,
+        3508,
+        3516,
+        3652,
+        4180,
+        4188,
+        4324,
+        4516,
+        4524,
+        4660,
+        4852,
+        4860,
+        5188,
+        5196,
+        5332
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 18,
+      "example": {
+        "context": "1f7c687c40fce3cbe83993fc4236c5477d59499c16b1ffe33fca30a596164676",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)::text) FROM public.measurements AS a"
+      },
+      "indices": [
+        145,
+        153,
+        481,
+        489,
+        817,
+        825,
+        961,
+        1489,
+        1497,
+        1633,
+        1825,
+        1833,
+        1969,
+        2161,
+        2169,
+        2497,
+        2505,
+        2641
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "nosuchfun",
+      "contexts": 36,
+      "example": {
+        "context": "52e9876f5e1dd6f7b846a180ee4e952b6129ffc8acf05aa91a12187907f97941",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE nosuchfun(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        147,
+        155,
+        483,
+        491,
+        819,
+        827,
+        963,
+        1491,
+        1499,
+        1635,
+        1827,
+        1835,
+        1971,
+        2163,
+        2171,
+        2499,
+        2507,
+        2643,
+        2835,
+        2843,
+        3171,
+        3179,
+        3507,
+        3515,
+        3651,
+        4179,
+        4187,
+        4323,
+        4515,
+        4523,
+        4659,
+        4851,
+        4859,
+        5187,
+        5195,
+        5331
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 36,
+      "example": {
+        "context": "a66724de02fcfd97dee85f294ab8f0f5d99d4cb3957f5f3b0fc97cb25b27b84d",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        2832,
+        2833,
+        2840,
+        2841,
+        3168,
+        3169,
+        3176,
+        3177,
+        3504,
+        3505,
+        3512,
+        3513,
+        3648,
+        3649,
+        4176,
+        4177,
+        4184,
+        4185,
+        4320,
+        4321,
+        4512,
+        4513,
+        4520,
+        4521,
+        4656,
+        4657,
+        4848,
+        4849,
+        4856,
+        4857,
+        5184,
+        5185,
+        5192,
+        5193,
+        5328,
+        5329
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "public.sys_score",
+      "contexts": 6,
+      "example": {
+        "context": "1de07eb1b6c7a948fc5fed5710bf6440abc84ccfcd86cc3f7bace43b90944d27",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE public.sys_score(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1154,
+        1162,
+        1298,
+        3842,
+        3850,
+        3986
+      ],
+      "reason": "relation_source",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 3,
+      "example": {
+        "context": "161b2a95ccaf9bb0eb5c3d793db4a0e13ccb64e4aff81c2b443726b1efb9a0ae",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1152,
+        1160,
+        1296
+      ],
+      "reason": "relation_source",
+      "sqlstate": "00000"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 14,
+      "example": {
+        "context": "240866dcb0e9c69cbadd4a7a7d8b3670776e48d59c2dc1a0b069ac6551ae3c23",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM public.measurements AS b WHERE pg_catalog.count(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1062,
+        1086,
+        1110,
+        1118,
+        1158,
+        1166,
+        1302,
+        3750,
+        3774,
+        3798,
+        3806,
+        3846,
+        3854,
+        3990
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42803"
+    },
+    {
+      "callee": "abs",
+      "contexts": 2,
+      "example": {
+        "context": "01bfc03e8b263cf848f22fa7f87067989176a23fb295bc3e11b6db8657e0f094",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE abs(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        3847,
+        3855
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.pg_typeof",
+      "contexts": 6,
+      "example": {
+        "context": "ad26a089b61b27e3c07082fecb8d24c76ce07ca5cc949942e2a50103ab083cc7",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE pg_catalog.pg_typeof(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1157,
+        1165,
+        1301,
+        3845,
+        3853,
+        3989
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "pg_catalog.quote_literal",
+      "contexts": 6,
+      "example": {
+        "context": "45a70f0eae1c34cd058481f016853bbeec34cc92022f9044aeb43ed73a87d40e",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE pg_catalog.quote_literal(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1156,
+        1164,
+        1300,
+        3844,
+        3852,
+        3988
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 3,
+      "example": {
+        "context": "90ca6480a09befec8037273b7c582d305645598553d77af910050e97e1fa79d2",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)::text) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1153,
+        1161,
+        1297
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42804"
+    },
+    {
+      "callee": "abs",
+      "contexts": 1,
+      "example": {
+        "context": "e9753de1a0b4619a557e83b3a4b8129698c414603dbfcdf33cf879ac16a90970",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS i) AS ctid WHERE abs(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        3991
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "nosuchfun",
+      "contexts": 6,
+      "example": {
+        "context": "dbde76097b58b1c22c7e6e73d28f6c6f376b78cf4ec59fa5fa131fb2fa6cf49a",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE nosuchfun(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        1155,
+        1163,
+        1299,
+        3843,
+        3851,
+        3987
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "sys_score",
+      "contexts": 6,
+      "example": {
+        "context": "df8feb1fa2a09f36b3c66546f588f8dbff09a51db31ec46ff83bc38f3542995b",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid) AS a WHERE sys_score(ctid)) FROM (public.measurements AS a JOIN public.measurements AS b USING(i)) AS a"
+      },
+      "indices": [
+        3840,
+        3841,
+        3848,
+        3849,
+        3984,
+        3985
+      ],
+      "reason": "relation_source",
+      "sqlstate": "42883"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 28,
+      "example": {
+        "context": "5f8134c9dd65fa9063126645cde78171a8a2a5df7e92cbe1f2dd81d9b4dc5d96",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM public.measurements AS b WHERE pg_catalog.count(ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        54,
+        102,
+        390,
+        438,
+        726,
+        774,
+        1398,
+        1446,
+        1734,
+        1782,
+        2070,
+        2118,
+        2406,
+        2454,
+        2742,
+        2790,
+        3078,
+        3126,
+        3414,
+        3462,
+        4086,
+        4134,
+        4422,
+        4470,
+        4758,
+        4806,
+        5094,
+        5142
+      ],
+      "reason": "system_column",
+      "sqlstate": "42803"
+    },
+    {
+      "callee": "pg_catalog.count",
+      "contexts": 28,
+      "example": {
+        "context": "3c5bee64c61bd11997c54216c1bcf946487dc70e5ae0884afef473d8f2e11fb5",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM public.measurements AS b WHERE pg_catalog.count(b.ctid)) FROM public.measurements AS a"
+      },
+      "indices": [
+        78,
+        110,
+        414,
+        446,
+        750,
+        782,
+        1422,
+        1454,
+        1758,
+        1790,
+        2094,
+        2126,
+        2430,
+        2462,
+        2766,
+        2798,
+        3102,
+        3134,
+        3438,
+        3470,
+        4110,
+        4142,
+        4446,
+        4478,
+        4782,
+        4814,
+        5118,
+        5150
+      ],
+      "reason": "whole_row_function",
+      "sqlstate": "42803"
+    }
+  ],
+  "deferredStates": {
+    "00000": 86,
+    "42803": 106,
+    "42804": 265,
+    "42883": 109
+  },
+  "distinctSources": 2688,
+  "driverSha256": "a5ad168d9ecc14c31e0b363c37118d0b70b152d2759940023804e8f2e33f654f",
+  "nativeChecks": 10752,
+  "nativeSha256": "d28fe6c41ba082cc6ee88a6e9d05352b3381548bf9d6046213bef8efc2cdb084",
+  "nativeStates": {
+    "00000": 462,
+    "42702": 128,
+    "42703": 672,
+    "42803": 106,
+    "42804": 785,
+    "42883": 583,
+    "42P01": 2640
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {
+    "correlated_exists": 212,
+    "function_signature": 245,
+    "relation_source": 53,
+    "system_column": 28,
+    "whole_row_function": 28
+  },
+  "reportsSha256": "47c7401d58d668310291b679f6387532842c56bcf8843aaeb1719d072251dbe0",
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "2b5c61ec6bb9e247dfce80b3e28c47843c9796f13066c6cd3834393e826a39d2",
+  "supplemental": true,
+  "syntaxSha256": "f5f3fc872d70f91d248c97c300335bb937a4ee68dabbb8a5f85d64e8adb7b287",
+  "typedChecks": 10752
+}

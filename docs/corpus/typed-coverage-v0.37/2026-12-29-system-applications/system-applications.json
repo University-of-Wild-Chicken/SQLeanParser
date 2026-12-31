@@ -1,0 +1,53 @@
+{
+  "binarySha256": "32e27fc4686c6cb2ada81c3ced2c5b7a4bede0fceac552972cdcc2fa5872694d",
+  "contexts": 2520,
+  "contextsSha256": "378ae05f5b2ee7c6d187e58597b7c095be77e26dcf7166be75f25ab56a25574f",
+  "decidedStates": {
+    "00000": 1260,
+    "42725": 40,
+    "42883": 1220
+  },
+  "deferred": 0,
+  "deferredStates": {},
+  "distinctSources": 126,
+  "driverSha256": "85f9d437cd5e9ffa37dcecefc2659190f198be9ab4c10ea92a8333abb2802cb8",
+  "names": [
+    "abs",
+    "age",
+    "sys_score",
+    "text",
+    "tid",
+    "quote_literal",
+    "pg_typeof"
+  ],
+  "nativeChecks": 5040,
+  "nativeSha256": "fcede34aa69368166a9fde75f12406a658988fabd963fb4f30b79ff5c8c56d8c",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {},
+  "reportsSha256": "38e72f908ba9aa5d16559d0eea1e2da19cae7de82d1198f9c1ad05e4e9f66c54",
+  "searchPaths": [
+    [
+      "public"
+    ],
+    [
+      "public",
+      "pg_catalog"
+    ]
+  ],
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "signatures": [
+    "tid",
+    "xid",
+    "cid",
+    "oid",
+    "regclass",
+    "integer",
+    "xid, integer DEFAULT 1",
+    "VARIADIC tid[]",
+    "anyelement",
+    "anycompatible"
+  ],
+  "sourcesSha256": "2659fc6f51deed6197201f5f0d67a660832e69d4d41cf105d5b974178554c1f6",
+  "typedChecks": 5040
+}

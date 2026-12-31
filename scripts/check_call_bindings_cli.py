@@ -179,6 +179,9 @@ def previous(row):
 
 PAIRS = '1400cb6130f316452528f588933c4cda5cf9e8b3451df067b60611a70174c88b'
 TREES = 'd36b7983b597ff21ff595cb75587da68028f35e5287086287e6dc36e7c1d6eb9'
+# Current syntax distinguishes comma-separated FROM items from CROSS JOIN.
+LIST_PAIRS = "e36791edb86ff89e9864ac34b0ecf388596c828211ec064747e88cabfad88c0b"
+LIST_TREES = "d27e1420a0b709a87cf8150165d0ba75b7ad5a038ebdab1de9844b29e29c9542"
 PRIOR = 'ca2cce5ae658fde8ecddb62b4dee8126b5476d1f99c15979f1e2d97bc3134a77'
 NATIVE = "fe8038a9153f42817a38b1f3389432abfc61b198fbe0a954ae6e1c1729e2b72f"
 EXTENSIONS = {"cube": "1.5", "earthdistance": "1.2", "hstore": "1.8", "pageinspect": "1.12"}
@@ -360,9 +363,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in RESOLVED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     triples = list(zip(RESOLVED, queries, forms, strict=True))
-    require(len(triples) == 151 and digest(triples) == PAIRS, "call binding pairs changed")
+    legacy = args.baseline
+    require(len(triples) == 151 and digest(triples) == (PAIRS if legacy else LIST_PAIRS),
+            "call binding pairs changed")
     trees = [x["ast"] for x in typed(args.binary, path, queries, EMPTY)]
-    require(digest(trees) == TREES, "typed call binding trees drifted")
+    require(digest(trees) == (TREES if legacy else LIST_TREES), "typed call binding trees drifted")
     require(paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), queries) == (forms, rows), "raw variable drift")
     prior = rows if args.baseline else [previous(row) for row in rows]
     require(digest(prior) == PRIOR, ("earlier application reports changed", digest(prior)))

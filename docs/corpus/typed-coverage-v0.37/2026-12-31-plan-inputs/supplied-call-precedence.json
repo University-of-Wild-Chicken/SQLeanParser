@@ -1,0 +1,31 @@
+{
+  "assuranceChecks": 288,
+  "binarySha256": "b79b05e1260e01bc0e82fcd9331b3e7540fb338421c3262ff7197a8f01afdc43",
+  "cohorts": {
+    "empty": 52,
+    "installed": 4,
+    "open": 16
+  },
+  "contexts": 72,
+  "contextsSha256": "f3bfd10e94311ec4e27b9fdfa7910bd266f28d66ce2b293c0bffd516e4cc3d30",
+  "driverSha256": "6bb82345606fecef60c8de551f616d54027c6b31d67a18033496ed28d0a31c56",
+  "nativeChecks": 144,
+  "nativeSha256": "685eb95fcedf3383786f63e8d6fdb9a0cb2bee81640bdd026706fcead9548ecc",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "refutations": {
+    "explain": 8,
+    "select": 8
+  },
+  "reportsSha256": "7364413989933ad9491ac306a548588c09429f19312dae9c0ff4a40767122876",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 12,
+    "42702": 4,
+    "42703": 16,
+    "42804": 2,
+    "42883": 36,
+    "42P01": 2
+  },
+  "syntaxSha256": "aa90fe56b87b63bf453170580ab178381c360c6fb2c7558c35d6334decf99a00",
+  "typedChecks": 144
+}

@@ -73,6 +73,9 @@ private def checkJoin (check : Check prior) (parents : Levels) (a b : SelectCont
   | .none => do
     if cross : kind = .cross then return ⟨cross.symm ▸ Join.cross⟩
     throw gap
+  | .comma => do
+    if cross : kind = .cross then return ⟨cross.symm ▸ Join.comma⟩
+    throw gap
   | .on e => do
     if ordinary : kind ≠ .cross then
       if safe : scalar (onLevels a b parents) true 256 e = true then
@@ -122,7 +125,9 @@ def checkFromIn (catalog : Catalog) (check : Check prior) (parents : Levels) : (
     throw gap
   | n+1, preceding, some (.join kind l r qual) => do
     let a ← checkFromIn catalog check parents n preceding (some l)
-    if visible : rightSafe kind preceding a.val parents = true then
+    -- A bare table has no expressions that can refer to a forbidden
+    -- left-hand name, even when a preceding source shares a column.
+    if visible : rightSafe kind preceding a.val parents = true ∨ bareTable r = true then
       let b ← checkFromIn catalog check parents n (rightScope kind preceding a.val) (some r)
       if distinct : JoinAliasesDistinct a.val b.val then
         let bound ← checkJoin check parents a.val b.val kind qual

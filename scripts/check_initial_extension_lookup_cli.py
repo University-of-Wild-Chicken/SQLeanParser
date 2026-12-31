@@ -23,8 +23,11 @@ from check_postgresql_raw_actions_cli import digest
 
 INDEX = ROOT / "docs/corpus/typed-coverage-v0.37/2026-12-27-views/extensions.tsv"
 BASE = "8810ea887b75f9fdd9e74bc4d86fefa25f0b811633f9a581a075903bcfbfc87e"
-PAIRS = "f83929cf4de9000ea77b9fe0d1b1386cecd89b422d9fa2b7be7227a218562a87"
-PRIOR = "2292e01c3f791e3871f5b861b2b0d0c2acf2f46043e482ddba0c1f53ced7fb6e"
+PAIRS = "b5eb1563282f665ee97bfdda74c7328b90724ee70375c0e9801ce30993def898"
+PRIOR = "e8131d21df4946c2a263a5fd0957cd3d18c7c549b2e9d51a3196eac881423bbe"
+# Both pg_file_rename wrappers now resolve NULL::pg_catalog.text before
+# reaching the absent three-argument overload. The archived index predates this.
+RENAME = {("adminpack--1.0.sql", 3), ("adminpack--1.1--2.0.sql", 5)}
 UTILITY = {"conversionDDL", "dropRoutine", "searchDefinition", "extendedPrivileges", "foreignDDL", "objectOwner"}
 ISSUES = {"conversion.catalog", "call_environment", "create_text_search.catalog", "extended_privilege.catalog",
           "foreign.catalog", "object_owner.catalog", "routine_signature", "function_signature",
@@ -75,8 +78,14 @@ def check(args, tmp):
             default, rendered, supplied, again = (decision(d, text)
                 for d, text in zip(docs, (sql, out, sql, out), strict=True))
             require(default == rendered and supplied == again, (name, ordinal, "changed under rendering"))
+            expected = old[i]["explicitReason"]
+            if (name, ordinal) in RENAME:
+                require(expected == "cast_type" and supplied["diagnostic"]["code"] == "postgresql.42883"
+                        and supplied["requiredSqlBindings"] == [dict(schema="pg_catalog", name="pg_file_rename",
+                            args=[25, 25, 25], result=16, columns=[], setResult=False)], (name, ordinal, supplied))
+                expected = "function_signature"
             require(supplied["status"] in ("valid", "invalid") and supplied.get("externalConditions")
-                    and supplied["priorDiagnostic"]["code"] == old[i]["explicitReason"], (name, ordinal, supplied))
+                    and supplied["priorDiagnostic"]["code"] == expected, (name, ordinal, supplied))
             prior.append((supplied["priorDiagnostic"], supplied.get("staticContract")))
             for key in ("status", "diagnostic", "externalConditions", "extensionEntry", "independentBody",
                         "requiredSqlBindings", "outputInitialChange", "catalogUnchanged", "stage"):

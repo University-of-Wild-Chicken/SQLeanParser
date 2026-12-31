@@ -260,8 +260,25 @@ def qualifiedNamesContractTests : IO Nat := do
       | throw (IO.userError s!"bad predicate accepted for {sql}")
     SQLean.Tests.assert (state == code) s!"predicate failure order for {sql}"
     count := count + 1
-  for sql in ["SELECT legacy FROM legacy", "SELECT ctid FROM (SELECT 1 AS ctid) q CROSS JOIN s1.t",
-      "SELECT ctid FROM s1.t, (SELECT 1 AS ctid) q", "SELECT s1.t.to_json FROM s1.t"] do
+  for (sql,expected) in [
+      ("SELECT ctid FROM (SELECT 1 AS ctid) q CROSS JOIN s1.t", "ordinary"),
+      ("SELECT ctid FROM s1.t, (SELECT 1 AS ctid) q", "ambiguous"),
+      ("SELECT ctid FROM s1.t, s2.t", "ambiguous"),
+      ("SELECT ctid FROM s1.t CROSS JOIN s2.t", "hidden"),
+      ("SELECT ctid FROM s1.t, (SELECT 1 AS i) q", "physical"),
+      ("SELECT ctid FROM (SELECT 1 AS i) q, s1.t", "physical")] do
+    let query ← expectOk sql (Advanced.parseQuery sql)
+    let some proof := SystemAttributeContract.check? 1024 .basicV37 qualifiedCatalog [] query
+      | throw (IO.userError s!"missing FROM namespace evidence for {sql}")
+    let found := match proof.outcome with
+      | .single (.regular ⟨"ctid",⟨.int32,false⟩,none⟩) => "ordinary"
+      | .single (.system ⟨some "s1","t"⟩ "ctid" "ctid" .tid false) => "physical"
+      | .ambiguous => "ambiguous"
+      | .hidden => "hidden"
+      | _ => "unexpected"
+    SQLean.Tests.assert (found == expected) s!"wrong system-column binding for {sql}"
+    count := count + 1
+  for sql in ["SELECT legacy FROM legacy", "SELECT s1.t.to_json FROM s1.t"] do
     let query ← expectOk sql (Advanced.parseQuery sql)
     SQLean.Tests.assert (SystemAttributeContract.check? 1024 .basicV37 qualifiedCatalog [] query).isNone
       s!"missing identity or namespace evidence for {sql}"

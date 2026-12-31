@@ -133,7 +133,7 @@ def bind (predicate : Ranges → Advanced.Expr → Check Unit) : Nat → Advance
     if lhs.any (fun x => rhs.any (·.exposed == x.exposed)) then throw (.sql "42712")
     let rs := lhs ++ rhs
     match kind,condition with
-    | .cross,.none => pure ()
+    | .cross,.none | .cross,.comma => pure ()
     | .cross,_ => throw .outside
     | _,.on e => predicate rs e
     | _,_ => throw .outside

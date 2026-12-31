@@ -213,7 +213,7 @@ def code(row):
     return row.get("diagnostic", {}).get("code")
 
 
-def direct(binary, path, pairs, rows):
+def direct(binary, path, pairs, rows, *, expanded_indices=()):
     def check(task):
         index, sql, tier, expected = task
         if tier == "checked":
@@ -222,6 +222,12 @@ def direct(binary, path, pairs, rows):
                                     "unsupported": "unsupported"}[expected["status"]])
             if expected["status"] == "checked":
                 expected.update(typePrecision="family", evidence="checker-acceptance")
+                if index in expanded_indices:
+                    # The expanded executable checker reports column types
+                    # without the basic contract's collation metadata.
+                    require(expected["profile"] == "sqlean-basic-select-v0.37"
+                            and expected.pop("outputCollations") == [None], (index, expected))
+                    expected["profile"] = "sqlean-expanded-v0"
         result = subprocess.run([binary, "--assurance", tier, "--schema", path],
                                 input=sql, text=True, capture_output=True, timeout=30)
         require(result.returncode == EXIT_CODES[expected["status"]] and not result.stderr and

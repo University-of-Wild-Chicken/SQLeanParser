@@ -3,6 +3,7 @@ import SQLean.VisibleScalar.Additional
 import SQLean.VisibleScalar.Candidates
 import SQLean.CallContract.Signature
 import SQLean.SchemaJson
+import SQLean.InitialCatalog.FunctionInventory
 
 /-! Exact positional binding in the supplied application registry and the
 stock PostgreSQL catalog. Rank by path and then by whether the declaration
@@ -51,15 +52,40 @@ def RowEntry.expands (r : RowEntry) : Bool :=
 def RowEntry.unary (r : RowEntry) : Bool :=
   r.suffix.length ≤ r.defaults && r.array == r.expands
 
+/-- A declaration with a pseudo-type or a system type that is outside
+the ordinary scalar judgment. Preserve the installed pg_proc input OIDs.
+Only the system-column checker may consume such a registry. -/
+structure SystemEntry where
+  schema : String
+  name : String
+  inputs : List Nat
+  kind : Kind
+  output : Nat
+  variadic : Option Nat
+  defaults : Nat
+  deriving BEq, Repr, DecidableEq
+
 structure Snapshot where
   path : List String
-  entries : List Entry
-  rows : List RowEntry := []
+  declaredEntries : List Entry
+  declaredRows : List RowEntry := []
   stockRecord : Bool := true
+  tables : Advanced.Catalog := []
+  extended : List SystemEntry := []
+
+/-- Qualification can select a schema outside the effective path. Keep
+the complete scalar and composite registries and filter both at lookup. -/
+def Snapshot.entries (s : Snapshot) := s.declaredEntries.filter (fun r => s.path.contains r.schema)
 
 def Snapshot.names (s : Snapshot) := s.entries.map Entry.name
 
-def Snapshot.allNames (s : Snapshot) := s.names ++ s.rows.map RowEntry.name
+/-- Keep the full registry for schema-qualified calls. Bare calls and
+field notation see only row declarations on the effective path. -/
+def Snapshot.rows (s : Snapshot) := s.declaredRows.filter (fun r => s.path.contains r.schema)
+
+def Snapshot.allNames (s : Snapshot) :=
+  s.names ++ s.rows.map RowEntry.name ++
+    (s.extended.filter (fun r => s.path.contains r.schema)).map SystemEntry.name
 
 /-- In this closed type namespace, OID denotes pg_catalog.oid. Keep
 explicitly qualified application types and type modifiers untouched. -/
@@ -90,21 +116,86 @@ private def rowInput (catalog : Catalog) (t : Advanced.DataType) :
   let [table] := catalog.filter (·.matchesReference name (some ns)) | none
   return (table.identity,arr)
 
-private def definition (catalog : Catalog) (ns : Option String) (name : String) (args : List RoutineArgument)
-    (result : RoutineResult) (window : Bool) (defaults : List (Nat × Advanced.Expr)) :
+/-- Invert the stock scalar inventory only for representable pg_proc
+identities. An input array retains its own OID until variadic expansion. -/
+def systemScalarOid? : ScalarType → Option Nat
+  | .array (.catalogAtom .tid) => some 1010
+  | .array (.catalogAtom .xid) => some 1011
+  | .catalogAtom .regproc => some 24
+  | .catalogAtom .regprocedure => some 2202
+  | .catalogAtom .regoper => some 2203
+  | .catalogAtom .regoperator => some 2204
+  | .catalogAtom .regnamespace => some 4089
+  | .catalogAtom .regrole => some 4096
+  | .catalogAtom .regcollation => some 4191
+  | t => [16,17,18,19,20,21,23,25,26,27,28,114,142,600,601,602,603,604,628,700,701,718,869,
+          1005,1007,1009,1016,1021,1022,1028,1042,1043,1082,1083,1114,1184,1186,1266,1560,
+          1562,1700,2205,2206,2249,2278,2950,3220,3614,3615,3734,3769,3802,3904,3906,3908,
+          3910,3912,3926,4072,5069].find? fun n =>
+           decide (InitialCatalog.FunctionInventory.scalar n = some t.unmodified)
+
+private def systemName? : Name → Option Nat
+  | "cid" => some 29
+  | "tid" => some 27
+  | "xid" => some 28
+  | "oid" => some 26
+  | "regproc" => some 24
+  | "regprocedure" => some 2202
+  | "regoper" => some 2203
+  | "regoperator" => some 2204
+  | "regclass" => some 2205
+  | "regtype" => some 2206
+  | "regconfig" => some 3734
+  | "regdictionary" => some 3769
+  | "regnamespace" => some 4089
+  | "regrole" => some 4096
+  | "regcollation" => some 4191
+  | "anyarray" => some 2277
+  | "anyelement" => some 2283
+  | "anynonarray" => some 2776
+  | "anycompatible" => some 5077
+  | "anycompatiblearray" => some 5078
+  | "anycompatiblenonarray" => some 5079
+  | _ => none
+
+private def systemType? (t : Advanced.DataType) : Option Nat := do
+  if let some ty := storedType t then
+    if let some oid := systemScalarOid? ty then return oid
+  guard t.modifiers.isEmpty
+  let (n,arr) := match t.name with
+    | .array el => (el,true)
+    | other => (other,false)
+  let .named ns label := n | none
+  guard (ns.all (· == "pg_catalog"))
+  let oid ← systemName? label
+  if !arr then return oid
+  match oid with
+  | 26 => some 1028
+  | 27 => some 1010
+  | 28 => some 1011
+  | 29 => some 1012
+  | 2205 => some 2210
+  | 2206 => some 2211
+  | _ => none
+
+private def systemVariadic? : Nat → Option Nat
+  | 1010 => some 27
+  | 1011 => some 28
+  | 1012 => some 29
+  | 1028 => some 26
+  | 2210 => some 2205
+  | 2211 => some 2206
+  | 2277 => some 2283
+  | 5078 => some 5077
+  | _ => none
+
+private def ordinaryDefinition (catalog : Catalog) (schema name : String) (args : List RoutineArgument)
+    (result : RoutineResult) (window hasVariadic : Bool) (positions : List Nat) :
     Option (Sum Entry RowEntry) := do
-  let some schema := ns | none
-  guard (schema != "pg_catalog" && TableNamespace.idOK schema && TableNamespace.idOK name &&
-    args.length ≤ 100 && args.all RoutineContract.inputOnly)
-  let positions := defaults.map Prod.fst
-  let omitted := (List.range args.length).drop (args.length - positions.length)
-  guard (positions.length ≤ args.length && positions.Nodup && omitted.all positions.contains)
   let (kind,output) ← match result with
     | .scalar t => do pure (if window then Kind.window else Kind.function, some (← storedType t))
     | .procedure => do guard (!window); pure (Kind.procedure, none)
     | _ => none
-  let hasVariadic := args.any (·.mode == .variadic)
-  guard ((args.dropWhile (·.mode != .variadic)).length ≤ 1)
   if let some inputs := args.mapM (fun a => storedType a.type) then
     let variadic ← if hasVariadic then do
         let some (.array element) := inputs.getLast? | none
@@ -118,10 +209,33 @@ private def definition (catalog : Catalog) (ns : Option String) (name : String) 
     guard (if rest.isEmpty then arr else suffix.getLast?.any ScalarType.isArray)
   return .inr ⟨schema,name,row,arr,suffix,hasVariadic,positions.length,kind,output⟩
 
+private abbrev Installed := Sum (Sum Entry RowEntry) SystemEntry
+
+private def definition (catalog : Catalog) (ns : Option String) (name : String) (args : List RoutineArgument)
+    (result : RoutineResult) (window : Bool) (defaults : List (Nat × Advanced.Expr)) :
+    Option Installed := do
+  let some schema := ns | none
+  guard (schema != "pg_catalog" && TableNamespace.idOK schema && TableNamespace.idOK name &&
+    args.length ≤ 100 && args.all RoutineContract.inputOnly)
+  let positions := defaults.map Prod.fst
+  let omitted := (List.range args.length).drop (args.length - positions.length)
+  guard (positions.length ≤ args.length && positions.Nodup && omitted.all positions.contains)
+  let hasVariadic := args.any (·.mode == .variadic)
+  guard ((args.dropWhile (·.mode != .variadic)).length ≤ 1)
+  if let some entry := ordinaryDefinition catalog schema name args result window hasVariadic positions then
+    return .inl entry
+  let inputs ← args.mapM (fun a => systemType? a.type)
+  let (kind,output) ← match result with
+    | .scalar t => do pure (if window then Kind.window else Kind.function, ← systemType? t)
+    | .procedure => do guard (!window); pure (Kind.procedure,2278)
+    | _ => none
+  let variadic ← if hasVariadic then do pure (some (← systemVariadic? (← inputs.getLast?))) else pure none
+  return .inr ⟨schema,name,inputs,kind,output,variadic,positions.length⟩
+
 /-- The registry supplies already installed declarations. The type identity
 uses the declared array OID even when a call later expands the final slot.
 Default expressions and function bodies do not run during lookup. -/
-private def installed (catalog : Catalog) (sql : String) : Option (Sum Entry RowEntry) := do
+private def installed (catalog : Catalog) (sql : String) : Option Installed := do
   match ← (Advanced.parse sql).toOption with
   | .routine r =>
     guard r.typeColumns.isEmpty
@@ -137,7 +251,7 @@ PostgreSQL prepends pg_catalog only if it was not explicitly positioned. -/
 def effectivePath (path : List String) :=
   if path.contains "pg_catalog" then path else "pg_catalog" :: path
 
-def decode (src : String) : Option Snapshot := do
+def decodeIncludingSystem (src : String) : Option Snapshot := do
   let doc ← (Json.parse src).toOption
   let obj ← doc.getObj?.toOption
   guard (obj.toList.all fun (k,_) => ["tables","routineRegistry"].contains k)
@@ -150,8 +264,12 @@ def decode (src : String) : Option Snapshot := do
   let definitions ← (state.getObjValAs? (List String) "definitions").toOption
   let catalog ← (Advanced.decodeCatalogJson src).toOption
   let all ← definitions.mapM (installed catalog)
-  let entries : List Entry := all.filterMap (fun | .inl e => some e | _ => none)
-  let rows : List RowEntry := all.filterMap (fun | .inr e => some e | _ => none)
+  let entries := all.filterMap (fun | .inl (.inl e) => some e | _ => none)
+  let rows := all.filterMap (fun | .inl (.inr e) => some e | _ => none)
+  let extended := all.filterMap (fun | .inr e => some e | _ => none)
+  if !extended.isEmpty then
+    let keys ← entries.mapM fun e => do pure (e.schema,e.name,← e.inputs.mapM systemScalarOid?)
+    guard (decide (keys ++ extended.map (fun r => (r.schema,r.name,r.inputs))).Nodup)
   guard (decide (entries.map (fun r => (r.schema,r.name,r.inputs))).Nodup)
   guard (decide (rows.map (fun (r : RowEntry) => (r.schema,r.name,r.row,r.array,r.suffix))).Nodup)
   let search := effectivePath path
@@ -159,8 +277,13 @@ def decode (src : String) : Option Snapshot := do
   -- relation creates a same-named composite type in its own schema.
   let earlier := search.takeWhile (· != "pg_catalog")
   let shadow := catalog.any (fun t => t.name == "record" && t.schema.any earlier.contains)
-  return ⟨search,entries.filter (fun r => path.contains r.schema),
-    rows.filter (fun r => path.contains r.schema),!shadow⟩
+  return ⟨search,entries,rows,!shadow,catalog,extended⟩
+
+/-- Never omit a competing pseudo-type when using ordinary scalar rules. -/
+def decode (src : String) : Option Snapshot := do
+  let s ← decodeIncludingSystem src
+  guard s.extended.isEmpty
+  return s
 
 /-- Concrete declarations include stock-only OIDs such as the first
 argument of pg_get_viewdef(oid,int4). Polymorphic competitors are

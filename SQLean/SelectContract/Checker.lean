@@ -83,7 +83,9 @@ private def tableColumns (table : CatalogTable) (columns : List Advanced.Column)
           .ok ⟨⟨col.name, ⟨base, columnNullable table col⟩, tableColumnCollation table col base⟩ :: rest.val,
             .cons supported rest.property⟩
 
-private def checkJoinKeys (kind : JoinKind) (left right : List OutputColumn)
+/-- Resolve USING keys after both inputs have supplied their output
+descriptors. A correlated input can have a separate scope derivation. -/
+def checkJoinKeys (kind : JoinKind) (left right : List OutputColumn)
     (keys : List Name) :
     Except Failure {merged : List OutputColumn // JoinKeysValid kind left right keys merged} :=
   match keys with
@@ -701,6 +703,15 @@ private def xmlBindingFailure (scope : Scope) (spec : XmlTableSpec)
     return invalid "postgresql.42702" "The XMLTABLE document reference is ambiguous"
   return failure
 
+/-- Preserve a definitive missing source or a required database
+identity when a decoration cannot yet be analyzed. -/
+private def decoratedFailure (inner : Advanced.From) (failure : Failure) : Failure := Id.run do
+  match failure with
+  | .invalid d => if d.code == "relation_binding" && !needsSystemSource inner then return failure
+  | .unsupported d => if d.code == "database_reference" then return failure
+  | _ => pure ()
+  return unsupported "relation_source" "A derived alias or sampling method needs its source descriptor"
+
 mutual
   def checkSource (fuel : Nat) (profile : Profile) (catalog : Catalog) (params : ParameterEnv)
       (env : CTEEnv) (source : Option Advanced.From) :
@@ -709,6 +720,22 @@ mutual
     | 0 => .error exhausted
     | fuel + 1 => match source with
     | none => .ok ⟨.empty, [], .empty⟩
+    | some (.decorated (.join kind left right joinTest) (.alias name names) []) => do
+      let base := Advanced.From.join kind left right joinTest
+      if containsXmlTable base then
+        throw (unsupported "relation_source" "An aliased XMLTABLE join needs its preceding namespaces")
+      -- Keep the modifier's original lookup boundary if a child is
+      -- incomplete. A more specific dependency checker can still prove
+      -- a missing table inside a nested expression.
+      let child ← (checkSource fuel profile catalog params env (some base)).mapError (decoratedFailure base)
+      if plain : child.scope.starOutput = none then
+        if good : name ≠ "" then
+          if ok : ColumnAliasesValid names child.scope.output then
+            return ⟨Scope.ofOutput name (renameOutput names child.scope.output),child.uses,
+              .joinAlias child.valid plain good ok⟩
+          if names.length > child.scope.output.length then
+            throw (invalid "postgresql.42P10" "The join alias has more column names than the join has columns")
+      throw (unsupported "relation_source" "The join alias requires the full visible descriptor")
     | some (.decorated (.join kind left right (.using keys)) (.usingAlias name) []) => do
       let child ← checkSource fuel profile catalog params env (some (.join kind left right (.using keys)))
       if fresh : usingAliasFree child.scope name then
@@ -725,12 +752,8 @@ mutual
         -- Transform the input relation before attaching its alias or TABLESAMPLE.
         -- Failure to resolve a relation is independent of the modifier profile.
         match checkSource fuel profile catalog params env (some inner) with
-        | .error (.invalid d) =>
-          if d.code == "relation_binding" && !needsSystemSource inner then throw (.invalid d)
-        | .error (.unsupported d) =>
-          if d.code == "database_reference" then throw (.unsupported d)
-        | _ => pure ()
-        throw (unsupported "relation_source" "A derived alias or sampling method needs its source descriptor")
+        | .error failure => throw (decoratedFailure inner failure)
+        | .ok _ => throw (unsupported "relation_source" "A derived alias or sampling method needs its source descriptor")
     | some (.table name alias columns schema) => do
         if schema == some "pg_temp" then
           throw (unsupported "namespace_alias" "The pg_temp schema alias requires explicit schema-alias resolution")
@@ -820,6 +843,9 @@ mutual
             else .error (invalid "derived_column_aliases" "Derived column aliases must be nonempty and cannot exceed the output width")
           else .error (invalid "empty_alias" "A derived relation alias must be nonempty")
         else .error (unsupported "lateral_source" "Independent correlated LATERAL source rules are not implemented yet")
+    | some (.join .cross left right .comma) => do
+        let product ← checkSource fuel profile catalog params env (some (.join .cross left right .none))
+        return ⟨product.scope, product.uses, .comma product.valid⟩
     | some (.join kind left right condition) => do
         if !independentJoinRight right then
           if cross : kind = .cross then
@@ -837,6 +863,7 @@ mutual
           if h : independentJoinRight right = true then pure ⟨h⟩
           else throw (unsupported "xmltable_outer_scope" "A nested right-hand join containing XMLTABLE requires all preceding FROM namespaces")
         match conditionEq : condition with
+        | .comma => throw (invalid "join_condition" "Invalid list separator")
         | .using keys =>
           if kindValid : kind ≠ .cross then
             if nonempty : keys ≠ [] then
@@ -957,8 +984,10 @@ mutual
                   have same : query = {body := .fetchWithTies q} := by
                     rcases shape with ⟨rfl,rfl,rfl,rfl,rfl,rfl⟩
                     simp [queryEq,bodyEq,noRecursive]
-                  return ⟨⟨inner.output,inner.uses,same ▸ .fetchTies ties.1 ties.2.1 ties.2.2 inner.valid⟩,
-                    inner.inputs,same ▸ .fetchTies ties.1 ties.2.1 ties.2.2 inner.operandValid⟩
+                  if count : rawNullCount q.limit = false then
+                    return ⟨⟨inner.output,inner.uses,same ▸ .fetchTies ties.1 ties.2.1 count ties.2.2 inner.valid⟩,
+                      inner.inputs,same ▸ .fetchTies ties.1 ties.2.1 count ties.2.2 inner.operandValid⟩
+                  throw (invalid "postgresql.2201W" "WITH TIES cannot be specified with a NULL count")
                 throw (invalid "postgresql.42601" "WITH TIES requires ORDER BY and a count, and precludes SKIP LOCKED")
               throw (unsupported "fetch_ties.nesting" "Additional modifiers on a parenthesized FETCH WITH TIES")
             | .values rows =>

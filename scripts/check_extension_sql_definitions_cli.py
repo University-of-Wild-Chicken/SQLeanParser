@@ -47,7 +47,7 @@ SOURCES = {
     'seg--1.2--1.3.sql': '59e7d2875e78467c18349da9b0648e213be07654c0c52c0ef4cf89e719acc78f',
     'xml2--1.1.sql': '287954e902826960e9dec8f7e86bc0e39ca1e257fe25c0641f9f9fd5a4594e0d',
 }
-PAIRS = "33a619468d5602c1733d679a496c2638bab166cefe885c92cab4cd6d61936268"
+PAIRS = "1d46cecf7f736d4843d3a37915ec99c26b4120676dced63bfa6e4acb7552d7db"
 REFS = {
     0:"pg_file_rename", 2:"pg_file_rename",
     27:"earth", 28:"earth", 35:"earth", 36:"earth",

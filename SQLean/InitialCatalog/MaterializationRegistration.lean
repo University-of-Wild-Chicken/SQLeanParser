@@ -163,7 +163,8 @@ private def source (q : Advanced.Query) : Option (List OutputColumn) := do
     let registry : PgCatalogContract.Registry := ⟨PgCatalogContract.relations⟩
     return (← (PgCatalogContract.check .basicV37 registry [] [] q 1024).toOption).output
   | some (.join .cross (.table "pg_stat_user_tables" _ [] (some "pg_catalog"))
-      (.table "pg_statio_user_tables" _ [] (some "pg_catalog")) .none) =>
+      (.table "pg_statio_user_tables" _ [] (some "pg_catalog")) sep) =>
+    guard (sep matches .none | .comma)
     let some (.binary .and left right) := s.whereClause | none
     guard (!s.distinct && relnameFilter left && relnameFilter right && s.items.all fun
       | .expression (.column ..) _ | .expression (.binary .add (.column ..) (.column ..)) _

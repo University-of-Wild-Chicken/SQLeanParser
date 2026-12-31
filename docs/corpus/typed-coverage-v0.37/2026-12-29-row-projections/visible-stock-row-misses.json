@@ -1,0 +1,80 @@
+{
+  "assuranceChecks": 144,
+  "binarySha256": "1c5d4be585e54e21f10d66d9a1a27978ebd56623f087834743bd54e72f0fe204",
+  "columnControls": {
+    "assuranceChecks": 16,
+    "nativeChecks": 8,
+    "qualifiedInvalid": 2,
+    "typedChecks": 8,
+    "unqualifiedDeferred": 0,
+    "unqualifiedValid": 2
+  },
+  "context": {
+    "routineRegistry": {
+      "definitions": [],
+      "searchPath": [
+        "public"
+      ]
+    },
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "i",
+            "nullable": true,
+            "type": "integer"
+          },
+          {
+            "name": "flag",
+            "nullable": true,
+            "type": "boolean"
+          },
+          {
+            "name": "label",
+            "nullable": true,
+            "type": "text"
+          },
+          {
+            "name": "n",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "exposeUnqualified": true,
+        "name": "measurements",
+        "schema": "public"
+      }
+    ]
+  },
+  "contexts": 10616,
+  "driverSha256": "c4e5f339ef2af705fcc9d23e5ac2b1f2606cfa1c74013fe6b94ea702e9091661",
+  "names": 2654,
+  "nativeChecks": 21232,
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "96b513c7c9d0283684dbbccb92d5ee5f3f8b32aa4b1d035bc1ecbd2f0b8f3f10",
+  "priorReasons": {
+    "backend_arguments": 8,
+    "pg_scalar_operands": 5304,
+    "whole_row_reference": 5304
+  },
+  "priorReportsSha256": "f5f616e621e73db856a222d72dbe6b6718f791712cf2fd04100730c05ca45ecb",
+  "reportsSha256": "17a6b4278cad17e09d78d1db3a39a677974583ec5e5e62f0e62de5e23d76491f",
+  "resolvedStates": {
+    "42883": 10616
+  },
+  "sample": [
+    "abs",
+    "avg",
+    "lower",
+    "max",
+    "min",
+    "pg_advisory_xact_lock",
+    "pg_notify",
+    "sum",
+    "text"
+  ],
+  "serverVersion": 160015,
+  "sourcesSha256": "ec7e76d9662d45f0c56d8fd6c7e7a054efe510bb55375d929550465bd552dd1e",
+  "syntaxSha256": "48ffc3efe3ef4048e5c4f3f1ec1c8b2e7aad2b1fdfb5a0b99619291c6f28a7c4",
+  "typedChecks": 21232
+}

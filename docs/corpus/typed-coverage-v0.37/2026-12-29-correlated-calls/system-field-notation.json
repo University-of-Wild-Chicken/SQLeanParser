@@ -1,0 +1,560 @@
+{
+  "binarySha256": "fd9025ce31eacc03af0362ff374c24d1af4dd02c9335b7e6a550d0231421c7ab",
+  "bindingsSha256": "1233f83d60004dc0c8a0e8806e569f82cdcf338a5dd5b4990a531eb9bc42e3a8",
+  "bySearchPath": {
+    "pg_catalog": {
+      "deferredStates": {
+        "00000": 32,
+        "42702": 90,
+        "42883": 12
+      },
+      "reasons": {
+        "correlated_exists": 84,
+        "function_signature": 14,
+        "system_column": 36
+      },
+      "statuses": {
+        "invalid": 549,
+        "unsupported": 134,
+        "valid": 85
+      }
+    },
+    "public": {
+      "deferredStates": {
+        "00000": 51,
+        "42702": 91
+      },
+      "reasons": {
+        "correlated_exists": 70,
+        "function_signature": 40,
+        "system_column": 30,
+        "whole_row_function": 2
+      },
+      "statuses": {
+        "invalid": 389,
+        "unsupported": 142,
+        "valid": 237
+      }
+    }
+  },
+  "canonicalStateDifferences": 0,
+  "contexts": 1536,
+  "contextsSha256": "c496f18362c7be62225b3c603da0785a58542a420ea5000de09f051595afbfba",
+  "decided": 1260,
+  "decidedStates": {
+    "00000": 322,
+    "42702": 95,
+    "42703": 192,
+    "42803": 88,
+    "42804": 458,
+    "42883": 105
+  },
+  "deferred": 276,
+  "deferredByCall": {
+    "abs": 46,
+    "pg_catalog.count": 42,
+    "pg_catalog.pg_typeof": 40,
+    "pg_catalog.quote_literal": 48,
+    "public.sys_score": 50,
+    "sys_score": 50
+  },
+  "deferredByCategory": {
+    "computedDirect": 2,
+    "duplicateDirect": 13,
+    "duplicateExists": 168,
+    "ordinaryDirect": 93
+  },
+  "deferredByForm": {
+    "deep": 24,
+    "direct": 108,
+    "filter": 24,
+    "intermediate": 24,
+    "local": 24,
+    "localList": 24,
+    "outer": 24,
+    "outerList": 24
+  },
+  "deferredBySource": {
+    "boolean": 19,
+    "duplicate": 181,
+    "hidden": 1,
+    "integer": 19,
+    "renamed": 19,
+    "sameName": 1,
+    "second": 19,
+    "text": 17
+  },
+  "deferredContextsSha256": "344c43cbf07b32800d52d4ff827358e4bf40be4ab458a8e763a0bd4c15ec4319",
+  "deferredGroups": [
+    {
+      "category": "computedDirect",
+      "contexts": 2,
+      "example": {
+        "context": "58f3ccdb5711cef6c6fa027b822a4b0b71ada4558fbf4913a4635d417a4ce5d6",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT pg_catalog.count(d.ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS d) AS d"
+      },
+      "indices": [
+        26,
+        698
+      ],
+      "reason": "whole_row_function",
+      "sqlstate": "00000"
+    },
+    {
+      "category": "duplicateDirect",
+      "contexts": 2,
+      "example": {
+        "context": "57995b3b542712f8488c140f71dc0a8ed2bb8b39fe920f529d7771aa5da491ed",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT abs(d.ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS ctid,2 AS ctid) AS d"
+      },
+      "indices": [
+        610,
+        658
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42702"
+    },
+    {
+      "category": "duplicateDirect",
+      "contexts": 11,
+      "example": {
+        "context": "dbcb148ffbd0439abb3a000ad3b34269847050995e9ccfaa6559365ca060168f",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT sys_score(ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS ctid,2 AS ctid) AS d"
+      },
+      "indices": [
+        626,
+        634,
+        642,
+        650,
+        666,
+        1394,
+        1402,
+        1410,
+        1418,
+        1426,
+        1434
+      ],
+      "reason": "system_column",
+      "sqlstate": "42702"
+    },
+    {
+      "category": "duplicateExists",
+      "contexts": 154,
+      "example": {
+        "context": "d84c60277fd14dbb005d493c3f73baa106c61f0d6eb7aa2cea368ef3e9db1482",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid,2 AS ctid) AS d WHERE sys_score(d.ctid)) AS v FROM public.measurements AS src"
+      },
+      "indices": [
+        576,
+        577,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600,
+        601,
+        603,
+        604,
+        605,
+        606,
+        607,
+        616,
+        617,
+        619,
+        620,
+        621,
+        622,
+        623,
+        624,
+        625,
+        627,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        651,
+        652,
+        653,
+        654,
+        655,
+        664,
+        665,
+        667,
+        668,
+        669,
+        670,
+        671,
+        1344,
+        1345,
+        1347,
+        1348,
+        1349,
+        1350,
+        1351,
+        1352,
+        1353,
+        1355,
+        1356,
+        1357,
+        1358,
+        1359,
+        1360,
+        1361,
+        1363,
+        1364,
+        1365,
+        1366,
+        1367,
+        1368,
+        1369,
+        1371,
+        1372,
+        1373,
+        1374,
+        1375,
+        1376,
+        1377,
+        1379,
+        1380,
+        1381,
+        1382,
+        1383,
+        1384,
+        1385,
+        1387,
+        1388,
+        1389,
+        1390,
+        1391,
+        1392,
+        1393,
+        1395,
+        1396,
+        1397,
+        1398,
+        1399,
+        1400,
+        1401,
+        1403,
+        1404,
+        1405,
+        1406,
+        1407,
+        1408,
+        1409,
+        1411,
+        1412,
+        1413,
+        1414,
+        1415,
+        1416,
+        1417,
+        1419,
+        1420,
+        1421,
+        1422,
+        1423,
+        1424,
+        1425,
+        1427,
+        1428,
+        1429,
+        1430,
+        1431,
+        1432,
+        1433,
+        1435,
+        1436,
+        1437,
+        1438,
+        1439
+      ],
+      "reason": "correlated_exists",
+      "sqlstate": "42702"
+    },
+    {
+      "category": "duplicateExists",
+      "contexts": 14,
+      "example": {
+        "context": "537d9556484a70825d6442d999a62e106a784a7a54e862d1771c9a389b8632f6",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT EXISTS (SELECT 1 FROM (SELECT 1 AS ctid,2 AS ctid) AS d WHERE abs(d.ctid)) AS v FROM public.measurements AS src"
+      },
+      "indices": [
+        608,
+        609,
+        611,
+        612,
+        613,
+        614,
+        615,
+        656,
+        657,
+        659,
+        660,
+        661,
+        662,
+        663
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42702"
+    },
+    {
+      "category": "ordinaryDirect",
+      "contexts": 33,
+      "example": {
+        "context": "e1b7de3805b6f56fe6b33877419849210303bff393b8bd1f89af65d62c139961",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT sys_score(d.ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS i) AS d(ctid)"
+      },
+      "indices": [
+        98,
+        106,
+        114,
+        130,
+        178,
+        194,
+        202,
+        210,
+        226,
+        274,
+        290,
+        298,
+        306,
+        322,
+        370,
+        386,
+        394,
+        418,
+        466,
+        482,
+        490,
+        498,
+        514,
+        562,
+        874,
+        882,
+        970,
+        978,
+        1066,
+        1074,
+        1162,
+        1258,
+        1266
+      ],
+      "reason": "function_signature",
+      "sqlstate": "00000"
+    },
+    {
+      "category": "ordinaryDirect",
+      "contexts": 48,
+      "example": {
+        "context": "2c6725743f0486084cdd9e881400c97c629b594fb3bfc3f9d3f39dbf05b98d1d",
+        "searchPath": [
+          "public"
+        ],
+        "sql": "SELECT sys_score(ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS i) AS d(ctid)"
+      },
+      "indices": [
+        146,
+        154,
+        162,
+        170,
+        186,
+        242,
+        250,
+        258,
+        266,
+        282,
+        338,
+        346,
+        354,
+        362,
+        378,
+        434,
+        442,
+        450,
+        458,
+        474,
+        530,
+        538,
+        546,
+        554,
+        570,
+        922,
+        930,
+        938,
+        946,
+        954,
+        1018,
+        1026,
+        1034,
+        1042,
+        1050,
+        1114,
+        1122,
+        1130,
+        1138,
+        1146,
+        1210,
+        1218,
+        1226,
+        1242,
+        1306,
+        1314,
+        1322,
+        1338
+      ],
+      "reason": "system_column",
+      "sqlstate": "00000"
+    },
+    {
+      "category": "ordinaryDirect",
+      "contexts": 5,
+      "example": {
+        "context": "d5b66ee5d2e1a04c984a1d8500e314dbd81ff5e29a5f5c0b0ebd67e911aa85fd",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT sys_score(d.ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS i) AS d(ctid)"
+      },
+      "indices": [
+        866,
+        962,
+        1058,
+        1154,
+        1250
+      ],
+      "reason": "function_signature",
+      "sqlstate": "42883"
+    },
+    {
+      "category": "ordinaryDirect",
+      "contexts": 7,
+      "example": {
+        "context": "9045d6ddf4d52c1b3061d87149dc3089dc4fef5291c92a415329c627a9b9c3bb",
+        "searchPath": [
+          "pg_catalog"
+        ],
+        "sql": "SELECT sys_score(ctid) AS v FROM public.measurements AS src CROSS JOIN (SELECT 1 AS i) AS d(ctid)"
+      },
+      "indices": [
+        914,
+        1010,
+        1106,
+        1202,
+        1234,
+        1298,
+        1330
+      ],
+      "reason": "system_column",
+      "sqlstate": "42883"
+    }
+  ],
+  "deferredOverlap": {
+    "both": 13,
+    "directProjections": 108,
+    "duplicateLabels": 181
+  },
+  "deferredStates": {
+    "00000": 83,
+    "42702": 181,
+    "42883": 12
+  },
+  "distinctSources": 768,
+  "driverSha256": "0ae090939a3b4fa53af6f12979ab6fd93a810c2ef35daec347aab461632ace9e",
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 3072,
+  "nativeSha256": "f93cc80ea9a7961ac5badd62505075cb9be6fb0fc8faf437b760c22aa55d0b0c",
+  "nativeStates": {
+    "00000": 405,
+    "42702": 276,
+    "42703": 192,
+    "42803": 88,
+    "42804": 458,
+    "42883": 117
+  },
+  "notationDriverSha256": "b6837156f5036b7737b5d3750795b8d58869abfbce866e7b6f24a0dd27a940d2",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {
+    "correlated_exists": 154,
+    "function_signature": 54,
+    "system_column": 66,
+    "whole_row_function": 2
+  },
+  "rejectionDiagnostics": {
+    "column_binding": 11,
+    "postgresql.42702": 84,
+    "postgresql.42703": 192,
+    "postgresql.42803": 88,
+    "postgresql.42804": 458,
+    "postgresql.42883": 105
+  },
+  "reportsSha256": "cf4feb2c6befb0c391e32426bc64a4636323abb04277616d41783f79d71e54a1",
+  "rowChecks": 810,
+  "scopeDriverSha256": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "fa6dcf3a236a6eb89d67dd9189bf03073a840dcce26cd87ea145fd8e294b71d5",
+  "statuses": {
+    "invalid": 938,
+    "unsupported": 276,
+    "valid": 322
+  },
+  "supplemental": true,
+  "syntaxSha256": "d7ca58157ee91732200cfcc830a72bfd8ebeda658d3e7b32e790e1ce8b53f83e",
+  "typedChecks": 3072,
+  "validProfiles": {
+    "sqlean-basic-select-v0.37": 15,
+    "sqlean-pg16-aggregate-v0.1": 10,
+    "sqlean-pg16-visible-scalar-v0.1": 297
+  },
+  "viewChecks": 810
+}

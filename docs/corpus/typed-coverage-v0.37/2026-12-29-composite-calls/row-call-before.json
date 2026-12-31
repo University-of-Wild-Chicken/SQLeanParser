@@ -1,0 +1,195 @@
+{
+  "baselineSha256": "e40f64fc16f483c6e4a2f50e3f9e9f92a38786ba0759c2119bd16196f0ba39ef",
+  "binarySha256": "8be8ba8f1f4232982c765a9e75edfa855ba3fbd0569271c339ff99bf508e7c02",
+  "contexts": 86240,
+  "driverSha256": "4ef6f83b46765652308c33a1650e12b52bf42e3650848d0f2503cd78b5fb8f86",
+  "names": 2695,
+  "namesSha256": "b8796218f98b32362dcd5a8ecfcef6d753ad3fad7835848e15601e2fd8858058",
+  "nativeChecks": 172480,
+  "paths": {
+    "implicit": [
+      "public"
+    ],
+    "publicFirst": [
+      "public",
+      "pg_catalog"
+    ]
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": true,
+  "profiles": {
+    "implicit": {
+      "publicRow": {
+        "nativeSha256": "8852d2c6344b752901a219de015660704b5ec4d14e4900b6224e75f5fc7b156d",
+        "outcomes": {
+          "function_signature": 2696,
+          "whole_row_reference": 8084
+        },
+        "reportsSha256": "9335e604e4de1fdff0139a670aeed3ccb5f69240237eb6b69ad3ed22aab73cfe",
+        "sample": {
+          "nativeSha256": "d672073715ff6aee1648e43b3a67eab624621beea128347b46015271c0c0d06a",
+          "outcomes": {
+            "function_signature": 45,
+            "whole_row_reference": 131
+          },
+          "reportsSha256": "f889860a523e55b21206365e653022b91baf36690a2abba23a10eb47e2540707",
+          "sourcesSha256": "fe2ee05dc9d0449640ec7425b3d8468bbb6e8e963fe3797535cb9e6813231f9a",
+          "syntaxSha256": "2f7edb1345da5cda9c9577d3484064708c76a47332437165dbd323a123c2c376"
+        },
+        "sourcesSha256": "51359b637ce524dd75df734c21c4c3aba80c96a79ff2b211e0cfe1a48c785d9c",
+        "syntaxSha256": "e9c300467b955ed531a7b30ed68f5f66d791cca659b37c4f7bd5d1d6c2eab6d5"
+      },
+      "publicStar": {
+        "nativeSha256": "8852d2c6344b752901a219de015660704b5ec4d14e4900b6224e75f5fc7b156d",
+        "outcomes": {
+          "function_signature": 2696,
+          "pg_scalar_operands": 8084
+        },
+        "reportsSha256": "ba48f1174eed5fc2a1f92028237ef687fccf0fbf2e74694c1bb23780554af1ef",
+        "sample": {
+          "nativeSha256": "d672073715ff6aee1648e43b3a67eab624621beea128347b46015271c0c0d06a",
+          "outcomes": {
+            "function_signature": 45,
+            "pg_scalar_operands": 131
+          },
+          "reportsSha256": "27bdad1ad8c16d6033adf74062eff1fa10b74ff018d2be55507f46ed904b53bc",
+          "sourcesSha256": "58df3837061fabd913315a0a107b66b5dcaaf18f3df1ffec537287c4c82b822b",
+          "syntaxSha256": "e3ce92991de6aa6af67ab7f9513a9cdb5f8c69c392d7bc49afc1f60ea6c02933"
+        },
+        "sourcesSha256": "f36d26b86500a1423aa2d32c5cfd830975ca62a5d930ae5aadafc4f30bb08948",
+        "syntaxSha256": "dcddc0b673db0959ad9515a4b41bf4da7efa58d308cf93f18a001ff08d67a41b"
+      },
+      "row": {
+        "nativeSha256": "8852d2c6344b752901a219de015660704b5ec4d14e4900b6224e75f5fc7b156d",
+        "outcomes": {
+          "backend_arguments": 2,
+          "function_signature": 5626,
+          "whole_row_reference": 5152
+        },
+        "reportsSha256": "4393ebabf5b16b6079d8c038a79f37f0cf38982cf736a541d90fd9d0fe4b8fca",
+        "sample": {
+          "nativeSha256": "d672073715ff6aee1648e43b3a67eab624621beea128347b46015271c0c0d06a",
+          "outcomes": {
+            "function_signature": 98,
+            "whole_row_reference": 78
+          },
+          "reportsSha256": "9c78cba11726dd1da4805b7a415c45f0a9d4dc5c87ae8ddeb8f09d5ce63527d1",
+          "sourcesSha256": "f36a8b45ab4da59a5041454fe40896ad4da68e00921a81c625b8909f12fb20ce",
+          "syntaxSha256": "dcd000439921bc177de6966da720442920e9cbf0f464bd2d27634a91b7949a1b"
+        },
+        "sourcesSha256": "86f80ed06f28cf2303c992c1e24a4ed6a8380dab63c4535d1656447ceaaee134",
+        "syntaxSha256": "3286d859eec56cede3ffc6ca4e408afc9a21856800204516ec01d0117a0aedac"
+      },
+      "star": {
+        "nativeSha256": "8852d2c6344b752901a219de015660704b5ec4d14e4900b6224e75f5fc7b156d",
+        "outcomes": {
+          "backend_arguments": 2,
+          "function_signature": 5626,
+          "pg_scalar_operands": 5152
+        },
+        "reportsSha256": "b132c8a6ad1a70aecb61df1facb6a310486de57bbf6b2f5e9cbe4291506630aa",
+        "sample": {
+          "nativeSha256": "d672073715ff6aee1648e43b3a67eab624621beea128347b46015271c0c0d06a",
+          "outcomes": {
+            "function_signature": 98,
+            "pg_scalar_operands": 78
+          },
+          "reportsSha256": "b6793873389f6d3f1db5c85daa65e605d82b044769f47b2504856ee06e343a76",
+          "sourcesSha256": "709804d9916b6dc068b2894455457603fe91de4c4352cf7e5c8081bf1f1ccad1",
+          "syntaxSha256": "52e37fe0f528c8ad19eb6fff8eab2d6218a7abe3dd3f68ce3acf353f14182312"
+        },
+        "sourcesSha256": "cfb0b104f4b3717675365da28a8419595bddea53efb3beb2f24cfd9b33ce2429",
+        "syntaxSha256": "ce5684452b76f07179bf62ddba76ef9a3278328294accde4234b06cc2c5543dd"
+      }
+    },
+    "publicFirst": {
+      "publicRow": {
+        "nativeSha256": "9347801938fe530033bbb31c31240cf1bbec32aefbd2621b241bf019aa60e32e",
+        "outcomes": {
+          "function_signature": 2696,
+          "whole_row_reference": 8084
+        },
+        "reportsSha256": "9335e604e4de1fdff0139a670aeed3ccb5f69240237eb6b69ad3ed22aab73cfe",
+        "sample": {
+          "nativeSha256": "d9492a6541125c5bf894557946619ea3e5986fd3851f1503d536d5938b17b978",
+          "outcomes": {
+            "function_signature": 45,
+            "whole_row_reference": 131
+          },
+          "reportsSha256": "f889860a523e55b21206365e653022b91baf36690a2abba23a10eb47e2540707",
+          "sourcesSha256": "fe2ee05dc9d0449640ec7425b3d8468bbb6e8e963fe3797535cb9e6813231f9a",
+          "syntaxSha256": "2f7edb1345da5cda9c9577d3484064708c76a47332437165dbd323a123c2c376"
+        },
+        "sourcesSha256": "51359b637ce524dd75df734c21c4c3aba80c96a79ff2b211e0cfe1a48c785d9c",
+        "syntaxSha256": "e9c300467b955ed531a7b30ed68f5f66d791cca659b37c4f7bd5d1d6c2eab6d5"
+      },
+      "publicStar": {
+        "nativeSha256": "9347801938fe530033bbb31c31240cf1bbec32aefbd2621b241bf019aa60e32e",
+        "outcomes": {
+          "function_signature": 2696,
+          "pg_scalar_operands": 8084
+        },
+        "reportsSha256": "ba48f1174eed5fc2a1f92028237ef687fccf0fbf2e74694c1bb23780554af1ef",
+        "sample": {
+          "nativeSha256": "d9492a6541125c5bf894557946619ea3e5986fd3851f1503d536d5938b17b978",
+          "outcomes": {
+            "function_signature": 45,
+            "pg_scalar_operands": 131
+          },
+          "reportsSha256": "27bdad1ad8c16d6033adf74062eff1fa10b74ff018d2be55507f46ed904b53bc",
+          "sourcesSha256": "58df3837061fabd913315a0a107b66b5dcaaf18f3df1ffec537287c4c82b822b",
+          "syntaxSha256": "e3ce92991de6aa6af67ab7f9513a9cdb5f8c69c392d7bc49afc1f60ea6c02933"
+        },
+        "sourcesSha256": "f36d26b86500a1423aa2d32c5cfd830975ca62a5d930ae5aadafc4f30bb08948",
+        "syntaxSha256": "dcddc0b673db0959ad9515a4b41bf4da7efa58d308cf93f18a001ff08d67a41b"
+      },
+      "row": {
+        "nativeSha256": "9347801938fe530033bbb31c31240cf1bbec32aefbd2621b241bf019aa60e32e",
+        "outcomes": {
+          "backend_arguments": 2,
+          "function_signature": 5626,
+          "whole_row_reference": 5152
+        },
+        "reportsSha256": "4393ebabf5b16b6079d8c038a79f37f0cf38982cf736a541d90fd9d0fe4b8fca",
+        "sample": {
+          "nativeSha256": "d9492a6541125c5bf894557946619ea3e5986fd3851f1503d536d5938b17b978",
+          "outcomes": {
+            "function_signature": 98,
+            "whole_row_reference": 78
+          },
+          "reportsSha256": "9c78cba11726dd1da4805b7a415c45f0a9d4dc5c87ae8ddeb8f09d5ce63527d1",
+          "sourcesSha256": "f36a8b45ab4da59a5041454fe40896ad4da68e00921a81c625b8909f12fb20ce",
+          "syntaxSha256": "dcd000439921bc177de6966da720442920e9cbf0f464bd2d27634a91b7949a1b"
+        },
+        "sourcesSha256": "86f80ed06f28cf2303c992c1e24a4ed6a8380dab63c4535d1656447ceaaee134",
+        "syntaxSha256": "3286d859eec56cede3ffc6ca4e408afc9a21856800204516ec01d0117a0aedac"
+      },
+      "star": {
+        "nativeSha256": "9347801938fe530033bbb31c31240cf1bbec32aefbd2621b241bf019aa60e32e",
+        "outcomes": {
+          "backend_arguments": 2,
+          "function_signature": 5626,
+          "pg_scalar_operands": 5152
+        },
+        "reportsSha256": "b132c8a6ad1a70aecb61df1facb6a310486de57bbf6b2f5e9cbe4291506630aa",
+        "sample": {
+          "nativeSha256": "d9492a6541125c5bf894557946619ea3e5986fd3851f1503d536d5938b17b978",
+          "outcomes": {
+            "function_signature": 98,
+            "pg_scalar_operands": 78
+          },
+          "reportsSha256": "b6793873389f6d3f1db5c85daa65e605d82b044769f47b2504856ee06e343a76",
+          "sourcesSha256": "709804d9916b6dc068b2894455457603fe91de4c4352cf7e5c8081bf1f1ccad1",
+          "syntaxSha256": "52e37fe0f528c8ad19eb6fff8eab2d6218a7abe3dd3f68ce3acf353f14182312"
+        },
+        "sourcesSha256": "cfb0b104f4b3717675365da28a8419595bddea53efb3beb2f24cfd9b33ce2429",
+        "syntaxSha256": "ce5684452b76f07179bf62ddba76ef9a3278328294accde4234b06cc2c5543dd"
+      }
+    }
+  },
+  "programs": 43120,
+  "sampleContexts": 1408,
+  "serverVersion": 160015,
+  "typedChecks": 172480,
+  "viewChecks": 172480
+}

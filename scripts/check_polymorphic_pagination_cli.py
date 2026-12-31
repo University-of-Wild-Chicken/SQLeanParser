@@ -75,14 +75,15 @@ def record_calls(key):
         yield f"SELECT * FROM ROWS FROM ({fn} AS (i int,v int)) AS t(a,a) LIMIT a"
 
 
-def population(binary):
-    for lang, forms, proc, line in declarations(binary):
+def population(binary, *, baseline=False):
+    for lang, forms, proc, line in declarations(binary, baseline=baseline):
         yield lang, forms, calls(proc, line)
     for key, source, canon in record_declarations(binary):
         yield "record", (source, canon), record_calls(key)
 
 
-PAIRS = "cc90b555f3eef8ed03591c5980b40416ec8c9f9b66bcb1a9576fd6291cb2b9d3"
+LEGACY_PAIRS = "cc90b555f3eef8ed03591c5980b40416ec8c9f9b66bcb1a9576fd6291cb2b9d3"
+PAIRS = "6a68e57bb1cde1565a952c63f8f6e142fa420b80855f46b372883b41553d9ad8"
 OBSERVATIONS = "471d48314ddd036161d836da41f6da15c8d298bd215ae9ea94c5118dcab8e2f9"
 EXPECTED = {
     "sql": {
@@ -302,6 +303,7 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results = [], []
     counts = {lang: Counter() for lang in EXPECTED}
     seen = {lang: set() for lang in EXPECTED}
@@ -311,7 +313,7 @@ def main():
         path = Path(tmp) / "schema.json"
         controls(args, db, path)
         checked_rows = False
-        for lang, forms, queries in population(args.binary):
+        for lang, forms, queries in population(args.binary, baseline=args.baseline):
             if lang == "sql" and "function unnest(" in forms[0]:
                 row_checks(args, db, path, forms)
                 checked_rows = True
@@ -321,10 +323,11 @@ def main():
                 results.append(result)
                 counts[lang][result[0]] += 1
     require(checked_rows, "missing unnest row comparison")
-    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == PAIRS, "pagination caller drift")
+    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == input_pin,
+            "pagination caller drift")
     require(len({p[2] for p in pairs}) == 105 and counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS,
             (counts, digest(encoded(results))))
-    print("Range pagination", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, PAIRS)
+    print("Range pagination", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, input_pin)
 
 
 if __name__ == "__main__":

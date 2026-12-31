@@ -1,0 +1,109 @@
+{
+  "binarySha256": "41d62d4db97c8418b1dca03f9eb137b359b01bc6c604240190cbb92b7b777c43",
+  "byForm": {
+    "ambiguousOn": {
+      "unsupported": 120
+    },
+    "clauses": {
+      "unsupported": 120
+    },
+    "cross": {
+      "unsupported": 120
+    },
+    "full": {
+      "unsupported": 120
+    },
+    "hidden": {
+      "unsupported": 120
+    },
+    "inner": {
+      "unsupported": 120
+    },
+    "joinAlias": {
+      "unsupported": 120
+    },
+    "left": {
+      "unsupported": 120
+    },
+    "natural": {
+      "unsupported": 120
+    },
+    "nested": {
+      "unsupported": 120
+    },
+    "on": {
+      "unsupported": 120
+    },
+    "order": {
+      "unsupported": 120
+    },
+    "right": {
+      "unsupported": 120
+    },
+    "unqualified": {
+      "unsupported": 120
+    },
+    "using": {
+      "unsupported": 120
+    },
+    "where": {
+      "unsupported": 120
+    }
+  },
+  "contexts": 1920,
+  "contextsSha256": "b0ca5f560193c727d9ef5fcfab57a56e2e03690caf35ebe9867ccb81b8fdd920",
+  "decidedStates": {},
+  "deferred": 1920,
+  "deferredStates": {
+    "00000": 528,
+    "42702": 120,
+    "42703": 240,
+    "42883": 912,
+    "42P01": 120
+  },
+  "distinctSources": 96,
+  "driverSha256": "e06d5fc10f2135caecf2dc41e84f50d339ff3541fe0ca66872e38476e10e8a21",
+  "groupingDriverSha256": "8803981975440f4c64454944fb22ea046535fad188428e285d13ca6968de1870",
+  "nativeChecks": 3840,
+  "nativeSha256": "57265f65728e0e203f4c4dfa935aa1bd15faac720f6f174830b22290993ceb5d",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reasons": {
+    "relation_source": 240,
+    "system_column": 240,
+    "whole_row_function": 1440
+  },
+  "reportsSha256": "163db23fc8c2360c9caa8617291569cd5e792ace61d4abc29be374c1341c85b7",
+  "separateScopeControls": {
+    "byForm": {
+      "comma": {
+        "canonicalState": "42703",
+        "code": "system_column",
+        "sourceState": "42702",
+        "status": "unsupported"
+      },
+      "outsideOn": {
+        "canonicalState": "42P01",
+        "code": "relation_reference",
+        "sourceState": "42P01",
+        "status": "invalid"
+      },
+      "systemUsing": {
+        "canonicalState": "42703",
+        "code": "join_key_binding",
+        "sourceState": "42703",
+        "status": "invalid"
+      }
+    },
+    "canonicalStateDifferences": 6,
+    "contexts": 18,
+    "contextsSha256": "4fd8300080c4df66ec6d83582ad921fcc63c136d4fc9c9e7d852a7d26656f687",
+    "genericRejections": 12,
+    "nativeChecks": 36,
+    "recordsSha256": "ce682a6ee6f79c78cb59d9fab0d181f58de1fc0f212483dd3fd40738d800d6c9",
+    "typedChecks": 36
+  },
+  "serverVersion": 160015,
+  "sourcesSha256": "c5465bbf125f530616473e564f426741f56ea547eb3875203440697b9d53ef45",
+  "syntaxSha256": "42ee16dbd5987259f48e413bb52fe186681a00fc16a22a9e98c0fefe360b70d3",
+  "typedChecks": 3840
+}

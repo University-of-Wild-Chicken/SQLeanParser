@@ -1,0 +1,110 @@
+{
+  "binarySha256": "b79b05e1260e01bc0e82fcd9331b3e7540fb338421c3262ff7197a8f01afdc43",
+  "closed": {
+    "checkedSha256": "e00ec630767b10e421c0cdc19c9eb8ed9f295e51fd51080d2343266ca00726ef",
+    "counts": {
+      "invalid": 4,
+      "unsupported": 28,
+      "valid": 32
+    },
+    "directAssuranceChecks": 128,
+    "resolved": {
+      "valid": 32
+    },
+    "retained": 4,
+    "staticSha256": "cf7140be19fa85ca5f7fd95036c4b04fafcfc8b90355881101d2daa8a30dd784"
+  },
+  "contexts": 128,
+  "counts": {
+    "invalid": 8,
+    "unsupported": 56,
+    "valid": 64
+  },
+  "directAssuranceChecks": 256,
+  "driverSha256": "7e37207809ab0f7315299b6575eadf05faf1f7a933339699a98c98c7b1c53d39",
+  "inputsSha256": "07ad88ccf1b4227c2a51832f975a34eb2c835f47b094b3f3a746cf6c3033ce75",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "labels": [
+    "regression-71",
+    "regression-171",
+    "regression-239",
+    "regression-240",
+    "regression-244",
+    "regression-245",
+    "regression-261",
+    "regression-479",
+    "row-values",
+    "grouping",
+    "left-using",
+    "inner-using",
+    "outer-predicate",
+    "grouped-source",
+    "set-arm",
+    "row-number",
+    "row-width",
+    "row-type",
+    "row-unknown",
+    "group-key",
+    "missing-lateral",
+    "using-unknown",
+    "using-repeat",
+    "hidden-alias",
+    "hidden-sibling",
+    "outer-unknown",
+    "ungrouped",
+    "group-position",
+    "nonlateral",
+    "set-width",
+    "row-subquery-width",
+    "window-unknown"
+  ],
+  "nativeChecks": 128,
+  "nativeSha256": "4adff30e634c3f43c9036d99388800a1dbf21d565bc113de74d75f38c2369588",
+  "nativeStates": {
+    "00000": 32,
+    "22P02": 2,
+    "42601": 6,
+    "42701": 2,
+    "42703": 6,
+    "42803": 2,
+    "42883": 2,
+    "42P01": 8,
+    "42P10": 4
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "9bc4ab9c66094234624a214f552260d66156c70e7257ec3769ee4e8f4be65dbc",
+  "priorStaticSha256": "3ed33a9b4172423c5a2cbdc8e76dc4b1eb6d1bf912318f5f7b3addf20b1be455",
+  "regressionIndices": [
+    71,
+    171,
+    239,
+    240,
+    244,
+    245,
+    261,
+    479
+  ],
+  "resolved": {
+    "valid": 64
+  },
+  "retainedSha256": "f79682af2030464e6147eab8e15fb0eea7136a008348d6b175ba0097deeb0e66",
+  "serverVersion": 160015,
+  "syntaxSha256": "55832c6464e8129c603063d06b3fcdd13c803408e38030ac1052fe2a2a7acffd",
+  "tables": {
+    "checkedSha256": "e00ec630767b10e421c0cdc19c9eb8ed9f295e51fd51080d2343266ca00726ef",
+    "counts": {
+      "invalid": 4,
+      "unsupported": 28,
+      "valid": 32
+    },
+    "directAssuranceChecks": 128,
+    "resolved": {
+      "valid": 32
+    },
+    "retained": 4,
+    "staticSha256": "cf7140be19fa85ca5f7fd95036c4b04fafcfc8b90355881101d2daa8a30dd784"
+  },
+  "typedChecks": 256,
+  "variants": 24
+}

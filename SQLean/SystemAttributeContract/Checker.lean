@@ -33,6 +33,7 @@ structure Certificate (p : Profile) (cat : Catalog) (params : SelectContract.Par
 def Certificate.output (cert : Certificate p cat params q) : Option (List Field) :=
   match cert.outcome with
   | .typed fields => some fields
+  | .single col => some [col]
   | _ => none
 
 private structure Denial (p : Profile) (cat : Catalog) (params : SelectContract.ParameterEnv)
@@ -66,8 +67,15 @@ def check? (fuel : Nat) (p : Profile) (cat : Catalog) (params : SelectContract.P
       if bounded : namesBounded src.scope then
         let ctx : Context p cat params q s src.scope src.uses :=
           ⟨env.wellFormed,env.collations,env.supported,real,plain,src.valid,bounded⟩
-        if blocked : hidden s src.scope then
-          return ⟨.hidden,src.uses,.missing ctx blocked⟩
+        match blocked : first? s src.scope with
+        | some .missing => return ⟨.hidden,src.uses,.missing ctx blocked⟩
+        | some .ambiguous => return ⟨.ambiguous,src.uses,.ambiguous ctx blocked⟩
+        | _ => pure ()
+        match bound : single? s src.scope with
+        | some col =>
+          if ordered : ParameterOrder src.uses then
+            return ⟨.single col,src.uses,.single ctx bound ordered⟩
+        | none => pure ()
         let cols ← project? fuel p cat params src.scope s.items
         if focus : cols.output.any physical then
           if width : cols.output.length ≤ 1664 then
@@ -108,6 +116,13 @@ def functionBody? (fuel : Nat) (p : Profile) (cat : Catalog) (r : Routine) :
     if numbered : RoutineContract.nativeUses checked.uses then
       match h : checked.outcome with
       | .predicate state => return ⟨some state,.predicate form (h ▸ checked.evidence) numbered⟩
+      | .ambiguous => return ⟨some "42702",.ambiguous form (h ▸ checked.evidence) numbered⟩
+      | .single col =>
+        if system : physical col then
+          match fit : fits? t [col] with
+          | some _ => return ⟨_,.single form (h ▸ checked.evidence) numbered system fit⟩
+          | none => none
+        else none
       | .hidden =>
         match lookup : fallback? r q with
         | some err => return ⟨err,.fallback form (h ▸ checked.evidence) numbered lookup⟩

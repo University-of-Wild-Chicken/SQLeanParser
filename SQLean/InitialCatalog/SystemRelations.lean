@@ -1371,7 +1371,7 @@ private def stockScope : Nat → Advanced.From → Option Scope
     bind cols
   | fuel+1,.join k l r cond => do
     let a ← stockScope fuel l
-    let b ← match k,r,cond with
+    let b ← match k,r,(if cond matches .comma then JoinCondition.none else cond) with
       | .cross,.rangeFunction (.call path [.cast x ⟨.array (.named ns "int2"),[]⟩])
           (some n) [col,ord] _ true,.none => do
         guard (builtinName path == some "unnest" && ns.all (· == "pg_catalog") &&
@@ -1389,7 +1389,7 @@ private def stockScope : Nat → Advanced.From → Option Scope
       | _,_,_ => stockScope fuel r
     guard (a.relations.all fun x => b.relations.all fun y => x.name != y.name)
     match cond with
-    | .none => guard (k == .cross)
+    | .none | .comma => guard (k == .cross)
     | .on expr => guard (k != .cross && predicate (a ++ b) expr)
     | _ => none
     return joinScope k a b
@@ -1589,8 +1589,9 @@ private def xmlComparison (q : Advanced.Query) : Option (List OutputColumn) := d
   guard (ref == base.name && TableNamespace.idOK label)
   let xml ← xmlDocument 32 (Scope.ofOutput ref fields) true expr
   let ⟨.select ⟨[.all (some rel) none],some (.join .cross (.table input none [] none)
-      (.xmlTable spec [.literal (.text xpath),.column none col none] alias [] _) .none),
+      (.xmlTable spec [.literal (.text xpath),.column none col none] alias [] _) sep),
       none,[],none,false,[]⟩,[],false,[],none,none,[],false⟩ := rows.query | none
+  guard (sep matches .none | .comma)
   guard (input == doc.name && col == label && rel == alias.getD "xmltable" && rel != input &&
     spec.namespaces.isEmpty && spec.columns.length == fields.length)
   let columns := spec.columns.map fun c => match c with
@@ -1705,7 +1706,7 @@ private def infoSource : Nat → Advanced.From → Option InformationSource
     guard (a.ranges.all fun x => b.ranges.all fun y => exposed x != exposed y)
     let source : InformationSource := ⟨a.ranges ++ b.ranges,a.fields ++ b.fields⟩
     match k,condition with
-    | .cross,.none => return source
+    | .cross,.none | .cross,.comma => return source
     | .inner,.on e =>
       guard (infoPredicate 64 source e)
       return source
@@ -2023,7 +2024,8 @@ private def recursiveFailure (cte : Advanced.CTE) : Option (String × String) :=
   let ⟨.select ⟨[.expression step none],some recursive,w,[],none,false,[]⟩,
       [],false,[],none,none,[],false⟩ := rhs | none
   if source.isNone && cte.columns.isEmpty then
-    let .join .cross (.table n a [] ns) (.table r none [] none) .none := recursive | none
+    let .join .cross (.table n a [] ns) (.table r none [] none) sep := recursive | none
+    guard (sep matches .none | .comma)
     guard (r == cte.name && n != r && a.all TableNamespace.idOK && ns.all (· == "pg_catalog")
       && (step matches .column ..))
     let some (.binary .eq (.column ..) (.column ..)) := w | none
@@ -2066,7 +2068,8 @@ private def catalogFailure (q : Advanced.Query) : Option (String × String) := d
         | _ => none
       none
     let some (.join .cross (.table rel none [] none)
-        (.rangeFunction (.call path [arg]) alias [] _ false) .none) := s.source | none
+        (.rangeFunction (.call path [arg]) alias [] _ false) sep) := s.source | none
+    guard (sep matches .none | .comma)
     guard (rel == cte.name && cte.columns.isEmpty && alias.all TableNamespace.idOK)
     let cols ← analyze cte.query
     let _ ← stockExpr 64 (Scope.ofOutput rel cols) arg
@@ -2132,7 +2135,8 @@ private def failure (q : Advanced.Query) : Option (String × String) := do
   guard (q.ctes.isEmpty && !q.recursive && q.locking.isEmpty)
   let .select s := q.body | none
   let _ ← (RenderContract.inspectQuery q).toOption
-  if let some (.join .cross left (.table n alias [] ns) .none) := s.source then
+  if let some (.join .cross left (.table n alias [] ns) sep) := s.source then
+    guard (sep matches .none | .comma)
     if ns.all (· == "pg_catalog") && bareName n && !relationNames.contains n &&
         alias.all TableNamespace.idOK && ordinaryRanges 64 left && (stockScope 64 left).isSome then
       return ("42P01",(QueryLookup.Error.noRelation n).detail)

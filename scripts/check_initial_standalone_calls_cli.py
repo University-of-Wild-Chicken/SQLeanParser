@@ -54,7 +54,7 @@ SOURCES = [
     ("system_relations", "CATALOG_REJECTIONS", "7"),
     ("system_relations", "CATALOG_RESULTS", "2"),
 ]
-REVIEWED = "99e837f06a92430b2d21974e78c42bf9c5ce842595cd76c74b04f70146813237"
+REVIEWED = "c61008df61349bda86401b0e29cae85b584af53845c56971bfb3869922995cbe"
 PRIOR = "ede4aa091ea84483aabf05acda1c9e725b8a07b2d1ec348e93a3c9b7f3d63f76"
 PRIOR_SUPPLIED = "9dbd6e3dbbf0f283cd7abff57f16e93c1c36fa4548423cf1ae91335a47c3b7e8"
 SUPPLIED = "3b87cbcbe31af5455a4404ee09fb1d534a4a5eb0937d4e96c2b323a968fceae0"
@@ -98,6 +98,11 @@ GCD_TYPED_AFTER = "3d2e9e151e2f0fe0030877e6b56c797552ef0583d595b88362ce96b0f03f5
 GCD_BEFORE = "c8c663e1a9df630b75bd9ef0b2edc028d9687cd8ef946e279aa7e2ae453b60af"
 GCD_AFTER = "1fed85c37334ac5ad19e16ac717ff1a267dde98c496f86f80af5e448708888f7"
 GCD_SUPPLIED = "ddd739b2ca21c72f1315fdb47eb39688b3d72347687d45433bae2520494c7e1f"
+TABLE_SUPPLIED = "c254c1ae6d15365527f37abc52d315678feac5e0c9ae7dfbb3f7e0f7aa4c2fb6"
+CORRELATED = {
+    "SELECT (2,3) IN (SELECT k.x, 3) FROM (SELECT 2 AS x) k": ("composite", True),
+    "SELECT 1 = ALL(SELECT src.k) FROM (SELECT 1 AS k) src": ("nested", False),
+}
 NULL_SUPPLIED = "5f69a8e9f87d34432555762223ba7e4e26e68af7b7dc0fde17b81491d2af45a4"
 UNKNOWN_AMBIGUITY = "The unknown inputs do not select a unique stock overload"
 STOCK_AMBIGUITY = "More than one stock function matches the supplied argument types"
@@ -349,6 +354,26 @@ def observations(bins, texts, fresh):
     return results
 
 
+def check_correlation(binary, path, schema, sql, item, result, native):
+    kind, nullable = CORRELATED[sql]
+    profile = f"sqlean-pg16-supplied-{kind}-scopes-v0.1"
+    printed, = typed(binary, path, [item["canonical"]], schema)
+    require(printed["static"] == result and printed["ast"] == item["ast"]
+            and native["status"] == "described" and len(native["columns"]) == 1
+            and native["columns"][0][0] == "?column?" and same_type("bool", native["columns"][0][1]),
+            (sql, printed, native))
+    for text in (sql, item["canonical"]):
+        contract = assurance(binary, text, "contract", path)
+        checked = assurance(binary, text, "checked", path)
+        require(contract == result and result["status"] == "valid" and result["typePrecision"] == "exact"
+                and result["evidence"] == "declarative-derivation" and checked["status"] == "checked"
+                and checked["evidence"] == "checker-acceptance", (text, result, contract, checked))
+        for report in (contract, checked):
+            require(report["profile"] == profile and report["externalConditions"]
+                    and report["outputColumns"] == [dict(name="?column?", type="bool", nullable=nullable)]
+                    and report["outputCollations"] == [None], (text, report))
+
+
 def check(binary, bins, path, prior_binary=None, before_delete_binary=None, before_to_char_binary=None,
           before_gcd_binary=None):
     before = digest(binary)
@@ -428,10 +453,22 @@ def check(binary, bins, path, prior_binary=None, before_delete_binary=None, befo
     direct_total = direct_count + len(formats) + len(gcd)
     # Validate the new decisions before replaying each generation of
     # historical supplied obligations in reverse chronological order.
-    for schema in ({"tables": [{"name": "occupied", "columns": [{"name": "i", "type": "int"}]}]},
-                   builtin_snapshot()):
+    tables = {"tables": [{"name": "occupied", "columns": [{"name": "i", "type": "int"}]}]}
+    baseline = {}
+    for schema, pinned in ((builtin_snapshot(), NULL_SUPPLIED), (tables, TABLE_SUPPLIED)):
         supplied = [item["static"] for item in typed(binary, path, texts, schema)]
-        require(fingerprint(supplied) == NULL_SUPPLIED, ("changed supplied catalog", schema, fingerprint(supplied)))
+        require(fingerprint(supplied) == pinned, ("changed supplied catalog", schema, fingerprint(supplied)))
+        if schema == tables:
+            require({q for q, r in zip(texts, supplied, strict=True) if r != baseline[q]} == CORRELATED.keys(),
+                    "unexpected difference between table and collation inventories")
+            for i, sql in enumerate(texts):
+                if sql in CORRELATED:
+                    check_correlation(binary, path, schema, sql, fresh[i], supplied[i], native[i])
+                    # Reuse the unchanged deferral only for earlier generations of the gate.
+                    supplied[i] = baseline[sql]
+        else:
+            baseline = dict(zip(texts, supplied, strict=True))
+        require(fingerprint(supplied) == NULL_SUPPLIED, "changed pre-correlation inventory")
         before_null = []
         before_gcd, before_format, before_delete, previous_supplied, prior = [], [], [], [], []
         for sql, item, result, expected in zip(texts, fresh, supplied, native, strict=True):
@@ -479,7 +516,7 @@ def check(binary, bins, path, prior_binary=None, before_delete_binary=None, befo
         require(fingerprint(prior) == PRIOR_SUPPLIED, ("changed prior supplied catalog", fingerprint(prior)))
     require(digest(binary) == before, "binary changed during comparison")
     return dict(postgresql="16.15", binarySha256=before, reviewedSha256=REVIEWED, priorSha256=PRIOR,
-                nativeSha256=NATIVE, priorSuppliedSha256=PRIOR_SUPPLIED, suppliedSha256=NULL_SUPPLIED,
+                nativeSha256=NATIVE, priorSuppliedSha256=PRIOR_SUPPLIED, suppliedSha256=TABLE_SUPPLIED, collationSuppliedSha256=NULL_SUPPLIED,
                 preNullSuppliedSha256=GCD_SUPPLIED,
                 preGcdSuppliedSha256=TO_CHAR_SUPPLIED, directGcdCalls=len(gcd),
                 gcdReportsSha256=GCD_AFTER, priorGcdReportsSha256=GCD_BEFORE if before_gcd_binary else None,
@@ -490,8 +527,8 @@ def check(binary, bins, path, prior_binary=None, before_delete_binary=None, befo
                 priorDeleteReportsSha256=DELETE_BEFORE if before_delete_binary else None,
                 jsonReportsSha256=JSON_AFTER, priorJsonReportsSha256=JSON_BEFORE if prior_binary else None,
                 statements=len(texts), forms=2*len(texts),
-                assuranceChecks=4*len(texts) + 8*len(literals) + 12*direct_total,
-                literalRejections=len(literals), suppliedResolved=2*(len(literals) + direct_total),
+                assuranceChecks=4*len(texts) + 8*len(literals) + 12*direct_total + 4*len(CORRELATED),
+                literalRejections=len(literals), suppliedResolved=2*(len(literals) + direct_total) + len(CORRELATED),
                 suppliedChecks=2*len(texts), rules=rules, counts=Counter(r.get("sqlstate", "00000") for r in native),
                 priorReasons=Counter(r["diagnostic"]["code"] for r in old),
                 obligations=sum("staticContract" in r for r in old))

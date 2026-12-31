@@ -91,14 +91,15 @@ def record_calls(key):
         yield "SELECT t IS NULL FROM " + fn + " AS t(i int, v bool)"
 
 
-def population(binary):
-    for lang, forms, proc, line in declarations(binary):
+def population(binary, *, baseline=False):
+    for lang, forms, proc, line in declarations(binary, baseline=baseline):
         yield lang, forms, calls(proc, line)
     for key, source, canon in record_declarations(binary):
         yield "record", (source, canon), record_calls(key)
 
 
-PAIRS = "c6ae25d682695ec447c948a7975d4b103d219f448dbeca850bfff6228faf8885"
+LEGACY_PAIRS = "c6ae25d682695ec447c948a7975d4b103d219f448dbeca850bfff6228faf8885"
+PAIRS = "082fcb922d4d5f9b10534098fb1467d4fb188aae0b219f198540d8e93d3214e9"
 OBSERVATIONS = "0bdb5cbc227d3ddb93d57a80c53bdc2450c6173d6e9ef7fb3f3bd2dd5e248c8b"
 EXPECTED = {
     "sql": {"00000": 425, "42804": 318, "42703": 161, "42P01": 160, "42702": 80, "42P10": 80, "42883": 80},
@@ -193,6 +194,7 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results = [], []
     counts = {lang: Counter() for lang in EXPECTED}
     seen = {lang: set() for lang in EXPECTED}
@@ -200,16 +202,17 @@ def main():
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
         controls(args, path)
-        for lang, forms, queries in population(args.binary):
+        for lang, forms, queries in population(args.binary, baseline=args.baseline):
             for call in queries:
                 pairs.append([lang, *forms, call])
                 result = compare(args, db, path, lang, forms, call, seen[lang])
                 results.append(result)
                 counts[lang][result[0]] += 1
-    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == PAIRS, "predicate caller drift")
+    require(len(pairs) == len(set(map(tuple, pairs))) and digest(encoded(pairs)) == input_pin,
+            "predicate caller drift")
     require(len({p[2] for p in pairs}) == 105 and counts == EXPECTED and digest(encoded(results)) == OBSERVATIONS,
             (counts, digest(encoded(results))))
-    print("Range predicates", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, PAIRS)
+    print("Range predicates", len(pairs), {lang: dict(sorted(c.items())) for lang, c in counts.items()}, input_pin)
 
 
 if __name__ == "__main__":

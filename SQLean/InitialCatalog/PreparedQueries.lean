@@ -225,7 +225,7 @@ private def source (ctes : Ranges) : Nat → Advanced.From → Check Ranges
     let scope := left ++ right
     guard (unique (scope.map Prod.fst))
     match k,cond with
-    | .cross,.none => return scope
+    | .cross,.none | .cross,.comma => return scope
     | .inner,.on e | .left,.on e =>
       guard ((← scalar noSubqueries scope 128 e).base == .bool)
       if k == .inner then return scope

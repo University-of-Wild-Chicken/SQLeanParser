@@ -145,6 +145,7 @@ mutual
     | .on expr => .on (translateExpr expr)
     | .using columns => .using columns
     | .natural => .natural
+    | .comma => .comma
   termination_by sizeOf condition
   decreasing_by all_goals (simp_all <;> omega)
 

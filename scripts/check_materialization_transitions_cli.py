@@ -27,6 +27,8 @@ INDICES = [
 ]
 PAIRS = "b0fd959bb4471b4b6bf9994861766f183a77bce26c9946c8998c2ef6d2072ebb"
 TREES = "8626fa9a08456251f2547437bee59565c790297d98f4be0e8d76b59286dfba95"
+LIST_PAIRS = "ba070312633f367f6a0e580710b3811969ecdbf4f7444602d3796c77cc45cd2e"
+LIST_TREES = "f0a89b5f160b90909af39a8c09eba5a96c97df260bafe61e07ed480a60545f68"
 PRIOR = "7f42dc4064c6b92c9503f163874312f6bb3ddbc63ea74fa8df925d61117454fa"
 NATIVE = "3fac2f64f739fa0c113512a1d7d29566f1c879e495767448c90a010fbaa80ff3"
 PROFILE = "sqlean-pg16-materialization-transitions-v0.1"
@@ -248,7 +250,8 @@ def main():
         docs = typed(args.binary, path, source, EMPTY)
         rows = [d["static"] for d in docs]
         pairs = [(i, q, d["canonical"]) for i, q, d in zip(INDICES, source, docs, strict=True)]
-        require(len(set(source)) == 91 and digest(pairs) == PAIRS and digest([d["ast"] for d in docs]) == TREES,
+        spelling, trees = (PAIRS, TREES) if args.baseline else (LIST_PAIRS, LIST_TREES)
+        require(len(set(source)) == 91 and digest(pairs) == spelling and digest([d["ast"] for d in docs]) == trees,
                 "unreviewed query destination")
         require(digest(rows if args.baseline else [previous(row) for row in rows]) == PRIOR, "prior obligations")
         require(paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), source)[1] == rows, "raw context drift")

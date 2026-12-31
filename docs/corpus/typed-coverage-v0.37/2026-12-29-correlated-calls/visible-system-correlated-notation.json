@@ -1,0 +1,87 @@
+{
+  "assuranceChecks": 192,
+  "baselineSha256": "08dd82ca34a6c12b30e7806ab1b6d28f8f49bc31bcd66a109b27c82fd44c33ff",
+  "binarySha256": "fd9025ce31eacc03af0362ff374c24d1af4dd02c9335b7e6a550d0231421c7ab",
+  "bindingsSha256": "68b37352148bc7507242f94b0c7ab3a6d6a9cb09c433b54339faea4a1287da49",
+  "byForm": {
+    "bareOrdinary": {
+      "valid": 6
+    },
+    "directRecord": {
+      "valid": 6
+    },
+    "localRecord": {
+      "valid": 6
+    },
+    "negative": {
+      "valid": 6
+    },
+    "ordinary": {
+      "valid": 6
+    },
+    "outerRecord": {
+      "valid": 6
+    },
+    "physical": {
+      "valid": 6
+    },
+    "shadowRecord": {
+      "valid": 6
+    }
+  },
+  "canonicalStateDifferences": 0,
+  "collationControls": {
+    "assuranceChecks": 20,
+    "contexts": 5,
+    "contextsSha256": "44be1e99f8a49e08f7d2aed07721dc5b971536c961f8e61d80a89d16a4969c60",
+    "nativeChecks": 10,
+    "reportsSha256": "7b198aa4345a2d387dcb00b442818b36437c07386109bcf03546391c6b5f7203",
+    "rowChecks": 10,
+    "typedChecks": 10,
+    "viewChecks": 10
+  },
+  "contexts": 48,
+  "contextsSha256": "70ed7bc962d39001ffccdbbd0d3d119efe72eb3938beb543474d6cc8ae4bf081",
+  "deferred": 0,
+  "distinctSources": 48,
+  "driverSha256": "b6837156f5036b7737b5d3750795b8d58869abfbce866e7b6f24a0dd27a940d2",
+  "listDriverSha256": "5dcd2d7746b2884ee048d15ef14c2b960c21eae53b5a56c176ee2b29b7c8d81e",
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 96,
+  "nativeSha256": "67d1860f462fc6376b427a77de36ebd1d10b0151a7930a56e4d55ceb1e368349",
+  "nativeStates": {
+    "00000": 48
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "ce0a5dc9d7ccae9a12b97e27c005d05d86dc38cfa18259fe67a02d4a9cbd9bb7",
+  "priorCanonicalStateDifferences": 0,
+  "priorReasons": {
+    "correlated_exists": 6,
+    "function_signature": 12,
+    "whole_row_function": 24
+  },
+  "priorReportsSha256": "2aaa2a0575b62f9c351619f173076df7f2d142613348ad0ab6e5a148807579c7",
+  "reportsSha256": "3a4f647b5c133585683e972bc25f85fd5612ead1c14b31ef4227735b0dc29788",
+  "resolvedStates": {
+    "00000": 42
+  },
+  "retainedReportsSha256": "19dd6a3923e4e674b634f7b68cff461f0e1f6d54d62250e6ab04581a5b2d2c76",
+  "retainedStates": {
+    "00000": 6
+  },
+  "rowChecks": 96,
+  "scopeDriverSha256": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "ec53b555f738b8b2eb5cc2f4077ba4797a7b087065936b3c2bd24fef64d006d5",
+  "supplementalNative": {
+    "explicitCalls": 30,
+    "explicitCallsSha256": "62202f2e4c09aa4d5a9995ae356bd8ad599631d75998d253ad8fac7205493c70",
+    "precedenceChecks": 8,
+    "precedenceSha256": "8daf3d883ad07e8fec41e21fa1858873299d37dd698cf5010c9afe343a381d33"
+  },
+  "syntaxSha256": "a953857dfbbd4a306f074a139ee5643ce17c3ec348c9570435b668d26b57cbfb",
+  "typedChecks": 96,
+  "viewChecks": 96,
+  "viewsSha256": "a991fc1ed9387db03bddcb88a80302f25ce90252b6ce5d37f3d7374a7ed1caaf"
+}

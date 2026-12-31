@@ -116,7 +116,8 @@ private def source? (inferArg : Advanced.Expr → Option ScalarType) :
     let owner := alias.getD name
     guard (ns.all (· == "pg_catalog") && exactIdentifier owner)
     return [⟨owner,← relation? name,name != "pg_class"⟩]
-  | .join .cross left right .none => do
+  | .join .cross left right .none
+  | .join .cross left right .comma => do
     let a ← range? inferArg left
     let b ← range? inferArg right
     guard (a.owner != b.owner)
@@ -471,7 +472,8 @@ private def issueScope? (params : List ScalarType) (outer : List Binding)
     (src : Advanced.From) : Option (List Binding) := do
   let inferArg := expression? 64 params [] []
   match src with
-  | .join .cross left right .none =>
+  | .join .cross left right .none
+  | .join .cross left right .comma =>
     guard ((left matches .table ..) && (right matches .table ..))
     let [a] ← source? inferArg left | none
     let [b] ← source? inferArg right | none

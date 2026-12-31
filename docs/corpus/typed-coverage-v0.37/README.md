@@ -1,10 +1,131 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [latest plan replay](2026-12-31-plan-inputs/README.md) decides
+303 of 327 EXPLAIN statements with the nine supplied tables and all
+327 when the caller also declares an empty user routine registry.
+The same replay checks the PostgreSQL error for an uncast NULL count
+in FETCH WITH TIES on a query and in a view definition.
+
+The [plan and body replay](2026-12-30-plans-and-bodies/README.md)
+checks 55 cursor declarations in active and idle sessions. With empty table
+and variable lists, it resolves 197 previously deferred PL/pgSQL
+body occurrences while preserving the registration judgments.
+
+The [nested scope replay](2026-12-29-regression-scopes/README.md) adds 47
+decisions to the [earlier nine-table replay](2026-12-29-regression-tables/README.md),
+bringing the total to 506 of 557 regression SELECTs. With an explicit
+empty user routine registry, it adds 55 decisions for a total of 554 on
+the same inputs. The [source index](2026-12-29-regression-scopes/regression-tables.json)
+tracks the remaining 51 and three deferrals separately.
+
+The [standalone target replay](2026-12-29-installed-targets/README.md)
+decides 2,360 previously unsupported query and routine registry pairs.
+It also corrects 14 EXPLAIN diagnostics and preserves 1,440 earlier
+classifications. The [combined inventory](2026-12-29-installed-targets/installed-target-population.json)
+counts 23,221 distinct pairs across the standalone replays. It counts
+each original or generated call only once per registry.
+
+The [installed query replay](2026-12-29-installed-queries/README.md)
+checks 14,678 SQL texts under 16,940 distinct combinations of query
+and supplied registry. It adds 4,771 acceptances and 9,123 matching
+SQLSTATE rejections while retaining 3,046 earlier decisions. The
+[combined inventory](2026-12-29-installed-queries/installed-query-population.json)
+counts 19,407 distinct inputs across both standalone registry replays.
+
+The [registered caller replay](2026-12-29-polymorphic-callers/README.md)
+covers 1,937 distinct SQL texts under 2,467 query and registry
+combinations. The checker accepts 1,383 and rejects 1,084. Calls
+submitted alongside CREATE have separate counts. The independent
+empty-table replay retains all 37,385 previous decisions.
+
+The [field-notation replay](2026-12-29-field-notation/README.md)
+adds 947 valid decisions and 2,245 matching SQLSTATE rejections. It
+includes all 276 deferrals from the earlier field probe and 1,350
+SQL and PL/pgSQL body checks. The
+[cumulative inventory](2026-12-29-field-notation/population.json)
+covers 202,821 statement and catalog combinations across thirteen
+row call replays. Of these, 189,487 became decidable and 13,334
+retained an earlier decision. The inventory contains 98,006 distinct
+SQL sources.
+
+The [correlated call replay](2026-12-29-correlated-calls/README.md)
+adds 398 valid decisions and 642 matching SQLSTATE rejections, including
+432 routine and anonymous block checks. The
+[cumulative inventory](2026-12-29-correlated-calls/population.json)
+covers 197,343 statement and catalog combinations across twelve row
+call replays. Of these, 186,295 became decidable and 11,048 retained
+an earlier decision. The inventory contains 95,348 distinct SQL sources.
+
+The [correlated query replay](2026-12-29-correlated-system/README.md)
+adds 1,188 valid decisions and 1,980 matching SQLSTATE rejections.
+The [cumulative inventory](2026-12-29-correlated-system/population.json)
+contains 191,487 statement and catalog combinations across eleven row
+call replays. Of these, 185,255 became decidable and 6,232 retained an
+earlier decision. The inventory contains 92,198 distinct SQL sources.
+
+The [comma join replay](2026-12-29-join-lists/README.md) adds 366 valid
+decisions and 1,146 matching SQLSTATE rejections. The
+[cumulative inventory](2026-12-29-join-lists/population.json) covers
+188,295 statement and catalog combinations across ten row call replays.
+Of these, 182,087 became decidable and 6,208 retained an earlier decision.
+The inventory contains 90,602 distinct SQL sources.
+
+The [join replay](2026-12-29-system-joins/README.md) adds 2,814 valid
+decisions and 2,802 matching SQLSTATE rejections. Its
+[list survey](2026-12-29-system-joins/system-join-lists.json) supplied
+the first 168 contexts of the comma join replay.
+
+The [window and FILTER replay](2026-12-29-system-windows/README.md)
+adds 2,626 valid decisions and 2,572 matching SQLSTATE rejections.
+Its [join survey](2026-12-29-system-windows/system-joins.json)
+provided the first 1,920 contexts for the join replay.
+
+The [grouping sets and DISTINCT replay](2026-12-29-grouping-sets/README.md)
+adds 3,190 valid decisions and 2,918 matching SQLSTATE rejections.
+Its [window survey](2026-12-29-grouping-sets/system-windows.json)
+provided the first 1,920 contexts for the window replay.
+
+The [grouping replay](2026-12-29-system-grouping/README.md) adds
+2,814 valid decisions and 4,866 matching SQLSTATE rejections. Its
+[separate survey](2026-12-29-system-grouping/system-grouping-sets.json)
+provided the first 1,680 contexts for the grouping sets replay.
+
+The [application overload replay](2026-12-29-system-applications/README.md)
+adds 11,321 valid decisions and 4,869 PostgreSQL-confirmed errors.
+Its [inventory](2026-12-29-system-applications/population.json) counts
+161,495 distinct contexts across five row call replays. Of these,
+155,973 became decidable. The grouping replay resolves the 18 separate
+grouping controls.
+
+The [system column replay](2026-12-29-system-arguments/README.md)
+adds 1,622 valid results and 28,556 rejections confirmed by PostgreSQL
+16.15. Its [inventory](2026-12-29-system-arguments/population.json)
+counts 143,105 distinct contexts across four row call replays, including
+139,783 newly decided cases. The overload replay resolves the 14 cases
+left open among 45 additional controls.
+
+The [projection and record replay](2026-12-29-row-projections/README.md)
+resolves 10,547 static checks, including the eleven controls deferred in
+the two preceding row call replays. Its [inventory](2026-12-29-row-projections/population.json)
+counts shared contexts once. The following system column replay resolves
+the 11,198 calls left open across three system types.
+
+The [stock row call replay](2026-12-29-stock-row-calls/README.md)
+checks the 40 built-in names with a possible unary row overload and the
+other 2,654 routine names. It resolves 12,386 checks, including all 320
+stock calls deferred in the earlier audit and 1,440 body contexts.
+Three valid contracts were unchanged and three controls were deferred.
+
+The [explicit row call replay](2026-12-29-composite-calls/README.md)
+resolves 86,672 static checks, including the 1,408 explicit calls left
+open by the preceding replay. Two scalar bindings are unchanged. Eight
+negative controls were deferred across two search paths.
+
 The [composite argument replay](2026-12-29-composite-lookup/README.md)
 resolves 22,441 previously unsupported static checks, including all 308
 named-row cases from the preceding audit. It also corrects 12 false
 rejections involving `record`. A [separate replay](2026-12-29-composite-lookup/composite-calls.json)
-records 1,408 deferred cases with an explicit row argument.
+records the 1,408 deferrals at that checkpoint.
 
 The [whole-row lookup replay](2026-12-29-row-lookup/README.md)
 resolves 43,589 static checks, including all 5,388 cases from the previous

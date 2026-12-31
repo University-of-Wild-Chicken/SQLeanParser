@@ -1,0 +1,49 @@
+{
+  "binarySha256": "b79b05e1260e01bc0e82fcd9331b3e7540fb338421c3262ff7197a8f01afdc43",
+  "cohorts": {
+    "regression-closed": {
+      "valid": 10
+    },
+    "regression-tables": {
+      "valid": 10
+    },
+    "synthetic-closed": {
+      "invalid": 8,
+      "unsupported": 12,
+      "valid": 18
+    },
+    "synthetic-tables": {
+      "invalid": 8,
+      "unsupported": 12,
+      "valid": 18
+    }
+  },
+  "contexts": 96,
+  "contextsSha256": "a9a751cec4f6639ecb0c9293f7f0fc8c755f0aed4163b965c0aa8e9fd9ea3422",
+  "counts": {
+    "invalid": 16,
+    "unsupported": 24,
+    "valid": 56
+  },
+  "directAssuranceChecks": 384,
+  "driverSha256": "0751ba05efbc4a54e7d9f45ea8ba9ab470e31c28bf48e7ba7fc124117df56c53",
+  "explain": 48,
+  "nativeChecks": 192,
+  "nativeSha256": "e6fb3d0f4f2536f121bf1b3c54bfa7bf28692392403d9a20405fbe5cf6527957",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorReportsSha256": "f74a5893a691305bf74cf7c17928eb2f6320a6c2c02dfaf2e001820063d8ac36",
+  "queries": 48,
+  "reportsSha256": "5ea81c435839d58476a54809098188f16e0c4cf404b117b6c933663ffc2eab64",
+  "retainedSha256": "75742f4f2c551815584bd39adfa94a213e078ecf245d241729338b4d10b77703",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 56,
+    "42601": 4,
+    "42703": 8,
+    "42883": 8,
+    "42P01": 4,
+    "42P10": 16
+  },
+  "syntaxSha256": "09e00e1ea7b873d2094b047df10b613ed8e6516d884b3c169d3b5611959ad7e4",
+  "typedChecks": 192
+}

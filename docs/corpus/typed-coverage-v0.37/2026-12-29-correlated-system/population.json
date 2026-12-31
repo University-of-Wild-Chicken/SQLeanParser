@@ -1,0 +1,214 @@
+{
+  "canonicalStateDifferences": 0,
+  "combined": {
+    "contexts": 191487,
+    "distinctSources": 92198,
+    "resolved": 185255,
+    "resolvedStates": {
+      "00000": 119276,
+      "0A000": 436,
+      "42601": 92,
+      "42702": 1004,
+      "42703": 1822,
+      "42725": 2784,
+      "42803": 3393,
+      "42804": 256,
+      "42809": 1506,
+      "42846": 82,
+      "42883": 52528,
+      "42P01": 636,
+      "42P10": 994,
+      "42P20": 446
+    },
+    "retained": 6232
+  },
+  "contexts": 3192,
+  "contextsSha256": "36d1a6b8d062fd08f74f4ad7785fb6d109a1c12491482da09e5c8bb6be33fb34",
+  "deferred": 0,
+  "distinctSources": 1596,
+  "groups": {
+    "visible-system-correlated": {
+      "contexts": 408,
+      "contextsSha256": "7125d1bb1dcd3360265887c74e3964366b34d7621f9f438502fb04fe58d7f8e8",
+      "distinctSources": 204,
+      "resolvedStates": {
+        "00000": 138,
+        "42702": 48,
+        "42703": 24,
+        "42883": 108,
+        "42P01": 66
+      },
+      "retainedStates": {
+        "42702": 12,
+        "42703": 12
+      }
+    },
+    "visible-system-correlated-bodies": {
+      "contexts": 1728,
+      "contextsSha256": "0227596401186e32f94bce1b24703692ad75f758498585dc088e9eeb9d5ab4c9",
+      "distinctSources": 864,
+      "resolvedStates": {
+        "00000": 594,
+        "42702": 108,
+        "42703": 324,
+        "42883": 486,
+        "42P01": 216
+      },
+      "retainedStates": {}
+    },
+    "visible-system-correlated-scopes": {
+      "contexts": 1056,
+      "contextsSha256": "08c0529948e687165785f6efac9fca8f79cbdf8b33d6d176bd165565f9f14448",
+      "distinctSources": 528,
+      "resolvedStates": {
+        "00000": 456,
+        "42702": 48,
+        "42703": 144,
+        "42883": 360,
+        "42P01": 48
+      },
+      "retainedStates": {}
+    }
+  },
+  "priorCanonicalStateDifferences": 0,
+  "reportsSha256": "8cfa5cc83eeaa09cbf5f92bec6c62b3a6ec5ed817472a92cc28f51aa12df5b41",
+  "resolved": 3168,
+  "resolvedStates": {
+    "00000": 1188,
+    "42702": 204,
+    "42703": 492,
+    "42883": 954,
+    "42P01": 330
+  },
+  "retained": 24,
+  "retainedStates": {
+    "42702": 12,
+    "42703": 12
+  },
+  "separateLabelControls": {
+    "assuranceChecks": 96,
+    "contexts": 24,
+    "contextsSha256": "9300a6a152464b3664b24e4f717870359a1c6c9ae8f67379b7008ccf79dac8bc",
+    "nativeChecks": 48,
+    "nativeStates": {
+      "00000": 12,
+      "42804": 12
+    },
+    "reportsSha256": "a5d2b7fe7bf48c922ed71ca7f85614a64c88c36c99e5ff573c53f7b30f0a9d1f",
+    "typedChecks": 48
+  },
+  "separateMaskControls": {
+    "assuranceChecks": 52,
+    "contexts": 13,
+    "contextsSha256": "32b2614e2f429355d7b0b0f755241b6a20dcc09d2ccd4eacdf7ca59f81b5a154",
+    "nativeChecks": 26,
+    "nativeStates": {
+      "00000": 6,
+      "42803": 6,
+      "54023": 1
+    },
+    "typedChecks": 26
+  },
+  "separateNormalizedKeyControls": {
+    "contexts": 96,
+    "contextsSha256": "b28e84885e2804040fefa55f68245065aa3f9e285b6ce7f55ce4b76c23320bcb",
+    "nativeChecks": 192,
+    "typedChecks": 192
+  },
+  "separateNotationControls": {
+    "accepted": 6,
+    "assuranceChecks": 192,
+    "contexts": 48,
+    "contextsSha256": "70ed7bc962d39001ffccdbbd0d3d119efe72eb3938beb543474d6cc8ae4bf081",
+    "deferred": 42,
+    "distinctSources": 48,
+    "nativeChecks": 96,
+    "nativeSha256": "67d1860f462fc6376b427a77de36ebd1d10b0151a7930a56e4d55ceb1e368349",
+    "nativeStates": {
+      "00000": 48
+    },
+    "priorReportsSha256": "925f7f1bd02b5968d11be495ed1f7ecf0d80d33db75cbebb9d10765fdc579468",
+    "reportsSha256": "2aaa2a0575b62f9c351619f173076df7f2d142613348ad0ab6e5a148807579c7",
+    "rowChecks": 96,
+    "sourcesSha256": "ec53b555f738b8b2eb5cc2f4077ba4797a7b087065936b3c2bd24fef64d006d5",
+    "syntaxSha256": "a953857dfbbd4a306f074a139ee5643ce17c3ec348c9570435b668d26b57cbfb",
+    "typedChecks": 96,
+    "viewChecks": 96,
+    "viewsSha256": "a991fc1ed9387db03bddcb88a80302f25ce90252b6ce5d37f3d7374a7ed1caaf"
+  },
+  "separatePrimaryKeyControls": {
+    "contexts": 6,
+    "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+    "deferred": 6,
+    "nativeChecks": 24,
+    "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+  },
+  "separateRetainedKeyControls": {
+    "assuranceChecks": 768,
+    "contexts": 192,
+    "contextsSha256": "ac21b785d88fd41be2af148f29a01c3f65f5c6f25f5b9fd46ca1fbfcb356c99b",
+    "nativeChecks": 384,
+    "nativeStates": {
+      "42703": 96,
+      "42803": 96
+    },
+    "typedChecks": 384
+  },
+  "separateRetainedWindowControls": {
+    "assuranceChecks": 480,
+    "contexts": 120,
+    "contextsSha256": "16a085c6d9270f9b4d062252d114f26bf86f4ce0dfe3261bd739c78b0b80b8f2",
+    "nativeChecks": 240,
+    "nativeStates": {
+      "42704": 48,
+      "42P20": 72
+    },
+    "reportsSha256": "237fd79952fc7f7c292defa1a2865bb8268d7ac810c8f773680a5701b234f668",
+    "typedChecks": 240
+  },
+  "separateScopeControls": {
+    "assuranceChecks": 72,
+    "byForm": {
+      "comma": {
+        "canonicalState": "42703",
+        "code": "system_column",
+        "sourceState": "42702",
+        "status": "unsupported"
+      },
+      "outsideOn": {
+        "canonicalState": "42P01",
+        "code": "postgresql.42P01",
+        "sourceState": "42P01",
+        "status": "invalid"
+      },
+      "systemUsing": {
+        "canonicalState": "42703",
+        "code": "postgresql.42703",
+        "sourceState": "42703",
+        "status": "invalid"
+      }
+    },
+    "canonicalStateDifferences": 6,
+    "contexts": 18,
+    "contextsSha256": "4fd8300080c4df66ec6d83582ad921fcc63c136d4fc9c9e7d852a7d26656f687",
+    "decidedStates": {
+      "42703": 6,
+      "42P01": 6
+    },
+    "deferred": 6,
+    "deferredStates": {
+      "42702": 6
+    },
+    "genericRejections": 0,
+    "nativeChecks": 36,
+    "recordsSha256": "e9712eb014e67d364d2d2acaec84287bcb95e02622f663541a72bf1eca8e9960",
+    "typedChecks": 36
+  },
+  "separateSubtotalControls": {
+    "assuranceChecks": 28,
+    "contexts": 7,
+    "contextsSha256": "80cbec70802348cb7db72df6b2dd9443b68ddb32fd6f750f0a8a80675d4dd7f0",
+    "nativeChecks": 14,
+    "typedChecks": 14
+  }
+}

@@ -75,8 +75,10 @@ def upstream(args, path, db):
     source = [sql[i] for i in ids]
     forms, rows = paired(args.binary, path, ENV, source)
     cases = list(zip(ids, source, forms, strict=True))
-    require(digest(cases) == "174c49a26cc2fcd0af04bc5542d30f8ddaf9824e29fe40d9b767a2c38eda5645",
-            "cast inputs or renderings changed")
+    forms_pin = ("174c49a26cc2fcd0af04bc5542d30f8ddaf9824e29fe40d9b767a2c38eda5645"
+                 if args.baseline else
+                 "be74503c5b2c35959f7c6027603afe841d8fb9bfc6a5a50736e0aa3bcd96b517")
+    require(digest(cases) == forms_pin, "cast inputs or renderings changed")
     states = [(i, observe(db, q), observe(db, form)) for i, q, form in cases]
     require(all(a == b for _, a, b in states) and
             digest(states) == "89bc56776d9818534fc328d672f14c89d5a4aea6bd4ff32abfea1ff4f92eaae6",

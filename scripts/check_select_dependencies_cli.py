@@ -123,15 +123,17 @@ def upstream(args, path, db):
     texts = [sql[i] for i in ids]
     forms, rows = paired(args.binary, path, EMPTY, texts)
     items = list(zip(ids, texts, forms, strict=True))
-    require(digest(items) == "7f906d5373301ab7fab05cac5789f9f0668c53a2e0099b9dd6e399faa78d16d8",
-            "unreviewed SELECT spelling")
+    before = args.baseline or args.before_inputs
+    prior = before or args.before_required_calls or args.before_select_requirements
+    forms_pin = ("7f906d5373301ab7fab05cac5789f9f0668c53a2e0099b9dd6e399faa78d16d8"
+                 if prior or args.before_obligations else
+                 "3a1301a44f01ce528367d19c7a2926a7057473485592077e082c29975f30ec05")
+    require(digest(items) == forms_pin, "unreviewed SELECT spelling")
     retained = [(i, row) for i, row in zip(ids, rows, strict=True) if i in KEPT]
     # Retain historical checks for scoped inputs, recursive order and
     # count, and the subsequent collation and mutation refutations.
     scoped = {25097, 25102, 25103, 25104, 25108, 25120, 25175, 37801}
     recursive = {25074, 25081, 25132}
-    before = args.baseline or args.before_inputs
-    prior = before or args.before_required_calls or args.before_select_requirements
     if not prior and not args.before_obligations:
         from check_scalar_operands_cli import restore
         from check_window_sources_cli import restore_windows

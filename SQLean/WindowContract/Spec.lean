@@ -994,7 +994,7 @@ def offsetProbe? (q : Advanced.Query) : Option OffsetProbe := do
 
 /-- Inspect bounds in written order. An earlier bound must already have
 a coercion and contain no Var before a later error can be selected. -/
-private def offsetFailure (scope : Scope) (mode : WindowMode) (order : Option ScalarType) :
+def offsetFailure (scope : Scope) (mode : WindowMode) (order : Option ScalarType) :
     List Advanced.Expr → List ScalarInput → Option String
   | e :: es,a :: args => do
     if mode != .range then

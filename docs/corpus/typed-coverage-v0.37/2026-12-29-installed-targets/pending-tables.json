@@ -1,0 +1,3291 @@
+{
+  "allInputsSha256": "44fa23efc8decbace7b6a076001527e9a163c9308b312ceafd5a712187890ec7",
+  "binarySha256": "783e1dcd2b121ac85496e9a0bec225b33de82fd830c24afa952a8abe243230f2",
+  "contract": {
+    "invalid": 26,
+    "unsupported": 169,
+    "valid": 362
+  },
+  "deferred": [
+    {
+      "canonicalSha256": "48c3e891e3a1fb4623f79e10d2343f53f7bf93b0d2a2ae4d7a17c23abe9d561a",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 172,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "16a9f7af802ee0f3e54d3be4224cfc90dde8d23218591447763aa98754717d31",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "228b27deda1512da52efd7cbef4a5500d631f28a73ae563dca2305cbb04c2960",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 173,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "07f20e471a522e07f613cdbbd3f0b22941ce7811f11453fd7ee8e1d405234ee8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2f118ec6478044fb0cc7b4f14dbb10cf6842e0f238514fb5a3424990b0d6ec2c",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 174,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "3a68f5f4cac89582bbde6592100d42f2dfba61312b401ea773d526d48d094773",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "9ddeafd2ef44a44a9f0c684771d7096f9d217ca3e25d50ffc74fc88a7f450814",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 175,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "9ea7b76d598ecab00e634598cd9519dc323f0153e379aa3876a1180b12e1cc48",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2ed17226fb4a1b5af7d9452c8a8d2eb2fc3e891cef345c186c313ad08a727c01",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 176,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "d5ee5c2064581d1a9dec8cf6e26e0bb36f7d3cc5b4ccf333deb867e4c094a69f",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "535f862ab332c0eb5afe5bbabfd4e6de727e785192443fb11debc6b11fbd26d1",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 177,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "1c9521dc0ca2bddee2164af47d853534dce7078ed67f781a839fd3eec5adee3d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "57e602f7791d4ddcdf012c2e72dcbe09d686b82fac7def3aac6fc5380e6e2ffe",
+      "checked": "rejected",
+      "diagnostic": "aggregate_having",
+      "line": 182,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "60eb242d5fa192aef5ff355f5cb54e2346a09efbc5cf51617aafad4130cef5f4",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "4e1d740893c893c4d79aa21c41e75770f63e7d4d674f41e572b1e3c125cbb9e5",
+      "checked": "rejected",
+      "diagnostic": "aggregate_having",
+      "line": 187,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "48a6ac3f5f77eb709256254068b4354751cc664a2f5d45ce904f0e165a895294",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "542d7c84870750323baa185c98c3e76ce93c0f1ceff7321f75f4ce830009fae4",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 194,
+      "nativeFields": [
+        [
+          "max",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "b23bdf0d150f0a4a16cdd314b9beaf78dcdf18a5811e4d124aeeda14b8030793",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0598ffe7729d80b436165aeb1f240dff628c67463ced1bf79fde35d7d8d5b1f2",
+      "checked": "checked",
+      "diagnostic": "aggregate",
+      "line": 388,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "gt",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "fda0b589c37281743aa6104fe1ba1cda4d532911e8dccd38d5df69368fcf9a67",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ed2afe97220ee945856674e85f9f72cb41669b2d40879256fb2f8ff2bab31396",
+      "checked": "checked",
+      "diagnostic": "aggregate_query",
+      "line": 394,
+      "nativeFields": [
+        [
+          "max",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "85c7436406766784c71075c8deb257eb74a5f7b519c13f9a1b4f86d214e39d2c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d003a519ce63b3ae3aa423b608ab72895e990fef5b5454152062006d456720ee",
+      "checked": "rejected",
+      "diagnostic": "set_returning_select",
+      "line": 406,
+      "nativeFields": [
+        [
+          "max",
+          23,
+          -1
+        ],
+        [
+          "g",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "bfcefc1f83f2686dac02f837cbfc7db2fd563ff438a504730bdb8e6ba31add82",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "198b62c724a2637fe3dc9cb11d3e464d4594fdf6a943ad2a964796180381fb7a",
+      "checked": "checked",
+      "diagnostic": "aggregate",
+      "line": 445,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "min",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "70c8c2f83b63312dd163853df4f05b762bf14d6e1796a8790c079da83e6837e0",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "75c4703ecf6f4d76e34e9458c007e474ab4a76a1f072863f6ad3380a229efee3",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 450,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "6ab3bcc11aeaa3e8ea1f9e01884d154a95eab888eff242762e478334cea95b3a",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "d2d783d1a3855ed6762a89efd552dcaea2a1215f6953c0cc2edefd77f91ec3a5",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 451,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "dcab4ac6185b0c386050a2d3887db35ecba542ccaa48d205330aab8a571bfdc2",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "f65a614192dd3c0465490d21d5fa15d06673a19fe5640a6cc67652d353b818bf",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 452,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "92ff025b944183f06d5b665081ea2541d1aa8c3c79f0b8909a981166b9544ac8",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "deb077e70fe26739aa4052e423f3b2789bfce85ea967d27e7cebd514c518b3bc",
+      "checked": "rejected",
+      "diagnostic": "aggregate_having",
+      "line": 857,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "f0848dcc886f858977cf7ccea817597aac1044239aa1a0a953c09aa85683dc93",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "83413d7e121db132e8531d52ab31c965f6d504ca2c1ec31acfc7784c6b603427",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 876,
+      "nativeFields": [
+        [
+          "max",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "4ac560b176cc2d96980a75aab070fd32ffb8c3fada4206f00b2aae000edb39ea",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7627608f454a41c1a40e98fdabaed9c3060274b30a16c708596892ecb65ec7f8",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 895,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "c34051d389e14df57ce8a7ea25022ffbf3d50eb79a42cb13d37e30ae0927b04e",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "23509dfdb44f659b9a97d69094af1bbc38cc922cef04829b59e352e59da8579e",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 896,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "a4af6eb8fdfeadf68940f19ca6a8ecd01e9cd8e23ad7a3f15ac75c4096f1fa7f",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "1d9c486bbcd8e5d6e2f1f31e5f832a62d9f7207b5559a7a24a475501a9d65afc",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 897,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "201ec7fd4cf75f73440da31c733b336469f619097f1b46fe1de8a74211a8e21f",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "b91c455e3addb62ce42a0e31988806b0b89567e2ef89f065afc1283b0059dc9f",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 898,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "595071b951043f61a39959d79acbddb18b96711b91ae14ef6f9334e3057667e5",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "b8ffe94aabfeda1c86269e7db9d7f41c5704fb52c090feb0d629d35f68b59f0d",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 957,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "f11f19d98eba53530e79022688f3eda27ea1676fe717be581f24f04e4a18b0dc",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "00d736a4d855c82e49a4e807d4b611d42dea54a1c191124ac7832c5d1ab117cf",
+      "checked": "unsupported",
+      "diagnostic": "aggregate_signature",
+      "line": 972,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "4538de1525a5ec9c833c76cb3c557b9458a06fb155dd4faf4eb46cb04ea7fb06",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "e564a8bd501423b96233f89f178031be773e9b7ca4115593589a21ff425d385f",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 997,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "529355a90e82f1b6ec38d556a9c0b0e66bf963687f1882d43cd0f2f6e39ecfe3",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "c67681ebeb1d0da8e563af1a57f59e903598fa93ebc50e30b6198807c71f4678",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 998,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "9e6c4a610e6151584eceb74448a2739aaf84fd79b5364712c6a5d6ac0d02e917",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "547c2dbfe0239e501bc3371a263ed9630fffceee7f4512879e6449ab7cb386bf",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 1000,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "6bc6c6373d228c97dd361c68b46863dfe4444136a3c194945b96a7e712637f2d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "0a2c7d046d48882cdaa2b8a3b92334f17684d41ceb589317fa206739d38e3d31",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 1001,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "72842caeeee83aa20fbf5fda6aec03b0a4a85e93546ca1551e081a55525cc3c1",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "4ca1d9cc988de4962649c8c4b8bd575a4a5af829c14f014e0c9300cc4618c872",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 1002,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "27b937586b3aa962923a13d803cd7b41ce3fb14ccee0af17fcf51e22cc1c35ba",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "316e2dcce05d7d028243a4431acc4b5112b493a1091e39dc77829ad307ee66df",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 1003,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "e2b0a83f0c7f288f872dfb86c2df2dcf120da8c475f9bd75918a420ea092d867",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "0021975938bea6f47bbe54a4d925cde42cc07e659f053acaa391f165770a4ce7",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 1214,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "cc4b7a8679e58d0946158a750b9163804e9206d734f8b34957286fdc01d0a01d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "86fc78bf34db28f0470390f4e58f1316cb048245bc15c983482185c4c2b66d6a",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 1312,
+      "nativeFields": [
+        [
+          "variance",
+          1700,
+          -1
+        ],
+        [
+          "sum",
+          1700,
+          -1
+        ],
+        [
+          "regr_count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/aggregates.sql",
+      "sqlSha256": "028aff75e32a665755a583ffff6c2fbec598f51a4de2e7a2f69e949cc954cf27",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b4864b705f37f6e8f89438fcc11c7d90ff54e010ad224fd06988e74983069169",
+      "checked": "rejected",
+      "diagnostic": "cast_type",
+      "line": 669,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "b1216ce3c9a95b8648ac3933235f5a27af3a3b7275541d12074730914e1b5cec",
+      "sqlstate": "42704"
+    },
+    {
+      "canonicalSha256": "be33a59104797bc3cc2ec740f7a73e9abc616a7991b446de62ef1dbecbce46c5",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 674,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "column1",
+          16398,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "0024e0f26e0cb4fad57f44d05da24ec93a234d56bcee976b65518a4fd433032a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "22af520d76e02b1cbd91490380993643f680b13ffc0116bd52596fd2292c0d3f",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 679,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/create_view.sql",
+      "sqlSha256": "646d2f02ef547b7e76b8c9bd08f2946f030631cb74084c93f1339dba5eb068e9",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0f61857f152af8314b37639aad032a3f07f709f8a993c92f16a91081d853b346",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 64,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "574e04ba04eb62fc72d90302d3635a8744b3ac2a905bda287084fc9e8e6fd0bd",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "2356a234fd79b9aed42928e82ec55b0aa206e32cca0b1dbf7c0f6e97ff198fc4",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 65,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "41d147f563406e2d1edfa88b5e0705561f0c7701bd9fac946c49dd7849018f21",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "981fbd95630631ba30d7bdce27e7c1747da2ce69e6097e75d13cd6bcbc82263e",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 66,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "744b39eb90a124204165c1631d8ccd788bb962d141ca019c7c62f57e67c97c3c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fa1daae7e92eafd290980d0b5bbcda8d2bbff8a1e5797cc2bf5d74e992e048a9",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 67,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "646b1fe3cf7cecbdf91af7dd3cdbd06dfd259b720d44f2bd7ab39befea703334",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f442798b34aa9467a5e44245638c0229e03e2eeb97950a4e2aa31a6fb55c4365",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 68,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "a5a1d8c4702feefe0e676302291d940cb3fdbb67ff3f67c84b09b6f718e7c931",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "b1ff23ef9f1c327f265875613f3d2dd28a9555946f81d84941fe7beaa8f5ea6f",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 69,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "1839d2e2bbacd16c92a6a32c21633abbc20a5e55f6a1e08fc6c817efddabd931",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "ca3fdf1129ed4db0ec62965ffc555b65e8083c03380c24cd7a18896716fa8c6c",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 70,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "b64b126f3884608ab9808a330cde67d017e5ad0cd3b48981cc11e7134f847982",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "6b96d6987f465c2a8f8001ee19397324b49c166149bee13700ed505516ea66a8",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 71,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "585803f396da7bb7c3ccdb7d2e9e71d97fcf9a8767cb2886783e12172cc7b7a8",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3b0c18b7cf1c5e0a11208f2fd272a33454ccbb193e72fccbc5101e705599e84c",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 76,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "3c155767847c45dd077b1ca42cef28e573580b905842d3ea2cc10725da466a54",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d3c9db7056e91490eecfa6cb16aef7aa881f8f45aa0fe4a53558b7d55aa90e64",
+      "checked": "rejected",
+      "diagnostic": "table_function_descriptor",
+      "line": 85,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "77a9b6d1079a5afecff8cdd765cbe5248e11f775e776f8a3e097202dfd9cbddd",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "cc2a965d53310bae4f79e9986a1d8e8b1cd8ea77f7b66441f32aaf122631166e",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 88,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "9c6a8702a1680096652279dc40ce63410f367bcdca02933258a33ae3de782b7a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "0b9f63ee88c557e5fd48b95cf78ffd0abb268c619d4b454e21b0166f2cc42c1f",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 93,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "c23f36260a9eafc9cd54584573030cc129ab48f0c8e262b377c88ec0220bf41e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "c1e91af910e2a53ce9da3994cc8b75c9bff6be97f1123dda8fecf3efa7cddbeb",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 95,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "15f69e07ade42bd8c2c7b5a18a44e910b91d829fbf1b055ff2273e9cf1588951",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "559ebe32727d26b2985bc4857376d9f0a923379bfa3496799e4f14da385e0e88",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 132,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "98989235f424f5bb051d36b34a7bb121e3b363c60d777f4924b7fa173ae0a55a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f6c465e0b11cb7aef0d20794bed7087e96a7beb34765620ad04e1722ff3d3e2c",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 156,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/explain.sql",
+      "sqlSha256": "00327eaab75c05194ddce754c9498d3de27c18282d87dfb823a37aaa194e5f42",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "3f61aaf73a0cde6c4b4d2d8b855c0cbc5f9a1f53fdc15336d921814186fdd39b",
+      "checked": "unsupported",
+      "diagnostic": "aggregate_having_operand",
+      "line": 156,
+      "nativeFields": [
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "x",
+          25,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "6bcfc31efaab39ba700c09947ca99efb5fee097954209e8a6a94843e9f216881",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ba4b82ed7a7825bd9255b7905b1ee9bc22811d61db3dc6d1dec2375d85127be5",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 161,
+      "nativeFields": [
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "?column?",
+          25,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "487d227ee797c156ccbdedced1fb3653e23feaa20a36bf1c5caf35153517bcfc",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "56c55cfcd7f3a7271a1bc78477a11afeac920467d5aaf22aa834780597b368a6",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 170,
+      "nativeFields": [
+        [
+          "x",
+          16,
+          -1
+        ],
+        [
+          "not_x",
+          16,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "a389d48f7b70939924b74ded4f0d5926c8fe605ec140ac6249dd9da02eb3f215",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d2ab3218becb96938d7fb54fb886aef98d1382be40c27aa1d008374f329c0a52",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 184,
+      "nativeFields": [
+        [
+          "x",
+          23,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "sum",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "548c47f5fdf980ca49db9c3587918668f3adc08269997a1110f3b30b51ce612b",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d8fabdd95735d4339236cc3f1d23ca366994e578e13d3f2e0c017fdbdb7c033c",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 198,
+      "nativeFields": [
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "dc605398fb7a9d7181839aa82c4849a7607183e019c45c904518c993a4adfea1",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3491bf6c175b332cbde8ab38c4d5b36790d9de9fe7b3d62a728097659b6b86f1",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 209,
+      "nativeFields": [
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "8f6d782a3707cba46efbe539e47557e976c35b0751e3c0076c5f9a9a2de9fea5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7243b4bb13be2e476cc3ea791fbf9dbb49fd7f01a8ddb65033cb484868d59ffe",
+      "checked": "unsupported",
+      "diagnostic": "aggregate_having",
+      "line": 266,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "3d2d037becb8cd7ef4e13ad5412657de54167c7d4984b2625728c487c0ca8f1f",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "51a1f014310ae6e021a71d8893fd1833941a6bc6ad84d21afd938b81abde86f0",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 283,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "c20a7678d1c449468266698ef62b3874d425268ef95b404b8f295bbeea3d88e3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e7b9e8d1f603b5ac19b5b5a74ef528c2bdad2643d11de0504a9d1fea09a09651",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 286,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "44d298b9cf89975bfe4dbabc31b782c3dcc9048a6fb8e6660b2229dd23ef90fc",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b3370bae099f5d39c794f9c0f2445e37a9c32c188c00eae94ba690873653e305",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 289,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "adcd3bbcb3806526c72b22118b8c15f5c019f563e30742fa52b4e83cb700ad01",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "190b8385cd03338f5d208c107b445d03dfdb943c5f3c427f6f3f29f60a3c5448",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 292,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "89f753150ac7e304c17928022a0d4b9eccab42b95ddae89a4f5218775067d0c5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e0c193b03bf88d629d0c7a2eca77793b383bb4c4d9c52d6cf555ce4ddd3f0e6e",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 295,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "grouping",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "9394b613c9e640af900d5f5d62c5d9ca2675dde459a462a3583ae8c5410a90b9",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b207066107d3d83aa5c1cdae4e75b752b8b4cbe36036f97e5ab1733d5204073d",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 304,
+      "nativeFields": [
+        [
+          "a",
+          23,
+          -1
+        ],
+        [
+          "a",
+          23,
+          -1
+        ],
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "4417bc5868c39ac8efd9b0570d9d6afef4b078aa1b17883a077a43ea4c8287dc",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e2465a479c4640cc474564fa2759498feb9e376f0ba625ef4e9d28478575c2b2",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 305,
+      "nativeFields": [
+        [
+          "array",
+          2287,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "be98f6c4d15ae39a13d22011c1f11c741ebf604f37e4b9a83d09b536e06ef214",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "159b38337f66902c0826a0bad5f0fc242b82fba75a28258d2969465e9561aee5",
+      "checked": "unsupported",
+      "diagnostic": "group_key",
+      "line": 308,
+      "nativeFields": [
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "f52fcf5bc0b71057929672ed62cd2e414e33b570623d069e70ebc39125c219ff",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "74cc2e6268c3a109d2ea255d8ebde8a514a992cbd5ca757c35f0621a525d3d46",
+      "checked": "unsupported",
+      "diagnostic": "group_key",
+      "line": 309,
+      "nativeFields": [
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "83aa4d8d4932e207dba3d23cd9988d44eb0616e0a6c808b0b0fcc849b7e6d26c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "2c09ccd16f0c0b9939dd01f0f54ec96b20e3834a424b5de7c5256ba925802b33",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 444,
+      "nativeFields": [
+        [
+          "a",
+          23,
+          -1
+        ],
+        [
+          "a",
+          23,
+          -1
+        ],
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "0deccf3cb3afdea17095f66eeec9ae8c71f138ab690b692c7bbaa3b082ae9d74",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "2730299862b6fbdc3e4b67aeb65fb758735dc6b82710a708f56693a1ea11b520",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 445,
+      "nativeFields": [
+        [
+          "array",
+          2287,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/groupingsets.sql",
+      "sqlSha256": "354ea9fd31dca8b5cf3fb6ebaf7313b74164fb95de078bccf18d3208d0e79fc8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "c96878a6ae1af13a229c6c1c4f57fd52ef2042f0ce37d82494d966c530c64e11",
+      "checked": "checked",
+      "diagnostic": "aggregate",
+      "line": 438,
+      "nativeFields": [
+        [
+          "f1",
+          20,
+          -1
+        ],
+        [
+          "f1",
+          20,
+          -1
+        ],
+        [
+          "thousand",
+          23,
+          -1
+        ],
+        [
+          "tenthous",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5855cbfc420bb43109a914387f22677db167426e916a0d1b7472453d7ee6155e",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "4d9c8a208cd65f7d5fe6faf48c70c46e0c48f3eb05bd92b38f2e2ff1afafa297",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 964,
+      "nativeFields": [
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "c16a6936644fd95a07c3f30171e6def245c078d5bcb9014c6fbaffcf83610cc3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0695c0ccb6ca0d1ff63b42f8256c2163844ee3f591bb4c0460104250971afaf7",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 968,
+      "nativeFields": [
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "d927d32b1b9a6cffe000ea01a5095746be9420e8680231571d48fa99f50699c3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f82779d7fc6aaeca7c09f2e766d2ca1451cc57e9ae3e13c0941e4d095c02a8af",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 972,
+      "nativeFields": [
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "6e4150632944305580099c74aef8578a982347f61a359cc682baff4c0387ae80",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9c7e15b65d55569abf9712883b4fc3d5d8df3025380697801f64af64e9478827",
+      "checked": "rejected",
+      "diagnostic": "pg_scalar_operands",
+      "line": 976,
+      "nativeFields": [
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "85c3d9b90157fb0f6a6e3ea0a20acfbffed544ea9cd70e3dfb038da4eed3f3d3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9a42f8faeca678e44ba3f69108d8077c45ea03d3bfd192cc76c4507f18d955c1",
+      "checked": "rejected",
+      "diagnostic": "aggregate_representation",
+      "line": 983,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "f63e435c921deeee43063c824c933ce9451dd7def30d3a3a901ce0b5fdf3bb6d",
+      "sqlstate": "XX000"
+    },
+    {
+      "canonicalSha256": "b95f332acc09a58c724bd6bf22812ff33329222945781a7c45c9151e3f5e5343",
+      "checked": "rejected",
+      "diagnostic": "aggregate_representation",
+      "line": 989,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "73a742c5a2ff2e09b707d1b41ff10c8da8ab78ab1128afaad665a79751d507d8",
+      "sqlstate": "XX000"
+    },
+    {
+      "canonicalSha256": "c6ba50022c9ccde09070a5d60ca409aba47f8c92ecd25c8279a9a31ea49d7936",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1003,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "t23",
+          25,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "f048d43f36acf26922d88829fcb9e0ff1ff728d8a1a56586d566b97befa5e15a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "926966349135d98b404c2d864697afd9df7dc1477b4b3876952fc4873bf4a4a8",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1019,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "f",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5b9880acdfdf2d2c5b230af3c1a2ff4a2d11c3d3ccdb8497950bdc80b117b4e4",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "8af9347847cb91b15ded9c9820940b610e78a4971158c22a25069ced8ad493c4",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1033,
+      "nativeFields": [
+        [
+          "?column?",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "69f0cb0196ea7118cebcfcfd3552aa3659872de9a1412d4bc894dd4afa9504ec",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f9004c6a079e199a4a8f85415dc523e975ed36253c78b781a07c325a6e4445cb",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1043,
+      "nativeFields": [
+        [
+          "?column?",
+          16,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "9e227609a6b9d0a3352d844d7e4985aee5c8e2648bce4b9e12b143840acc289b",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "4f5ec8921a1cb5ccda6de5bf0c9e1fa1d4d933f26678e7988dc71769be235ada",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1055,
+      "nativeFields": [
+        [
+          "j",
+          2249,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "996ff0cd7c39492a2c5d8b62a1e80c6ff5777a76bafb30c030826f13070366ac",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "439bbccf1018f8e6f57e9d1691b2b733515c80823b98a90c6afbb27177db55cd",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1069,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "j",
+          25,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "b76eb776f9f5ee206338cec26a8d3f75d377757fd5f0ab4093ec8851edb9aa25",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "2bd33aa6b28f045bed673e5bd3d3ba2eb4de4aec9bd36d6c3876058dc588841b",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 1348,
+      "nativeFields": [
+        [
+          "d1",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "b66c013474b0c8dbde848724462eee042dff0b64f975e2dbd60671bc493604e8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0e67eedb50d8d221f140a9bb20bdf87b0b93b6bf247ebed0f95f03999b719c8b",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 1795,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "x",
+          20,
+          -1
+        ],
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "77f6dfc2e565ee0736dcedc85ee8e44ea025dbc0d61bc97eefa072584cba6bfc",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "5b89300c6f0f2e2a014b98f52c0ace79e82d9bd25c6120f229f0a6dc5493b9e3",
+      "checked": "checked",
+      "diagnostic": "lateral_source",
+      "line": 2060,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "71864f894171902031cb07fd89591dada8342617b14eccc810486e492ac70ea2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ff4c0fc6eb09c30da6ea49f304d3bda53bd6431cd51367fffd726d4a760181a1",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 2151,
+      "nativeFields": [
+        [
+          "unique1",
+          23,
+          -1
+        ],
+        [
+          "unique2",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "c0225e968f904d1336846c0cabf00d9c064b83903dc92efd8d6fff527d70d65e",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "1133c13f5f25b116020bf82974acc4f45520f57a038b066d77c02ae73014c26d",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 2751,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "bd0f7b33258da8d748ba54045679066620ac5b6a5c987490a7a8aa1035a89787",
+      "sqlstate": "42702"
+    },
+    {
+      "canonicalSha256": "9a45cd2318fa38c0677906804434cd9fed94b8df7c4ed3eb5d0c4c17934d8416",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 2753,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "d9905913044c11aac15d7eca3df2761c74a98ad86617f21ca217066430104d08",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonicalSha256": "636caf94ba86ae333d2575f47c52ab02054a13b53f9ac200bfd0ce58e11b09e1",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 2755,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "ff",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "3f978cbbddf54e1c2cc12dc91dc8383773ba7b9bc80a2fe38226fd601aba8310",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "53dafc310af757fad9694aed32bb13eaea9cf4cb372c5f1387dcd2a46e37118a",
+      "checked": "rejected",
+      "diagnostic": "whole_row_function",
+      "line": 2762,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "56d60b29e47237fa3bb549a9df41e45510a6c9461436314e203f08edcde72d8e",
+      "sqlstate": "42703"
+    },
+    {
+      "canonicalSha256": "b1a617758df38e5a9fa6643f7bf07a9cce8edaecd40689021f25f7dacfc78c37",
+      "checked": "rejected",
+      "diagnostic": "whole_row_function",
+      "line": 2764,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "4fa75fa987b51fb6638fb170f08ea5db9a8f67810340c35140eb785e4ef3280b",
+      "sqlstate": "42703"
+    },
+    {
+      "canonicalSha256": "30cfe166daaced1889024089552d4e9de074a433d88f90f4e1f3e3def367dfbd",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 2871,
+      "nativeFields": [
+        [
+          "x",
+          23,
+          -1
+        ],
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "y",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "370424df449f740a1d79162018b8f280607ab83e5f0a45447bd2bd5973e9a04c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b84c58d1c0c2fe49e6a3510d82ae80dc17a9bc301c2e8ed36b0a5b9f6ca8f750",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 2956,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "coalesce",
+          16401,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "c1812010142b15290e75cca959398d321219a63fde68c680858ce4272a7487ed",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "da6ceda6ee0390afdb544287de9808609a01a1892d614911febfe78ce6e651fb",
+      "checked": "checked",
+      "diagnostic": "lateral_source",
+      "line": 2975,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "bq1",
+          20,
+          -1
+        ],
+        [
+          "cq1",
+          20,
+          -1
+        ],
+        [
+          "least",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "493cb67f8d89a86cf4a4dc35c5cb887d6d555ddce706758d902f2969d5e1e65e",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "28bf4a0683e5fa91e186dc071efd79a24f06953e6618593130c0ad99f4d9e37f",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 3050,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "6d281df192ad4e6cd63205cd1d1c0808d50d84360c99271ed680c6a6d3bc3662",
+      "sqlstate": "42P10"
+    },
+    {
+      "canonicalSha256": "a3f80fa699554fb3862ea65d9568a27fde2a2dcca0958bb9b16a8b501472eaf9",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3059,
+      "nativeFields": [
+        [
+          "id",
+          23,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ],
+        [
+          "f1",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "3bacf2b2830daf2cf9b54274db27081e26278427d513b23350ae28f639cb62e8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "182c88e268121d3e63fcf98774f1edae22ddc548648c4d60b601a76e6fe0f640",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3077,
+      "nativeFields": [
+        [
+          "id",
+          23,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "314862456157cdc01298d28fe65ea70573f04ad60d664db4046f1d5fc2f13586",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "5bd5cd903a4f6e5d9881d611833a0d131800df6bd61b6ca201d7f238c511429a",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3095,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "b20e53c49e8acc2adbc110d6aeadc7bf4236819af9e4a1febd211dfb71bf21f3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0f8eee05640d931dfeed303ef00763f49fbe49251bbaaa0b4928cb0b8dd16497",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3111,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "y",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "43c1ef9677131e0430b33daf3c5f6d5f0471431cacfedcd4509a3b301c1ccbec",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "55628c09d60360603c5f038b101134a7e83bb44adf3cdfe58c34f8536cbdb8f4",
+      "checked": "rejected",
+      "diagnostic": "lateral_function_scope",
+      "line": 3125,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5f4c5c8f9cc8b180f4b27383f2a62794cb6b295126f829523569c1d4f808c5b4",
+      "sqlstate": "42P10"
+    },
+    {
+      "canonicalSha256": "99de478989f215287fa9d9e54a3d0007870b50535c453cc3fc409bc8930a5c53",
+      "checked": "rejected",
+      "diagnostic": "lateral_function_scope",
+      "line": 3126,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5d1d0290e9de90864f947049b4a349218d629f79661685a9631f7b81ee4b9bc0",
+      "sqlstate": "42P10"
+    },
+    {
+      "canonicalSha256": "fe2d2399bba99f9caef8fe3cc52051535c1a6bfbba54a8b6ec8728703efc098b",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3128,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "d6d7a8f294420d33e9923415d4e8c8146fb16a4d16f71bb13294be7b8f41d3c5",
+      "sqlstate": "42P09"
+    },
+    {
+      "canonicalSha256": "a299f565690383e537fe8cdc7e3e84fb222cdd5d878cedac2685f87c7311179d",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 3131,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "5c6cebe308ef7d15ac6832740286109df06ef0d82b31d9303316681a51ac194e",
+      "sqlstate": "42803"
+    },
+    {
+      "canonicalSha256": "b5985e9100cf226776f9a8ee826626c55b5f2a902f242a65d861cd1769e6f1e4",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 3433,
+      "nativeFields": [
+        [
+          "c",
+          23,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/join.sql",
+      "sqlSha256": "4c78991c533db1606689ade7468342511d33abfabe9da71267fc735ff90a77ec",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "15557820cd6f9b94bd343372948e4ea7958b54ddf9519ddc1be5f366f012e60e",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 106,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/limit.sql",
+      "sqlSha256": "4602d7a86604117a13f334960a0466b716c9c83d31c6af34ba3a76b0aeb1acd9",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonicalSha256": "ee4c1d1379bd9816c1d049bacebd22f2978966cba4f758ef6f0647d08f07e5b7",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 115,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/limit.sql",
+      "sqlSha256": "bc5fa4c68b58179c14475493ff12e6ac1885e56d9ae1668ab3111db4c8d00b56",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonicalSha256": "12dd49c0947b3787da6ca0e7aa5e048b4a2e98c751527c4a5f0810a0371b92e2",
+      "checked": "rejected",
+      "diagnostic": "set_returning_select",
+      "line": 124,
+      "nativeFields": [
+        [
+          "unique1",
+          23,
+          -1
+        ],
+        [
+          "unique2",
+          23,
+          -1
+        ],
+        [
+          "generate_series",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/limit.sql",
+      "sqlSha256": "b19ea5cd4844b558d7fc32d2a17f1d7cb2f31e8f3fcefec13770537ee5f98fcb",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "cd05eaab8be3a043a535b01dc1f1ae518a6b1a614b97d8a028ef660eef5c1ab9",
+      "checked": "rejected",
+      "diagnostic": "set_returning_select",
+      "line": 131,
+      "nativeFields": [
+        [
+          "unique1",
+          23,
+          -1
+        ],
+        [
+          "unique2",
+          23,
+          -1
+        ],
+        [
+          "generate_series",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/limit.sql",
+      "sqlSha256": "9f6d0c50dada92ff43201294248b612ab73c90df5568138dc46c15a17d09e7a7",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "545da0c67d029f48a4551482330fd058179ab28b782900ba93f182d4fe640def",
+      "checked": "checked",
+      "diagnostic": "aggregate_item",
+      "line": 152,
+      "nativeFields": [
+        [
+          "s1",
+          20,
+          -1
+        ],
+        [
+          "s2",
+          701,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/limit.sql",
+      "sqlSha256": "8501b49237048e6c877ea8886a443471d561c9d39232c30eb74ca5aa7aec5622",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e7416666e7679dd36ee66488c6f5be173de72679f3c5cbea728a191460f86f99",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 37,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "a78b2815f2d327c9a9aa4f600dbc398080ef229627cefd139459b1d27ad10e69",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "8ad78f43bab13a41304a8d09547294dc9f3c78897ecffd4770e4e0f8cc274990",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 48,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "7a36f54294054ada57801353dda218214fad6d3ad5bf62030c70ec43b6b7e118",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "851a4b836986499abeed556f4a8dc52d934079c8f81965d77cb8953a5ea23b34",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 88,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/memoize.sql",
+      "sqlSha256": "2e9a857e38fafbf4ea703b05c502ffcf2dcc6a4e9cbbd207f825aba5b16c713a",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "fc32efd4a358b62ff3a7ee578c61616aa906298f4602c512c2d17307bf7ce22f",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 566,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "cdb59799c3ffcd83a3b201d872731ba1277fd8bb7c15c51f0646173c6d988d22",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "f653a1c9fbe41d8144ca756f9b1b898390f1730dc99fa4526cc60851c900042f",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 568,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "8f71bd71b29ee108f7bb97c4af1e9c93ebf70fcf7f5fe5161cc479a0511f7c5c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "bf5e3a98381022ad0e5980d02218b1a910ea25d5d3d4cd25df1dd58f6d5eb5e8",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 607,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/polymorphism.sql",
+      "sqlSha256": "15d32acec100dd51d27ffb19c4c408f5ec6246f36e20c72f131eaeb35f1cdbff",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "6bab3485f2c2ada2b138b2636419b26d4c9549b1b165baa69e86b2de41704330",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 367,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "5491f48fcc3447a99e871f2e883ee12dd4ccec38283e4c756595ecebd795f193",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "15a9749686bf191a91658d2ea191fa46bcd9ea005c1062bc017300d79250b3f7",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 373,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "2deb412a4f4517173d5998744ab29d16639c3a3644e2f001b28f69b8b5c2f79e",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "44218d976dcdd106625a52412fc30e0494d5364dea89807be83cd1bfd9d3100e",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 771,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "3ae0b9b2cea32d4f5c7c15773ac6afefb8fc2ad7947dbdf66559a09eb5d1ca87",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "80fca961f5d840addfed6adc0256a4e1866222611222b33775a4b3a21ac023fa",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 780,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "316098a49b3c487e78c3aaaef5786680e64ef6f40f2dce7938a15fcfefa02753",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "c76642089a46b2583db25355bd4ba42633b485aff3a1433412e3e89c205d7fe8",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 791,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/rangefuncs.sql",
+      "sqlSha256": "8f2e08999b3e6379777b637fc6bb2a36d88944acc259c22764147f4e00e89f4c",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "108bf764c97b206ddbeb67f950f10ee5c43586d2c2ccd67453e39ec45bb5e0f6",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 181,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "72879d76bec729f8e70202039cd941179aa415e77dc519288d866e6ae3d7a2c9",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a5d9cfc40c0a90d7b513f6f98cbf20d92cddd0fec1099faedc43e3b3003fde5e",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 187,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "q2",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "1d59b78180cc2e0c20098f39a421e2543b06e5414dce06021123892b68e8b563",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "da33515cae923d5b07cea55fc9ccd219a9708b2c7d38cc9fb6a1e114004ff259",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 431,
+      "nativeFields": [
+        [
+          "row_to_json",
+          114,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "c7a4bdbb3cf63d3b330cdd0fb8a27bdfee06a431eb7d99aefa88387d30d194ea",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "94d1f0d7a880ec33e501b99ceb2c3a1361ec160a17883fd9d120f0d6785bc2c9",
+      "checked": "rejected",
+      "diagnostic": "whole_row_reference",
+      "line": 433,
+      "nativeFields": [
+        [
+          "row_to_json",
+          114,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/rowtypes.sql",
+      "sqlSha256": "dd0aa0c8ac6b1d444da4f1d7756540eda46c7ca9bc13425efe7e82cd52bb24ef",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "d448e4fe160cd60cc0babb12b766f7400eece9ba2af9c63f4d5b647f5c7a6f39",
+      "checked": "checked",
+      "diagnostic": "group_by",
+      "line": 90,
+      "nativeFields": [
+        [
+          "length",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "3b253d3ec65326ea005977da27b745648a16358d024201d47eafcd7ed76957aa",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a9f5d4a254ec95bb09aa15a16d636ce88bd563172d6bad4cc0afff80e6671f09",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 157,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "a850ca698b0b73e8ad6e41d160a16848a244cfa946cb3f12e976b21ee0f335c9",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "dda546af25ef2d202f70af92e92ddae57331c93ad8f32905cf075362ba045168",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 165,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "31bb0f97266fa455415704ebf93e77bb3977ce4786ff82e3058733af3fd0c971",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "73c7c2bdc5908731e540da3befa591c5231454817a28e175b4f407b8ac200042",
+      "checked": "rejected",
+      "diagnostic": "set_returning_select",
+      "line": 287,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ],
+        [
+          "generate_series",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "c18be3e1d5849e575533b1d1bb5a8c07ac05af866069529a05c72b86d8a334c2",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a5f6f0829572927574209269065756337adfa5f7520755083f1ca49cf554a50f",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 308,
+      "nativeFields": [
+        [
+          "string4",
+          19,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ],
+        [
+          "x",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/select_parallel.sql",
+      "sqlSha256": "b44aea5be771097c088681c622cf66739f3990f2f26eb6c6ef78ece69045d5c5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "5b8987b64632ed91d389a419e735c81e7044f669e71fd4957e4d9fe0bacf9095",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 123,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ],
+        [
+          "?column?",
+          701,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "5f759f0ff283327bb578453c704109b86b47877676b41d084f2654699d342462",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7e636c1af38292d0bbe76da4488ec284881db1f51dfa0593868c22b97e310ce6",
+      "checked": "checked",
+      "diagnostic": "aggregate",
+      "line": 310,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ],
+        [
+          "relabel",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "dba9652df30650d66e380bccc0c54f10034fd3916610f59e5587ef59ae5481a6",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "c2bee30b05bf86841fda6103ba25619ea3142e3650d452a732c3e0f885afe1ce",
+      "checked": "checked",
+      "diagnostic": "subquery_correlation",
+      "line": 432,
+      "nativeFields": [
+        [
+          "qq1",
+          16,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "c5b70e6634f0b6842fa66bdf01a5c2d7a7da73e797e3161f3febcc98506c5175",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "e01dbda0fb9d841a4a5a56ccf10d5438be9dbbd5a360b664f31077069282af31",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 442,
+      "nativeFields": [
+        [
+          "?column?",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "6d7298df1e80832f23b5962891a34089551085824bad476fd13dcaa19a8abb8d",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bd55c1bb88aa2d2b0a504f262fa78a1a3fcd8f870819c8ccbb55a26d389112a7",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 445,
+      "nativeFields": [
+        [
+          "?column?",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "339c27ab340739628d6504f49f6673a35aedfb162421e783c550fb24e3d2b394",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "14ad5efece256dbcd1109021249708d474563696ee2156b760e3fb1bbf0c551a",
+      "checked": "rejected",
+      "diagnostic": "relation_source",
+      "line": 448,
+      "nativeFields": [
+        [
+          "?column?",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "cd6bc7583d6d10ef8ee63d29a66f93c967581678340ac03957aa408259ac6ac5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f0a85a5eae91ca4d3d765c1f2075d948fc60b8aedada6af466809501a53b6407",
+      "checked": "checked",
+      "diagnostic": "lateral_source",
+      "line": 631,
+      "nativeFields": [
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "28e80662e1dcafb46a8d5e0460e87fd46efea2cb5de372afd2b90a1f3f6ba021",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "edab36c1605b397674ff12852c161daaad7b520431bcd156f283b84bb1dd35f7",
+      "checked": "checked",
+      "diagnostic": "lateral_source",
+      "line": 673,
+      "nativeFields": [
+        [
+          "sum",
+          20,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "bd410ca81c2575a2dc07820698b430d7d23c296b365052a74d067fe234a37723",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "72c59ac0b17366fcaacbf7da02d23a6b554064e63859d6876cee7cce86db1e13",
+      "checked": "rejected",
+      "diagnostic": "group_by",
+      "line": 740,
+      "nativeFields": [
+        [
+          "f1",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "46df55194a2dadf20cfae2d9d692c92b178022e436395f8813d6d79d7a85ea53",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "40e9485f8468655f1eb52fc04f72d40003157126147a15c5b7edb0d23d318c34",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 746,
+      "nativeFields": [
+        [
+          "q",
+          2249,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "b7b06c48fbd4fc19c3598b5f87fed5899ffcb9716e91840cfbf635be1f0871cf",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "3a01f63ba957f62a4c3e439679dd0bbc0e5bb59a7ba7f220911876f8d91efd75",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 785,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "9b522bb16bb4dc8cb251f445ff1cf27438426e0c7472f4156965b1dcaca2930e",
+      "sqlstate": "42P01"
+    },
+    {
+      "canonicalSha256": "938b22694df4e616767268625915b298156ea73045a1c2cfee7f8a6a0d159268",
+      "checked": "rejected",
+      "diagnostic": "system_catalog_snapshot",
+      "line": 920,
+      "nativeFields": [
+        [
+          "tname",
+          19,
+          -1
+        ],
+        [
+          "attname",
+          19,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "54ea7459e08235a15bb4873e987bcd955d2402e94592f4111ea5b65d52005665",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bfedf27347d1986ac56ec0df3d7ec4d743fa60a824a91aee6ad78ac83c5e7475",
+      "checked": "checked",
+      "diagnostic": "lateral_source",
+      "line": 935,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/subselect.sql",
+      "sqlSha256": "4dd4b623de45d9feda093c2c28c06de5262fcbd7359a6b0b51700af5a88d6568",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "18798e283a9fc6819913818e0f3deca761385c7dc688942a4128358914fcb74b",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 65,
+      "nativeFields": [
+        [
+          "pct",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tablesample.sql",
+      "sqlSha256": "4a30604b3d973758e9868f6900fba510b707fe21c9d30638842a0c268ba2c11a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "989eefaba5e02e5dfa5eb2b8447d3d3f76062750f965b3fb7ff6cc7c0e81d5f4",
+      "checked": "rejected",
+      "diagnostic": "lateral_source",
+      "line": 68,
+      "nativeFields": [
+        [
+          "pct",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tablesample.sql",
+      "sqlSha256": "1ecea938fcdad777f4674175b9a4a31e887b9d802e7a4cfc99532441d82e246f",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "026feafbf32abfa3ad93df551b6a7c08f9f20ab0b82c032130e9fd5639b59440",
+      "checked": "rejected",
+      "diagnostic": "aggregate_representation",
+      "line": 76,
+      "nativeFields": [
+        [
+          "pct",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tablesample.sql",
+      "sqlSha256": "6bbd0945908892255e3522b1ddfaf5cd8224e4b8341680b9254aaa441fb2df63",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "0f0bd3f6bc3903e8a30483949cf5e101a1ec7b62e0832c17af969572f79e358f",
+      "checked": "rejected",
+      "diagnostic": "aggregate_representation",
+      "line": 80,
+      "nativeFields": [
+        [
+          "pct",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tablesample.sql",
+      "sqlSha256": "fec9fc234ffc7f06bda36904a8266f719a96a3ce99b1b1a273511d716eb2b9f8",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "05de513cc05505fa6c1d6898a318cc6a871e4ca57ddd000198dee491fe6d3a3c",
+      "checked": "rejected",
+      "diagnostic": "aggregate_representation",
+      "line": 92,
+      "nativeFields": [
+        [
+          "pct",
+          23,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tablesample.sql",
+      "sqlSha256": "292546473c7e2843f4fd916769c8bf842f498467a4d2c548b4cf74e488624dca",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9586ddbea70605da6b8c09d89522f4c8bc5ce7385b8487e3def0f87d54dce9e6",
+      "checked": "rejected",
+      "diagnostic": "whole_row_function",
+      "line": 92,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/tidscan.sql",
+      "sqlSha256": "cf3a55ec1fd243fff3fc9dfdcbdb4179f86bfacbe8e8d8bb45601845256848fa",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "7f795a8007ad14a1838fe6c9033192dcba01c8f1483e0db3654f61ec6b428849",
+      "checked": "rejected",
+      "diagnostic": "window_query",
+      "line": 29,
+      "nativeFields": [
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          1700,
+          -1
+        ],
+        [
+          "avg",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "2bcdbaa3a0794c778d192fb8c4106806942c2caaa583c5f051129d70bfedf00c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "bf6215dccafef64e0c89d4d76524204cccc7c0331c3ec354f1096216aacd1844",
+      "checked": "rejected",
+      "diagnostic": "window_query",
+      "line": 87,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "two",
+          23,
+          -1
+        ],
+        [
+          "gsum",
+          20,
+          -1
+        ],
+        [
+          "wsum",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "b7e492dd9a3138618e4faa537fa81ca05d5ecb1da75c29dfad336dd877dc6199",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "b9891dbdd741f0aba5162ed0967637c93c5ad8c79868461d4a37a4361419924d",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 106,
+      "nativeFields": [
+        [
+          "avg",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "41e6a53f8b1330636a506be2f5db63cdb1d2692651881623d499ac00267908b4",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "ee67fa84ba9883a6479170ba3c6c3b2a88b52cc72c1980685f3e7a4968882283",
+      "checked": "unsupported",
+      "diagnostic": "window_query",
+      "line": 108,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "two",
+          23,
+          -1
+        ],
+        [
+          "gsum",
+          20,
+          -1
+        ],
+        [
+          "wsum",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "a22287214cd755f23c6628f0d6e0c68ab8ce5cac95f2508ffe743dfe23f6fe4f",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "783fb93d1e752a07280a852e6e9c046dea5af1e4c3a6cc969bb6d58584cb71b9",
+      "checked": "unsupported",
+      "diagnostic": "subquery",
+      "line": 122,
+      "nativeFields": [
+        [
+          "lead",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "332570e71dc2ae3092a40d8c2e5623338168f5e12e3b469946129ac5b52ba7bf",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "275ebb584268d31de3ea0140744f3afb7826d4b65b1f82f725f032b21005545c",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 141,
+      "nativeFields": [
+        [
+          "sum",
+          1700,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "47ad6664c45ba429ef4a945cbc82826e994ee62b25120d7106e09c0004b4f2b4",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "373927d3524e806044d6d0870c508436d11ffe1752d57501602b65e6d9fe3a6e",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 144,
+      "nativeFields": [
+        [
+          "ten",
+          23,
+          -1
+        ],
+        [
+          "res",
+          20,
+          -1
+        ],
+        [
+          "rank",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "ad75edfe8c41ab2658e0658a00e90cc8800ebc786579ccb8fa278eb80ae5bbc1",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "5e89c03a4eee9335c3800fd471e1b93f952480eb9feec3c05d9fc8869ac01a04",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 176,
+      "nativeFields": [
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "two",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ],
+        [
+          "last_value",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "11b0f3468fb263c666164ec325fb15f2c82d31bcd368d669d8c1d89bb9f19b0c",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "50cb62818c72fa2b352d800547dc928b8e465afb55ceedf24484495eca4fb7b3",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 181,
+      "nativeFields": [
+        [
+          "four",
+          23,
+          -1
+        ],
+        [
+          "two",
+          23,
+          -1
+        ],
+        [
+          "sum",
+          20,
+          -1
+        ],
+        [
+          "last_value",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "af0a667c3a62128b4b0886bff18187c064eebfefdb84ca62fc263a359898768a",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a6071fb2f3bd43733bd1e90fa17862a13febc000e0e5b0364413e55023279b3b",
+      "checked": "rejected",
+      "diagnostic": "subquery",
+      "line": 272,
+      "nativeFields": [
+        [
+          "sum",
+          20,
+          -1
+        ],
+        [
+          "unique1",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "972b061a18500967a0921005ef87d3cc3c6d5f1b80e601bdab28b824430d8a94",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "a30e76270df6a15281f833210775934ff3421c3218ad5bc361f42a1330431873",
+      "checked": "rejected",
+      "diagnostic": "function_signature",
+      "line": 560,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "3701d67ae68a014c542cf7493e370fe0c263cff93909d223d48c49fcc08e0f19",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "5e2d00434333d031d3eb327060914d2f227e9cd63a190f9e3a93659c6d56e9e7",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 985,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "14d265037734be35511aa110958c907d1b6fec2fb8262d6d2082f283c53f6c80",
+      "sqlstate": "42809"
+    },
+    {
+      "canonicalSha256": "e62ec06471b68e6a7a104b664fdd9ee3c3eee9f56e66796460ac2ab4fcc4f14a",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 1538,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "fda36c195b43476c798f571bade577973a36dc2117be29c06820ad32c8f3a90d",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "d98582d16e61ac237838d0c95ea73733dfdabf45153c87f21618c19cd776e292",
+      "checked": "unsupported",
+      "diagnostic": "window.declarations",
+      "line": 1541,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/window.sql",
+      "sqlSha256": "3b0410933c02e221a129beca7a4256b6f9cecee320bac0ce4cd3a733ffaf8c34",
+      "sqlstate": "42883"
+    },
+    {
+      "canonicalSha256": "713433eb459f2c3688d44dfb0c01a182ecea4f5b370c0c222023706225ba96b5",
+      "checked": "checked",
+      "diagnostic": "aggregate_query",
+      "line": 233,
+      "nativeFields": [
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "795ebd798ce95cca0412e58fb14c4e7f5bc9cc0d355e8c544d2a9201aff609c3",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "14baa284b66b8fe589f9c8a5e222e25a162ed62fa3fa536e1f8a2576640d7f78",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 1059,
+      "nativeFields": [
+        [
+          "foo",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "61ed7aeaa375b9307079c03b36ce0894506921b881777a6adcde3f40ce6851f6",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "aff7c2f5605e057dfd8ae0f255b25c30a5f0fd5dacea4c443c629dacd9b5c663",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 1063,
+      "nativeFields": [
+        [
+          "column1",
+          23,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "db29200b0f4879c680f2b5dc35fc5ae2dfbc1fed3c5fb322bfb49924a7e18aca",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "2d950313df49ca91fbe02e03e72050f98e6ef681ea74fbe5d04c7d7b0afcc29c",
+      "checked": "rejected",
+      "diagnostic": "aggregate",
+      "line": 1074,
+      "nativeFields": null,
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "d80e39236b1d157295a88b60a1519b8e6e49f1657b7d1cb1c19e259904f45b59",
+      "sqlstate": "0A000"
+    },
+    {
+      "canonicalSha256": "692e92fc617938f178176ef3acdec320bbfb24c5224555f9ecec083a0f5bacb0",
+      "checked": "rejected",
+      "diagnostic": "subquery_correlation",
+      "line": 1149,
+      "nativeFields": [
+        [
+          "id",
+          20,
+          -1
+        ],
+        [
+          "array",
+          1016,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "2bffb34cae96683f0cdcd0d6deefc6eaac7541c10f2dad14c60ea107bdc024e5",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "9f4ea9380f3eb184d00077b39024667b1477d08f493c90354ffe2fe3ecdc1cbb",
+      "checked": "checked",
+      "diagnostic": "subquery_correlation",
+      "line": 1362,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "020df74b37b8c9d6dc3e9600b57531f670f38f745eb9eef0a4f6aac1cd3fdd00",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "f6ad1e9833cf06227646194a37c27765461b7940401b35be2b6986e8f94c52fd",
+      "checked": "checked",
+      "diagnostic": "subquery_correlation",
+      "line": 1377,
+      "nativeFields": [
+        [
+          "q1",
+          20,
+          -1
+        ]
+      ],
+      "source": "src/test/regress/sql/with.sql",
+      "sqlSha256": "45107b3282203be449f5833c30e4ae6746d5918a6b931101c0de9f8f66aecb7f",
+      "sqlstate": "00000"
+    },
+    {
+      "canonicalSha256": "934c8b7a7c036d2c490f2b52674483a4224f7275c17c240d0fd668d714fbecc3",
+      "checked": "unsupported",
+      "diagnostic": "group_by",
+      "line": 25,
+      "nativeFields": [],
+      "source": "src/test/regress/sql/write_parallel.sql",
+      "sqlSha256": "393cbd1dbf043b74614ec423959b61de90065f2c02c37027919d181291820b88",
+      "sqlstate": "00000"
+    }
+  ],
+  "deferredChecked": {
+    "checked": 16,
+    "rejected": 138,
+    "unsupported": 15
+  },
+  "deferredDiagnostics": {
+    "aggregate": 16,
+    "aggregate_having": 4,
+    "aggregate_having_operand": 1,
+    "aggregate_item": 1,
+    "aggregate_query": 2,
+    "aggregate_representation": 5,
+    "aggregate_signature": 1,
+    "cast_type": 1,
+    "function_signature": 37,
+    "group_by": 15,
+    "group_key": 2,
+    "lateral_function_scope": 2,
+    "lateral_source": 20,
+    "pg_scalar_operands": 10,
+    "relation_source": 15,
+    "set_returning_select": 4,
+    "subquery": 2,
+    "subquery_correlation": 9,
+    "system_catalog_snapshot": 1,
+    "table_function_descriptor": 1,
+    "whole_row_function": 3,
+    "whole_row_reference": 7,
+    "window.declarations": 7,
+    "window_query": 3
+  },
+  "deferredNative": {
+    "00000": 100,
+    "0A000": 1,
+    "42702": 1,
+    "42703": 2,
+    "42704": 1,
+    "42803": 9,
+    "42809": 1,
+    "42883": 44,
+    "42P01": 4,
+    "42P09": 1,
+    "42P10": 3,
+    "XX000": 2
+  },
+  "distinctCanonical": 555,
+  "mode": "Separate supplied table schema. PostgreSQL Parse and Describe without execution. Source and canonical forms agree for native observations and deferred assurance statuses.",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "5ea57e7ac1bb2fabac83227c69d86b72a8c0f31700ebabde9c7e7ab98b5f462b",
+  "schema": {
+    "tables": [
+      {
+        "columns": [
+          {
+            "name": "unique1",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "unique2",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "two",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "four",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "ten",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twenty",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "hundred",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "thousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twothousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "fivethous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "tenthous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "odd",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "even",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "stringu1",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "stringu2",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "string4",
+            "nullable": true,
+            "type": "name"
+          }
+        ],
+        "name": "tenk1"
+      },
+      {
+        "columns": [
+          {
+            "name": "unique1",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "unique2",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "two",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "four",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "ten",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twenty",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "hundred",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "thousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twothousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "fivethous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "tenthous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "odd",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "even",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "stringu1",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "stringu2",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "string4",
+            "nullable": true,
+            "type": "name"
+          }
+        ],
+        "name": "tenk2"
+      },
+      {
+        "columns": [
+          {
+            "name": "unique1",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "unique2",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "two",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "four",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "ten",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twenty",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "hundred",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "thousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twothousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "fivethous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "tenthous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "odd",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "even",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "stringu1",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "stringu2",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "string4",
+            "nullable": true,
+            "type": "name"
+          }
+        ],
+        "name": "onek"
+      },
+      {
+        "columns": [
+          {
+            "name": "unique1",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "unique2",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "two",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "four",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "ten",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twenty",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "hundred",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "thousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "twothousand",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "fivethous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "tenthous",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "odd",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "even",
+            "nullable": true,
+            "type": "int"
+          },
+          {
+            "name": "stringu1",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "stringu2",
+            "nullable": true,
+            "type": "name"
+          },
+          {
+            "name": "string4",
+            "nullable": true,
+            "type": "name"
+          }
+        ],
+        "name": "onek2"
+      },
+      {
+        "columns": [
+          {
+            "name": "q1",
+            "nullable": true,
+            "type": "bigint"
+          },
+          {
+            "name": "q2",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "name": "int8_tbl"
+      },
+      {
+        "columns": [
+          {
+            "name": "f1",
+            "nullable": true,
+            "type": "int"
+          }
+        ],
+        "name": "int4_tbl"
+      },
+      {
+        "columns": [
+          {
+            "name": "f1",
+            "nullable": true,
+            "type": "smallint"
+          }
+        ],
+        "name": "int2_tbl"
+      },
+      {
+        "columns": [
+          {
+            "name": "f1",
+            "nullable": true,
+            "type": "text"
+          }
+        ],
+        "name": "text_tbl"
+      },
+      {
+        "columns": [
+          {
+            "name": "f1",
+            "nullable": true,
+            "type": "float8"
+          }
+        ],
+        "name": "float8_tbl"
+      }
+    ]
+  },
+  "serverVersion": 160015,
+  "source": "Native-accepted SelectStmt texts in the vendored replay containing any supplied table name as a whole word, case insensitive",
+  "statements": 557
+}

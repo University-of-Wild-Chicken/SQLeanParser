@@ -1,0 +1,398 @@
+{
+  "assuranceChecks": 4224,
+  "binarySha256": "ce0a5dc9d7ccae9a12b97e27c005d05d86dc38cfa18259fe67a02d4a9cbd9bb7",
+  "bindingsSha256": "7b6c35543453a6f7703c00237820abd001e6a505bd0fdccc3bf5207f99799b6c",
+  "byForm": {
+    "bareHidden/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareHidden/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareHidden/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareHidden/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareLocal/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareLocal/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareLocal/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareLocal/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareShadow/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareShadow/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareShadow/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "bareShadow/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "derivedMissing/filter": {
+      "invalid": 12
+    },
+    "derivedMissing/notFilter": {
+      "invalid": 12
+    },
+    "derivedMissing/notTarget": {
+      "invalid": 12
+    },
+    "derivedMissing/target": {
+      "invalid": 12
+    },
+    "explicit/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "explicit/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "explicit/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "explicit/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "fallback/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "fallback/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "fallback/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "fallback/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinMiss/filter": {
+      "invalid": 12
+    },
+    "joinMiss/notFilter": {
+      "invalid": 12
+    },
+    "joinMiss/notTarget": {
+      "invalid": 12
+    },
+    "joinMiss/target": {
+      "invalid": 12
+    },
+    "joinNullable/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinNullable/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinNullable/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinNullable/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinQualified/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinQualified/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinQualified/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "joinQualified/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "listAmbiguous/filter": {
+      "invalid": 12
+    },
+    "listAmbiguous/notFilter": {
+      "invalid": 12
+    },
+    "listAmbiguous/notTarget": {
+      "invalid": 12
+    },
+    "listAmbiguous/target": {
+      "invalid": 12
+    },
+    "listQualified/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "listQualified/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "listQualified/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "listQualified/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverJoin/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverJoin/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverJoin/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverJoin/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverList/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverList/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverList/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "localOverList/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "missingAlias/filter": {
+      "invalid": 12
+    },
+    "missingAlias/notFilter": {
+      "invalid": 12
+    },
+    "missingAlias/notTarget": {
+      "invalid": 12
+    },
+    "missingAlias/target": {
+      "invalid": 12
+    },
+    "outerJoin/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerJoin/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerJoin/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerJoin/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerList/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerList/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerList/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "outerList/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "publicLocal/filter": {
+      "valid": 12
+    },
+    "publicLocal/notFilter": {
+      "valid": 12
+    },
+    "publicLocal/notTarget": {
+      "valid": 12
+    },
+    "publicLocal/target": {
+      "valid": 12
+    },
+    "publicOuter/filter": {
+      "valid": 12
+    },
+    "publicOuter/notFilter": {
+      "valid": 12
+    },
+    "publicOuter/notTarget": {
+      "valid": 12
+    },
+    "publicOuter/target": {
+      "valid": 12
+    },
+    "qualifiedLocal/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedLocal/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedLocal/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedLocal/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedOuter/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedOuter/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedOuter/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "qualifiedOuter/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "shadowLocal/filter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "shadowLocal/notFilter": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "shadowLocal/notTarget": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "shadowLocal/target": {
+      "invalid": 6,
+      "valid": 6
+    },
+    "shadowMissing/filter": {
+      "invalid": 12
+    },
+    "shadowMissing/notFilter": {
+      "invalid": 12
+    },
+    "shadowMissing/notTarget": {
+      "invalid": 12
+    },
+    "shadowMissing/target": {
+      "invalid": 12
+    }
+  },
+  "canonicalStateDifferences": 0,
+  "contexts": 1056,
+  "contextsSha256": "08c0529948e687165785f6efac9fca8f79cbdf8b33d6d176bd165565f9f14448",
+  "deferred": 0,
+  "distinctSources": 528,
+  "driverSha256": "b7656d043124772a09aae0784eb187bf0662d72f94927e04c1e48b2ebb66576b",
+  "innerCallChecks": 24,
+  "joinDriverSha256": "3ee8d2223f881723c178c8c51c84d964027e40bda569b28ab94314351f2e1692",
+  "listDriverSha256": "5dcd2d7746b2884ee048d15ef14c2b960c21eae53b5a56c176ee2b29b7c8d81e",
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 2112,
+  "nativeSha256": "e1395b21cd0853560aff57196a888c9003344ce012bd787497c2be2cecd431e6",
+  "nativeStates": {
+    "00000": 456,
+    "42702": 48,
+    "42703": 144,
+    "42883": 360,
+    "42P01": 48
+  },
+  "notationControls": {
+    "accepted": 6,
+    "assuranceChecks": 192,
+    "contexts": 48,
+    "contextsSha256": "70ed7bc962d39001ffccdbbd0d3d119efe72eb3938beb543474d6cc8ae4bf081",
+    "deferred": 42,
+    "distinctSources": 48,
+    "nativeChecks": 96,
+    "nativeSha256": "67d1860f462fc6376b427a77de36ebd1d10b0151a7930a56e4d55ceb1e368349",
+    "nativeStates": {
+      "00000": 48
+    },
+    "priorReportsSha256": "925f7f1bd02b5968d11be495ed1f7ecf0d80d33db75cbebb9d10765fdc579468",
+    "reportsSha256": "2aaa2a0575b62f9c351619f173076df7f2d142613348ad0ab6e5a148807579c7",
+    "rowChecks": 96,
+    "sourcesSha256": "ec53b555f738b8b2eb5cc2f4077ba4797a7b087065936b3c2bd24fef64d006d5",
+    "syntaxSha256": "a953857dfbbd4a306f074a139ee5643ce17c3ec348c9570435b668d26b57cbfb",
+    "typedChecks": 96,
+    "viewChecks": 96,
+    "viewsSha256": "a991fc1ed9387db03bddcb88a80302f25ce90252b6ce5d37f3d7374a7ed1caaf"
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "bb9607d171752aaef13179b4ea30c59d2d1e8a7dfdb112c873449c36b3c84e5b",
+  "priorCanonicalStateDifferences": 0,
+  "priorReasons": {
+    "correlated_exists": 624,
+    "system_column": 192,
+    "whole_row_function": 240
+  },
+  "priorReportsSha256": "4134ccd93cd293197c326ec088d1578236093f46b8419d0d7cc78d565c9cbfb5",
+  "qualifiedViewChecks": 720,
+  "reportsSha256": "4e7a117bf30a3e2516295f655e135c09e8103c728c47cf947530f45907248b11",
+  "resolvedStates": {
+    "00000": 456,
+    "42702": 48,
+    "42703": 144,
+    "42883": 360,
+    "42P01": 48
+  },
+  "retainedStates": {},
+  "rowChecks": 1632,
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "3012ad0316298a3fcaaafda83111489a84a3f394d3fcd44394506e1c044ec059",
+  "syntaxSha256": "5f66fed2f8a6b1d05550e7677c90900d191359b2d135187bc4a9da0f3392be1c",
+  "typedChecks": 2112,
+  "viewChecks": 912,
+  "viewsSha256": "11bf5f2199b0fa788266d6698aa466479a328071f8eaf1ffd118fee29c9e44f8"
+}

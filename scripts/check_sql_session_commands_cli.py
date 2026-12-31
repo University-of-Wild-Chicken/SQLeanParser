@@ -74,9 +74,14 @@ def receipts(pg, sql, kind, case):
             for name,a,b,c in zip(NAMES, now, commit, before, strict=True)}
 
 
-def compare(sql, case, params, observation):
+def compare(sql, case, params, observation, *, registered=False):
     default = direct(sql, params)
-    assert typed(sql, params)["static"] == default, (sql, default)
+    report = typed(sql, params)["static"]
+    if registered:
+        body = report.pop("bodyAssurance")
+        assert report["status"] == "valid" and default == dict(body, creationAssurance=report), (sql, default)
+    else:
+        assert report == default, (sql, default)
     code = case.validation or (case.failure and case.failure[1])
     for checked, doc in [(False, default), (True, direct(sql, params, "checked"))]:
         status = ("rejected" if checked else "invalid") if code else ("checked" if checked else "valid")
@@ -125,6 +130,12 @@ def main():
                 observation = receipts(pg, source, kind, case)
                 compare(source, case, ["--schema", str(supplied)], observation)
                 prior = direct(source, ["--schema", str(opened)])
+                if case.failure and case.failure[1] == "42704":
+                    # The compact catalog assumes stock settings for this
+                    # failure. Check the command prefix and first error too.
+                    assert prior["externalConditions"] and "settingPlan" not in prior, prior
+                    compare(source, case, ["--schema", str(opened)], observation, registered=True)
+                    continue
                 assert "sessionCommands" not in prior and "changedSettings" not in prior, prior
                 # An isolated stock SHOW has a known descriptor even when
                 # the session value and its lifetime are unspecified.
@@ -141,9 +152,6 @@ def main():
                     assert prior["status"] == "invalid" and prior["failurePhase"] == "validation"
                     assert prior["diagnostic"]["code"] == "postgresql." + case.validation
                     assert "settingPlan" not in prior
-                elif case.failure and case.failure[1] == "42704":
-                    # An open session can contain an extension-defined parameter.
-                    assert prior["status"] == "unsupported" and "settingPlan" not in prior, prior
                 else:
                     assert prior["stage"] == "sql-body" and prior["externalConditions"]
                     assert prior["status"] == ("invalid" if case.failure else "valid"), prior

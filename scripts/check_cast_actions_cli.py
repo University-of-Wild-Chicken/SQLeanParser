@@ -44,6 +44,9 @@ MISSING_CALLS = ids("21374-21391")
 SET_RETURNING = ids("20572 20577-20578")
 PAIRS = "6eec8ccab8824482dd90a8989b697ecb4485ec8f0716a7edaf02599e91fdce6c"
 TREES = "eed9ceb2fd94875aaa70e2fb7e67944a9d54499f1aa7a761f4e6b3e98b0d301a"
+# Current syntax distinguishes comma-separated FROM items from CROSS JOIN.
+LIST_PAIRS = "0f0bac7e27a96a7ba60163b495b9a8c5aab4b04e0f538a87efb7a06409ccfdd0"
+LIST_TREES = "e52e35053c89ac1a8281e72970ead83e0475dae71fad3e4937c04a3929bb85cf"
 PRIOR = "ee0104a3b83bddd521bd9d57d131b82495b82e0ade0c7a6956edc9dd35cecbfb"
 CURRENT = "d6ab7742ccb8656a95362ff843be5e2c67b93f0773bfdedf230540afbc4a02de"
 XML_PIN = "e97be27592b4cc760ac5a489b1e6f8a78bb3fb57a09818335e64284103ad7c62"
@@ -220,9 +223,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     pairs = list(zip(REVIEWED, queries, forms, strict=True))
-    require(len(pairs) == 431 and len(RESOLVED) == 371 and digest(pairs) == PAIRS, "cast cohort drift")
+    legacy = args.baseline or args.before_type_bindings
+    require(len(pairs) == 431 and len(RESOLVED) == 371 and digest(pairs) == (PAIRS if legacy else LIST_PAIRS),
+            "cast cohort drift")
     trees = [item["ast"] for item in typed(args.binary, path, queries, EMPTY)]
-    require(digest(trees) == TREES, "cast projection AST drift")
+    require(digest(trees) == (TREES if legacy else LIST_TREES), "cast projection AST drift")
     indexed = list(zip(REVIEWED, rows, strict=True))
     if not args.baseline:
         verify_changed([(i, r) for i, r in indexed if i not in HELD])

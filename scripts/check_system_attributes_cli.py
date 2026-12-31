@@ -216,20 +216,45 @@ def compare(conn, binary, sql, state):
                 assert result["diagnostic"]["code"] == "postgresql." + native, (text, result)
 
 
-def guards(conn, binary, root):
-    # The grammar currently lowers both comma and CROSS to a cross join.
-    # Their implicit system-column namespaces differ. Neither spelling
-    # may certify the pair until this distinction survives rendering.
-    comma, join = [typed(binary, s, SCHEMA) for s in (COMMA, EXPLICIT)]
-    assert comma["ast"] == join["ast"] and comma["canonical"] == join["canonical"]
-    assert observe(conn, COMMA) == ("42702", [])
-    assert observe(conn, EXPLICIT) == ("00000", [("ctid", "int32")])
-    assert observe(conn, comma["canonical"]) == ("00000", [("ctid", "int32")])
-    for sql in [COMMA, EXPLICIT] + [f"SELECT {a} FROM qa.users CROSS JOIN qb.users" for a in ATTRIBUTES]:
+def namespaces(conn, binary):
+    # A comma leaves the table's implicit attributes in scope. An
+    # explicit join exposes only its ordinary fields to bare lookup.
+    for name in ATTRIBUTES:
+        comma = COMMA.replace("ctid", name)
+        explicit = EXPLICIT.replace("ctid", name)
+        items = [typed(binary, sql, SCHEMA) for sql in (comma, explicit)]
+        left, right = [r["ast"]["query"]["query"]["body"]["select"]["source"] for r in items]
+        assert left["condition"] == {"constructor": "comma"}
+        assert right["condition"] == {"constructor": "none"}
+        assert left == dict(right, condition=left["condition"]) and left["kind"] == "cross"
+        assert items[0]["canonical"] != items[1]["canonical"]
+        for sql, state, fields in (
+            (comma, "42702", []),
+            (explicit, "00000", [(name, "int32")]),
+            (f"SELECT {name} FROM qa.users CROSS JOIN qb.users", "42703", []),
+            (f"SELECT {name} FROM qa.users, qb.users", "42702", []),
+        ):
+            for text, contract, checked in forms(binary, sql, SCHEMA):
+                assert observe(conn, text) == (state, fields), text
+                for result, good, bad in [(contract, "valid", "invalid"), (checked, "checked", "rejected")]:
+                    if state == "00000":
+                        assert result["status"] == good and not result.get("systemAttributes"), (text, result)
+                        described(sql, result, fields)
+                    else:
+                        assert result["status"] == bad and result["evidence"] == "none", (text, result)
+                        assert result["diagnostic"]["code"] == "postgresql." + state, (text, result)
+                        assert "outputColumns" not in result
+    # PostgreSQL binds an explicit join before a comma. The first
+    # table can supply a.ctid in the target, but cannot supply a.id in ON.
+    for separator, state in [(", ", "42P01"), (" CROSS JOIN ", "00000")]:
+        sql = f"SELECT a.ctid FROM qa.users a{separator}qb.users b JOIN qa.orders c ON a.id=c.user_id"
         for text, report, _ in forms(binary, sql, SCHEMA):
-            assert report["status"] == "unsupported" and report["diagnostic"]["code"] == "system_column", report
-            if sql not in (COMMA, EXPLICIT):
-                assert observe(conn, text) == ("42703", []), text
+            assert observe(conn, text) == (state, [("ctid", "tid")] if state == "00000" else []), text
+            assert report["status"] == ("valid" if state == "00000" else "invalid"), (text, report)
+
+
+def guards(conn, binary, root):
+    namespaces(conn, binary)
     for sql, typ in (("SELECT u FROM qa.users u(u)", "int32"), ("SELECT u.ctid FROM qa.users u(ctid)", "int32"),
                      ("SELECT d.ctid FROM (SELECT 1 AS ctid) d", "int32")):
         for text, result, _ in forms(binary, sql, SCHEMA):

@@ -52,6 +52,8 @@ SITES = {
 }
 PAIRS = "ee9fc21d4c9d5072a74324c6e1a4dbc3eb2bad2e6cc89d989688f989964df9f3"
 TREES = "39ed3601459a2e93ffcc6522796ca3d7bd50a4dc1b5764524633d181468eb8c2"
+LIST_PAIRS = "219af354140562cb895ad498a9cec9db15a2bdea5ffa6cbcc65ab743aeae1409"
+LIST_TREES = "dd5f1f92f86fd774064be61cd0622a72123b11c7e874dd26ad19330aee8453f8"
 PRIOR = "8e46f7212236450d0af6204f3db208186ebc37a919bbd21b6610bb099446be31"
 CURRENT = "1484bea2b89fff3c92779612a722e90571e012666b2fa3700332287ab80e4841"
 NATIVE = "091d70eff1d97ee43b9d00c1ce87f3c59f2cee71c6cf055d4a8ee14966451142"
@@ -280,8 +282,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     pairs = list(zip(REVIEWED, queries, forms, strict=True))
-    require(len(pairs) == 222 and digest(pairs) == PAIRS, "range statement or rendering drift")
-    require(digest([x["ast"] for x in compare_typed(args.binary, path, queries)]) == TREES, "range AST drift")
+    legacy = args.baseline
+    require(len(pairs) == 222 and digest(pairs) == (PAIRS if legacy else LIST_PAIRS),
+            "range statement or rendering drift")
+    require(digest([x["ast"] for x in compare_typed(args.binary, path, queries)]) == (TREES if legacy else LIST_TREES),
+            "range AST drift")
     require(paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), queries) == (forms, rows),
             "empty raw variables changed table function decisions")
     indexed = dict(zip(REVIEWED, rows, strict=True))

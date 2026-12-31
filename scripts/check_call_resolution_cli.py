@@ -47,6 +47,9 @@ ALL_PRIOR = "4baf2038416298003a95d88acced0a09d29e6977a178ce02670021c8832075ac"
 PRIOR = "6da42f4ac342018955477584d6dda2b9715c2bee21816f6fc44416d779a1ca9b"
 PAIRS = "562f957fb4e7d4bef6bf080d8da4e166bc3dbc789c3f37864e9d4521586baf97"
 TREES = "31119634eb412ecf78777242ede9d167d3863d80faee469a15fa037922863f49"
+# Current syntax distinguishes comma-separated FROM items from CROSS JOIN.
+LIST_PAIRS = "bc0ddf92c5a8a796f4b5e39ec2d07ef433c1faeaabe3e2a0e67801b85bb02140"
+LIST_TREES = "ac4154a5fa82da48bf28096073b12111de708fff4f7034cd693c42e0a0e34388"
 PLAN = "211b3d065ad55c95e143692c53e9715cf11886a2dd8a1606dae4e1131890bc77"
 INVALID = {i: "42883" for i in ids("34492 34494 34497 34500 34502 35112 35206 35209 36135 36149 36492 36495 36571")}
 INVALID.update({19902: "42804", 36497: "42804"})
@@ -326,9 +329,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     triples = list(zip(REVIEWED, queries, forms, strict=True))
-    require(len(triples) == 343 and digest(triples) == PAIRS, "call resolution inputs changed")
+    legacy = args.baseline or args.before_call_bindings
+    require(len(triples) == 343 and digest(triples) == (PAIRS if legacy else LIST_PAIRS),
+            "call resolution inputs changed")
     trees = [doc["ast"] for doc in typed(args.binary, path, queries, EMPTY)]
-    require(digest(trees) == TREES, "typed call resolution trees changed")
+    require(digest(trees) == (TREES if legacy else LIST_TREES), "typed call resolution trees changed")
     require(paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), queries) == (forms, rows),
             "empty raw variable list changed call resolutions")
     if not (args.baseline or args.before_call_bindings):

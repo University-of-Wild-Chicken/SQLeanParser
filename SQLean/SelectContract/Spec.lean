@@ -1374,6 +1374,12 @@ def usingAliasScope (scope : Scope) (keys : List Name) (name : Name) : Scope :=
 def usingAliasFree (scope : Scope) (name : Name) : Bool :=
   !name.isEmpty && !scope.relations.any (fun r => r.visible && r.name == name)
 
+/-- PostgreSQL rejects an uncast NULL count with WITH TIES. Expressions
+such as NULL::bigint retain their normal pagination typing rules. -/
+def rawNullCount : Option Advanced.Expr → Bool
+  | some .null => true
+  | _ => false
+
 mutual
   /-- Every ON predicate sees exactly its two child scopes, before this join's
   own NULL extension. Parameters are visited left source, right source, then ON.
@@ -1382,6 +1388,15 @@ mutual
   inductive SourceValid (profile : Profile) (catalog : Catalog) (params : ParameterEnv) :
       CTEEnv → Option Advanced.From → Scope → List Parameter → Prop where
     | empty : SourceValid profile catalog params env none .empty []
+    /-- An alias on the entire join hides both inputs, including their
+    qualifiers. Only the joined output is visible outside the parentheses.
+    Column aliases rename a prefix after USING/NATURAL key merging. -/
+    | joinAlias (bound : SourceValid profile catalog params env (some (.join kind left right joinTest)) scope uses)
+        (plain : scope.starOutput = none) (nameValid : name ≠ "")
+        (aliases : ColumnAliasesValid names scope.output) :
+        SourceValid profile catalog params env
+          (some (.decorated (.join kind left right joinTest) (.alias name names) []))
+          (Scope.ofOutput name (renameOutput names scope.output)) uses
     | usingAlias (bound : SourceValid profile catalog params env (some (.join kind left right (.using keys))) scope uses)
         (fresh : usingAliasFree scope name = true) :
         SourceValid profile catalog params env (some (.decorated (.join kind left right (.using keys)) (.usingAlias name) []))
@@ -1406,6 +1421,11 @@ mutual
         (aliasRequired : columns = [] ∨ alias.isSome = true) :
         SourceValid profile catalog params env (some (.table name alias columns none))
           (binding.scope name alias columns) []
+    /-- A list separator concatenates the same ordinary columns and
+    parameter uses as a product. The original tree remains available to
+    judgments for implicit system columns and correlated references. -/
+    | comma (product : SourceValid profile catalog params env (some (.join .cross left right .none)) scope uses) :
+        SourceValid profile catalog params env (some (.join .cross left right .comma)) scope uses
     | cross (leftValid : SourceValid profile catalog params env (some left) leftScope leftUses)
         (rightValid : SourceValid profile catalog params env (some right) rightScope rightUses)
         (namespaces : JoinNamespacesValid leftScope rightScope right) :
@@ -1491,6 +1511,7 @@ mutual
         QueryValid profile catalog params env
           ⟨.namedWindows s ds [],ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses
     | fetchTies (sorted : q.orderBy ≠ []) (count : q.limit.isSome = true)
+        (nonNull : rawNullCount q.limit = false)
         (locks : q.locking.all (fun l => l.waitPolicy != .skipLocked) = true)
         (child : QueryValid profile catalog params env q columns uses) :
         QueryValid profile catalog params env {body := .fetchWithTies q} columns uses
@@ -1561,6 +1582,7 @@ mutual
         SetOperandValid profile catalog params env
           ⟨.namedWindows s ds [],ctes,recFlag,orders,limit,offset,locks,offsetFirst⟩ columns uses
     | fetchTies (sorted : q.orderBy ≠ []) (count : q.limit.isSome = true)
+        (nonNull : rawNullCount q.limit = false)
         (locks : q.locking.all (fun l => l.waitPolicy != .skipLocked) = true)
         (child : SetOperandValid profile catalog params env q columns uses) :
         SetOperandValid profile catalog params env {body := .fetchWithTies q} columns uses

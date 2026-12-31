@@ -30,6 +30,12 @@ NATIVE = {"42P01": 3625, "00000": 313, "42704": 19, "42883": 12, "42703": 5}
 EARLIER = REGISTRY.with_name("postgresql-2026-12-15-earlier-selects.json")
 EARLIER_SHA = "edc6265ce239a6e9a5974fc6d96d5d9240b83d1da9141d02eebc581d10fb83aa"
 
+# The frozen inventories predate comma-list rendering. Pin the complete
+# ordered source/rendering pairs before live replay, including the unchanged
+# pairs. Archived receipts can match only a complete earlier inventory.
+BINDING_PAIRS = "333a6b805e091c62233ceeb44f2d08c9e2a02447ba73c1d84caa0c7e518bc8aa"
+EARLIER_PAIRS = "2c329b61d120323de4c7e6a3edf1ecca794346222ed8b7e465a94918cef42ed8"
+
 
 def sha(text):
     return hashlib.sha256(text.encode()).hexdigest()
@@ -42,9 +48,15 @@ def snapshot(value):
 OPEN_INDEX = ROOT / "docs/corpus/typed-coverage-v0.37/2026-12-15-functions/open-obligations.tsv"
 OPEN_SHA = "6a0fcd157308601e8cfefba83789a25f7d24df970ff7926709e5d59400f8f3c6"
 OPEN_NATIVE = "ad44b0df9b398f17faabd70640e400d7fb8d6a14adec323d85091d4e4e36a9d8"
+OPEN_LIST_PAIRS = "2cbb94a0333a5185378f35f4f5debbf766c978a8a98562145ef5f721ee6a6b5e"
+OPEN_LIST_NATIVE = "8423694b8332813cf1b1363978bc9f04d4e94593d7f8bc5043386fc8ed02b687"
 
 
-def previous_queries(source):
+def pair_hash(entries):
+    return sha("".join(key + sha(row["canonical"]) for key, row in entries))
+
+
+def previous_queries(source, *, allow_archived=False):
     """Freeze the last open SELECT cohort independently of current statuses."""
     data = OPEN_INDEX.read_bytes()
     require(hashlib.sha256(data).hexdigest() == OPEN_SHA, "changed previous open index")
@@ -54,8 +66,10 @@ def previous_queries(source):
     selected = sorted(((sha(r["sql"]), r) for r in source["rows"]
                        if r["native"] == "accepted" and r["nativeNodeOrState"] == "SelectStmt"
                        and sha(r["sql"]) in expected), key=lambda pair: pair[0])
-    require(len(selected) == len(expected) == 1088 and
-            {k: sha(r["canonical"]) for k, r in selected} == expected, "changed prior SELECT inputs")
+    require(len(selected) == len(expected) == 1088 and {k for k, _ in selected} == expected.keys() and
+            (pair_hash(selected) == OPEN_LIST_PAIRS or
+             (allow_archived and {k: sha(r["canonical"]) for k, r in selected} == expected)),
+            "changed prior SELECT inputs")
     return selected
 
 
@@ -63,9 +77,10 @@ def validate_queries(source, report):
     """Keep native outcomes even while the contract defers a query.
     This cohort overlaps the binding audit. Never add its size to coverage.
     """
-    entries = previous_queries(source)
+    entries = previous_queries(source, allow_archived=True)
+    native_pin = OPEN_LIST_NATIVE if pair_hash(entries) == OPEN_LIST_PAIRS else OPEN_NATIVE
     results = report["previouslyOpenSelects"]
-    require(len(entries) == len(results) and snapshot(results) == OPEN_NATIVE, "changed paired SELECT observations")
+    require(len(entries) == len(results) and snapshot(results) == native_pin, "changed paired SELECT observations")
     resolved = report.get("resolvedSelects")
     require(isinstance(resolved, dict) and set(resolved) == {
         k for k, r in entries if r["emptyCatalogContract"]["status"] != "unsupported"
@@ -85,11 +100,11 @@ def validate_queries(source, report):
             require(isinstance(forms, dict) and set(forms) == {"source", "canonical"} and
                     forms["source"] == forms["canonical"], ("different public SELECT decisions", key))
             check_tiers(forms["source"], contract, native, True, key)
-    return {"resolvedPairs": len(resolved), "priorIndexSha256": OPEN_SHA, "pairsSha256": OPEN_NATIVE, "inputs": len(entries),
+    return {"resolvedPairs": len(resolved), "priorIndexSha256": OPEN_SHA, "pairsSha256": native_pin, "inputs": len(entries),
             "contracts": statuses, "remainingByNativeSqlstate": pending}
 
 
-def registry(rows):
+def registry(rows, *, allow_archived=False):
     raw = REGISTRY.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == REFERENCE, "changed prior binding inventory")
     baseline = strict_json(raw)
@@ -106,8 +121,9 @@ def registry(rows):
         prior = {"status": baseline["priorStatus"], "profile": baseline["profiles"][symbol],
                  "code": baseline["priorCode"]}
         selected[key] = (r, prior, baseline["observations"][next(ids)])
-    pairs = "".join(key + sha(r["canonical"]) for key, (r, _, _) in selected.items())
-    require(len(selected) == sum(NATIVE.values()) and next(ids, None) is None and sha(pairs) == baseline["pairHashesSha256"],
+    pairs = pair_hash((key, r) for key, (r, _, _) in selected.items())
+    require(len(selected) == sum(NATIVE.values()) and next(ids, None) is None and
+            (pairs == BINDING_PAIRS or (allow_archived and pairs == baseline["pairHashesSha256"])),
             "changed relation-binding cohort or canonical rendering")
     require(Counter(state(o) for _, _, o in selected.values()) == NATIVE, "changed prior native states")
     return selected
@@ -117,7 +133,7 @@ def state(observation):
     return "00000" if observation["status"] == "described" else observation["sqlstate"]
 
 
-def earlier_selects(rows):
+def earlier_selects(rows, *, allow_archived=False):
     """Other previously decided SELECTs outside the December 11 progress replay.
 
     Reconstruct the eight audited replacements and one refined diagnostic.
@@ -147,16 +163,16 @@ def earlier_selects(rows):
                                      code="postgresql.42883"), ("length diagnostic drift", key))
             prior = dict(contract, code="function_signature")
         selected[key] = (row, prior)
-    pairs = "".join(key + sha(r["canonical"]) for key, (r, _) in selected.items())
+    pairs = pair_hash((key, r) for key, (r, _) in selected.items())
     require(len(selected) == 2532 and len(review) == 8 and review.keys() <= selected.keys()
-            and sha(pairs) == baseline["pairHashesSha256"]
+            and (pairs == EARLIER_PAIRS or (allow_archived and pairs == baseline["pairHashesSha256"]))
             and snapshot({k: old for k, (_, old) in selected.items()}) == baseline["priorContractsSha256"],
             "changed earlier SELECT population, rendering or prior decision")
     return selected, baseline
 
 
 def validate_earlier(source, report):
-    selected, baseline = earlier_selects(source["rows"])
+    selected, baseline = earlier_selects(source["rows"], allow_archived=True)
     require(report["earlierRegistrySha256"] == EARLIER_SHA, "mixed earlier SELECT registry")
     observations, counts = {}, Counter()
     for (key, (row, prior)), receipt in zip(selected.items(), report["earlierSelects"], strict=True):
@@ -188,11 +204,11 @@ def validate_earlier(source, report):
 
 def cohort(source):
     rows = source["rows"] if isinstance(source, dict) else source
-    return {key: r for key, (r, _, _) in registry(rows).items()}
+    return {key: r for key, (r, _, _) in registry(rows, allow_archived=True).items()}
 
 
 def mismatches(rows):
-    return {key: obs for key, (_, _, obs) in registry(rows).items() if state(obs) != "42P01"}
+    return {key: obs for key, (_, _, obs) in registry(rows, allow_archived=True).items() if state(obs) != "42P01"}
 
 
 def check_decision(contract, native, key):
@@ -284,7 +300,7 @@ def validate(source, report, vendored_sha256=None):
             re.fullmatch("[0-9a-f]{64}", report["vendoredReportSha256"]) and
             (vendored_sha256 is None or report["vendoredReportSha256"] == vendored_sha256),
             "wrong source report, parser, or PostgreSQL version in relation audit")
-    selected = registry(source["rows"])
+    selected = registry(source["rows"], allow_archived=True)
     require(len(report["rows"]) == len(selected), "wrong relation audit receipt count")
     statuses, corrected, changed = Counter(), 0, 0
     for (key, (row, prior, native)), receipt in zip(selected.items(), report["rows"], strict=True):
@@ -326,6 +342,7 @@ def main():
             and source["sha256"]["postgres"] == identities["postgresSha256"], "stale relation audit inputs")
     tasks = list(registry(source["rows"]).items())
     earlier, _ = earlier_selects(source["rows"])
+    cohort_queries = previous_queries(source)
     require(earlier.keys().isdisjoint(k for k, _ in tasks), "overlapping SELECT audit")
     rows, cache = [], {}
     with connection(args) as pg, psycopg.connect(
@@ -350,7 +367,6 @@ def main():
                               "canonicalNative": observe(conn, row["canonical"], cache)})
         # Freeze Parse/Describe for the full previous cohort. Independently
         # compare both public spellings of every decision since that snapshot.
-        cohort_queries = previous_queries(source)
         decided = [(k, r) for k, r in cohort_queries if r["emptyCatalogContract"]["status"] != "unsupported"]
         pairs = pool.map(lambda entry: public_pair(args.binary, (entry[1], None, None)), decided)
         resolved = {k: {"source": a, "canonical": b} for (k, _), (a, b) in zip(decided, pairs, strict=True)}

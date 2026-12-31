@@ -84,7 +84,8 @@ private def range? (src : Advanced.From) : Option Range := do
 
 private def sources? : Option Advanced.From → Option (List Range)
   | none => some []
-  | some (.join .cross a b .none) => do
+  | some (.join .cross a b .none)
+  | some (.join .cross a b .comma) => do
     let l ← range? a
     let r ← range? b
     guard (l.name != r.name)

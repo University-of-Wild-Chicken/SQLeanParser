@@ -160,7 +160,7 @@ def lateral? : Advanced.Query → Option Lateral
     let ⟨.select s,[],false,[],none,none,[],false⟩ := sub | none
     guard (!prohibited s && exposure s && alias.all NominalContract.nameOK && names.all NominalContract.nameOK)
     let onClause ← match kind,cond with
-      | .cross,.none => some none
+      | .cross,.none | .cross,.comma => some none
       | .inner,.on e | .left,.on e => some (some e)
       | _,_ => none
     return ⟨left,kind,s,alias,names,onClause,items,pred,terms⟩

@@ -14,11 +14,11 @@ from check_polymorphic_source_calls import digest, encoded, population
 from check_postgresql_grammar_cli import require
 from check_postgresql_cli import sql_identifier
 from check_sql_polymorphic_families_cli import (
-    COMMON, SIMPLE, REVIEWED, assurance, definition, observe, vectors,
+    COMMON, SIMPLE, REVIEWED, assurance, canonical_pin, definition, observe, vectors,
 )
 
 
-def declarations(binary):
+def declarations(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
     require(digest(encoded([[r["sqlSha256"], r["canonicalSha256"]] for r in rows])) == REVIEWED,
             "unexpected upstream inputs")
@@ -26,7 +26,7 @@ def declarations(binary):
         sql = definition(row)
         item = typed(binary, sql)
         canonical = item["canonical"]
-        require(digest(canonical.encode()) == row["canonicalSha256"], "unreviewed rendering")
+        require(digest(canonical.encode()) == canonical_pin(row, baseline=baseline), "unreviewed rendering")
         printed = typed(binary, canonical)
         require(item["ast"] == printed["ast"] and printed["canonical"] == canonical, "changed typed tree")
         proc = item["static"]["outputRoutine"]

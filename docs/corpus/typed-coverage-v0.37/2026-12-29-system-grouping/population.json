@@ -1,0 +1,105 @@
+{
+  "combined": {
+    "contexts": 169175,
+    "distinctSources": 86090,
+    "resolved": 163653,
+    "resolvedStates": {
+      "00000": 109092,
+      "42601": 92,
+      "42702": 90,
+      "42703": 322,
+      "42725": 2784,
+      "42803": 1473,
+      "42804": 184,
+      "42809": 1300,
+      "42846": 82,
+      "42883": 47988,
+      "42P10": 246
+    },
+    "retained": 5522
+  },
+  "contexts": 7680,
+  "contextsSha256": "f31d0ca573effee3007e779e3d654c6da9bc017ac6ef49a4326c8a4f18c0e048",
+  "deferred": 0,
+  "distinctSources": 1386,
+  "groups": {
+    "visible-system-grouping": {
+      "contexts": 3480,
+      "contextsSha256": "39b785c250ecc93bf3f0a0cd8c785ce40607f1d4737ce663ea509b41b3b8e217",
+      "distinctSources": 174,
+      "resolvedStates": {
+        "00000": 792,
+        "42601": 44,
+        "42703": 44,
+        "42725": 14,
+        "42803": 244,
+        "42804": 6,
+        "42809": 44,
+        "42883": 2248,
+        "42P10": 44
+      }
+    },
+    "visible-system-grouping-aggregates": {
+      "contexts": 1152,
+      "contextsSha256": "4b36b5d3e8976ce4f339497f7eb1a128ceb4c328c2be9e0d069c5ff32eb6d0a2",
+      "distinctSources": 144,
+      "resolvedStates": {
+        "00000": 688,
+        "42601": 48,
+        "42803": 304,
+        "42804": 48,
+        "42883": 64
+      }
+    },
+    "visible-system-grouping-bodies": {
+      "contexts": 2268,
+      "contextsSha256": "498299618facaa211d87048438128f1b59eed4be72a65e7983bc8f65de795592",
+      "distinctSources": 756,
+      "resolvedStates": {
+        "00000": 1134,
+        "42703": 162,
+        "42725": 36,
+        "42803": 603,
+        "42804": 9,
+        "42883": 162,
+        "42P10": 162
+      }
+    },
+    "visible-system-grouping-edges": {
+      "contexts": 780,
+      "contextsSha256": "abd7dd33ada404d6341c58a84175dce202973fb1b07d692f18d0a306895acdd4",
+      "distinctSources": 312,
+      "resolvedStates": {
+        "00000": 200,
+        "42702": 70,
+        "42703": 110,
+        "42803": 240,
+        "42804": 40,
+        "42883": 80,
+        "42P10": 40
+      }
+    }
+  },
+  "includedGroupControls": 18,
+  "resolved": 7680,
+  "resolvedStates": {
+    "00000": 2814,
+    "42601": 92,
+    "42702": 70,
+    "42703": 316,
+    "42725": 50,
+    "42803": 1391,
+    "42804": 103,
+    "42809": 44,
+    "42883": 2554,
+    "42P10": 246
+  },
+  "retained": 0,
+  "separatePrimaryKeyControls": {
+    "contexts": 6,
+    "contextsSha256": "30b22dde079bfe2f51a099b2f63c315de3e7f690398daf1c9b66835e6b7132a1",
+    "deferred": 6,
+    "nativeChecks": 24,
+    "nativeSha256": "d2f8079aa7cec01219e987221b7b8931f082660139bbb02bcc1d66b1e250b962"
+  }
+}

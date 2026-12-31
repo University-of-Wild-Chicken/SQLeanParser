@@ -409,7 +409,14 @@ theorem set {l r : Advanced.Query}
     exact ⟨.operand left,.operand right⟩
   | recursiveWith ne => exact False.elim (ne rfl)
 
+theorem commaProduct (h : Source (some (.join .cross l r .comma)) ts) :
+    Source (some (.join .cross l r .none)) ts := by
+  obtain ⟨_,_,_,_,src⟩ := h
+  cases src with
+  | comma product => exact ⟨_,_,_,_,product⟩
+
 theorem joined {cond : Advanced.JoinCondition} (present : cond ≠ Advanced.JoinCondition.none)
+    (explicit : cond ≠ .comma)
     (h : Source (some (.join kind l r cond)) ts) : Source (some l) ts ∧ Source (some r) ts := by
   obtain ⟨_,_,_,_,src⟩ := h
   cases src with

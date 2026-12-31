@@ -18,14 +18,15 @@ from check_postgresql_cli import sql_identifier
 from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import definition, observe
 
-INPUTS = "e056d8ed8bb1147d2a4c24c8bbbfb3e64b45a06d8e99f41d52575abdad228ea8"
+LEGACY_INPUTS = "e056d8ed8bb1147d2a4c24c8bbbfb3e64b45a06d8e99f41d52575abdad228ea8"
+INPUTS = "ceb8274af49a1c7b26c03aba0b352a23edbceef39139abffa051b24048be94f5"
 RESULTS = "288c0a0acda216770cca7a53c6399ae027d3ff1ceaaa1f360a8ba2e3b98c5b3e"
 LINES = (10, 19, 27, 37, 52, 60, 68, 78, 93, 106)
 
 
-def cases(binary):
+def cases(binary, *, baseline=False):
     rows = population(json.loads(BASE.read_bytes()), "sql")
-    declarations = list(functions(binary))
+    declarations = list(functions(binary, baseline=baseline))
     originals = {forms[0]: (forms, proc) for forms, proc in declarations}
     for index, line in enumerate(LINES, 27):
         row = rows[index]
@@ -163,9 +164,10 @@ def main():
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--baseline", action="store_true")
     args = parser.parse_args()
-    batch = list(cases(args.binary))
+    input_pin = LEGACY_INPUTS if args.baseline else INPUTS
+    batch = list(cases(args.binary, baseline=args.baseline))
     inputs = [(kind, n, forms, sql) for kind, n, forms, _, sql in batch]
-    require(len(inputs) == len(set(inputs)) == 168 and digest(encoded(inputs)) == INPUTS,
+    require(len(inputs) == len(set(inputs)) == 168 and digest(encoded(inputs)) == input_pin,
             ("target list population changed", len(inputs), digest(encoded(inputs))))
     results, seen = [], set()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db, ThreadPoolExecutor(max_workers=4) as pool:

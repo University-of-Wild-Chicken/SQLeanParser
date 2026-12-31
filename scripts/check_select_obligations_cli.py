@@ -121,7 +121,8 @@ PENDING = {
         37137 37235-37237 37239-37243 37245-37247 37249-37252 37254-37264 37268-37269 37272-37273"""), ("unsupported", "table_function_descriptor")),
 }
 
-COMPACT_FORMS = "6b5ed7cf658a1597e5c445e086233e76958ffea2c71fa18442c3001549ac8e91"
+COMPACT_FORMS = "594d0061d6d66ec43543eabc521275c8fb222d657910ccb02528abc3318ae0d2"
+COMPACT_BASELINE_FORMS = "6b5ed7cf658a1597e5c445e086233e76958ffea2c71fa18442c3001549ac8e91"
 COMPACT_PRIOR = "fd622438c979ce4495f58f14e84d7e9d96380559fba49453362f31a06344a4ae"
 COMPACT_CURRENT = "bd0002d31f080c3d0bef0e55b6b4e99550c4dc91ab8899a591ec95be38afa1d9"
 SEARCH_PLANS = "f0089acf9cdcf9e7b71e24b143930c04d56dcae4f8cb586f5317a7df43deff6b"
@@ -196,9 +197,17 @@ JOINT_ANSWERS = {
         36704 36964-36972 36987 37129 37141-37144 37285-37289 37745"""), ("valid", None)),
 }
 
-JOINT_FORMS = "f96f71af977b69aeb32b4def6ab933c87b4fc983b90c23c2b6b3ece02fa19992"
+JOINT_FORMS = "255c65ba6102e32339964bff8c88344533bffd9bba48865ffb21ca03620d4cc9"
+JOINT_BASELINE_FORMS = "f96f71af977b69aeb32b4def6ab933c87b4fc983b90c23c2b6b3ece02fa19992"
 JOINT_PRIOR = "f1179cc6316856a72f2277235ea00987d05accd1e48b06bc53ce24f87b9cc44c"
-JOINT_CURRENT = "850b4604128b00a82a49a20606a0a019a73d93ed864deb9015d0fc9659ff5255"
+# These 32 valid expressions now have direct basic SELECT derivations.
+# Their descriptors must still match PostgreSQL under the joint catalog.
+JOINT_BASIC = set(ids("""
+    18805-18807 20094-20098 20130 20134 34589-34594 35638 36082-36084
+    36114 36704 36964-36972 36987"""))
+# The nine to_json calls have a separate executable derivation.
+JOINT_EXPANDED = set(range(36964, 36973))
+JOINT_CURRENT = "73a1996f63fa5492efe5034eb39cb79c75a22ebfc777f7c7f279814aedafc97a"
 JOINT_KEPT = "8b4e04fea6771f654f2374370a00c52ac3ec913d26a397991f309df2390d907d"
 JOINT_NATIVE = "69fe3c16495b198d6e2c00b5f46fcf7ed3a8590f02193d7fec79bb09041aa5c2"
 JOINT_CHECKED = "9078be41ab071b3f89b26e0d5daf9d36a0a833a519970ff099d2752b015c32de"
@@ -282,9 +291,13 @@ def native(db, sql):
     return [state, [[desc.fname(i).decode(), desc.ftype(i), desc.fmod(i)] for i in range(desc.nfields)]]
 
 
-def inspect(row, joint, columns):
-    require(row["profile"] == (JOINT if joint else PROFILE) and row["externalConditions"] and
-            bool(row.get("derivationProfile")) == joint, row)
+def inspect(row, joint, columns, *, basic=False):
+    if basic:
+        require(joint and row["profile"] == "sqlean-basic-select-v0.37" and row["status"] == "valid"
+                and "externalConditions" not in row and "derivationProfile" not in row, row)
+    else:
+        require(row["profile"] == (JOINT if joint else PROFILE) and row["externalConditions"] and
+                bool(row.get("derivationProfile")) == joint, row)
     if row["status"] == "valid":
         descriptor = [[col["name"], OIDS[col["type"]], -1] for col in row["outputColumns"]]
         require(row["typePrecision"] == "exact" and row["catalogUnchanged"] and
@@ -297,11 +310,13 @@ def inspect(row, joint, columns):
 def upstream(args, path, db, texts, joint):
     if joint:
         schema, selected, expected, pending = COMBINED, JOINT_REVIEW, JOINT_ANSWERS, {}
-        forms_pin, row_pin = JOINT_FORMS, JOINT_PRIOR if args.baseline else JOINT_CURRENT
+        forms_pin = JOINT_BASELINE_FORMS if args.baseline else JOINT_FORMS
+        row_pin = JOINT_PRIOR if args.baseline else JOINT_CURRENT
         kept_pin, pg_pin, checked_pin = JOINT_KEPT, JOINT_NATIVE, JOINT_CHECKED
     else:
         schema, selected, expected, pending = EMPTY, COMPACT_REVIEW, COMPACT_ANSWERS, PENDING
-        forms_pin, row_pin = COMPACT_FORMS, COMPACT_PRIOR if args.baseline else COMPACT_CURRENT
+        forms_pin = COMPACT_BASELINE_FORMS if args.baseline else COMPACT_FORMS
+        row_pin = COMPACT_PRIOR if args.baseline else COMPACT_CURRENT
         kept_pin, pg_pin, checked_pin = COMPACT_KEPT, COMPACT_NATIVE, COMPACT_CHECKED
     require((len(selected), len(expected), len(pending)) ==
             ((1090, 626, 0) if joint else (4315, 4, 2434)) and
@@ -394,6 +409,10 @@ def upstream(args, path, db, texts, joint):
         plans = [(i, row.pop("staticContract", None)) for i, row in zip(selected, rows, strict=True) if i in search]
         require(len(plans) == 151 and digest(plans) == SEARCH_PLANS, "conditional search projections changed")
     require(digest(items) == forms_pin and digest(rows) == row_pin, "SELECT static or spelling drift")
+    if joint and not args.baseline:
+        basic = {i for i, row in zip(selected, rows, strict=True)
+                 if i in expected and row["profile"] == "sqlean-basic-select-v0.37"}
+        require(len(basic) == 32 and basic == JOINT_BASIC, ("basic SELECT derivations changed", basic))
     cases, answers, kept, observations = [], [], [], []
     for item, row in zip(items, rows, strict=True):
         i, sql, form = item
@@ -417,7 +436,7 @@ def upstream(args, path, db, texts, joint):
             require((state == "00000") == (expected[i][0] == "valid"), (i, result))
             if not args.baseline:
                 require(answer == expected[i], (i, row))
-                inspect(row, joint, columns)
+                inspect(row, joint, columns, basic=joint and i in JOINT_BASIC)
             cases.append(item)
             answers.append(row)
         if i in {25092, 25093}:
@@ -430,7 +449,7 @@ def upstream(args, path, db, texts, joint):
     if args.baseline:
         previous(args.binary, path, cases, answers, checked_pin)
     else:
-        direct(args.binary, path, cases, answers)
+        direct(args.binary, path, cases, answers, expanded_indices=JOINT_EXPANDED if joint else ())
     print("PostgreSQL 16.15", "joint" if joint else "tables", "decisions", len(cases),
           "pending", len(pending), "native", dict(Counter(v[0] for _, v in observations)))
 

@@ -1,0 +1,40 @@
+{
+  "binarySha256": "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130",
+  "catalogControls": 5,
+  "contexts": 108,
+  "contextsSha256": "b3c25d7c6689c24cf6f29b7b36fafd92062f4ed1f647d938ad97cedee7b4b16d",
+  "counts": {
+    "invalid": 4,
+    "unsupported": 18,
+    "valid": 86
+  },
+  "driverSha256": "322912a423214f9c32553932d1d5c7067adf9fb165625525f4c30d506a81862b",
+  "families": {
+    "boundary": 22,
+    "derived": 4,
+    "dispersion": 30,
+    "lateral": 10,
+    "membership": 6,
+    "sample": 12,
+    "tid": 8,
+    "wholeRow": 16
+  },
+  "nativeSha256": "2655d659eda439ad291c73edc4a2cdee6382eef7ffeb32df75c1eda342cd94e0",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "3fcdde1b68e9a0f3e14d4f670b9738de69adc6f40c1e29274908f225c195c3e7",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 86,
+    "42601": 1,
+    "42703": 5,
+    "42704": 1,
+    "42712": 1,
+    "42803": 2,
+    "42804": 1,
+    "42883": 3,
+    "42P01": 4,
+    "42P10": 2,
+    "XX000": 2
+  },
+  "syntaxSha256": "1fd4cceb03df2337a8afcf5a73350c34380b28e30ea383fcc34d5cc76232e048"
+}

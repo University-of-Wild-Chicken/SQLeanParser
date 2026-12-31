@@ -32,6 +32,9 @@ RESOLVED = ids("""
 """)
 PAIRS = "740a60d6169c08a1065eb375c18bc346fee0a7cc387d859e840417fffa19dc5d"
 TREES = "0d8bf104b0a2af7927d5f116c4e027bc0a36906718cbd9d21836bd0144a73ce9"
+# Current syntax distinguishes comma-separated FROM items from CROSS JOIN.
+LIST_PAIRS = "fb06030aae1936cda08695f33cfe68d82784810509a4ca9e4ddeaca7964a7b56"
+LIST_TREES = "f4ade648d9289d050371e514409767c57ac27a84791b6159ec066ad1c6319295"
 PRIOR = "e072444c5fe4b9330ff8ac872a38f793aabd4a0c5fb3ce6577df1475c6ce9a4a"
 CURRENT = "41a42e8d9c7989020f843bd1326c3b55e150f613509c45e8aca8ee3a0da94d89"
 NATIVE = "f38eb8ef5397808682f4098ff8fed51cfa6de6e5afe43627fb386a9becf7cce1"
@@ -97,9 +100,11 @@ def replay(args, path, db):
     queries = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, queries)
     pairs = list(zip(REVIEWED, queries, forms, strict=True))
-    require(len(pairs) == 125 and digest(pairs) == PAIRS, "catalog query or rendering changed")
+    legacy = args.baseline
+    require(len(pairs) == 125 and digest(pairs) == (PAIRS if legacy else LIST_PAIRS),
+            "catalog query or rendering changed")
     trees = [doc["ast"] for doc in typed(args.binary, path, queries, EMPTY)]
-    require(digest(trees) == TREES, "catalog AST drift")
+    require(digest(trees) == (TREES if legacy else LIST_TREES), "catalog AST drift")
     require(digest([previous(i) for i in REVIEWED]) == PRIOR, "historical SELECT inventory drift")
     if args.baseline:
         require(digest(rows) == PRIOR, "baseline results changed")

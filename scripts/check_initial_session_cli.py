@@ -24,7 +24,7 @@ PROFILES = {
 WARNING = "SET CONSTRAINTS can only be used in transaction blocks"
 # Six node families. Only COMMIT/ROLLBACK PREPARED from TransactionStmt.
 # All successful DECLAREs in this set hold a single integer constant.
-REVIEWED = "e1f1b17f36af89596310a2551a4f98a9fd822dc51bbc6322db44f3ec9a4d919c"
+REVIEWED = "f8539b330acd5d1d9e90351aac7b1f892029e4fd926347d95fc0803918a7db32"
 _authorized = set()
 
 

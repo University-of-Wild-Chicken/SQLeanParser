@@ -1,0 +1,87 @@
+{
+  "binarySha256": "46493d4bd3cdaed2278c660023677aac543d1e8810d6935a4dcc43622849195e",
+  "counts": {
+    "invalid": 1694,
+    "unsupported": 13894,
+    "valid": 1352
+  },
+  "deferredByReason": {
+    "aggregate_query": 291,
+    "aggregate_representation": 60,
+    "table_function_call": 1100,
+    "table_function_descriptor": 12443
+  },
+  "inputsSha256": "6b4fb4fd7d8140a64ab559ad73570df17fcff2efa10397635114e0b28205dbfc",
+  "reportsSha256": "b687319af68acad795456ed56818a80ade4565b67f1f25de4ec58b822f0d915f",
+  "retainedIntervals": [
+    [
+      0,
+      19
+    ],
+    [
+      20,
+      1460
+    ],
+    [
+      1784,
+      1969
+    ],
+    [
+      12993,
+      12994
+    ],
+    [
+      13005,
+      13006
+    ],
+    [
+      13017,
+      13018
+    ],
+    [
+      13029,
+      13030
+    ],
+    [
+      13041,
+      13042
+    ],
+    [
+      13053,
+      13054
+    ],
+    [
+      13065,
+      13066
+    ],
+    [
+      13077,
+      13078
+    ],
+    [
+      13089,
+      13090
+    ],
+    [
+      13101,
+      13102
+    ],
+    [
+      13113,
+      13114
+    ],
+    [
+      13125,
+      13126
+    ],
+    [
+      14999,
+      16303
+    ],
+    [
+      16585,
+      16671
+    ]
+  ],
+  "retainedSha256": "707a59058a94d365662830814811439dfa2e4a7c1e46a891a1d6ebb8c6d75189"
+}

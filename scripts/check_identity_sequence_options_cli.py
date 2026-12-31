@@ -179,9 +179,11 @@ def main():
                 check_storage(initial, native, False)
                 check_storage(supplied, native, True)
             else:
-                require(initial["status"] == expected and supplied["status"] == "unsupported", (sql, initial, supplied))
+                require(initial["status"] == supplied["status"] == expected, (sql, initial, supplied))
                 if expected == "invalid":
-                    require(initial["diagnostic"]["code"] == "postgresql." + code, (sql, initial))
+                    require(initial["diagnostic"]["code"] == supplied["diagnostic"]["code"] == "postgresql." + code,
+                            (sql, initial, supplied))
+                    require(supplied["tableDeclarationAction"]["rule"] == "storage-refusal", (sql, supplied))
             observations.append(dict(sql=sql, canonical=form, native=native, initial=initial["status"],
                                      compact=supplied["status"],
                                      astSha256=sha256(json.dumps(item["ast"], sort_keys=True).encode()).hexdigest()))

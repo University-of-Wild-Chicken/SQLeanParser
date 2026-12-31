@@ -100,15 +100,17 @@ def upstream(args, path, db):
     require((forms, rows) == paired(args.binary, path, dict(EMPTY, rawModeVariables=[]), texts),
             "empty raw variables changed the SELECT inputs")
     items = list(zip(ids, texts, forms, strict=True))
-    require(len(set(ids)) == 178 and
-            digest(items) == "f5c1ffa8d5ceb412b959456c6803ae9b94e4c7c83e2cf43ed292d89d1b00a247",
-            "unreviewed SELECT inputs")
+    before = args.baseline or args.before_required_calls
+    historical = before or args.before_select_requirements or args.before_obligations
+    forms_pin = ("f5c1ffa8d5ceb412b959456c6803ae9b94e4c7c83e2cf43ed292d89d1b00a247"
+                 if historical else
+                 "f4c639fa05c5130bbd7f4130016f4a0b3ca3027d09ef888791ee6395fefc831b")
+    require(len(set(ids)) == 178 and digest(items) == forms_pin, "unreviewed SELECT inputs")
     held = [(i, row) for i, row in zip(ids, rows, strict=True) if i in KEPT]
-    if not (args.baseline or args.before_required_calls or args.before_select_requirements or args.before_obligations):
+    if not historical:
         from check_select_requirements_cli import restore_compact_controls
         held = restore_compact_controls(held, 13)
     unchanged = [(i, r) for i, r in held if i not in {25074, 25081, 25132}]
-    before = args.baseline or args.before_required_calls
     if before or args.before_select_requirements:
         require(len(unchanged) == 88 and digest(unchanged) ==
                 "76d5c098de650647dea277c496595a9e5309bc1fb9d74bd349e7c830743aa785",

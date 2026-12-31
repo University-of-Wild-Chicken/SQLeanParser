@@ -475,7 +475,8 @@ def pageRange (fields : List Field) (call : Advanced.Expr) : Option Plan := do
 
 def rangeSource : Advanced.From → Option Plan
   | .rangeFunction call none [] false false => pageRange [] call
-  | .join .cross (.rangeFunction a none [] false false) (.rangeFunction b none [] true false) .none => do
+  | .join .cross (.rangeFunction a none [] false false) (.rangeFunction b none [] true false) .none
+  | .join .cross (.rangeFunction a none [] false false) (.rangeFunction b none [] true false) .comma => do
     let l ← pageRange [] a
     let r ← pageRange l.fields b
     let fs := l.fields ++ r.fields

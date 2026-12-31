@@ -231,6 +231,25 @@ private def checkItems (f : Frame) (parents : List Frame) :
     none
   | _ => none
 
+/-- Check keys and targets on a frame whose source binding was established
+separately, for example by a LATERAL derivation. -/
+structure BoundProjection (f : Frame) (items : List Advanced.SelectItem)
+    (cols : List OutputColumn) : Prop where
+  keys : ∃ types states, ExprListValid [] f.scope f.shape.keys types [] ∧
+    ExprCollationListValid .basicV37 [] f.scope f.shape.keys types states ∧
+    (types.zip states).all comparableKey = true
+  projection : Items f [] items cols
+
+def checkBoundProjection (f : Frame) (items : List Advanced.SelectItem) :
+    Option {cols // BoundProjection f items cols} := do
+  let typed ← (checkExprList 1024 [] f.scope f.shape.keys).toOption
+  let cs ← (checkCollationList 1024 .basicV37 [] f.scope f.shape.keys).toOption
+  if ok : typed.uses = [] ∧ cs.types = typed.types ∧
+      (typed.types.zip cs.derivations).all comparableKey = true then
+    let out ← checkItems f [] items
+    return ⟨out.val,⟨_,_,ok.1 ▸ typed.valid,ok.2.1 ▸ cs.valid,ok.2.2⟩,out.property⟩
+  none
+
 private def ordered (f : Frame) (out : List OutputColumn) (distinct : Bool)
     (orders : List Advanced.OrderBy) : Bool :=
   (!distinct || out.all sortable) && orders.all fun order =>

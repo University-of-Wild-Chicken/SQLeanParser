@@ -1,0 +1,63 @@
+{
+  "assuranceChecks": 2976,
+  "binarySha256": "41d62d4db97c8418b1dca03f9eb137b359b01bc6c604240190cbb92b7b777c43",
+  "bindingsSha256": "bd120ae20c4e944b345a912eea6ad5d3b954cd6a94413fa7241a0f2a387ced18",
+  "contexts": 744,
+  "contextsSha256": "5e12bf30f560ba0846e8c11a441e275369df33f07bcb6220463192b54528698b",
+  "deferred": 0,
+  "distinctSources": 186,
+  "driverSha256": "42265c80b51dfeda905d9bf09b8d949ab641edf10b0cc44583af5f78dfd2d112",
+  "innerCallChecks": 48,
+  "matrixDriverSha256": "919917a4eb53a40f8316643db0098c9e3b278d08e29f7f52a09683a8d0614261",
+  "nativeChecks": 1488,
+  "nativeSha256": "e21d3bc6aacaa026de32f5c5067b83e6415f8bf6a5727be09bf0a4a95519c6ee",
+  "nativeStates": {
+    "00000": 360,
+    "0A000": 24,
+    "42703": 48,
+    "42803": 24,
+    "42804": 24,
+    "42P10": 24,
+    "42P20": 240
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "d8924f93de4ec7bdc2d515d25d1d02486f28d16c1e70c0173221a8e90ebac749",
+  "priorReasons": {
+    "aggregate_having": 24,
+    "group_key": 24,
+    "whole_row_function": 360,
+    "window.declarations": 288,
+    "window_query": 48
+  },
+  "priorReportsSha256": "21326b760b613ec2b2d41c3435bad6fcd6f40666e362fc7d5ba085222b43448f",
+  "reportsSha256": "c9a57879dce4bb889b12f809601dd3e3e030a89ba0ad2937d4aad21139cf4634",
+  "resolvedStates": {
+    "00000": 360,
+    "0A000": 24,
+    "42703": 48,
+    "42803": 24,
+    "42804": 24,
+    "42P10": 24,
+    "42P20": 240
+  },
+  "retainedControls": {
+    "assuranceChecks": 480,
+    "contexts": 120,
+    "contextsSha256": "16a085c6d9270f9b4d062252d114f26bf86f4ce0dfe3261bd739c78b0b80b8f2",
+    "nativeChecks": 240,
+    "nativeStates": {
+      "42704": 48,
+      "42P20": 72
+    },
+    "reportsSha256": "237fd79952fc7f7c292defa1a2865bb8268d7ac810c8f773680a5701b234f668",
+    "typedChecks": 240
+  },
+  "serverVersion": 160015,
+  "sharedDriverSha256": "2de06e1fb267c81eb9872e0cdb48050d919a9d65beb04f9f3cb3585930465642",
+  "sourcesSha256": "892c682a3501967df48dc6fb0cd166845dc7f4ea0c23cb86e93dbf1398f73191",
+  "surveyDriverSha256": "d589883e9e414f425d77c82cca44419a150e422c62d49b5441120c91e038aef8",
+  "syntaxSha256": "a65be0d765db71cbe58b44f61b86334980f2e2a8655c1a851d45936423a117d5",
+  "typedChecks": 1488,
+  "viewChecks": 720,
+  "viewsSha256": "43771622250a7f8073d5b2fff78103434e4d3b8ac1a69268514e31894272a6a2"
+}

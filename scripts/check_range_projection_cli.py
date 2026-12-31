@@ -19,6 +19,8 @@ from check_stock_call_inputs_cli import ids
 PROFILE = "sqlean-pg16-range-projection-v0.1"
 PAIRS = "0a12732dc64699736a5b76fd27de99569d9e5acc941d2ec606fddeb7a72aa3da"
 TREES = "93a67fe61fc3507e60c4c7a9927226f36b7fddd3e996dfd84be3b590d6e17bb9"
+LIST_PAIRS = "e463d65ef75b4ad5f37f1b60ef16d6a30768a2cb7bd42684a06f1e9b349ce137"
+LIST_TREES = "fd15935082f6e45223604d422e686f7c882bbc1aa1d37883ae253065904080c2"
 PRIOR = "4204d26045e32331abe6a3a72dc1382fa8d97d65d6ef803c93cf819e4a65467f"
 REVIEWED = ids("""
     16600-16611 16613-16623 16663 16675 16678-16681 16684-16686 16689-16696 16703-16706 16745-16748 16878-16879
@@ -164,10 +166,13 @@ def replay(args, path, texts, db, functions):
     sqls = [texts[i] for i in REVIEWED]
     forms, rows = paired(args.binary, path, EMPTY, sqls)
     pairs = list(zip(REVIEWED, sqls, forms, strict=True))
+    legacy = args.baseline or args.before_actions
     require(len(REVIEWED) == 1199 and len(REGISTERED) == 980 and len(RESOLVED) == 977
-            and digest(pairs) == PAIRS, "range projection population or spelling changed")
+            and digest(pairs) == (PAIRS if legacy else LIST_PAIRS),
+            "range projection population or spelling changed")
     entries = compare_typed(args.binary, path, sqls)
-    require(digest([e["ast"] for e in entries]) == TREES, "range AST changed")
+    require(digest([e["ast"] for e in entries]) == (TREES if legacy else LIST_TREES),
+            "range AST changed")
     by_index = dict(zip(REVIEWED, rows, strict=True))
     resolved = [(i, by_index[i]) for i in RESOLVED]
     if not args.baseline:

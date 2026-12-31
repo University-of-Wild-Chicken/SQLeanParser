@@ -1,0 +1,40 @@
+{
+  "bodyPrograms": 1440,
+  "combined": {
+    "contexts": 99074,
+    "distinctSources": 39641,
+    "resolved": 99058,
+    "resolvedStates": {
+      "00000": 87887,
+      "42725": 75,
+      "42803": 4,
+      "42804": 74,
+      "42809": 400,
+      "42883": 10618
+    },
+    "sharedContexts": 0,
+    "sharedSources": 5309
+  },
+  "contexts": 12392,
+  "contextsSha256": "b00d45dcd77fe8231d672795338379ad0b87e8400322da482be5ce49b508e101",
+  "controls": 16,
+  "deferred": 3,
+  "distinctSources": 12389,
+  "otherNames": 2654,
+  "resolved": 12386,
+  "resolvedStates": {
+    "00000": 1370,
+    "42803": 2,
+    "42809": 396,
+    "42883": 10618
+  },
+  "retained": 3,
+  "sourceOverlap": [
+    "SELECT array_agg(m.*) AS v FROM public.measurements AS m",
+    "SELECT pg_catalog.array_agg(m.*) AS v FROM public.measurements AS m",
+    "SELECT pg_column_size(m) AS v FROM public.measurements AS m"
+  ],
+  "stockNames": 2694,
+  "stockQueries": 10936,
+  "unaryCandidates": 40
+}

@@ -1,0 +1,74 @@
+{
+  "assuranceChecks": 316,
+  "binarySha256": "06c5a70ab952732e0b5a075645f58d74ebf0126857fd6e6e4eecec7c8d91ab01",
+  "checked": {
+    "checked": 38,
+    "rejected": 41
+  },
+  "contexts": 79,
+  "contextsSha256": "48ebe94765fdd2a08b946f0d0e110979a99e4748c6d95cdd5194d5b58058d5c4",
+  "counts": {
+    "invalid": 20,
+    "unsupported": 21,
+    "valid": 38
+  },
+  "decidedStates": {
+    "00000": 38,
+    "42601": 1,
+    "42702": 1,
+    "42703": 2,
+    "42712": 1,
+    "42883": 1,
+    "42P01": 3,
+    "42P10": 11
+  },
+  "driverSha256": "0ddd09d0e88340268e0b0d96eded07ea10134c12283f76ca857a86ea038ad596",
+  "groups": {
+    "aliases": {
+      "invalid": 6,
+      "unsupported": 1,
+      "valid": 8
+    },
+    "lateral": {
+      "invalid": 8,
+      "unsupported": 2,
+      "valid": 4
+    },
+    "rows": {
+      "invalid": 1,
+      "unsupported": 9,
+      "valid": 10
+    },
+    "samples": {
+      "unsupported": 8,
+      "valid": 5
+    },
+    "series": {
+      "invalid": 5,
+      "unsupported": 1,
+      "valid": 11
+    }
+  },
+  "nativeChecks": 158,
+  "nativeSha256": "74027362289c5b5392b87a557b8e5c893287e1b2125aef3b71bb59b9c570ea1f",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "reportsSha256": "31106307f069a15d6f92817784be8d8a9c17d17b23cdd1fbe964193cbb6bbc28",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 39,
+    "0A000": 3,
+    "22003": 1,
+    "2202H": 1,
+    "22P02": 1,
+    "42601": 1,
+    "42702": 2,
+    "42703": 5,
+    "42704": 2,
+    "42712": 2,
+    "42883": 3,
+    "42P01": 7,
+    "42P10": 12
+  },
+  "syntaxSha256": "cdc9d8f04a14e334a2869dc6fa29cafbd4a16598f44404e7d14aa79b9f95979e",
+  "typedChecks": 158
+}

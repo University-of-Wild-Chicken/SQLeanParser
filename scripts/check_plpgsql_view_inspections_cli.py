@@ -138,7 +138,7 @@ def compare(args, path, forms, env, view, desc):
                 require(typed(args.binary, form, path)["static"]["bodyAssurance"] == doc, (form, env, doc))
 
 
-def controls(binary, path, population):
+def controls(args, path, population, db):
     originals = {mode: forms[0] for _, forms, mode, *_ in population}
     active = "SELECT 2::smallint AS val"
     base = environment([active], False)
@@ -167,8 +167,26 @@ def controls(binary, path, population):
         tests.append((form.replace(before, after), environment([text], True)))
     for form, env in tests:
         path.write_text(json.dumps(env))
-        doc = assurance(binary, form, "contract", path)
-        require(doc["status"] == "unsupported" and "viewInspection" not in doc, (form, env, doc))
+        doc = assurance(args.binary, form, "contract", path)
+        require("viewInspection" not in doc, (form, env, doc))
+        if env == {"tables": []} and not args.baseline:
+            # With no invocation, the compact catalog certifies two example
+            # commands. The caller's actual command is still unresolved.
+            bindings = [dict(tables=[], plpgsqlCommandText=f"SELECT {n} AS a", plpgsqlInitialCatalog=True)
+                        for n in (3, 7)]
+            require(doc["status"] == doc["creationAssurance"]["status"] == "valid"
+                    and doc["evidence"] == "declarative-derivation"
+                    and doc["commandContext"] == dict(bindings=bindings, installation="temporary",
+                         kind="dynamic", policy="checked-bindings", rule="view", schema="pg_temp")
+                    and doc["invocationAssurance"]["status"] == "unsupported"
+                    and doc["invocationAssurance"]["diagnostic"]["code"] == "plpgsql_dynamic_sql",
+                    (form, env, doc))
+            name, forms = next((name, forms) for name, forms, mode, *_ in population if mode == "prepared")
+            require(forms[0] == form, "prepared helper changed")
+            for binding in bindings:
+                native(db, name, forms, "prepared", binding["plpgsqlCommandText"])
+        else:
+            require(doc["status"] == "unsupported", (form, env, doc))
     return len(tests)
 
 
@@ -190,7 +208,7 @@ def main():
             compare(args, path, forms, env, view, desc)
             observations.append([forms, env, desc, returned])
             counts[mode, origin] += 1
-        held = controls(args.binary, path, population)
+        held = controls(args, path, population, db)
     result = digest(encoded(observations))
     print("PL/pgSQL view inspections", len(population), dict(sorted(counts.items())), "guards", held, result)
     require(result == NATIVE and held == 21, "changed view replay")

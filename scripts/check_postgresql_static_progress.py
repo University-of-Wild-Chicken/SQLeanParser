@@ -221,7 +221,7 @@ UTILITY_PREFIX = {
     "SecLabelStmt": r"SECURITY\s+LABEL\b",
     "CopyStmt": r'COPY\s+[\w."]+\s*(?:\([\w.,"\s]+\))?\s*(?:FROM\s+STDIN|TO\s+STDOUT)\b',
 }
-UTILITY_DIGEST = "6baa064f4bf7561f012d0cbd6d56fba19af98b66b495238139cc995bd2f778a1"
+UTILITY_DIGEST = "0ab5848c7a98bfab0c9a9078dfe73b28eededdf3b9488622bda99e5bb11edd79"
 CONCURRENT_DIGEST = "ddc3ecda2127ce39e5290531db6b09f0e7dbd1c16e5e35c5d32ff1dc13183733"
 SETTINGS_DIGEST = "f72c79dad70d82c7d0bbe5725b8e1fb19670f67209850a482c6f70012733da5e"
 MAINTENANCE = {"ReindexStmt", "VacuumStmt"}
@@ -580,11 +580,11 @@ INLINE_EXECUTION = {
         ("19e9defc2dd9e6a124241e7c447eabba16dc3db3c9548bb94d5c8c94d61c454c", None,
          ["schemax.tabley", '"SchemaX"."TableY"']),
     "9b36ae67445f0f6c167a4034259a647f2f5387c2b74a33912823cf1d4c370caf":
-        ("cb4a0b90dcd200639c1717777836b0ee47fd7abf0ceb55c679c3327b131bc149", "brinopers", []),
+        ("6c492b1c9f97b1f3ca3d5f291fbfbf652b3de110907b69483d7a21a63ea60c7d", "brinopers", []),
     "dea80a881e0fc6a6e9e596b655a724bb0d796bb756ee15297644948558e27104":
-        ("e7f3f448af9d3090f3696e0b4bacb5bb8c84c18202cbc013a271f8ca99e84931", "brinopers_bloom", []),
+        ("77c4de1fbd714d30a16b8f9d2c3fff1475f115e92912cbd94613f89e4051e021", "brinopers_bloom", []),
     "c74efa6e7aab92d12723c0f44d1cee5acba72425ed518d37de9665466c104e61":
-        ("c4712983dd807f07936fcefb93d68e663a738a81b819579dee160512a4a85254", "brinopers_multi", []),
+        ("84b94f2e522724dbaf0b1c6a2cd08c94569985c8d74d60d0f27bacdd58e49cee", "brinopers_multi", []),
     "d4e77c67b8f181a324b74ccf97b049498f8a697dfc538fb5be456daed2c8176a":
         ("f9ee6d7d8eb4512857f68b7637901f84893fdfefbfd2a4bf5fcab966c1cadab8", "clean_aborted_self", []),
 }

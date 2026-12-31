@@ -25,11 +25,11 @@ theorem ordinary (top : Top f q) (read : Read q ts) : Source f ts := by
     cases read with
     | query h =>
       cases h with
-      | fetchTies _ _ _ prior => exact select (.query prior)
+      | fetchTies _ _ _ _ prior => exact select (.query prior)
       | recursiveWith ne => exact False.elim (ne rfl)
     | operand h =>
       cases h with
-      | fetchTies _ _ _ prior => exact select (.operand prior)
+      | fetchTies _ _ _ _ prior => exact select (.operand prior)
       | recursiveWith ne => exact False.elim (ne rfl)
     | projection h => cases h
 
@@ -261,7 +261,7 @@ theorem original (ok : Source f ts) : Source (underlying f) ts := by
   obtain ⟨p,ps,scope,uses,src⟩ := ok
   have same : underlying f = f ∨ Source (underlying f) ts := by
     cases src with
-    | usingAlias raw => exact .inr ⟨_,_,_,_,raw⟩
+    | usingAlias raw | joinAlias raw => exact .inr ⟨_,_,_,_,raw⟩
     | _ => exact .inl rfl
   rcases same with eq | h
   · rw [eq]; exact ⟨_,_,_,_,src⟩

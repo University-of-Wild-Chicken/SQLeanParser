@@ -37,7 +37,8 @@ COMPACT = ids("""
     25097 25102-25104 25108 25110 25116 25118 25120 25125 25132 25137 25150 25170-25171 25175 25182
     25185 25187 34641 34904 35281-35283 36138 36164 36588-36589 36602-36603 36950 37740 37796-37799
     37801""")
-COMPACT_FORMS = "fb43dcf2d3b2a372ed484f7c1bbd5f6319c8d1582e5990d027accd4034dc093a"
+COMPACT_FORMS = "bca20a8200e7232dd86ecd0481dedfddb95d6035341ed03491e523cb161495b7"
+COMPACT_PRIOR_FORMS = "fb43dcf2d3b2a372ed484f7c1bbd5f6319c8d1582e5990d027accd4034dc093a"
 COMPACT_PRIOR = "063433e0da427e0252726842216c98490ab9c0a3ffe3b717316d1d31ac369282"
 COMPACT_CHECKED = "2bd3c6367ca00d4cf800619fa2509ed34afcf208357c41aa3fa0debabe94a785"
 # initdb imports the installed host locales. A missing collation fails at
@@ -156,7 +157,8 @@ RELATIONS = ids("""
     20969-20970 21525-21537 21544-21549 21951-21963 25187 34904 35281-35283 36164""")
 PROCEDURES = ids("""
     16344-16345 21374-21391 36240""")
-JOINT_FORMS = "e1ffe84aeffac8242a0fc0ffb04977b0eb8decb04a80f1fb9184153e4f8a5c3d"
+JOINT_FORMS = "f9ff48352d3cde05632bb5d63af522d52a5f5e71a5bbd0be5fd961226a77e4cc"
+JOINT_PRIOR_FORMS = "e1ffe84aeffac8242a0fc0ffb04977b0eb8decb04a80f1fb9184153e4f8a5c3d"
 JOINT_PRIOR = "c78b5db100081685736a83eb6abcbda22868b9f4592485ce07e48f899130d239"
 JOINT_CHECKED = "cb34c59b2cd062abb4596157f6395aa291f6621802d8ece6f716cd1a960af036"
 JOINT_NATIVE = "2ab528016c5453a31a0c30d30a9ac1208c6477a683ad51fe507197771c27804e"
@@ -265,6 +267,8 @@ def replay(args, path, db, texts, joint):
         sql_pin, old_pin, held_pin = COMPACT_FORMS, COMPACT_PRIOR, COMPACT_HELD
         locale = collation_pair(db, "en-x-icu", "de-x-icu"), collation_pair(db, "en_US", "de_DE")
         checked_pin, native_pin, current_pin = COMPACT_CHECKED, COMPACT_NATIVE[locale], COMPACT_CURRENT
+    if args.baseline or args.before_obligations or args.before_actions:
+        sql_pin = JOINT_PRIOR_FORMS if joint else COMPACT_PRIOR_FORMS
     queries = [texts[i] for i in selected]
     forms, rows = paired(args.binary, path, snapshots, queries)
     triples = list(zip(selected, queries, forms, strict=True))

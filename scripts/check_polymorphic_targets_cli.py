@@ -15,7 +15,8 @@ from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance, command, observe, vectors
 
 
-PAIRS = "24aab519cfa5aadfe7109309d094ae14b91aebee7448254db6bad3c1147cd542"
+LEGACY_PAIRS = "24aab519cfa5aadfe7109309d094ae14b91aebee7448254db6bad3c1147cd542"
+PAIRS = "9decb091d91176d2684fc8afc2b56fc1d1edf388ca56d3f9933e5c229076b282"
 EXPECTED = {"00000": 778, "42704": 4, "42804": 43, "42883": 349, "54023": 1}
 
 
@@ -127,11 +128,12 @@ def main():
     p.add_argument("--local-bin", type=Path, required=True)
     p.add_argument("--baseline", action="store_true")
     args = p.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     inputs, totals = [], Counter()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db:
         require(db.info.server_version == 160015, db.info.server_version)
         path = Path(tmp) / "schema.json"
-        for forms, proc in functions(args.binary):
+        for forms, proc in functions(args.binary, baseline=args.baseline):
             if proc.get("parameterLayout", {}).get("variadic"):
                 continue
             for call in calls(proc):
@@ -139,7 +141,7 @@ def main():
                 totals[compare(args, db, path, forms, proc, call)] += 1
         boundaries(args, path)
     print("SQL targets", len(inputs), dict(sorted(totals.items())), digest(encoded(inputs)))
-    require(len(inputs) == len(set(inputs)) and digest(encoded(inputs)) == PAIRS, "changed SELECT targets")
+    require(len(inputs) == len(set(inputs)) and digest(encoded(inputs)) == input_pin, "changed SELECT targets")
     require(len({f for f, _ in inputs}) == 74 and totals == EXPECTED, totals)
 
 

@@ -48,6 +48,41 @@ def separate (r : Routine) (source : String) (definitions : List Routine) : Bool
 def matching (r : Routine) (reg : CallContract.Registry) :=
   reg.definitions.filter fun x => x.name == r.name
 
+/-- A stock homonym cannot participate in lookup of an explicitly
+qualified user call. Check the *written* paths before qualification,
+and exclude any other use of that name in the arguments or SQL body.
+This does not justify accepting an unqualified stock overload. -/
+def explicitlyQualified (r : Routine) (source : String) : Bool := Id.run do
+  unless r.body.sql?.isSome && r.defaults.isEmpty do return false
+  let .ok tree := Advanced.parse source | return false
+  let some q := rangeQuery? tree | return false
+  let .select s := q.body | return false
+  unless !s.items.isEmpty do return false
+  let qualified : Advanced.Expr → Bool
+    | .call path _ | .namedCall path _ | .pgScalar (.quantifiedCall .variadic path _ []) _ =>
+      path == [namespaceOf r,r.name]
+    | _ => false
+  let some names := tokens? source | return false
+  match s.source with
+  | none =>
+    unless tree == .query {body := .select {items := s.items}} do return false
+    unless s.items.all (fun
+        | .expression e _ => qualified e
+        | _ => false) && names.count r.name == s.items.length do return false
+  | some (.derived ..) =>
+    let [.expression e _] := s.items | return false
+    unless qualified e && names.count r.name == 1 && (ValuesArguments.table? tree).isSome &&
+        (command? r tree).isSome do return false
+  | some (.rangeFunction e ..) | some (.functionTable _ [e]) =>
+    -- A qualified FROM item may have query clauses. Check the entire
+    -- clause grammar before allowing a stock homonym at this site.
+    unless qualified e && names.count r.name == 1 &&
+        ((declaredRange? r tree).isSome || (recordRange? r tree).isSome) do return false
+  | _ => return false
+  let some text := PostgresGrammar.quotedRoutineLiteral? (renderPostgres (.routine r)) | return false
+  let some body := tokens? text | return false
+  return !body.contains r.name
+
 /-- There is one user namespace in addition to the stock pg_catalog,
 which PostgreSQL may search implicitly. Other path orders need a different
 account of shadowing. The installed entry includes the actual body. -/
@@ -64,7 +99,7 @@ structure Installation (r : Routine) (doc : Json) (source : String) where
   sameName : installed.name = r.name
   sameDefinition : (installed == {r with schema := some (namespaceOf r)}) = true
   noType : r.name ∉ InitialCatalog.catalogNames
-  noRoutine : r.name ∉ InitialCatalog.routineNames
+  unambiguous : r.name ∉ InitialCatalog.routineNames ∨ explicitlyQualified r source = true
 
 def installation? (r : Routine) (doc : Json) (source : String) :
     Option (Installation r doc source) := do
@@ -82,9 +117,10 @@ def installation? (r : Routine) (doc : Json) (source : String) :
             (reg.searchPath = [ns] ∨ reg.searchPath = ["pg_catalog",ns]) ∧
             installed.schema = some ns ∧ installed.name = r.name ∧
             (installed == {r with schema := some ns}) = true ∧
-            r.name ∉ InitialCatalog.catalogNames ∧ r.name ∉ InitialCatalog.routineNames then
-          let ⟨disjoint,path,schema,name,same,noType,noRoutine⟩ := fit
-          return ⟨supplied,exact,reg,decoded,path,installed,only,disjoint,schema,name,same,noType,noRoutine⟩
+            r.name ∉ InitialCatalog.catalogNames ∧
+            (r.name ∉ InitialCatalog.routineNames ∨ explicitlyQualified r source = true) then
+          let ⟨disjoint,path,schema,name,same,noType,unambiguous⟩ := fit
+          return ⟨supplied,exact,reg,decoded,path,installed,only,disjoint,schema,name,same,noType,unambiguous⟩
         none
       | _ => none
     | _ => none
@@ -113,7 +149,8 @@ def qualify? (r : Routine) (stmt : Advanced.Statement) : Option Advanced.Stateme
   | .procedureCall cmd =>
     guard (cmd.name == r.name && cmd.schema.all (· == ns))
     return .procedureCall {cmd with schema := some ns}
-  | .query q =>
+  | .query outer =>
+    let q ← rangeQuery? stmt
     let .select s := q.body | none
     let resolved ← match s.source with
       | some (.rangeFunction e a cols lateral ord) => do
@@ -122,12 +159,16 @@ def qualify? (r : Routine) (stmt : Advanced.Statement) : Option Advanced.Stateme
       | some (.functionTable spec [e]) => do
         let f ← apply e
         pure {s with source := some (.functionTable spec [f])}
-      | none => do
+      | none | some (.derived ..) => do
+        guard (s.source.isNone || (ValuesArguments.table? stmt).isSome)
         let [.expression e label] := s.items | none
         let f ← apply e
         pure {s with items := [.expression f label]}
       | _ => none
-    return .query {q with body := .select resolved}
+    let bound := {q with body := .select resolved}
+    if outer.body matches .fetchWithTies _ then
+      return .query {outer with body := .fetchWithTies bound}
+    return .query bound
   | _ => none
 
 structure Witness (doc : Json) (source : String) (request : Request r sql)
@@ -163,6 +204,12 @@ theorem Installation.unreferenced (i : Installation r doc source)
   have absent := Bool.and_eq_true_iff.mp safe |>.2
   simp at absent
   exact ⟨names,read,absent⟩
+
+theorem Installation.visible (i : Installation r doc source) (cmd : ProcedureCall)
+    (picked : cmd.name = r.name) (selected : cmd.schema = some (namespaceOf r)) :
+    CallContract.visibleNamed i.registry cmd = [i.installed] := by
+  rw [restrict r _ cmd picked,i.only]
+  simp [selected,i.schema,List.singleton]
 
 /-- Qualification preserves the complete candidate set before any
 overload matching, defaulting or variadic packing. -/
@@ -208,16 +255,19 @@ def select? (r : Routine) (doc : Json) (source : String) : Option (Selection r d
     | _ => none
   none
 
-def Selection.fields {r : Routine} (s : Selection r doc source) : List (String × Json) :=
-  s.base.fields ++ s.witness.toList.flatMap fun w =>
+def Installation.fields {r : Routine} (w : Installation r doc source) (routed : String) :
+    List (String × Json) :=
     let rest := (w.registry.definitions.filter (·.name != r.name)).map (·.name)
     let others := if rest.isEmpty then [] else [("otherRoutineNames",toJson rest)]
     [
     ("routineLookup",Json.mkObj [("searchPath",toJson ["pg_catalog",namespaceOf r]),
       ("schema",toJson w.installed.schema),("name",toJson w.installed.name),
-      ("qualifiedCall",toJson s.routed)]),
+      ("qualifiedCall",toJson routed)]),
     ("concreteInvocation",Json.mkObj ([("suppliedPath",toJson w.registry.searchPath),
       ("caller",toJson source),("candidateCount",toJson (matching r w.registry).length)] ++ others))]
+
+def Selection.fields {r : Routine} (s : Selection r doc source) : List (String × Json) :=
+  s.base.fields ++ s.witness.toList.flatMap fun w => w.toInstallation.fields s.routed
 
 def Selection.conditions (s : Selection r doc source) : List String :=
   s.base.conditions ++ if s.witness.any (fun w => w.registry.definitions.length > 1) then

@@ -68,11 +68,19 @@ CONTROLS = [
     ("JSON_ARRAY(RETURNING SETOF INTEGER)", "0A000"),
     ("TIME 'wrong_1'", "22007"),
     ("NUMERIC 'wrong_1'", "22P02"),
+    ("timestamp 'allballs_42'", "22008"),
     ("JSON_ARRAYAGG(0.00) AS payload", "00000"),
     ("COLLATION FOR (3.14) AS provenance", "00000"),
 ]
-PENDING = [("interval 'year_5'", "00000"), ("timestamp 'allballs_42'", "22008"),
-           ("FROM LATERAL (SELECT) JOIN pg_class ON DEFAULT", "42601")]
+PENDING = [("interval 'year_5'", "00000"), ("FROM LATERAL (SELECT) JOIN pg_class ON DEFAULT", "42601")]
+
+# The SELECT checker rejects these eight inputs and two controls during
+# literal conversion, before the empty-expression fallback is consulted.
+INPUT_FAILURES = {
+    **{f"{name} 'value_1'": "22P02" for name in ("REAL", "FLOAT", "DOUBLE PRECISION", "DEC", "DECIMAL", "NUMERIC")},
+    "TIMESTAMP 'value_1'": "22007", "TIMESTAMP ( 1 ) 'value_1'": "22007",
+    "NUMERIC 'wrong_1'": "22P02", "timestamp 'allballs_42'": "22008",
+}
 
 
 def digest(items):
@@ -114,6 +122,11 @@ def field(column):
 
 def compare(sql, result, observed, focused):
     code, columns = observed
+    if sql in INPUT_FAILURES:
+        expected = dict(status="invalid", code="postgresql." + code,
+                        reason="PostgreSQL rejects this literal during input conversion")
+        require(focused and code == INPUT_FAILURES[sql] and not columns and result == expected, (sql, result, observed))
+        return "sqlstate"
     if focused:
         require(result.get("profile") == PROFILE and result.get("externalConditions"), (sql, result))
     if code == "00000":
@@ -124,6 +137,10 @@ def compare(sql, result, observed, focused):
     require(result["status"] == "invalid", (sql, result, observed))
     if focused:
         require(result.get("evidence") == "analysis-refutation", (sql, result))
+    if sql == "SUBSTRING ( )":
+        # The stock overload check now reports PostgreSQL's error directly
+        # in place of the older function_signature diagnostic.
+        require(code == "42883" and result["code"] == "postgresql.42883", (sql, result, observed))
     if result["code"].startswith("postgresql."):
         require(result["code"] == "postgresql." + code, (sql, result, code))
         return "sqlstate"
@@ -136,6 +153,8 @@ def run(binary, bins, tmp, all_accepted):
     schema = tmp / "empty.json"
     schema.write_text(json.dumps(EMPTY))
     focused, rest = cases(bins, tmp, all_accepted)
+    require(len(INPUT_FAILURES.keys() & set(focused)) == 8 and
+            len(INPUT_FAILURES.keys() & {q for q, _ in CONTROLS}) == 2, "changed direct input failures")
 
     def inspect(sql):
         result = typed(binary, MODE, sql, "--schema", schema)
@@ -173,7 +192,7 @@ def run(binary, bins, tmp, all_accepted):
             for source, (_, result) in zip(rest, pool.map(inspect, rest), strict=True):
                 counts[compare(source, result, analyze(source), False)] += 1
             if all_accepted:
-                require(counts == {"described": 143, "sqlstate": 9175, "internal": 458}, counts)
+                require(counts == {"described": 143, "sqlstate": 9176, "internal": 457}, counts)
             for source, code in CONTROLS + PENDING:
                 result = inspect(source)[1]
                 observed = analyze(source)

@@ -18,7 +18,8 @@ from check_postgresql_grammar_cli import require
 from check_sql_polymorphic_families_cli import assurance, literal, observe, vectors
 
 
-PAIRS = "e47a6428273ef908bdb10a706bc3e7766ecb0da06d433f29c4cd79a22702f22d"
+LEGACY_PAIRS = "e47a6428273ef908bdb10a706bc3e7766ecb0da06d433f29c4cd79a22702f22d"
+PAIRS = "53c33b362e62660a7e3131ed77c50b78ce36f4c9bd00f593727ba49afd2ed532"
 OBSERVATIONS = "bd9ce5a50605f8801a53a1bd0fe19a946a09ef0a38ac006d84776fdccc5a6b97"
 
 
@@ -185,11 +186,12 @@ def main():
     parser.add_argument("--baseline", action="store_true")
     parser.add_argument("--local-bin", type=Path, required=True)
     args = parser.parse_args()
+    input_pin = LEGACY_PAIRS if args.baseline else PAIRS
     pairs, results, counts, seen = [], [], Counter(), set()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db, ThreadPoolExecutor(max_workers=4) as pool:
         args.pool = pool
         path = Path(tmp) / "schema.json"
-        for i, forms, proc in declarations(args.binary):
+        for i, forms, proc in declarations(args.binary, baseline=args.baseline):
             for kind, query in mixed(i, proc):
                 pairs.append([i, *forms, kind, query])
                 result = compare(args, db, path, forms, proc, query, kind, seen)
@@ -198,7 +200,7 @@ def main():
     print("Mixed VALUES", len(pairs), len({p[2] for p in pairs}), dict(sorted(counts.items())),
           digest(encoded(pairs)), digest(encoded(results)))
     require(len(pairs) == 193 == len({(p[2], p[4]) for p in pairs}) and len({p[2] for p in pairs}) == 82 and
-            digest(encoded(pairs)) == PAIRS, "mixed caller inputs changed")
+            digest(encoded(pairs)) == input_pin, "mixed caller inputs changed")
     require(digest(encoded(results)) == OBSERVATIONS, "native mixed caller results changed")
 
 

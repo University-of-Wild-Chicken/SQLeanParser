@@ -96,7 +96,8 @@ def dialectRenderingTests : IO Nat := do
     let rightGrouped := Advanced.From.join .cross t (.join kind u v condition) .none
     for (profile, sql, expected) in [
         (RenderContract.Profile.sqliteV01, s!"SELECT v.c FROM t, u {keyword} JOIN v ON TRUE", leftGrouped),
-        (.postgres16V01, s!"SELECT v.c FROM t, u {keyword} JOIN v ON TRUE", rightGrouped),
+        (.postgres16V01, s!"SELECT v.c FROM t, u {keyword} JOIN v ON TRUE",
+          .join .cross t (.join kind u v condition) .comma),
         (.sqliteV01, s!"SELECT v.c FROM t, (u {keyword} JOIN v ON TRUE)", rightGrouped),
         (.sqliteV01, s!"SELECT v.c FROM (t, u) {keyword} JOIN v ON TRUE", leftGrouped)] do
       let parsed ← reconstruct profile sql

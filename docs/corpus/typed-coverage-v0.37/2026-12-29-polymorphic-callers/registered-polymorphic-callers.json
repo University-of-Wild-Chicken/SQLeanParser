@@ -1,0 +1,55 @@
+{
+  "assuranceChecks": 1308,
+  "binarySha256": "46493d4bd3cdaed2278c660023677aac543d1e8810d6935a4dcc43622849195e",
+  "competingFailuresSha256": "3a1a3cfb775457045e1fa6dbc9f01ddadc8424146ccdb27816a940cb2d97f4f0",
+  "contexts": 260,
+  "deferred": 0,
+  "describeChecks": 260,
+  "distinctCallers": 52,
+  "driverSha256": "80422790e01aae071930738d7538583fd8987e700fb315a8cbe61c41975465dc",
+  "inputsSha256": "103ac215beb10c7fed315b504d43ab45bb6f9d664efbc9493ecada0ed321eb08",
+  "nativeChecks": 260,
+  "nativeSha256": "d917e2737e1520a07721842b91fd3ae8c9eed109f2a853b8db70bca4e871920d",
+  "nativeStates": {
+    "00000": 68,
+    "22003": 2,
+    "42704": 2,
+    "42804": 32,
+    "42883": 26
+  },
+  "pairs": 130,
+  "plpgsqlWithValidator": {
+    "invalid": 31,
+    "valid": 36
+  },
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "209c1ff26b2021b6921767f36056276ab8496a666ac4f36f70c682c567d260c6",
+  "priorReportsSha256": "66bdd6540b673099bdf04f8df93f10776f267e186023ea2383bf9244e0753338",
+  "reportsSha256": "6ab12e493942517556b62ae6190003be8993281af821dccc852bba622f21b831",
+  "resolved": 197,
+  "retained": 63,
+  "retainedReportsSha256": "4405dee986f9790d92afd12d982a9c8939495e08a9e01a7b3f5a4b18cdb27210",
+  "retainedSqlInvocations": {
+    "invalid": 29,
+    "valid": 34
+  },
+  "separateCompetingFailures": 4,
+  "separatePlpgsqlWithoutValidator": {
+    "invalid": 31,
+    "valid": 36
+  },
+  "serverVersion": 160015,
+  "stages": {
+    "arguments": 48,
+    "bodies": 82
+  },
+  "standalone": {
+    "invalid": 60,
+    "valid": 70
+  },
+  "staticallyValidWithExecutionError": {
+    "22003": 2
+  },
+  "syntaxSha256": "414b681c4529508f634f4cf018ba3e27fe4cd0c2781fd592eb6b3a548bf641c7",
+  "typedChecks": 654
+}

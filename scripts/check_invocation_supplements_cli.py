@@ -238,6 +238,16 @@ def cli(binary,tmp,name,sql,item):
         verify_fact(name,answer)
         old = assurance(binary,sql,tier,path)
         require("familyContext" not in old, ("stock assumptions on supplied snapshot",name,old))
+        if name == "temporary":
+            # A tables-only snapshot permits conditional installation. It
+            # supplies no catalog_image() when the initializer first runs.
+            install = old.pop("creationAssurance")
+            contract = install["staticContract"]
+            require(install["status"] == expected and
+                    contract["kind"] == "plpgsql-creation-prerequisites" and
+                    contract["resolution"] == "conditional-installation" and old == answer,
+                    ("temporary initializer on empty snapshot", install, old))
+            continue
         if entry:
             require(old["polymorphicEntry"] == dict(nested["polymorphicEntry"], installation="assumed"),
                     ("supplied body domain", name, old))
@@ -246,8 +256,7 @@ def cli(binary,tmp,name,sql,item):
             old = check_projection(old, tier, ORIGINAL[name])
         elif name == "indexed":
             old = check_frames(old, tier, ORIGINAL[name], strict=False)
-        if name != "temporary":
-            require(old.pop("staticContract",None)==proof,("supplied polymorphic obligation",name,old))
+        require(old.pop("staticContract",None)==proof,("supplied polymorphic obligation",name,old))
         require(old["status"]=="unsupported" and not any(key in old for key in
                 ("entryFlow","polymorphicFamily","independentBody","temporaryImage","staticContract")),(name,old))
     if name=="temporary":

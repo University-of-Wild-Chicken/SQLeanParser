@@ -14,6 +14,9 @@ from check_postgresql_grammar_cli import COMMIT, require
 from check_postgresql_raw_actions_cli import digest
 
 MODES = ("default", "explicit")
+# Seven upgrade-script DO blocks now retain comma-separated FROM items.
+# Pin the exact source, ordinal and old/new spelling hashes against the index.
+JOIN_LIST_CHANGES = "2f3dfdd8f60eb3effe490dc4a473953fcd5aed6f5e14c2f1c9fc4fe10c70859a"
 
 
 def check(report, binary):
@@ -27,10 +30,13 @@ def check(report, binary):
     with INDEX.open() as f:
         before = list(csv.DictReader(f, delimiter="\t"))
     resolved = {m: Counter() for m in MODES}
+    changes = []
     for prior, row in zip(before, rows, strict=True):
         key = (row["source"], row["ordinal"])
         require(all(str(row[k]) == prior[k] for k in ("source", "ordinal", "line", "startChar", "endChar",
-                    "sqlSha256", "canonicalSha256", "nodeOrState", "declarationLanguage", "sameRawTree")), key)
+                    "sqlSha256", "nodeOrState", "declarationLanguage", "sameRawTree")), key)
+        if prior["canonicalSha256"] != row["canonicalSha256"]:
+            changes.append((*key, prior["canonicalSha256"], row["canonicalSha256"]))
         require(row["native"] == row["nativeCanonical"] == "accepted"
                 and row["syntax"] == row["canonicalSyntax"] == "typed"
                 and row["nodeOrState"] == row["canonicalNodeOrState"] and row["sameAst"] and row["fixedPoint"], key)
@@ -43,6 +49,7 @@ def check(report, binary):
             else:
                 require(all(prior[mode + k] == row[mode + k] for k in ("", "Reason")),
                         (key, mode, prior[mode + "Reason"], row[mode + "Reason"]))
+    require(len(changes) == 7 and fingerprint(changes) == JOIN_LIST_CHANGES, "extension renderings changed")
     for mode in MODES:
         counts = Counter(r[mode] for r in rows)
         require(counts == report["summary"][mode] and report["unsupported"][mode]["occurrences"] == 0, mode)
