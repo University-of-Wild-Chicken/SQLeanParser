@@ -106,22 +106,25 @@ jobs:
           python3 scripts/generate_collation_examples.py --check
           python3 scripts/extract_statement_corpus.py --check
 
-  integration:
-    name: Lean and database integration
+  lean:
+    name: Lean build, proofs and PostgreSQL grammar
     runs-on: ubuntu-24.04
     timeout-minutes: 270
     steps:
-      - name: Check out source
+      - &checkout
+        name: Check out source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
 
-      - name: Set up Python
+      - &python
+        name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
 
-      - name: Install PostgreSQL 16.15 and matching server headers
+      - &postgres
+        name: Install PostgreSQL 16.15 and matching server headers
         run: |
           pg_version=16.15-0ubuntu0.24.04.1
           pg_snapshot=20260901T000000Z
@@ -157,7 +160,8 @@ jobs:
           done
           python3 -m pip install 'psycopg[binary]==3.2.13'
 
-      - name: Prepare and verify the PostgreSQL bootstrap catalog
+      - &bootstrap
+        name: Prepare and verify the PostgreSQL bootstrap catalog
         run: |
           # Even with --no-locale, initdb imports the libc locales listed by locale -a.
           # Generate the UTF-8 entries in SQLean/InitialCatalog/Collations.lean.
@@ -228,6 +232,64 @@ jobs:
           python3 scripts/check_partition_elements_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_constraint_indexes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_postgresql_production_coverage.py --report-json .lake/postgresql-production-coverage.json
+
+      # These drivers invoke lake env lean on the compiled project.
+      - name: Verify mutation and DDL certificates against live catalog observations
+        run: |
+          python3 scripts/check_mutation_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_conversion_identities_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_domain_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_relation_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_foreign_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      # Keep the executable bits and bind every downstream check to this build.
+      # No Lean build cache or database directory travels between jobs.
+      - name: Package CLI executables and grammar reports
+        run: |
+          files=(
+            .lake/build/bin/sqlean .lake/build/bin/sqlean_pg_grammar
+            .lake/postgresql-vendored-statements.json
+            .lake/postgresql-module-functions.json
+            .lake/create-table-vendored-contracts.json
+            .lake/vendored-guc-contracts.json
+            .lake/typed-production-incidence.json
+            .lake/production-pairs.json
+            .lake/sql-source-bodies.json
+            .lake/typed-script.json
+            .lake/native-raw-actions.json
+          )
+          sha256sum "${files[@]}" > .lake/ci-inputs.sha256
+          tar -cf "$RUNNER_TEMP/ci-inputs.tar" .lake/ci-inputs.sha256 "${files[@]}"
+      - name: Share this run's checked inputs
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ci-inputs
+          path: ${{ runner.temp }}/ci-inputs.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  integration:
+    name: Lean and database integration
+    needs: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    steps:
+      - *checkout
+      - *python
+      - *postgres
+      - *bootstrap
+      - &download
+        name: Download checked inputs
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ci-inputs
+          path: ${{ runner.temp }}
+      - &restore
+        name: Verify CLI executables and grammar reports
+        run: |
+          tar -xf "$RUNNER_TEMP/ci-inputs.tar"
+          sha256sum -c .lake/ci-inputs.sha256
 
       - name: Check renderer profiles across the SELECT syntax corpus
         run: python3 scripts/check_renderer_corpus.py
@@ -434,7 +496,37 @@ jobs:
 
       - name: Check interval field qualifiers and exact native type modifiers
         run: python3 scripts/check_interval_fields_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Complete the shared inputs for the coverage summary
+        run: |
+          python3 scripts/check_postgresql_pair_boundary.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/pair-boundary.json
+          python3 scripts/check_sql_extended_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-extended-invocations.json
+          python3 scripts/check_fresh_static_replay.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/fresh-static-replay.json
+          python3 scripts/check_select_literal_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report .lake/select-literal-inputs.json
+
+      - name: Verify shared inputs and summarize PostgreSQL 16 coverage
+        run: python3 scripts/summarize_postgresql_typed_coverage.py --definition-index .lake/definition-replay.tsv --open-index .lake/open-obligations.tsv > .lake/postgresql-typed-checkpoint.json
+
+  catalog:
+    name: PostgreSQL catalog (${{ matrix.suite }})
+    needs: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [operators, grouping, registrations, addresses, calls, routines,
+                prerequisites, bodies, initial, isolation]
+    steps:
+      - *checkout
+      - *python
+      - *postgres
+      - *bootstrap
+      - *download
+      - *restore
+
       - name: Check interval inputs and range and text search operators
+        if: matrix.suite == 'operators'
         run: |
           python3 scripts/check_interval_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_range_search_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -498,6 +590,10 @@ jobs:
           python3 scripts/check_visible_stock_row_call_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-stock-row-call-bodies.json
           python3 scripts/check_visible_row_projections_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-row-projections.json
           python3 scripts/check_visible_derived_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-derived-row-calls.json
+
+      - name: Check system columns, grouping sets and window functions
+        if: matrix.suite == 'grouping'
+        run: |
           python3 scripts/check_visible_system_row_calls_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-row-calls.json
           python3 scripts/check_visible_system_siblings_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-siblings.json
           python3 scripts/check_visible_system_expressions_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/visible-system-expressions.json
@@ -544,6 +640,7 @@ jobs:
           python3 scripts/check_jsonpath_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
 
       - name: Compare initial catalog lookups, routine registrations, roles and session commands
+        if: matrix.suite == 'registrations'
         run: |
           python3 scripts/check_initial_catalog_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_creation_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -625,6 +722,10 @@ jobs:
           python3 scripts/check_cursor_declaration_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_maintenance_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_regression_maintenance_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/regression-maintenance.json
+
+      - name: Verify object addresses, owners and catalog transitions
+        if: matrix.suite == 'addresses'
+        run: |
           python3 scripts/check_stock_addresses_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_definition_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_role_routine_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
@@ -698,7 +799,9 @@ jobs:
           python3 scripts/check_closed_drop_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_positioned_returning_cli.py --local-bin /usr/lib/postgresql/16/bin
 
+      # The installed-query checks consume the registered caller reports in this job.
       - name: Check polymorphic SQL calls, object dependencies and PL/pgSQL records
+        if: matrix.suite == 'calls'
         run: |
           python3 scripts/check_sql_polymorphic_frames_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_trigger_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -761,7 +864,6 @@ jobs:
           python3 scripts/check_supplied_sql_rows_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-sql-rows.json
           python3 scripts/check_supplied_scopes_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_declaration_defects_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_postgresql_pair_boundary.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/pair-boundary.json
           python3 scripts/check_default_privilege_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_trigger_fallthrough_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_setting_hooks_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -805,6 +907,7 @@ jobs:
           python3 scripts/check_registered_caller_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/registered-caller-population.json
 
       - name: Check standalone queries over installed polymorphic functions
+        if: matrix.suite == 'calls'
         run: |
           python3 scripts/check_installed_queries_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/installed-queries.json
           python3 scripts/check_installed_query_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/installed-query-population.json
@@ -816,6 +919,7 @@ jobs:
           python3 scripts/check_installed_target_population.py --local-bin /usr/lib/postgresql/16/bin --reports .lake --report-json .lake/installed-target-population.json
 
       - name: Check routine properties, dependencies and PL/pgSQL records
+        if: matrix.suite == 'routines'
         run: |
           python3 scripts/check_routine_property_owners_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_drop_graph_reuse_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -928,7 +1032,8 @@ jobs:
           python3 scripts/check_relation_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_address_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin
 
-      - name: Verify catalog prerequisites, routine bodies and query scopes
+      - name: Verify catalog prerequisites and production pairs
+        if: matrix.suite == 'prerequisites'
         run: |
           python3 scripts/check_polymorphic_mixed_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_session_role_resolution_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1002,6 +1107,10 @@ jobs:
           python3 scripts/check_polymorphic_nulls_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_supplied_domain_prerequisites_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_definition_prerequisites_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+      - name: Check embedded statement scopes and routine bodies
+        if: matrix.suite == 'bodies'
+        run: |
           python3 scripts/check_plpgsql_trigger_transfer_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_policy_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_routine_setting_stack_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1081,7 +1190,8 @@ jobs:
           python3 scripts/check_initial_scalar_boundaries_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_schema_details_cli.py --local-bin /usr/lib/postgresql/16/bin
 
-      - name: Replay initial database, extension, isolation and scalar contracts
+      - name: Replay initial database and routine contracts
+        if: matrix.suite == 'initial'
         run: |
           python3 scripts/check_initial_series_population_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_stock_actions_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1163,6 +1273,10 @@ jobs:
           python3 scripts/check_initial_external_registration_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_pl_entry_flow_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_search_methods_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/initial-search-methods.json
+
+      - name: Verify bootstrap, extension, isolation and scalar contracts
+        if: matrix.suite == 'isolation'
+        run: |
           python3 scripts/check_postgresql_bootstrap_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/postgresql-bootstrap.json
           python3 scripts/check_initial_snowball_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/initial-snowball.json
           python3 scripts/check_initial_stock_acl_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/initial-stock-acl.json
@@ -1195,9 +1309,7 @@ jobs:
           python3 scripts/check_catalog_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_pl_stock_relations_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_pl_utilities_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_sql_extended_invocations_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/sql-extended-invocations.json
           python3 scripts/check_sql_from_arguments_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_fresh_static_replay.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/fresh-static-replay.json
           python3 scripts/check_supplied_raw_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-raw.json
           python3 scripts/check_initial_describe_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_object_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1228,6 +1340,19 @@ jobs:
           python3 scripts/check_initial_callable_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_query_children_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_language_creation_cli.py --local-bin /usr/lib/postgresql/16/bin
+
+  relational:
+    name: PostgreSQL object transitions and query contracts
+    needs: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    steps:
+      - *checkout
+      - *python
+      - *postgres
+      - *bootstrap
+      - *download
+      - *restore
 
       - name: Check SUBSTRING contracts and native text and bytea observations
         run: python3 scripts/check_substring_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1265,7 +1390,6 @@ jobs:
         run: |
           python3 scripts/check_mutation_contract_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_writable_with_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_mutation_targets_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_mutation_wrappers_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify built-in PL/pgSQL block contracts against PostgreSQL
         run: |
@@ -1303,16 +1427,11 @@ jobs:
       - name: Compare cast and transform signatures and dependencies with PostgreSQL
         run: python3 scripts/check_conversion_cli.py --local-bin /usr/lib/postgresql/16/bin
 
-      - name: Check cast and transform type identities and source refutations
-        run: python3 scripts/check_conversion_identities_cli.py --local-bin /usr/lib/postgresql/16/bin
-
       - name: Replay query materialization, resulting rows and concurrent refresh on PostgreSQL 16
         run: python3 scripts/check_materialization_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify PostgreSQL domain validation, composite attributes and base-type storage
         run: |
           python3 scripts/check_type_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_domain_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_relation_alterations_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Compare PostgreSQL base type definitions, shell OIDs and recursive ALTER TYPE
         run: python3 scripts/check_base_types_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Compare range and composite type catalogs with PostgreSQL
@@ -1326,7 +1445,6 @@ jobs:
       - name: Replay postgres_fdw foreign table definitions and imports over a private loopback
         run: |
           python3 scripts/check_foreign_tables_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_foreign_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Compare operator family strategies, support functions and dependencies with PostgreSQL
         run: python3 scripts/check_operator_families_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Compare operator attributes and operator/aggregate deletion with PostgreSQL
@@ -1503,7 +1621,6 @@ jobs:
       - name: Check exact scalar types and native PostgreSQL type results
         run: |
           python3 scripts/check_extended_types_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_select_literal_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report .lake/select-literal-inputs.json
 
       - name: Check PostgreSQL corpus
         run: python3 scripts/check_postgresql_cli.py --local-bin /usr/lib/postgresql/16/bin
@@ -1513,6 +1630,3 @@ jobs:
 
       - name: Check actual parameter execution
         run: python3 scripts/check_parameter_execution.py --local-bin /usr/lib/postgresql/16/bin
-
-      - name: Verify shared inputs and summarize PostgreSQL 16 coverage
-        run: python3 scripts/summarize_postgresql_typed_coverage.py --definition-index .lake/definition-replay.tsv --open-index .lake/open-obligations.tsv > .lake/postgresql-typed-checkpoint.json
