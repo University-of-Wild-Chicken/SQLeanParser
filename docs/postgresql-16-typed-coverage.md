@@ -15,6 +15,17 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 named UNIQUE constraints
+
+The [UNIQUE replay](corpus/typed-coverage-v0.37/2026-12-31-unique-constraints/README.md)
+decides 11 previously deferred additions on detailed table snapshots.
+Eight other cases use new
+[index links](relation-alter-prerequisites.md#named-integer-unique-constraints)
+to track a backing B-tree and its dependencies. The test runs an
+intervening index rename in PostgreSQL and checks DROP against the
+renamed catalog. A separate 375-case comparison tests NULL handling
+and duplicate detection on nullable and non-nullable columns.
+
 ## December 31 named CHECK constraints
 
 The [integer CHECK replay](corpus/typed-coverage-v0.37/2026-12-31-alter-checks/README.md)

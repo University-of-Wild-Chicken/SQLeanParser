@@ -96,3 +96,64 @@ private def bad := snapshot false (some [none,some (-1),some 0])
   after.relations.any (fun r => r.id == item && r.columns.isEmpty && r.physicalSlots == 2)
 
 end SQLean.Tests.RelationChecks
+
+namespace SQLean.Tests.RelationChecks.UniqueConstraints
+open Advanced RelationAlterContract
+
+private def keyId : TypeId := ⟨"public","n_key"⟩
+private def closed (s : State) : State := {s with closedNames := ["item","n_key"]}
+private def fresh := closed (snapshot true)
+private def nulls := closed (snapshot false (some [none,some 1,none]))
+private def duplicates := closed (snapshot false (some [some 3,none,some 3]))
+private def ordinary := "ALTER TABLE item ADD CONSTRAINT n_key UNIQUE (n)"
+private def distinctNulls := "ALTER TABLE item ADD CONSTRAINT n_key UNIQUE NULLS DISTINCT (n)"
+private def equalNulls := "ALTER TABLE item ADD CONSTRAINT n_key UNIQUE NULLS NOT DISTINCT (n)"
+private def removeKey := "ALTER TABLE item DROP CONSTRAINT n_key"
+
+-- The first index attribute points to the second physical heap slot.
+private def link (equal : Bool) : UniqueIndex := ⟨item,"n_key",keyId,"n",2,equal,false⟩
+
+private def roundTrip (s : State) (sql : String) (equal : Bool) : Bool := Id.run do
+  let some after := successor? s sql | return false
+  let [heap,idx] := after.relations | return false
+  let [key] := heap.constraints | return false
+  let [col] := idx.columns | return false
+  let some facts := after.relationships | return false
+  return heap.id == item && key.name == "n_key" && key.kind == "u" && key.validated &&
+    !key.deferrable && !key.deferred && idx.id == keyId && idx.kind == "i" &&
+    idx.accessMethod == some "btree" && col.name == "n" && col.type == "int4" && col.ordinal == 1 &&
+    facts.indexes == [⟨keyId,item,true,false,true,false⟩] &&
+    facts.uniqueIndexes == some [link equal] && successor? after removeKey == some s
+
+#guard roundTrip fresh ordinary false
+#guard roundTrip nulls ordinary false
+#guard roundTrip nulls distinctNulls false
+#guard roundTrip (closed good) equalNulls true
+#guard refused nulls equalNulls "23505"
+#guard refused duplicates ordinary "23505"
+#guard refused duplicates distinctNulls "23505"
+#guard refused duplicates equalNulls "23505"
+-- A name collision occurs before checking the existing rows for duplicates.
+#guard refused duplicates "ALTER TABLE item ADD CONSTRAINT item UNIQUE (n)" "42P07"
+#guard refused duplicates "ALTER TABLE item ADD CONSTRAINT item UNIQUE (absent)" "42703"
+#guard refused {withCheck duplicates true with closedNames := ["item","nonnegative"]}
+  "ALTER TABLE item ADD CONSTRAINT nonnegative UNIQUE (n)" "42710"
+#guard deferred (snapshot true) ordinary
+#guard deferred (closed (snapshot false)) ordinary
+#guard deferred (closed (snapshot true none false)) ordinary
+
+-- An index with the same name does not establish the ownership dependency.
+private def dropDeferred (links : Option (List UniqueIndex)) : Bool :=
+  (successor? fresh ordinary).any fun after =>
+    deferred {after with relationships := after.relationships.map fun l =>
+      {l with uniqueIndexes := links}} removeKey
+
+#guard dropDeferred none
+#guard dropDeferred (some [{link false with attnum := 1}])
+
+-- Switching the claimed NULL treatment contradicts the stored key values.
+#guard (successor? nulls ordinary).any fun after =>
+  deferred {after with relationships := after.relationships.map fun l =>
+    {l with uniqueIndexes := some [link true]}} removeKey
+
+end SQLean.Tests.RelationChecks.UniqueConstraints

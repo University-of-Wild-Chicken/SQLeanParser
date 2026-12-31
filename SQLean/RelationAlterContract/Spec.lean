@@ -176,6 +176,20 @@ structure Int4Values where
   values : List (Option Int)
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- A local immediate UNIQUE constraint and its internally owned B-tree.
+The catalog provider joins conindid, conkey, indkey and pg_depend by OID.
+The index uses the stock int4_ops class and default ordering. A reference
+certifies a normal dependency from an inbound foreign key. -/
+structure UniqueIndex where
+  table : TypeId
+  constraintName : Name
+  index : TypeId
+  column : Name
+  attnum : Nat
+  nullsNotDistinct : Bool
+  referenced : Bool
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- Complete indexes of the selected tables and the physical attributes and
 direct parents recorded for inheritance or typed-table edits. -/
 structure Relationships where
@@ -189,6 +203,7 @@ structure Relationships where
   statistics : Option (List ColumnStatistics) := none
   settings : Option (List HeapSettings) := none
   int4Values : Option (List Int4Values) := none
+  uniqueIndexes : Option (List UniqueIndex) := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure State where
@@ -264,7 +279,50 @@ def Int4Values.legal (s : State) (l : Relationships) (data : Int4Values) : Bool 
       | none => !c.notNull
       | some n => -2147483648 ≤ n && n ≤ 2147483647
 
+namespace UniqueIndex
+
+/-- Only NULLS NOT DISTINCT compares NULL keys with one another. -/
+def accepts (j : UniqueIndex) (vs : List (Option Int)) : Bool :=
+  if j.nullsNotDistinct then decide vs.Nodup else decide (vs.filterMap id).Nodup
+
+theorem accepts_iff (j : UniqueIndex) (vs : List (Option Int)) :
+    j.accepts vs = true ↔
+      (if j.nullsNotDistinct then vs.Nodup else (vs.filterMap id).Nodup) := by
+  unfold accepts
+  split <;> simp
+
+private def entry (j : UniqueIndex) : Check :=
+  ⟨j.constraintName,"u",true,false,false,!j.referenced⟩
+
+private def clusterIndex (j : UniqueIndex) : ClusterIndex :=
+  ⟨j.index,j.table,true,false,true,false⟩
+
+private def relation (j : UniqueIndex) (s : State) (heap : Relation) : Relation :=
+  {(default : Relation) with
+    id := j.index, kind := "i", owned := heap.owned, empty := heap.empty,
+    physicalSlots := 1, columns := [⟨j.column,"int4",1,false,"","",none,[],[]⟩],
+    tablespace := s.defaultSpace, accessMethod := some "btree"}
+
+private def data? (j : UniqueIndex) (l : Relationships) : Option Int4Values :=
+  l.int4Values.bind fun rows => rows.find? (fun v => v.table == j.table && v.column == j.column)
+
+def legal (s : State) (l : Relationships) (j : UniqueIndex) : Bool := Id.run do
+  let some t := l.tables.find? (·.id == j.table) | return false
+  let some heap := s.relations.find? (·.id == j.table) | return false
+  let some col := heap.columns.find? (·.name == j.column) | return false
+  return heap.kind == "r" && heap.accessMethod == some "heap" &&
+    DDLContract.exactName j.constraintName && j.index == ⟨j.table.schema,j.constraintName⟩ &&
+    DDLContract.userColumn j.column && col.ordinal == j.attnum && int4Field t col &&
+    heap.constraints.contains j.entry && s.relations.contains (j.relation s heap) &&
+    l.indexes.contains j.clusterIndex && (j.data? l).all (fun d => j.accepts d.values) &&
+    !(j.referenced && l.environment.any fun e => e.independentHeaps.any (·.1 == j.table))
+
+end UniqueIndex
+
 def Relationships.legal (s : State) (l : Relationships) : Bool :=
+  l.uniqueIndexes.all (fun links =>
+    (links.map (·.index)).Nodup && (links.map (fun j => (j.table,j.constraintName))).Nodup &&
+    links.all (UniqueIndex.legal s l)) &&
   l.int4Values.all (fun rows =>
     (rows.map (fun d => (d.table,d.column))).Nodup &&
     rows.all fun d => d.legal s l && rows.all fun other =>
@@ -394,17 +452,20 @@ private def heapOwner (s : State) (r : Relation) : Eval Name := do
     | outside "independent heap and exact ownership"
   return owner
 
+private def localHeap (r : Relation) (t : TableLinks) : Bool :=
+  t.permanent && t.ofType.isNone && !t.partition && !t.transitionTrigger &&
+    t.parents.isEmpty && !r.hasChildren && t.fields.all (fun a => a.isLocal && a.inheritanceCount == 0) &&
+    r.columns.all (fun c => c.generated.isEmpty && c.identity.isEmpty && c.defaultSql.isNone)
+
 /-- Restrict changes to local attributes with neither inheritance nor
 indexes or defaults whose dependencies would require a separate pass. -/
 private def plainHeap (s : State) (r : Relation) (allowChecks := false) : Eval TableLinks := do
   let _ ← heapOwner s r
   let some links := s.relationships | outside "physical attributes"
   let some t := links.tables.find? (·.id == r.id) | outside "physical table"
-  unless t.permanent && t.ofType.isNone && !t.partition && !t.transitionTrigger &&
-      t.parents.isEmpty && !r.hasChildren && t.fields.all (fun a => a.isLocal && a.inheritanceCount == 0) &&
+  unless localHeap r t &&
       (r.constraints.isEmpty || (allowChecks && r.constraints.all fun c => c.kind == "c" && c.independent)) &&
-      !links.indexes.any (·.table == r.id) &&
-      r.columns.all (fun c => c.generated.isEmpty && c.identity.isEmpty && c.defaultSql.isNone) do
+      !links.indexes.any (·.table == r.id) do
     outside "heap dependencies"
   return t
 
@@ -735,6 +796,50 @@ private def addCheck (s : State) (r : Relation) (rule : TableRule) : Eval Relati
     unless bound.comparison.passes values.values do err "23514"
   let added : Check := ⟨bound.name,"c",bound.validated,false,false,true⟩
   return {r with constraints := [added]}
+
+private def uniqueGap {α} : Eval α := outside "relation alteration and dependent catalog effects"
+
+private def addUnique (s : State) (r : Relation) (name column : Name)
+    (nullsNotDistinct : Bool) : Eval State := do
+  let some l := s.relationships | uniqueGap
+  let some t := l.tables.find? (·.id == r.id) | uniqueGap
+  unless DDLContract.exactName name && DDLContract.userColumn column && s.closedNames.contains name &&
+      localHeap r t && l.environment.any (·.stockScalars) &&
+      !l.identitySlots.any (fun slots => slots.any (·.table == r.id)) do uniqueGap
+  let .ok _ := heapOwner s r | uniqueGap
+  -- ComputeIndexAttrs binds the column before index_create checks names.
+  let some c := r.columns.find? (·.name == column) | err "42703"
+  unless int4Field t c do uniqueGap
+  let j : UniqueIndex := ⟨r.id,name,⟨r.id.schema,name⟩,column,c.ordinal,nullsNotDistinct,false⟩
+  if s.relations.any (·.id == j.index) then err "42P07"
+  if r.constraints.any (·.name == name) then err "42710"
+  unless r.constraints.isEmpty && !l.indexes.any (·.table == r.id) do uniqueGap
+  if !r.empty then
+    let some rows := j.data? l | uniqueGap
+    unless j.accepts rows.values do err "23505"
+  let relations := s.relations.map fun old =>
+    if old.id == r.id then {old with constraints := [j.entry]} else old
+  let links := {l with
+    indexes := l.indexes ++ [j.clusterIndex],
+    uniqueIndexes := some (l.uniqueIndexes.getD [] ++ [j])}
+  return {s with relations := relations ++ [j.relation s r], relationships := some links}
+
+private def dropUnique (s : State) (r : Relation) (l : Relationships)
+    (j : UniqueIndex) (cascade : Bool) : Eval State := do
+  let some t := l.tables.find? (·.id == r.id) | outside "constraint dependencies"
+  unless localHeap r t do outside "constraint dependencies"
+  if j.referenced then
+    if cascade then outside "cascading foreign key removal"
+    err "2BP01"
+  let _ ← heapOwner s r
+  let remaining := (l.uniqueIndexes.getD []).filter (·.index != j.index)
+  let links := {l with
+    indexes := l.indexes.filter (·.id != j.index),
+    uniqueIndexes := if remaining.isEmpty then none else some remaining}
+  let relations := (s.relations.filter (·.id != j.index)).map fun old =>
+    if old.id == r.id then {old with constraints := old.constraints.filter (·.name != j.constraintName)}
+    else old
+  return {s with relations, relationships := some links}
 
 private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eval Relation := do
   if r.systemProtected || r.hasChildren then outside "protected relation or inherited operations"
@@ -1087,6 +1192,13 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     | _ => pure ()
     if let some code := partitionError? s r name.path step then err code
     if let some result := identityTransition? s r step then return result
+    if let .constraint (.key (some n) false distinct (.columns [col]) [] [] [] none) := step then
+      return ← addUnique s r n col (distinct == some false)
+    if let .dropConstraint n _ cascade := step then
+      if let some l := s.relationships then
+        if let some j := l.uniqueIndexes.bind fun keys =>
+            keys.find? (fun key => key.table == r.id && key.constraintName == n) then
+          return ← dropUnique s r l j cascade
     let next ← alterStep s r step
     let mut links := s.relationships
     if let some l := links then
@@ -1203,14 +1315,12 @@ theorem AttributeFailure.rejects (h : AttributeFailure cols step code)
     (fields : r.columns.map (·.name) = cols) (kind : RelationSettingsContract.accepts c.kind r.kind = true)
     (owner : (r.owned || s.superuser) = true) : evaluate s c = .error (.rejected code) := by
   obtain ⟨part,identity,bad⟩ := h.first (s := s) name.path heap ordinary leaf fields
-  have start : (step matches .cluster _ | .inherit .. | .ofType _) = false := by
-    cases h with
-    | foreignOpts => rfl
-    | missing _ _ acts =>
-      rcases acts with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,_,rfl⟩ <;> rfl
   simp only [evaluate,raw,wf,target,found,kind,owner,ordinary,part,identity,bad,
     Bind.bind,Except.bind,pure,Except.pure,↓reduceIte,Bool.false_eq_true]
-  cases step <;> first | contradiction | rfl
+  cases h with
+  | foreignOpts => rfl
+  | missing _ _ acts =>
+    rcases acts with ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,rfl⟩ | ⟨_,_,rfl⟩ <;> rfl
 
 /-! The internal dependency of an identity sequence determines two
 mutually exclusive attribute cases. Ordinary ownership of a serial

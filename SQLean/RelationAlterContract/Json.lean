@@ -18,6 +18,7 @@ deriving instance Lean.FromJson, Lean.ToJson for ColumnStatistics
 deriving instance Lean.FromJson, Lean.ToJson for HeapColumnSettings
 deriving instance Lean.FromJson, Lean.ToJson for HeapSettings
 deriving instance Lean.FromJson, Lean.ToJson for Int4Values
+deriving instance Lean.FromJson, Lean.ToJson for UniqueIndex
 deriving instance Lean.FromJson for Relationships
 
 def CheckCondition.json (b : CheckCondition) : Json :=
@@ -36,7 +37,8 @@ instance : Lean.ToJson Relationships where
     l.partitionKeys.toList.map (fun keys => ("partitionKeys",toJson keys)) ++
     l.statistics.toList.map (fun rows => ("statistics",toJson rows)) ++
     l.settings.toList.map (fun heaps => ("settings",toJson heaps)) ++
-    l.int4Values.toList.map (fun rows => ("int4Values",toJson rows))
+    l.int4Values.toList.map (fun rows => ("int4Values",toJson rows)) ++
+    l.uniqueIndexes.toList.map (fun keys => ("uniqueIndexes",toJson keys))
 
 deriving instance Lean.FromJson, Lean.ToJson for State
 

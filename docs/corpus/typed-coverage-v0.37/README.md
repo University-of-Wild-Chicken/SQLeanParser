@@ -1,5 +1,11 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [UNIQUE replay](2026-12-31-unique-constraints/README.md)
+decides 11 previously deferred additions on detailed table snapshots.
+It also checks removal of a constraint and its backing index when
+the catalog supplies their dependency. A separate 375-case comparison
+covers integer limits, duplicate keys and NULL treatment.
+
 The [integer CHECK replay](2026-12-31-alter-checks/README.md)
 decides 12 previously deferred cases on detailed table snapshots.
 For populated tables the parser can also use complete column values

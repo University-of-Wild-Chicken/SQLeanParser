@@ -182,3 +182,57 @@ does not infer a later validation predicate from the flags alone.
 The [native comparison](corpus/typed-coverage-v0.37/2026-12-31-alter-checks/README.md)
 includes a dropped column before the target and two populated heaps
 with identical metadata but different validation results.
+
+## Named integer UNIQUE constraints
+
+```sql
+ALTER TABLE onek ADD CONSTRAINT onek_unique1_constraint UNIQUE (unique1);
+ALTER TABLE onek DROP CONSTRAINT onek_unique1_constraint;
+```
+
+The [relation alteration rule](../SQLean/RelationAlterContract/Spec.lean)
+supports a named immediate key on one local `int4` column. The input
+must close both relation names in `closedNames`. The new index belongs
+to the table's schema, even for a qualified target. Creation uses the
+same independent heap and stock scalar assumptions as the CHECK rule
+above. The database default tablespace must be the effective index
+destination. The default B-tree method and operator class are
+`btree` (403) and `pg_catalog.int4_ops` (1978).
+
+For a nonempty table, supply all key values through `int4Values`.
+Ordinary `UNIQUE` and `UNIQUE NULLS DISTINCT` ignore NULL keys when
+testing for duplicates. With `UNIQUE NULLS NOT DISTINCT` a second NULL
+also violates uniqueness. A duplicate yields `23505`. A missing key
+column (`42703`), a relation name collision (`42P07`) and a constraint
+name collision (`42710`) take precedence in that order.
+
+On success, `outputRelationAlterState` includes the constraint, the
+index relation, its entry in `relationships.indexes` and an entry in
+the optional `relationships.uniqueIndexes` array. For the example on
+a fresh `onek`, the entry is
+
+```json
+{
+  "table": {"schema": "public", "name": "onek"},
+  "constraintName": "onek_unique1_constraint",
+  "index": {"schema": "public", "name": "onek_unique1_constraint"},
+  "column": "unique1",
+  "attnum": 1,
+  "nullsNotDistinct": false,
+  "referenced": false
+}
+```
+
+To supply an existing link, join `pg_constraint.conindid` to the index
+OID and verify the internal dependency in `pg_depend`. Check that
+`conkey` and `indkey` point to the same live physical attribute. This
+is the heap's `attnum`. The index's own attribute number is always 1.
+The [native reader](../scripts/check_alter_unique_cli.py) also checks
+index validity, ordering, uniqueness, NULL treatment and operator class.
+
+For an independent heap with no other dependencies, DROP removes the
+constraint and its owned index together. Matching names alone leave
+DROP undecided. A verified inbound foreign key requires
+`referenced: true`, a dependent constraint and removal of the heap
+from `independentHeaps`. A restrictive DROP then fails with `2BP01`.
+Cascading effects on the other relation remain outside this projection.

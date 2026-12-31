@@ -3820,8 +3820,11 @@ private def reportRelationAlteration (level : Assurance.Level) (source : String)
     let checks := if condition.isSome then
       ["The CHECK uses stock int4 operators on the bound physical attribute. Supplied values cover every stored row, including NULLs. A NOT VALID addition checks the definition without scanning existing rows."]
       else []
+    let keys := if (state.relationships.bind (·.uniqueIndexes)) != (c.after.relationships.bind (·.uniqueIndexes)) then
+      ["The UNIQUE index uses the database default tablespace and stock B-tree int4_ops. Supplied key values include every row. Index links certify internal ownership, key attributes, NULL treatment and foreign key dependencies."]
+      else []
     report level (if level == .declarative then "valid" else "checked") (some []) none (state == c.after) (some []) name
-      (["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."] ++ extra ++ slots ++ checks)
+      (["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."] ++ extra ++ slots ++ checks ++ keys)
       (extraFields := ("outputRelationAlterState",toJson c.after) ::
         condition.toList.map (fun b => ("checkCondition",b.json)))
   | .error (.rejected sqlstate) => report level bad none (some ⟨"postgresql." ++ sqlstate,"PostgreSQL rejects this relation alteration in the supplied catalog"⟩) (profileName := name)
