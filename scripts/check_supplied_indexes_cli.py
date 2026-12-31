@@ -18,11 +18,14 @@ from check_sql_polymorphic_families_cli import assurance
 
 
 COLUMN = "sqlean-pg16-column-index-v0.1"
+COMPACT = "sqlean-pg16-supplied-index-definition-v0.1"
 FIXTURE = ROOT / "fixtures/statement_families/sources/postgres/src/test/regress/sql/create_index.sql"
 FORMS = "222587bccd58fbd3d961e25b2c1019eae35a4360a80f2333ae75e608b402b390"
 NATIVE = "a132fd42be4e3215c4c2e20ae11da96a044d25d00b5215373f609b1a4fac0a93"
 PRIOR = "fa3d4524ebb94935c7549c5b9310582a27f45ffaddd8de8786fc1eef31c9762d"
 RETAINED = "83f880d7826ba09c017cb4dc42a2209630d3ad6f8aab95590783a5b095b806bd"
+# The rich-state checkpoint after hash support, independent of the pre-hash PRIOR.
+RICH = "ef691265e29dd94f0ee33e5320fdb03ef836873fd87318f4ae0c68ba61b4aad8"
 FRESH = dict(indexes=[], otherRelations=[])
 
 
@@ -161,27 +164,151 @@ def verify(sql, reports, schema, native, column, deferred):
             all(not (t["uniqueKeys"] or t["primaryKey"] or t["namedKeys"]) for t in catalog["tables"]), detail)
 
 
-def preflight(binary, path, schema, forms):
-    # These snapshots lack either the relation inventory or the tablespace
-    # evidence. Ordinary column indexes need only the former.
-    counts = {}
-    for label, obj, admitted in [("tables", dict(tables=schema["tables"]), 0),
-                                 ("state", dict(tables=schema["tables"], indexState=FRESH), 12)]:
-        path.write_text(json.dumps(obj))
-        source = typed(binary, path, [r[0] for r in forms[:16]])
-        printer = typed(binary, path, [r[1] for r in forms[:16]])
-        for i, (q, p) in enumerate(zip(source, printer, strict=True)):
-            require(q["ast"] == p["ast"] == forms[i][2] and q["static"] == p["static"], (label, i))
-            result = q["static"]
-            if i < admitted:
-                require(result["status"] == "valid" and result["indexCreated"], (label, i, result))
-            else:
-                code = "index_environment" if i < 12 else "index_definition.context"
-                require(result["status"] == "unsupported" and result["diagnostic"]["code"] == code
-                        and "outputCatalog" not in result, (label, i, result))
-        counts[label] = Counter(q["static"]["status"] for q in source)
+def assumptions(db, forms):
+    """Check the owner and fresh-name premises separately on the same physical table."""
+    import psycopg
+    observed = {}
+    for label, i, expected in (("notOwner", 0, "42501"), ("occupied", 0, "42P07"), ("skip", 1, "00000")):
+        for sql in forms[i][:2]:
+            with db.transaction(force_rollback=True):
+                if label == "notOwner":
+                    db.execute("CREATE ROLE index_reader")
+                    db.execute("GRANT CREATE, USAGE ON SCHEMA public TO index_reader")
+                    db.execute("GRANT SELECT ON public.onek TO index_reader")
+                    db.execute("SET LOCAL ROLE index_reader")
+                else:
+                    db.execute(forms[0][0])
+                before = db.execute("SELECT to_regclass('public.onek_unique1')::oid").fetchone()
+                try:
+                    with db.transaction():
+                        db.execute(sql)
+                    code = "00000"
+                except psycopg.Error as exc:
+                    code = exc.sqlstate
+                after = db.execute("SELECT to_regclass('public.onek_unique1')::oid").fetchone()
+                require(code == expected and before == after and (before[0] is None) == (label == "notOwner"),
+                        (label, sql, code, before, after))
+                observed[label] = code
+            require(not db.execute(INDEXES).fetchall(), ("leaked index", label))
+    return observed
+
+
+def collated_key(db, binary, path):
+    # A name column normally carries C. The index must honor the
+    # supplied column collation even without an explicit key COLLATE.
+    sql = "CREATE INDEX ix ON src(s) WHERE s >= 'A'"
+    schema = dict(tables=[dict(name="src", columns=[dict(name="s", type="name")],
+                               columnCollations=[dict(column="s", collation="POSIX")])])
     path.write_text(json.dumps(schema))
-    return counts
+    doc, = typed(binary, path, [sql])
+    form = doc["canonical"]
+    printed, = typed(binary, path, [form])
+    require(doc["ast"] == printed["ast"] and printed["static"] == doc["static"], (doc, printed))
+    result = doc["static"]
+    require(result["status"] == "valid" and result["profile"] == COMPACT, result)
+    checked = dict(result, assurance="executable", status="checked",
+                   evidence="checker-acceptance", typePrecision="family")
+    with db.transaction(force_rollback=True):
+        db.execute("SET LOCAL search_path=public")
+        db.execute('CREATE TABLE public.src (s name COLLATE "POSIX")')
+        for text in (sql, form):
+            require(assurance(binary, text, "contract", path) == result
+                    and assurance(binary, text, "checked", path) == checked, text)
+            state, entry, expr, pred = observe(db, text)
+            item = result["indexDefinition"]
+            require(state == "00000" and expr is None and entry == item["index"]
+                    and entry["keys"][0]["collation"] == "POSIX"
+                    and norm(pred) == norm(item["predicate"]), (text, state, entry, pred, result))
+    return item
+
+
+def catalogs(schema, native):
+    tables = dict(tables=schema["tables"])
+    reg = dict(searchPath=["public"], definitions=[])
+    closed = dict(tables, routineRegistry=reg)
+    explicit = [dict(t, schema="public", exposeUnqualified=True) for t in schema["tables"]]
+    yield "tables", tables, range(16)
+    yield "closed", closed, range(16)
+    yield "public", dict(closed, tables=explicit), (0, 1, 8, 12, 15)
+    # An explicit partial inventory still goes through the original checks.
+    yield "state", dict(tables, indexState=FRESH), range(16)
+    yield "layout", dict(tables, indexLayout=schema["indexLayout"]), (0, 12, 15)
+    occupied = dict(indexes=[simple(native[0][1], schema)], otherRelations=[])
+    yield "occupied", dict(schema, indexState=occupied), (0, 1)
+    # Even a different public heap can already own the requested index name.
+    taken = dict(name="onek_unique1", columns=[dict(name="id", type="int")])
+    yield "taken", dict(closed, tables=tables["tables"] + [taken]), (0, 1)
+    # Unnamed, unique, unresolved classes and decimal storage, all native-pinned above.
+    yield "outside", tables, (16, 47, 48, 49, 50)
+    for label, env in [
+        ("extra", dict(closed, extra=True)),
+        ("metadata", dict(closed, tables=[dict(explicit[0], extra=True), *explicit[1:]])),
+        ("hidden", dict(closed, tables=[dict(explicit[0], exposeUnqualified=False), *explicit[1:]])),
+        ("path", dict(tables, routineRegistry=dict(reg, searchPath=["other"]))),
+        ("routines", dict(tables, routineRegistry=dict(reg, definitions=[
+            "CREATE FUNCTION public.another() RETURNS int LANGUAGE sql AS $$ SELECT 1 $$"]))),
+    ]:
+        yield label, env, (0, 12, 15)
+
+
+def compact(binary, path, schema, forms, native, *, prior=False):
+    rows, groups, changes = [], {}, []
+    for mode, env, indices in catalogs(schema, native):
+        path.write_text(json.dumps(env))
+        a, b = [typed(binary, path, [forms[i][j] for i in indices]) for j in range(2)]
+        group = groups[mode] = Counter()
+        for i, left, right in zip(indices, a, b, strict=True):
+            sql, printed, ast = forms[i]
+            reports = [[assurance(binary, q, tier, path) for tier in ("contract", "checked")]
+                       for q in (sql, printed)]
+            doc, checked = reports[0]
+            detail = mode, sql, doc
+            require(left["ast"] == right["ast"] == ast and left["canonical"] == right["canonical"] == printed
+                    and left["static"] == right["static"] == doc and reports[0] == reports[1], detail)
+            rows.append([mode, i, doc, checked])
+            group[doc["status"]] += 1
+            fresh = mode in ("tables", "closed", "public")
+            if fresh:
+                changes.append([mode, i])
+            if fresh and not prior:
+                state, entry, expr, pred = native[i]
+                require(state == "00000" and not entry["unique"] and expr is None, (sql, native[i]))
+                require(doc["profile"] == COMPACT and doc["status"] == "valid" and doc["externalConditions"]
+                        and doc["evidence"] == "declarative-derivation" and doc["typePrecision"] == "exact"
+                        and doc["catalogUnchanged"] is False and doc["outputColumns"] == doc["outputCollations"] == []
+                        and {"outputCatalog", "requestedIndex", "staticContract", "diagnostic"}.isdisjoint(doc), detail)
+                item = doc["indexDefinition"]
+                require(item["index"] == entry and item["guarded"] is (i == 1)
+                        and norm(item["predicate"]) == norm(pred)
+                        and (item["predicate"] is None) == (pred is None), (detail, native[i]))
+            else:
+                require(doc["profile"] != COMPACT and "indexDefinition" not in doc, detail)
+                if mode == "state" and i < 12:
+                    expected = simple(native[i][1], schema)
+                    require(doc["status"] == "valid" and doc["indexCreated"] and doc["requestedIndex"] == expected
+                            and doc["outputCatalog"]["indexState"] == dict(indexes=[expected], otherRelations=[]),
+                            detail)
+                elif mode == "occupied" and i == 1:
+                    require(doc["status"] == "valid" and not doc["indexCreated"] and doc["catalogUnchanged"]
+                            and doc["requestedIndex"] == env["indexState"]["indexes"][0]
+                            and doc["outputCatalog"]["indexState"] == env["indexState"], detail)
+                elif mode == "occupied":
+                    require(doc["status"] == "invalid" and doc["diagnostic"]["code"] == "index_duplicate"
+                            and "outputCatalog" not in doc, detail)
+                else:
+                    require(doc["status"] == "unsupported" and "outputCatalog" not in doc
+                            and "requestedIndex" not in doc, detail)
+                    if mode != "outside":
+                        code = "index_environment" if i < 12 else "index_definition.context"
+                        require(doc["diagnostic"]["code"] == code, detail)
+            expected = dict(doc, assurance="executable")
+            if doc["status"] == "valid":
+                expected.update(status="checked", evidence="checker-acceptance", typePrecision="family")
+            elif doc["status"] == "invalid":
+                expected.update(status="rejected")
+            require(checked == expected, (detail, checked))
+    path.write_text(json.dumps(schema))
+    return rows, dict(contexts=len(rows), cohorts=groups, reportsSha256=fingerprint(rows), changes=changes)
 
 
 def replay(binary, path, cases, forms, native, schema, *, prior=False):
@@ -229,6 +356,7 @@ def replay(binary, path, cases, forms, native, schema, *, prior=False):
         require(fingerprint(reports) == PRIOR, "changed index baseline")
     else:
         require(groups == dict(regression=dict(valid=16), hashControls=dict(valid=11, invalid=21, unsupported=3)), groups)
+        require(fingerprint(reports) == RICH, ("changed rich index decisions", fingerprint(reports)))
     return groups, fingerprint(reports)
 
 
@@ -244,29 +372,48 @@ def run(args, root):
     require(fingerprint(forms) == FORMS, "changed CREATE INDEX input, AST or printed SQL")
     native = []
     with local_cluster(args.local_bin) as db:
+        collated = collated_key(db, args.binary, path)
         schema = initialize(db, tables)
         for form, (sql, code, _) in zip(forms, cases, strict=True):
             a, b = [observe(db, q) for q in form[:2]]
             require(a == b and a[0] == code, (sql, a, b, code))
             native.append(a)
+        guards = assumptions(db, forms)
     require(fingerprint(native) == NATIVE, "changed PostgreSQL descriptors or SQLSTATEs")
-    boundaries = preflight(args.binary, path, schema, forms)
+    path.write_text(json.dumps(schema))
     if args.prior_binary:
+        original = digest(args.prior_binary)
         replay(args.prior_binary, path, cases, forms, native, schema, prior=True)
+        require(digest(args.prior_binary) == original, "changed pre-hash binary")
+    if args.compact_prior_binary:
+        previous = digest(args.compact_prior_binary)
+        replay(args.compact_prior_binary, path, cases, forms, native, schema)
+        before, prior = compact(args.compact_prior_binary, path, schema, forms, native, prior=True)
+        require(digest(args.compact_prior_binary) == previous, "changed compact baseline binary")
+    after, result = compact(args.binary, path, schema, forms, native)
+    if args.compact_prior_binary:
+        changed = [b[:2] for a, b in zip(before, after, strict=True) if a != b]
+        require(changed == result["changes"], ("unexpected compact changes", changed))
+        result.update(priorBinarySha256=previous, priorReportsSha256=prior["reportsSha256"],
+                      priorCohorts=prior["cohorts"])
     groups, reports = replay(args.binary, path, cases, forms, native, schema)
     require(binary == digest(args.binary) and pg == digest(args.local_bin / "postgres"), "changed executable")
+    boundaries = {k: result["cohorts"][k] for k in ("state", "layout")}
     return dict(binarySha256=binary, postgresSha256=pg, driverSha256=digest(Path(__file__)), serverVersion=160015,
+                compact=result, assumptionChecks=guards, compactRegressionIndices=list(range(48, 64)),
                 cohorts=groups, incompleteCatalogs=boundaries, nativeSha256=NATIVE, formsSha256=FORMS,
                 reportsSha256=reports, priorReportsSha256=PRIOR, retainedSha256=RETAINED, contexts=len(cases),
-                qualifiedControls=8, missingSchemaDeferrals=8, typedChecks=3*len(cases)+64+16,
-                nativeChecks=2*len(cases), directAssuranceChecks=4*(len(cases)+8),
+                qualifiedControls=8, missingSchemaDeferrals=8, collatedKey=collated,
+                typedChecks=3*len(cases)+2*(8+len(after)+1),
+                nativeChecks=2*(len(cases)+len(guards)+1), directAssuranceChecks=4*(len(cases)+8+len(after)+1),
                 sqlstates=Counter(n[0] for n in native), schemaSha256=fingerprint(schema))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
-    parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--prior-binary", type=Path, help="historical pre-hash checkpoint")
+    parser.add_argument("--compact-prior-binary", type=Path, help="after hash support, before compact indexes")
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()

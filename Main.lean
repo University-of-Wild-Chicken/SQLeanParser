@@ -135,6 +135,7 @@ import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
 import SQLean.SuppliedTempTable
 import SQLean.SuppliedCompositeCreation
+import SQLean.SuppliedIndexDefinition
 import SQLean.SuppliedParallelWorkers
 import SQLean.SuppliedUtilityFunction
 import SQLean.SuppliedProcedureRow
@@ -13561,6 +13562,11 @@ private def suppliedCreationReport (level : Assurance.Level) (schema : String)
         return some (← report level bad none (some ⟨"postgresql.42701","A column name is specified more than once"⟩)
           (profileName := profile) (externalConditions := facts)
           (extraFields := [("refutation","temporary-table-columns")]))
+  if statement matches .createIndex _ | .indexDefinition _ then
+    let some proof := SuppliedIndexDefinition.check? schema statement | return none
+    return some (← report level good (some []) none false (some [])
+      (some SuppliedIndexDefinition.profileName) SuppliedIndexDefinition.conditions
+      (extraFields := [("catalogUnchanged",toJson false),("indexDefinition",proof.report)]))
   if let some proof := SuppliedCompositeCreation.check? schema statement then
     return some (← report level good (some []) none false (some [])
       (some SuppliedCompositeCreation.profileName) SuppliedCompositeCreation.conditions
@@ -13579,14 +13585,15 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | return reply
       return ← emptyVariablesBody options level source r schema reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
-  if statement matches .createTable _ | .typeDefinition _ then
+  if statement matches .createTable _ | .typeDefinition _ | .createIndex _ | .indexDefinition _ then
     -- An executable fallback can hide an unresolved declarative lookup.
     -- Preserve all earlier catalog decisions, including isolated creates.
     let base ← if level == .executable && reason == some "expanded.rejected" then
         scopedStatementReport options .declarative source statement schemaInput reduction
       else pure reply
     let held := (base.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
-    if base.exitCode == 3 && held.any (["ddl_shape","ddl_namespace","environment_type","type_definition.catalog"].contains ·) then
+    if base.exitCode == 3 && held.any (["ddl_shape","ddl_namespace","environment_type","type_definition.catalog",
+        "index_environment","index_definition.context"].contains ·) then
       let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
         | return reply
       if let some result ← suppliedCreationReport level schema statement then return result

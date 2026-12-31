@@ -15,6 +15,21 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 supplied index definitions
+
+The [index replay](corpus/typed-coverage-v0.37/2026-12-31-index-definitions/README.md) adds 16 valid
+definitions under each nine-table snapshot. Of 572 non-SELECT
+statements, 369 are valid, 89 invalid and 114 deferred. With an
+explicitly empty public routine registry, 382 are valid, 119 invalid
+and 71 deferred.
+
+The [Lean certificate](../SQLean/SuppliedIndexDefinition.lean) covers
+fresh named indexes on ordinary public tables under the stated owner
+and namespace assumptions. The entry remains valid across legal
+database layouts using the default tablespace. The CLI exposes the
+keys, predicate and creation guard. Explicit index inventories still
+determine whether `IF NOT EXISTS` skips creation.
+
 ## December 31 table and composite creation
 
 The [creation replay](corpus/typed-coverage-v0.37/2026-12-31-supplied-table-creation/README.md)

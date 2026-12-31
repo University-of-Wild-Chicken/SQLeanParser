@@ -103,6 +103,42 @@ def check_corpus(args, path, db):
     return Counter(outcomes)
 
 
+def guarded_index(binary, path, db, table, sql, form, row):
+    from check_supplied_indexes_cli import COLUMN, COMPACT, INSPECT, simple
+
+    def current():
+        entry, expr, pred = db.execute(INSPECT.format(name="'busy'")).fetchone()
+        require(not expr and not pred and entry["table"] == "src", entry)
+        return entry
+
+    # The compact certificate assumes a fresh relation name. Check that
+    # premise in a transaction where public.busy has actually been removed.
+    direct(binary, path, [(0, sql, form)], [row])
+    before = current()
+    require(row["status"] == "valid" and row["profile"] == COMPACT and row["externalConditions"]
+            and row["catalogUnchanged"] is False and "outputCatalog" not in row, row)
+    for text in (sql, form):
+        with db.transaction(force_rollback=True):
+            db.execute("DROP INDEX public.busy")
+            require(observe(db, text) == "00000", text)
+            fresh = current()
+            require(fresh != before and row["indexDefinition"] == dict(index=fresh, guarded=True, predicate=None),
+                    (fresh, row))
+        require(current() == before, "busy was not restored")
+
+    # With the actual occupied name, the valid request for b leaves busy(a) intact.
+    schema = dict(tables=[table])
+    existing = dict(indexes=[simple(before, schema)], otherRelations=[])
+    (printed,), (skip,) = paired(binary, path, dict(schema, indexState=existing), [sql])
+    require(printed == form and skip["status"] == "valid" and skip["profile"] == COLUMN
+            and skip["indexCreated"] is False and skip["catalogUnchanged"] is True
+            and skip["requestedIndex"] == simple(fresh, schema) and "indexDefinition" not in skip
+            and skip["outputCatalog"]["indexState"] == existing, skip)
+    direct(binary, path, [(0, sql, form)], [skip])
+    for text in (sql, form):
+        require(observe(db, text) == "00000" and current() == before, text)
+
+
 def controls(binary, path, db):
     from check_stock_relation_analysis_cli import stock_controls
 
@@ -143,7 +179,8 @@ def controls(binary, path, db):
         "CREATE STATISTICS IF NOT EXISTS fresh ON a,b FROM src",
     ]
     forms, records = paired(binary, path, dict(tables=[t]), valid)
-    for q, form, row in zip(valid, forms, records, strict=True):
+    guarded_index(binary, path, db, t, valid[0], forms[0], records[0])
+    for q, form, row in zip(valid[1:], forms[1:], records[1:], strict=True):
         require(row["status"] == "unsupported" and "refutation" not in row, (q, row))
         require(observe(db, q) == observe(db, form) == "00000", q)
     forms2, records = paired(binary, path, dict(TABLES, rawModeVariables=[]), valid)

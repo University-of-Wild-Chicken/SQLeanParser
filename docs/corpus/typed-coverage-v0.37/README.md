@@ -1,5 +1,11 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [index definition replay](2026-12-31-index-definitions/README.md)
+raises static decisions from 442 to 458 of 572 upstream non-SELECT
+statements with nine supplied tables. With an explicitly empty public
+routine registry the count rises from 485 to 501. The additions cover
+12 ordinary B-tree definitions, three partial indexes and a hash index.
+
 The [table and composite creation replay](2026-12-31-supplied-table-creation/README.md)
 raises static decisions from 438 to 442 of 572 upstream non-SELECT
 statements with nine supplied tables, and from 481 to 485 with an

@@ -1,0 +1,335 @@
+{
+  "assumptionChecks": {
+    "notOwner": "42501",
+    "occupied": "42P07",
+    "skip": "00000"
+  },
+  "binarySha256": "6afa33086ccf61ccb10adf7dc49b1f47978959e274803e22457bddc89f274ea2",
+  "cohorts": {
+    "hashControls": {
+      "invalid": 21,
+      "unsupported": 3,
+      "valid": 11
+    },
+    "regression": {
+      "valid": 16
+    }
+  },
+  "collatedKey": {
+    "guarded": false,
+    "index": {
+      "hasPredicate": true,
+      "includes": [],
+      "keys": [
+        {
+          "attnum": 1,
+          "className": "name_ops",
+          "collation": "POSIX",
+          "flags": 0,
+          "parameters": []
+        }
+      ],
+      "method": "btree",
+      "name": "ix",
+      "nullsNotDistinct": false,
+      "schema": "public",
+      "storage": [],
+      "table": "src",
+      "tablespace": null,
+      "unique": false
+    },
+    "predicate": "(\"s\" >= 'A')"
+  },
+  "compact": {
+    "changes": [
+      [
+        "tables",
+        0
+      ],
+      [
+        "tables",
+        1
+      ],
+      [
+        "tables",
+        2
+      ],
+      [
+        "tables",
+        3
+      ],
+      [
+        "tables",
+        4
+      ],
+      [
+        "tables",
+        5
+      ],
+      [
+        "tables",
+        6
+      ],
+      [
+        "tables",
+        7
+      ],
+      [
+        "tables",
+        8
+      ],
+      [
+        "tables",
+        9
+      ],
+      [
+        "tables",
+        10
+      ],
+      [
+        "tables",
+        11
+      ],
+      [
+        "tables",
+        12
+      ],
+      [
+        "tables",
+        13
+      ],
+      [
+        "tables",
+        14
+      ],
+      [
+        "tables",
+        15
+      ],
+      [
+        "closed",
+        0
+      ],
+      [
+        "closed",
+        1
+      ],
+      [
+        "closed",
+        2
+      ],
+      [
+        "closed",
+        3
+      ],
+      [
+        "closed",
+        4
+      ],
+      [
+        "closed",
+        5
+      ],
+      [
+        "closed",
+        6
+      ],
+      [
+        "closed",
+        7
+      ],
+      [
+        "closed",
+        8
+      ],
+      [
+        "closed",
+        9
+      ],
+      [
+        "closed",
+        10
+      ],
+      [
+        "closed",
+        11
+      ],
+      [
+        "closed",
+        12
+      ],
+      [
+        "closed",
+        13
+      ],
+      [
+        "closed",
+        14
+      ],
+      [
+        "closed",
+        15
+      ],
+      [
+        "public",
+        0
+      ],
+      [
+        "public",
+        1
+      ],
+      [
+        "public",
+        8
+      ],
+      [
+        "public",
+        12
+      ],
+      [
+        "public",
+        15
+      ]
+    ],
+    "cohorts": {
+      "closed": {
+        "valid": 16
+      },
+      "extra": {
+        "unsupported": 3
+      },
+      "hidden": {
+        "unsupported": 3
+      },
+      "layout": {
+        "unsupported": 3
+      },
+      "metadata": {
+        "unsupported": 3
+      },
+      "occupied": {
+        "invalid": 1,
+        "valid": 1
+      },
+      "outside": {
+        "unsupported": 5
+      },
+      "path": {
+        "unsupported": 3
+      },
+      "public": {
+        "valid": 5
+      },
+      "routines": {
+        "unsupported": 3
+      },
+      "state": {
+        "unsupported": 4,
+        "valid": 12
+      },
+      "tables": {
+        "valid": 16
+      },
+      "taken": {
+        "unsupported": 2
+      }
+    },
+    "contexts": 80,
+    "priorBinarySha256": "816fd9a5ad036ef533edf403b291777872b45bb6e89b66277586cf8ed5106a9a",
+    "priorCohorts": {
+      "closed": {
+        "unsupported": 16
+      },
+      "extra": {
+        "unsupported": 3
+      },
+      "hidden": {
+        "unsupported": 3
+      },
+      "layout": {
+        "unsupported": 3
+      },
+      "metadata": {
+        "unsupported": 3
+      },
+      "occupied": {
+        "invalid": 1,
+        "valid": 1
+      },
+      "outside": {
+        "unsupported": 5
+      },
+      "path": {
+        "unsupported": 3
+      },
+      "public": {
+        "unsupported": 5
+      },
+      "routines": {
+        "unsupported": 3
+      },
+      "state": {
+        "unsupported": 4,
+        "valid": 12
+      },
+      "tables": {
+        "unsupported": 16
+      },
+      "taken": {
+        "unsupported": 2
+      }
+    },
+    "priorReportsSha256": "19854911a04f56547428e75016cbf1f197083665c2f9f2e23f1bb69848355ed4",
+    "reportsSha256": "d881beec094421d7afc2e5550f718f72a4b9256be139ca985dae08100ffe683c"
+  },
+  "compactRegressionIndices": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "contexts": 51,
+  "directAssuranceChecks": 560,
+  "driverSha256": "ad321de37e8ec46b8a8564486bd59a859e85873ac196456d3d87b4d1a4821613",
+  "formsSha256": "222587bccd58fbd3d961e25b2c1019eae35a4360a80f2333ae75e608b402b390",
+  "incompleteCatalogs": {
+    "layout": {
+      "unsupported": 3
+    },
+    "state": {
+      "unsupported": 4,
+      "valid": 12
+    }
+  },
+  "missingSchemaDeferrals": 8,
+  "nativeChecks": 110,
+  "nativeSha256": "a132fd42be4e3215c4c2e20ae11da96a044d25d00b5215373f609b1a4fac0a93",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorReportsSha256": "fa3d4524ebb94935c7549c5b9310582a27f45ffaddd8de8786fc1eef31c9762d",
+  "qualifiedControls": 8,
+  "reportsSha256": "ef691265e29dd94f0ee33e5320fdb03ef836873fd87318f4ae0c68ba61b4aad8",
+  "retainedSha256": "83f880d7826ba09c017cb4dc42a2209630d3ad6f8aab95590783a5b095b806bd",
+  "schemaSha256": "937717179ddad7be2a1b12c5f2840ecdefbc83b4cec80dd77a02293d43aac17e",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 28,
+    "0A000": 7,
+    "22023": 7,
+    "42703": 1,
+    "42704": 4,
+    "42804": 4
+  },
+  "typedChecks": 331
+}
