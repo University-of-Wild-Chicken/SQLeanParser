@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 named CHECK constraints
+
+The [integer CHECK replay](corpus/typed-coverage-v0.37/2026-12-31-alter-checks/README.md)
+decides 12 previously deferred cases with explicit relation state.
+A further 13 cases exercise the new optional
+[column values](relation-alter-prerequisites.md#named-integer-check-constraints)
+on populated heaps. The compact replay still defers the original
+`ALTER TABLE onek` statement because it lacks those table facts.
+
 ## December 31 ALTER TABLE parallel worker settings
 
 The [worker option replay](corpus/typed-coverage-v0.37/2026-12-31-parallel-workers/README.md)

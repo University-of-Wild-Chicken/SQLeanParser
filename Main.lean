@@ -3816,9 +3816,14 @@ private def reportRelationAlteration (level : Assurance.Level) (source : String)
     let extra := if (state.relationships.bind (·.environment)).isSome then
       ["The alteration environment supplies exact heap owners, complete roles and visible collations for closed names. The independent heaps have no unlisted dependencies. Stock scalar casts apply when asserted. The successor compares projected catalog fields. A physical rewrite may still occur."]
       else []
+    let condition := c.checkCondition?
+    let checks := if condition.isSome then
+      ["The CHECK uses stock int4 operators on the bound physical attribute. Supplied values cover every stored row, including NULLs. A NOT VALID addition checks the definition without scanning existing rows."]
+      else []
     report level (if level == .declarative then "valid" else "checked") (some []) none (state == c.after) (some []) name
-      (["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."] ++ extra ++ slots)
-      (extraFields := [("outputRelationAlterState",toJson c.after)])
+      (["The relation inventory closes the requested names across the search path. Local catalog transitions use the supplied ownership, storage, dependency and row metadata. Locks, event triggers and concurrent changes are external."] ++ extra ++ slots ++ checks)
+      (extraFields := ("outputRelationAlterState",toJson c.after) ::
+        condition.toList.map (fun b => ("checkCondition",b.json)))
   | .error (.rejected sqlstate) => report level bad none (some ⟨"postgresql." ++ sqlstate,"PostgreSQL rejects this relation alteration in the supplied catalog"⟩) (profileName := name)
   | .error (.uncovered detail) => report level "unsupported" none (some ⟨"relation_alter.coverage",detail⟩) (profileName := name)
 

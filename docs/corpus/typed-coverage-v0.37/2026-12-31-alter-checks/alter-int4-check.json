@@ -1,0 +1,211 @@
+{
+  "binarySha256": "6af2771a69cb7d01bf8bdc984c33843093ef5e8fc9ccf21e5ee2c3bb9d8681eb",
+  "changed": [
+    [
+      "empty",
+      "32"
+    ],
+    [
+      "gap",
+      "32"
+    ],
+    [
+      "duplicate",
+      "32"
+    ],
+    [
+      "different",
+      "32"
+    ],
+    [
+      "absent",
+      "absent"
+    ],
+    [
+      "unvalidated",
+      "unvalidated"
+    ],
+    [
+      "nulls",
+      "32"
+    ],
+    [
+      "eq_empty",
+      "eq"
+    ],
+    [
+      "eq",
+      "eq"
+    ],
+    [
+      "eq_bad",
+      "eq"
+    ],
+    [
+      "ne_empty",
+      "ne"
+    ],
+    [
+      "ne",
+      "ne"
+    ],
+    [
+      "ne_bad",
+      "ne"
+    ],
+    [
+      "lt_empty",
+      "lt"
+    ],
+    [
+      "lt",
+      "lt"
+    ],
+    [
+      "lt_bad",
+      "lt"
+    ],
+    [
+      "le_empty",
+      "le"
+    ],
+    [
+      "le",
+      "le"
+    ],
+    [
+      "le_bad",
+      "le"
+    ],
+    [
+      "gt_empty",
+      "gt"
+    ],
+    [
+      "gt",
+      "gt"
+    ],
+    [
+      "gt_bad",
+      "gt"
+    ],
+    [
+      "ge_empty",
+      "ge"
+    ],
+    [
+      "ge",
+      "ge"
+    ],
+    [
+      "ge_bad",
+      "ge"
+    ],
+    [
+      "overflow",
+      "32"
+    ],
+    [
+      "underflow",
+      "32"
+    ],
+    [
+      "no_rows",
+      "32"
+    ],
+    [
+      "repeated",
+      "32"
+    ],
+    [
+      "missing_link",
+      "32"
+    ],
+    [
+      "other_column",
+      "32"
+    ]
+  ],
+  "cohorts": {
+    "compact": {
+      "unsupported": 14
+    },
+    "installation": {
+      "invalid": 3,
+      "valid": 9
+    },
+    "legacy": {
+      "invalid": 2,
+      "unsupported": 10
+    },
+    "malformed": {
+      "invalid": 1
+    },
+    "validation": {
+      "invalid": 6,
+      "valid": 7
+    },
+    "witness": {
+      "unsupported": 6
+    }
+  },
+  "contexts": 58,
+  "counts": {
+    "invalid": 12,
+    "unsupported": 30,
+    "valid": 16
+  },
+  "directAssuranceChecks": 232,
+  "driverSha256": "d9514ece74d95336d1fe8b4700afd1e47613b27d574a91cbabcf85ba0cdda595",
+  "fixtureTypedChecks": 15,
+  "formsSha256": "e6d1eaae1f1f5b20bcbacde37233fcd164eba8e63b293fe33388a79d95684258",
+  "nativeChecks": 54,
+  "nativeSha256": "85849104550565f393a7e7f82c2480f3b806948e837946c2c2625091d0ac25cc",
+  "nativeStates": {
+    "00000": 17,
+    "23514": 7,
+    "42703": 1,
+    "42710": 2
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "6c24f7f4a604b7b66cff90b2ad55e7c3a8e0134a98a7088cfdb0f81a9f45a6db",
+  "priorCohorts": {
+    "compact": {
+      "unsupported": 14
+    },
+    "installation": {
+      "unsupported": 12
+    },
+    "legacy": {
+      "invalid": 2,
+      "unsupported": 10
+    },
+    "malformed": {
+      "invalid": 1
+    },
+    "validation": {
+      "invalid": 13
+    },
+    "witness": {
+      "invalid": 6
+    }
+  },
+  "priorCounts": {
+    "invalid": 22,
+    "unsupported": 36
+  },
+  "priorSha256": "aa168d78dec7d57737c663feace8a27a91177f35cc2bcd5b22bdb2dc84d5e404",
+  "regressionIndices": {
+    "30": 283,
+    "31": 285,
+    "32": 288,
+    "34": 290
+  },
+  "reportsSha256": "2344ec8408e159c4eba84de96b29f503531ed6f37bdf7c2f9c9bde026faa447f",
+  "retained": 26,
+  "retainedSha256": "178af42ca3a5e154cb5eb5d629306e6673025cb781b5d0a52bae6124bfb8f34b",
+  "serverVersion": 160015,
+  "sourcesSha256": "6ba7b4620be6ac25e80a21d39e5ed607d67a8e19cd02d313c91b41c2a81785a1",
+  "typedChecks": 116
+}

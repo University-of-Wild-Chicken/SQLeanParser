@@ -78,11 +78,6 @@ structure Bound where
   values : List (Option Int) := []
   deriving BEq, Repr, Inhabited
 
-private def intDatum : Advanced.Expr → Option Int
-  | .literal (.int n) => if n ≤ 2147483647 then some (Int.ofNat n) else none
-  | .unary .neg (.literal (.int n)) => if n ≤ 2147483648 then some (-(Int.ofNat n)) else none
-  | _ => none
-
 def toBound (method : Name) (clause : TablePartitionBound) : Option Bound := do
   match clause with
   | .fallback => return {kind:="default"}
@@ -530,23 +525,13 @@ private def checkColumn (cols : List Column) (expr : Advanced.Expr) : Option (Na
     let (attnum,c) ← columnIndex cols name
     guard ([TypeName.int,.text,.bool].contains c.type.name && c.type.modifiers.isEmpty)
     return (name,["null-test",if negated then "not-null" else "null",toString attnum])
-  let (op,left,right) ← match expr with
-    | .binary op left right => some (op,left,right)
-    | .inList arg [value] => some (.eq,arg,value)
-    | _ => none
-  let oid ← match op with
-    | .eq => some "96" | .ne => some "518" | .lt => some "97" | .le => some "523"
-    | .gt => some "521" | .ge => some "525" | _ => none
-  let (name,value,columnFirst) ← match left,right with
-    | .column none name none, value => some (name,value,true)
-    | value, .column none name none => some (name,value,false)
-    | _,_ => none
-  let (attnum,col) ← columnIndex cols name
+  let p ← Int4Comparison.parse? expr
+  let (attnum,col) ← columnIndex cols p.column
   guard (col.type == ⟨.int,[]⟩)
-  let literal ← intDatum value
   let var := ["var",toString attnum]
-  let constant := ["int",toString literal]
-  return (name,["int4-compare",oid] ++ (if columnFirst then var ++ constant else constant ++ var))
+  let constant := ["int",toString p.constant]
+  return (p.column,["int4-compare",toString p.operatorOid] ++
+    (if p.columnFirst then var ++ constant else constant ++ var))
 
 private def arraySize (cols : List Column) (e : Advanced.Expr) : Option (Name × List String) := do
   let .call f [.column none n none] := e | none

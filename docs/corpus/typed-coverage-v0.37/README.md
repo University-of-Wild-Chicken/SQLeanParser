@@ -1,5 +1,10 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [integer CHECK replay](2026-12-31-alter-checks/README.md)
+decides 12 previously deferred cases on detailed table snapshots.
+For populated tables the parser can also use complete column values
+to test a named integer constraint. Compact table counts are unchanged.
+
 The [parallel worker replay](2026-12-31-parallel-workers/README.md)
 adds seven valid `ALTER TABLE` decisions. With nine supplied public
 tables the parser decides 438 of 572 upstream non-SELECT inputs.

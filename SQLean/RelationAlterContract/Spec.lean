@@ -168,6 +168,14 @@ structure HeapSettings where
   columns : List HeapColumnSettings
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- Complete contents of one live attribute in the supplied snapshot.
+Omission means that its values are unknown. An empty list means zero rows. -/
+structure Int4Values where
+  table : TypeId
+  column : Name
+  values : List (Option Int)
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- Complete indexes of the selected tables and the physical attributes and
 direct parents recorded for inheritance or typed-table edits. -/
 structure Relationships where
@@ -180,6 +188,7 @@ structure Relationships where
   partitionKeys : Option (List PartitionKey) := none
   statistics : Option (List ColumnStatistics) := none
   settings : Option (List HeapSettings) := none
+  int4Values : Option (List Int4Values) := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure State where
@@ -242,7 +251,24 @@ def HeapSettings.legal (s : State) (h : HeapSettings) : Bool :=
       (c.defaultStorage != "p" || (c.storage == "p" && c.compression.isEmpty)) &&
       (a.type != "int4" || c.defaultStorage == "p") && (a.type != "text" || c.defaultStorage == "x")
 
+private def int4Field (t : TableLinks) (c : Attribute) : Bool :=
+  c.type == "int4" && t.fields.any fun f =>
+    f.name == c.name && f.typeOid == 23 && f.modifier == -1 && f.collation == 0
+
+def Int4Values.legal (s : State) (l : Relationships) (data : Int4Values) : Bool := Id.run do
+  let some t := l.tables.find? (·.id == data.table) | return false
+  let some r := s.relations.find? (·.id == data.table) | return false
+  let some c := r.columns.find? (·.name == data.column) | return false
+  return r.kind == "r" && r.empty == data.values.isEmpty && int4Field t c &&
+    data.values.all fun v => match v with
+      | none => !c.notNull
+      | some n => -2147483648 ≤ n && n ≤ 2147483647
+
 def Relationships.legal (s : State) (l : Relationships) : Bool :=
+  l.int4Values.all (fun rows =>
+    (rows.map (fun d => (d.table,d.column))).Nodup &&
+    rows.all fun d => d.legal s l && rows.all fun other =>
+      other.table != d.table || other.values.length == d.values.length) &&
   l.environment.all (Environment.legal s l) &&
   l.settings.all (fun heaps => (heaps.map (·.table)).Nodup &&
     heaps.all (fun h => h.legal s && l.tables.any (·.id == h.table))) &&
@@ -370,13 +396,14 @@ private def heapOwner (s : State) (r : Relation) : Eval Name := do
 
 /-- Restrict changes to local attributes with neither inheritance nor
 indexes or defaults whose dependencies would require a separate pass. -/
-private def plainHeap (s : State) (r : Relation) : Eval TableLinks := do
+private def plainHeap (s : State) (r : Relation) (allowChecks := false) : Eval TableLinks := do
   let _ ← heapOwner s r
   let some links := s.relationships | outside "physical attributes"
   let some t := links.tables.find? (·.id == r.id) | outside "physical table"
   unless t.permanent && t.ofType.isNone && !t.partition && !t.transitionTrigger &&
       t.parents.isEmpty && !r.hasChildren && t.fields.all (fun a => a.isLocal && a.inheritanceCount == 0) &&
-      r.constraints.isEmpty && !links.indexes.any (·.table == r.id) &&
+      (r.constraints.isEmpty || (allowChecks && r.constraints.all fun c => c.kind == "c" && c.independent)) &&
+      !links.indexes.any (·.table == r.id) &&
       r.columns.all (fun c => c.generated.isEmpty && c.identity.isEmpty && c.defaultSql.isNone) do
     outside "heap dependencies"
   return t
@@ -671,6 +698,44 @@ private def partitionError? (s : State) (r : Relation) (path : List Name)
       | _ => none
     | _ => none
 
+/-- The projected catalog retains pg_constraint flags. Keep the bound
+comparison as well so the caller can inspect its operator and pg_attribute
+number even when there are gaps in the physical tuple descriptor. -/
+structure CheckCondition where
+  table : TypeId
+  name : Name
+  comparison : DDLContract.TableStorage.Int4Comparison
+  attnum : Nat
+  validated : Bool
+  deriving Repr, BEq, DecidableEq
+
+private def checkGap {α} : Eval α := outside "constraint analysis and data scan"
+
+private def bindCheck (s : State) (r : Relation) (rule : TableRule) : Eval CheckCondition := do
+  let some n := rule.name | checkGap
+  let .check e := rule.clause | checkGap
+  let some p := DDLContract.TableStorage.Int4Comparison.parse? e | checkGap
+  unless DDLContract.exactName n && (rule.attributes.isEmpty || rule.attributes == [.notValid]) &&
+      DDLContract.userColumn p.column && s.relationships.any (fun l =>
+        l.environment.any (·.stockScalars) &&
+        !l.identitySlots.any (fun slots => slots.any (·.table == r.id))) do checkGap
+  let .ok t := plainHeap s r true | checkGap
+  let some c := r.columns.find? (·.name == p.column) |
+    if p.column == r.id.name || !r.constraints.isEmpty then checkGap else err "42703"
+  unless int4Field t c do checkGap
+  return ⟨r.id,n,p,c.ordinal,rule.attributes.isEmpty⟩
+
+private def addCheck (s : State) (r : Relation) (rule : TableRule) : Eval Relation := do
+  let bound ← bindCheck s r rule
+  if r.constraints.any (·.name == bound.name) then err "42710"
+  unless r.constraints.isEmpty do checkGap
+  if bound.validated && !r.empty then
+    let some values := (s.relationships.bind (·.int4Values)).bind fun rows =>
+      rows.find? (fun v => v.table == r.id && v.column == bound.comparison.column) | checkGap
+    unless bound.comparison.passes values.values do err "23514"
+  let added : Check := ⟨bound.name,"c",bound.validated,false,false,true⟩
+  return {r with constraints := [added]}
+
 private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eval Relation := do
   if r.systemProtected || r.hasChildren then outside "protected relation or inherited operations"
   match cmd with
@@ -808,7 +873,7 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
         | .defaultMarker => err "42601"
         | .sublink => err "0A000"
         | _ => pure ()
-    outside "constraint analysis and data scan"
+    addCheck s r rule
   | _ => outside "relation alteration and dependent catalog effects"
 
 private def replaceLinks (l : Relationships) (t : TableLinks) :=
@@ -1032,7 +1097,8 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
           let types := l.types.map fun (ty : CompositeType) =>
             if !ty.freestanding && ty.id == r.id then {ty with fields := fields.map (·.toPhysicalField)} else ty
           let statistics := l.statistics.map fun rows => rows.filter (fun x => x.table != r.id || x.column != n)
-          links := some (replaceLinks {l with types,statistics} {t with fields})
+          let int4Values := l.int4Values.map fun rows => rows.filter (fun x => x.table != r.id || x.column != n)
+          links := some (replaceLinks {l with types,statistics,int4Values} {t with fields})
         if let .column .. := step then
           if t.ofType.isSome then err "42809"
           if let some c := next.columns[r.columns.length]? then
@@ -1053,6 +1119,19 @@ def Transition (s : State) (cmd : RelationAlteration) (after : State) :=
 structure Certificate (s : State) (cmd : RelationAlteration) where
   after : State
   valid : Transition s cmd after
+
+/-- A guarded skip has no bound condition. Use the same target lookup
+and expression binding as the successful transition. -/
+def Certificate.checkCondition? {s cmd} (cert : Certificate s cmd) : Option CheckCondition := do
+  let .relation guarded _ name steps := cmd.target | none
+  let rule ← match steps with
+    | [.constraint (.check rule)] | [.logged true,.constraint (.check rule)] => some rule
+    | _ => none
+  let .ok (some r) := findRelation s name guarded | none
+  let bound ← (bindCheck s r rule).toOption
+  guard (cert.after.relations.any fun t => t.id == r.id &&
+    t.constraints == [⟨bound.name,"c",bound.validated,false,false,true⟩])
+  return bound
 
 theorem noSuccessor {s cmd code} (h : evaluate s cmd = .error (.rejected code)) :
     ¬ ∃ after, Transition s cmd after := by

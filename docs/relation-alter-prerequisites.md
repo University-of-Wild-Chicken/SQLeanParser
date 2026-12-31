@@ -134,3 +134,51 @@ Supply `relationAlterState` when you need a full state transition or
 the owner, relation kind or other metadata differs from those assumptions.
 The [native replay](corpus/typed-coverage-v0.37/2026-12-31-parallel-workers/README.md)
 exercises both empty and populated storage options.
+
+## Named integer CHECK constraints
+
+The [relation alteration rule](../SQLean/RelationAlterContract/Spec.lean)
+can bind a named `CHECK` on one live `int4` column. For example,
+
+```sql
+ALTER TABLE onek ADD CONSTRAINT onek_check_constraint CHECK (unique1 >= 0);
+```
+
+The snapshot must identify an independent permanent heap, its owner,
+and its local physical attributes. The environment asserts stock scalar
+operators. A fresh addition requires no existing constraints, indexes,
+generated columns, defaults, identity slots, inheritance or partition
+dependencies. The supported comparisons are `=`, `<>`, `<`, `<=`, `>`
+and `>=` with an unqualified column and a signed int4 constant in
+either order.
+
+If the table is empty, the rule needs no row values. For a populated
+table, supply the complete values of the referenced column as an entry
+in the optional array `relationAlterState.relationships.int4Values`.
+The following entry describes three rows.
+
+```json
+{
+  "table": {"schema": "public", "name": "onek"},
+  "column": "unique1",
+  "values": [0, null, 7]
+}
+```
+
+Each entry covers every stored row, including duplicates and NULLs.
+The values must agree with the table's `empty` flag and the column's
+nullability. Multiple entries for a table must have the same length.
+A missing entry leaves a scan of a populated column undecided.
+Dropping a column removes its values from the successor.
+
+Here, 0 and 7 satisfy the condition. NULL yields SQL UNKNOWN, which
+also passes. A negative value rejects the addition with `23514`.
+Appending `NOT VALID` installs an unvalidated check without scanning
+existing rows. The projected successor retains constraint flags.
+`checkCondition` separately identifies the bound attribute number,
+operator OID, literal and operand order for this addition. The rule
+does not infer a later validation predicate from the flags alone.
+
+The [native comparison](corpus/typed-coverage-v0.37/2026-12-31-alter-checks/README.md)
+includes a dropped column before the target and two populated heaps
+with identical metadata but different validation results.

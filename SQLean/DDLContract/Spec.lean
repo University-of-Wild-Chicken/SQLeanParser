@@ -11,6 +11,58 @@ def profileName := "sqlean-pg16-table-ddl-v0.1"
 
 namespace TableStorage
 
+def intDatum : Advanced.Expr → Option Int
+  | .literal (.int n) => if n ≤ 2147483647 then some (Int.ofNat n) else none
+  | .unary .neg (.literal (.int n)) => if n ≤ 2147483648 then some (-(Int.ofNat n)) else none
+  | _ => none
+
+/-- A PostgreSQL int4 comparison before binding the physical attribute.
+CREATE TABLE numbers new columns in order. ALTER TABLE must instead
+look up attnum, which may have gaps after a DROP COLUMN. -/
+structure Int4Comparison where
+  column : Name
+  op : ComparisonOp
+  columnFirst : Bool
+  constant : Int
+  deriving Repr, BEq, DecidableEq
+
+def Int4Comparison.parse? (expr : Advanced.Expr) : Option Int4Comparison := do
+  let (operator,left,right) ← match expr with
+    | .binary op left right => some (op,left,right)
+    | .inList arg [value] => some (.eq,arg,value)
+    | _ => none
+  let op : ComparisonOp ← match operator with
+    | .eq => some .eq | .ne => some .ne | .lt => some .lt | .le => some .le
+    | .gt => some .gt | .ge => some .ge | _ => none
+  let (name,value,columnFirst) ← match left,right with
+    | .column none name none, value => some (name,value,true)
+    | value, .column none name none => some (name,value,false)
+    | _,_ => none
+  return ⟨name,op,columnFirst,← intDatum value⟩
+
+def Int4Comparison.operatorOid (p : Int4Comparison) : Nat :=
+  match p.op with
+  | .eq => 96 | .ne => 518 | .lt => 97 | .le => 523 | .gt => 521 | .ge => 525
+
+def Int4Comparison.eval (p : Int4Comparison) (v : Option Int) : Option Bool :=
+  v.map fun n =>
+    let (a,b) := if p.columnFirst then (n,p.constant) else (p.constant,n)
+    match p.op with
+    | .eq => a == b | .ne => a != b | .lt => decide (a < b)
+    | .le => decide (a ≤ b) | .gt => decide (a > b) | .ge => decide (a ≥ b)
+
+/-- A CHECK accepts SQL UNKNOWN. Only a concrete false entry violates it. -/
+def Int4Comparison.passes (p : Int4Comparison) (rows : List (Option Int)) : Bool :=
+  rows.all fun v => p.eval v != some false
+
+theorem Int4Comparison.passes_iff (p : Int4Comparison) (rows : List (Option Int)) :
+    p.passes rows = true ↔ ∀ v ∈ rows, p.eval v ≠ some false := by
+  simp [passes,List.all_eq_true]
+
+theorem Int4Comparison.violated_iff (p : Int4Comparison) (rows : List (Option Int)) :
+    p.passes rows = false ↔ ∃ v ∈ rows, p.eval v = some false := by
+  simp [← Bool.not_eq_true,passes_iff]
+
 /-- PostgreSQL 16 heap reloptions from src/backend/access/common/reloptions.c.
 Other heap access methods require separate option inventories. -/
 def heapOptions : List Name := ["oids", "autovacuum_enabled", "user_catalog_table", "vacuum_truncate", "fillfactor",

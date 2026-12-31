@@ -17,7 +17,14 @@ deriving instance Lean.FromJson, Lean.ToJson for PartitionKey
 deriving instance Lean.FromJson, Lean.ToJson for ColumnStatistics
 deriving instance Lean.FromJson, Lean.ToJson for HeapColumnSettings
 deriving instance Lean.FromJson, Lean.ToJson for HeapSettings
+deriving instance Lean.FromJson, Lean.ToJson for Int4Values
 deriving instance Lean.FromJson for Relationships
+
+def CheckCondition.json (b : CheckCondition) : Json :=
+  Json.mkObj [("schema",toJson b.table.schema),("table",toJson b.table.name),("name",toJson b.name),
+    ("column",toJson b.comparison.column),("attnum",toJson b.attnum),
+    ("operatorOid",toJson b.comparison.operatorOid),("columnFirst",toJson b.comparison.columnFirst),
+    ("constant",toJson b.comparison.constant),("validated",toJson b.validated)]
 
 -- Keep the original projection byte-for-byte when optional inventories are omitted.
 instance : Lean.ToJson Relationships where
@@ -28,7 +35,8 @@ instance : Lean.ToJson Relationships where
     l.identitySlots.toList.map (fun slots => ("identitySlots",toJson slots)) ++
     l.partitionKeys.toList.map (fun keys => ("partitionKeys",toJson keys)) ++
     l.statistics.toList.map (fun rows => ("statistics",toJson rows)) ++
-    l.settings.toList.map (fun heaps => ("settings",toJson heaps))
+    l.settings.toList.map (fun heaps => ("settings",toJson heaps)) ++
+    l.int4Values.toList.map (fun rows => ("int4Values",toJson rows))
 
 deriving instance Lean.FromJson, Lean.ToJson for State
 
