@@ -295,6 +295,9 @@ jobs:
         run: |
           python3 scripts/check_create_index_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_index_definitions_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_supplied_indexes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-indexes.json
+          python3 scripts/check_supplied_index_names_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-index-names.json
+          python3 scripts/check_hash_index_classes_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/hash-index-classes.json
 
       - name: Check PL/pgSQL embedded queries, row loops and table assignments
         run: |
@@ -617,6 +620,7 @@ jobs:
           python3 scripts/check_body_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_cursor_declaration_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_maintenance_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_regression_maintenance_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/regression-maintenance.json
           python3 scripts/check_stock_addresses_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_definition_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_role_routine_lookup_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin

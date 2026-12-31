@@ -19,7 +19,8 @@ are validated after the attribute pass. A missing class is distinguishable
 from an unknown overload only with a complete name projection. -/
 private def inspectFields (p : Profile) (scope : Scope) (t : CatalogTable) (c : CreateIndexDefinition)
     (fuel : Nat) (names : Option StoredTransform.Names) : Except Failure Unit := do
-  unless c.method.getD "btree" == "btree" do return ()
+  let method := c.method.getD "btree"
+  unless method == "btree" || method == "hash" do return ()
   for k in c.keys do
     if let .column n := k.term then
       unless t.columns.any (·.name == n) do
@@ -36,8 +37,9 @@ private def inspectFields (p : Profile) (scope : Scope) (t : CatalogTable) (c : 
           throw (sql "42704")
       unless (p.collations.lookup ns).isSome do throw (gap "Collation lookup")
       unless out.type.base.collatable do throw (sql "42804")
-    let cls := keyClass "btree" out.type.base k.opclass
-    if let some s := names then
+    let cls := keyClass method out.type.base k.opclass
+    -- storedNames.btreeClasses is not an inventory of hash classes.
+    if let some s := names.filter (fun _ => method == "btree") then
       if let some code := k.opclass.bind s.classFailure then
         if cls.isOk then throw (invalid "index_definition.environment" "Inconsistent btree class inventory")
         throw (sql code)

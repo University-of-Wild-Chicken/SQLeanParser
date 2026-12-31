@@ -112,6 +112,19 @@ def legal (facts : Facts) : Bool :=
     ((facts.intClasses.filter (·.isDefault)).map (·.method)).Nodup &&
     ((facts.intClasses.filter (·.visible)).map fun a => (a.method,a.name)).Nodup
 
+/-- Physical hash definitions use stock class identities. An unqualified
+name can resolve to an explicitly supplied integer class in another
+namespace. A qualified pg_catalog reference bypasses that shadow. -/
+def stockHashClasses (facts : Facts) (cmd : CreateIndexDefinition) : Bool :=
+  cmd.method != some "hash" || cmd.keys.all fun k =>
+    facts.intClasses.all fun a =>
+      let stock := a.schema == "pg_catalog" && a.name == "int4_ops"
+      a.method != "hash" || match k.opclass with
+        | none => !a.isDefault || stock
+        | some [n] => n != a.name || a.visible == stock
+        | some [ns,n] => ns != a.schema || n != a.name || stock
+        | _ => true
+
 def permitted (facts : Facts) (c : CreateIndex) (transactionSupplied : Bool) : Bool :=
   facts.ordinaryPermanent && facts.authorized &&
     (!c.concurrently || (facts.allowConcurrent && !transactionSupplied))
@@ -236,10 +249,14 @@ def check (p : Profile) (tabs : Catalog) (st : State) (names : StoredTransform.N
     else throw (gap "Ordinary permanent table authority and concurrent-build admission are required")
   else throw (inconsistent "Malformed access method or stored name inventory")
 
-def successor (names : StoredTransform.Names) (created : Bool) (index : Entry) (catalog : Json) : Json :=
-  if created && names.missing StoredTransform.Names.relations index.name then
-    catalog.setObjVal! "storedNames" (toJson {names with relations := names.relations ++ [index.name]})
+/-- Record a new relation only when the finite projection covers its name. -/
+def successorName (names : StoredTransform.Names) (created : Bool) (name : String) (catalog : Json) : Json :=
+  if created && names.missing StoredTransform.Names.relations name then
+    catalog.setObjVal! "storedNames" (toJson {names with relations := names.relations ++ [name]})
   else catalog
+
+def successor (names : StoredTransform.Names) (created : Bool) (index : Entry) (catalog : Json) : Json :=
+  successorName names created index.name catalog
 
 def conditions := [
   "Complete ordinary permanent tables, relation names, standalone indexes, index access methods and visible collations. The actor owns the target and can create an index. Stock B-tree operator classes are unshadowed.",

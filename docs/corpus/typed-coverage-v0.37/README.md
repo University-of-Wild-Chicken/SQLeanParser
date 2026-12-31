@@ -1,5 +1,10 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [index and maintenance replay](2026-12-31-indexes-and-maintenance/README.md)
+decides all 16 regression index definitions with a fresh index inventory
+and a tablespace layout. With privilege and access facts, it also checks
+all ten maintenance statements for both owners and non-owners.
+
 The [latest plan replay](2026-12-31-plan-inputs/README.md) decides
 303 of 327 EXPLAIN statements with the nine supplied tables and all
 327 when the caller also declares an empty user routine registry.

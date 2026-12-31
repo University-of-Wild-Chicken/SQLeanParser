@@ -92,7 +92,44 @@ def intent (c : CreateIndexDefinition) : CreateIndex :=
   ⟨c.unique,c.concurrently,c.ifNotExists,c.name,c.target.schema,c.target.name,c.target.inheritance == .only,c.method,
     c.keys.map (fun k => {name := termName k}), c.includes.map termName,c.nullsNotDistinct⟩
 
+/-- Stock scalar hash classes have the same default names as B-tree in
+this subset. Bit strings lack those hash classes. The polymorphic array
+class needs a separate check of the element type's hash support. -/
+private def hashClass (t : ScalarType) (op : Option (List Name)) : Result Name := do
+  let some base := IndexContract.defaultClass t | throw (.outside "hash key type")
+  let defaults := ["int2_ops","int4_ops","int8_ops","float4_ops","float8_ops","numeric_ops",
+    "text_ops","bpchar_ops","name_ops","bool_ops","bytea_ops","jsonb_ops","uuid_ops",
+    "date_ops","time_ops","timetz_ops","timestamp_ops","timestamptz_ops","interval_ops"]
+  covered (defaults.contains base) "hash support function inventory"
+  let some names := op | return base
+  let n ← match names with | [n] | ["pg_catalog",n] => pure n | _ => throw (.outside "hash opclass namespace")
+  if n == base then return n
+  -- VARCHAR resolves to text_ops by default. Both text and varchar are
+  -- implicitly binary coercible to bpchar. The converse does not hold.
+  if base == "text_ops" && ["varchar_ops","varchar_pattern_ops","text_pattern_ops","bpchar_ops",
+      "bpchar_pattern_ops"].contains n then return n
+  if base == "bpchar_ops" && n == "bpchar_pattern_ops" then return n
+  -- int4 is binary coercible to oid, including for a hash key.
+  if base == "int4_ops" && n == "oid_ops" then return n
+  -- Every other stock hash class takes a different input type. Keep
+  -- unrecognized spellings open for user-defined classes.
+  let others := ["aclitem_ops","array_ops","bpchar_pattern_ops","char_ops","cid_ops","cidr_ops","enum_ops",
+    "inet_ops","macaddr8_ops","macaddr_ops","multirange_ops","oid_ops","oidvector_ops","pg_lsn_ops",
+    "range_ops","record_ops","text_pattern_ops","tid_ops","varchar_ops","varchar_pattern_ops","xid8_ops","xid_ops"]
+  if defaults.contains n || others.contains n then throw (.sql "42804")
+  throw (.outside "hash operator class and binary coercibility")
+
+/-- Keep the column-only syntax tree but reuse the complete physical
+definition checker when a hash index layout has been supplied. -/
+def columnDefinition (c : CreateIndex) : CreateIndexDefinition :=
+  ⟨c.unique, c.concurrently, c.ifNotExists, c.name,
+    ⟨c.table,c.schema,none,if c.only then .only else .descendants⟩, c.method,
+    c.keys.map (fun k => ⟨.column k.name,k.collation,k.opclass,[],k.descending,k.nullsFirst⟩),
+    c.includes.map (fun n => ⟨.column n,none,none,[],none,none⟩),
+    c.nullsNotDistinct,[],none,none⟩
+
 def keyClass (method : Name) (t : ScalarType) (op : Option (List Name)) : Result Name := do
+  if method == "hash" then return ← hashClass t op
   let base ← match method with
     | "btree" => match IndexContract.defaultClass t with
       | some cls => pure cls | none => throw (.outside "B-tree operator class inventory")
@@ -126,11 +163,12 @@ def storage (method : Name) (opts : List IndexParameter) : Result (List String) 
     if (method == "btree" && o.name == "deduplicate_items") || (method == "gin" && o.name == "fastupdate") ||
        (method == "brin" && o.name == "autosummarize") then
       covered (["on","off","true","false","1","0","yes","no"].contains v.toLower) "boolean storage input"
-    else if method == "btree" && o.name == "fillfactor" then
+    else if (method == "btree" || method == "hash") && o.name == "fillfactor" then
       need o.value.isSome "22023"
       numericRange v 10 100
     else if method == "brin" && o.name == "pages_per_range" then numericRange v 1 131072
     else if method == "gin" && o.name == "gin_pending_list_limit" then numericRange v 64 2147483647
+    else if method == "hash" then throw (.sql "22023")
     else if method == "btree" && o.name != "vacuum_cleanup_index_scale_factor" then throw (.sql "22023")
     else throw (.outside "access-method option inventory")
     need (!seen.contains o.name) "22023"
@@ -180,7 +218,16 @@ def brinParameters (cls : Name) (os : List IndexParameter) : Result (List String
   need (!negative || magnitude <= scale) "22023"
   return [o.name ++ "=" ++ v]
 
-def compileKey (p : Profile) (t : CatalogTable) (method : Name) (pair : WrittenIndexKey × OutputColumn) : Result Key := do
+/-- PostgreSQL checks the relation name before the access method parses
+operator-class parameters. On a name collision retain the written options
+for the requested key. No such options will be installed in the catalog. -/
+private def keyParameters (occupied : Bool) (cls : Name) (opts : List IndexParameter) : Result (List String) := do
+  if !occupied then return ← brinParameters cls opts
+  covered (opts.all (·.qualifier.isNone) && (opts.map (·.name)).Nodup) "operator class option names"
+  opts.mapM fun o => do return o.name ++ "=" ++ (← optionValue o)
+
+def compileKey (p : Profile) (t : CatalogTable) (method : Name) (occupied : Bool)
+    (pair : WrittenIndexKey × OutputColumn) : Result Key := do
   let (k,o) := pair
   let attr := (variableName (keyExpr k)).map (fun n => (t.columns.map Column.name).idxOf n + 1)
   let cls ← keyClass method o.type.base k.opclass
@@ -194,7 +241,7 @@ def compileKey (p : Profile) (t : CatalogTable) (method : Name) (pair : WrittenI
   need (method == "btree" || (k.nullsFirst.isNone && k.descending.isNone)) "0A000"
   let desc := k.descending.getD false
   let flags := (if desc then 1 else 0) + (if k.nullsFirst.getD desc then 2 else 0)
-  return ⟨attr.getD 0,cls,coll.map CollationId.label,flags,← brinParameters cls k.parameters⟩
+  return ⟨attr.getD 0,cls,coll.map CollationId.label,flags,← keyParameters occupied cls k.parameters⟩
 
 def prep (s : Layout) (c : CreateIndexDefinition) : Result Unit := do
   covered (!c.concurrently) "multi-transaction concurrent index build"
@@ -203,8 +250,9 @@ def prep (s : Layout) (c : CreateIndexDefinition) : Result Unit := do
   need (c.keys.length + c.includes.length <= 32) "54011"
   let _ ← physicalSpace s c
   let method := c.method.getD "btree"
-  covered (["btree","gin","brin"].contains method) "access method inventory"
+  covered (["btree","gin","brin","hash"].contains method) "access method inventory"
   need (method == "btree" || (!c.unique && c.includes.isEmpty)) "0A000"
+  need (method != "hash" || c.keys.length == 1) "0A000"
 
 def includeAttr (t : CatalogTable) (k : WrittenIndexKey) : Result Nat := do
   let .column field := k.term | throw (.sql "0A000")
@@ -221,7 +269,8 @@ def compile (p : Profile) (tables : Catalog) (st : IndexContract.State) (s : Lay
     if pred matches .null | .literal (.text _) then throw (.outside "contextual predicate coercion")
     need (output.getLast?.any (·.type.base == .bool)) "42804"
   let opts ← storage method c.storage
-  let keys ← (c.keys.zip output).mapM (compileKey p t method)
+  let occupied := (IndexContract.objectNames tables st).contains (IndexContract.object t n)
+  let keys ← (c.keys.zip output).mapM (compileKey p t method occupied)
   let includes ← c.includes.mapM (includeAttr t)
   return ⟨t.schema.getD "public",n,t.name,method,c.unique,c.nullsNotDistinct.getD false,
     keys,includes,opts,← physicalSpace s c,c.predicate.isSome⟩

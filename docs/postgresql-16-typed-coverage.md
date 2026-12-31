@@ -15,6 +15,19 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 indexes and maintenance
+
+The [index and maintenance replay](corpus/typed-coverage-v0.37/2026-12-31-indexes-and-maintenance/README.md)
+checks 16 regression indexes against a fresh index inventory and a live
+tablespace layout. The hash contract adds the sixteenth decision.
+In a separate matrix of 840 scalar keys and stock operator classes,
+52 definitions pass and 788 fail with SQLSTATE `42804`.
+
+With complete maintenance access and privilege facts, the checker
+distinguishes an owner's work from PostgreSQL's warning and skip for a
+non-owner. This resolves the four remaining VACUUM ANALYZE commands in
+the ten-statement maintenance replay for the non-owner.
+
 ## December 31 plan inputs and FETCH WITH TIES
 
 The [updated plan replay](corpus/typed-coverage-v0.37/2026-12-31-plan-inputs/README.md)

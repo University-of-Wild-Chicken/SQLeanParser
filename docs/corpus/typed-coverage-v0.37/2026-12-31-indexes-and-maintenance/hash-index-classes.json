@@ -1,0 +1,139 @@
+{
+  "binarySha256": "60f1a69b328a9e90a962b7c43eac20e3b3a7bbb73939c5b15032ce38050e76ba",
+  "classesSha256": "21d95200c9c54be5727cc6665da9e4c0ea3c9d3b251664c3cc9cacd9bc823716",
+  "contexts": 840,
+  "defaultClass": {
+    "bigint": "int8_ops",
+    "boolean": "bool_ops",
+    "bytea": "bytea_ops",
+    "char": "bpchar_ops",
+    "date": "date_ops",
+    "float8": "float8_ops",
+    "integer": "int4_ops",
+    "interval": "interval_ops",
+    "jsonb": "jsonb_ops",
+    "name": "name_ops",
+    "numeric": "numeric_ops",
+    "real": "float4_ops",
+    "smallint": "int2_ops",
+    "text": "text_ops",
+    "time": "time_ops",
+    "timestamp": "timestamp_ops",
+    "timestamptz": "timestamptz_ops",
+    "timetz": "timetz_ops",
+    "uuid": "uuid_ops",
+    "varchar": "text_ops"
+  },
+  "directAssuranceChecks": 3360,
+  "driverSha256": "c061efd01504a8dcfea560ebf86a86bcc27fb8e1de61cd802ced8f3ec97b1576",
+  "explicitClasses": {
+    "bigint": [
+      "int8_ops"
+    ],
+    "boolean": [
+      "bool_ops"
+    ],
+    "bytea": [
+      "bytea_ops"
+    ],
+    "char": [
+      "bpchar_ops",
+      "bpchar_pattern_ops"
+    ],
+    "date": [
+      "date_ops"
+    ],
+    "float8": [
+      "float8_ops"
+    ],
+    "integer": [
+      "int4_ops",
+      "oid_ops"
+    ],
+    "interval": [
+      "interval_ops"
+    ],
+    "jsonb": [
+      "jsonb_ops"
+    ],
+    "name": [
+      "name_ops"
+    ],
+    "numeric": [
+      "numeric_ops"
+    ],
+    "real": [
+      "float4_ops"
+    ],
+    "smallint": [
+      "int2_ops"
+    ],
+    "text": [
+      "bpchar_ops",
+      "bpchar_pattern_ops",
+      "text_ops",
+      "text_pattern_ops",
+      "varchar_ops",
+      "varchar_pattern_ops"
+    ],
+    "time": [
+      "time_ops"
+    ],
+    "timestamp": [
+      "timestamp_ops"
+    ],
+    "timestamptz": [
+      "timestamptz_ops"
+    ],
+    "timetz": [
+      "timetz_ops"
+    ],
+    "uuid": [
+      "uuid_ops"
+    ],
+    "varchar": [
+      "bpchar_ops",
+      "bpchar_pattern_ops",
+      "text_ops",
+      "text_pattern_ops",
+      "varchar_ops",
+      "varchar_pattern_ops"
+    ]
+  },
+  "inputTypes": [
+    "smallint",
+    "integer",
+    "bigint",
+    "real",
+    "float8",
+    "numeric",
+    "text",
+    "varchar",
+    "char",
+    "name",
+    "boolean",
+    "bytea",
+    "jsonb",
+    "uuid",
+    "date",
+    "time",
+    "timetz",
+    "timestamp",
+    "timestamptz",
+    "interval"
+  ],
+  "nativeChecks": 1680,
+  "nativeSha256": "bdb2d6700f84c4b5651b80af8ded2fbe209c4dd1a52b58eb7a19671e45894fa6",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorStaticSha256": "b24a0dd2263ed8ee0a07be0304c699865c8543c94c5ad66275ccb3329d8fc928",
+  "queriesSha256": "0b4b6a96c746b788d448b48de02a2368702f4939537c7f31fa62af46baaab208",
+  "reportsSha256": "7efc576943aa4817772551e9019dff2dec38603b165e82fd90a8c2e8639a3121",
+  "schemaSha256": "03b9115d26c870878b82affac8db490c05f0064b27ec17c6b1d1b12867881e98",
+  "serverVersion": 160015,
+  "sqlstates": {
+    "00000": 52,
+    "42804": 788
+  },
+  "stockClasses": 41,
+  "typedChecks": 1680
+}

@@ -18,8 +18,14 @@ structure Access where
   closedRelations : List Name
   deriving Repr, Lean.FromJson, Lean.ToJson
 
+/-- Plain maintenance and the bare VACUUM ANALYZE flag use the same
+ordinary-table eligibility check. Column validation only applies once
+the relation is selected. Other options keep their original contract. -/
+private def supportedOptions (cmd : Maintenance) : Bool :=
+  cmd.options.isEmpty || (cmd.vacuum && cmd.options == [⟨"analyze", .omitted⟩])
+
 def decode (source : String) (cmd : Maintenance) : Except String (Option Access) := do
-  if !cmd.options.isEmpty || cmd.targets.isEmpty then return none
+  if !supportedOptions cmd || cmd.targets.isEmpty then return none
   let some j := (← (← Json.parse source).getObj?).get? "maintenanceAccess" | return none
   let a : Access ← Lean.fromJson? j
   unless toJson a == j do throw "Unexpected maintenanceAccess fields"
@@ -64,7 +70,7 @@ Authorized requests retain their original order and multiplicity. -/
 def schedule (s : PrivilegeContract.State) (a : Access) (phase : Phase) (cmd : Maintenance) :
     Except Issue Plan := do
   if phase == .failed then throw (.sql "25P02")
-  if !cmd.options.isEmpty || cmd.targets.isEmpty then throw .outside
+  if !supportedOptions cmd || cmd.targets.isEmpty then throw .outside
   let .ok settings := interpret cmd | throw .outside
   if cmd.vacuum && phase != .idle then throw (.sql "25001")
   let targets ← cmd.targets.mapM (lookup s a)

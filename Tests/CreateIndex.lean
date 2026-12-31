@@ -1,3 +1,4 @@
+import SQLean.IndexDefinitionContract.Spec
 import SQLean.IndexContract.Checker
 import SQLean.AdvancedParser
 import SQLean.AdvancedPretty
@@ -6,6 +7,12 @@ import Tests.Support
 
 namespace SQLean.Tests
 open Advanced IndexContract
+
+#guard (IndexDefinitionContract.keyClass "hash" .name none).toOption == some "name_ops"
+#guard (IndexDefinitionContract.keyClass "hash" .int32 (some ["pg_catalog","int4_ops"])).toOption == some "int4_ops"
+#guard (IndexDefinitionContract.keyClass "hash" .name (some ["int4_ops"])).toOption.isNone
+#guard (IndexDefinitionContract.keyClass "hash" .int32 (some ["oid_ops"])).toOption == some "oid_ops"
+#guard (IndexDefinitionContract.keyClass "hash" .json none).toOption.isNone
 
 def createIndexTests : IO Nat := do
   let catalog ← expectOk "index fixture" (decodeCatalogJson "{\"tables\":[{\"schema\":\"public\",\"exposeUnqualified\":true,\"name\":\"t\",\"columns\":[{\"name\":\"a\",\"type\":\"int\"},{\"name\":\"b\",\"type\":\"text\"},{\"name\":\"j\",\"type\":\"json\"}]}]}")

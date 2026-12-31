@@ -1596,9 +1596,27 @@ private def reportIndexDefinition (level : Assurance.Level) (profile : SelectCon
   let bad := if level == .declarative then "invalid" else "rejected"
   let env := do return (← IndexContract.decodeState source, ← IndexDefinitionContract.decode source, ← StoredItems.decodeNames source)
   let .ok (state,layout,more) := env | return ← report level bad none (some ⟨"index_definition.environment","Malformed index or tablespace inventory"⟩) (profileName := name)
+  -- Explicit lookup facts can contradict the ordinary-table and owner
+  -- assumptions of the physical definition profile.
+  match IndexContract.Lookup.decode source with
+  | .error msg => return ← report level bad none (some ⟨"environment.indexLookup",msg⟩) (profileName := name)
+  | .ok (some facts) =>
+    unless IndexContract.Lookup.legal facts do
+      return ← report level bad none (some ⟨"environment.indexLookup","Malformed index method inventory"⟩)
+        (profileName := name)
+    unless facts.ordinaryPermanent && facts.authorized do
+      return ← report level "unsupported" none (some ⟨"index_lookup","Ordinary permanent table authority is required"⟩)
+        (profileName := name)
+    unless IndexContract.Lookup.stockHashClasses facts cmd do
+      return ← report level "unsupported" none (some ⟨"index_lookup","The requested hash class needs explicit resolution"⟩)
+        (profileName := name)
+  | .ok none => pure ()
   match IndexDefinitionContract.check profile catalog state layout cmd fuel more with
   | .ok c =>
-    let catalogOut := IndexContract.successorJson source (ddlCatalogJson c.afterTables source) c.afterState
+    let next := IndexContract.successorJson source (ddlCatalogJson c.afterTables source) c.afterState
+    let catalogOut := match more with
+      | some names => IndexContract.Lookup.successorName names c.created c.entry.name next
+      | none => next
     report level (if level == .declarative then "valid" else "checked") (some []) none (!c.created) (some []) name
       ["Complete ordinary standalone base tables with physical columns in catalog order and no dropped attributes or descendants. The target owner can create in its schema. Built-in scalar, access-method, operator-class and collation identities resolve as supplied. Tablespace permissions and defaults are supplied. Existing row values, concurrent changes, event hooks, execution and locks are external."]
       (some catalogOut) (extraFields := [("indexCreated",toJson c.created),("requestedIndex",toJson c.entry),
@@ -1661,12 +1679,19 @@ private def reportCreateIndex (level : Assurance.Level) (profile : SelectContrac
     | .error (.invalid d) => return ← report level bad none (some d) (profileName := name)
     | .error (.unsupported d) => return ← report level "unsupported" none (some d) (profileName := name)
     | .error (.inconclusive d) => return ← report level "inconclusive" none (some d) (profileName := name)
+  if cmd.method == some "hash" && state.isSome then
+    if let .ok (some _) := IndexDefinitionContract.decode source then
+      return ← reportIndexDefinition level profile catalog source (IndexDefinitionContract.columnDefinition cmd) fuel
   match IndexContract.check profile catalog state cmd fuel with
   | .ok cert =>
+    let next := IndexContract.successorJson source (ddlCatalogJson cert.afterTables source) cert.after
+    let catalogOut := match StoredItems.decodeNames source with
+      | .ok (some names) => IndexContract.Lookup.successor names cert.created cert.requested next
+      | _ => next
     report level (if level == .declarative then "valid" else "checked") (some []) none (!cert.created) (some []) name
       ["Complete relation and constraint-index names; ordinary standalone tables without inheritance or partition descendants; legacy schema-less records denote public.",
        "B-tree and its built-in operator classes resolve in pg_catalog. Standalone indexes are ready, valid and immediate. Privileges, uniqueness of existing row values, locks and execution are external."]
-      (some (IndexContract.successorJson source (ddlCatalogJson cert.afterTables source) cert.after))
+      (some catalogOut)
       (extraFields := [("indexCreated", toJson cert.created), ("requestedIndex", toJson cert.requested)])
   | .error (.invalid d) => report level bad none (some d) (profileName := name)
   | .error (.unsupported d) => report level "unsupported" none (some d) (profileName := name)
