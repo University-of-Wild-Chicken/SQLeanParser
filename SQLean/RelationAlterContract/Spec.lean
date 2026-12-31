@@ -447,12 +447,12 @@ private def details (s : State) : Eval Environment := do
   let some env := s.relationships.bind (·.environment) | outside "complete alteration environment"
   return env
 
-private def heapOwner (s : State) (r : Relation) : Eval Name := do
+def heapOwner (s : State) (r : Relation) : Eval Name := do
   let some (_,owner) := (← details s).independentHeaps.find? (·.1 == r.id)
     | outside "independent heap and exact ownership"
   return owner
 
-private def localHeap (r : Relation) (t : TableLinks) : Bool :=
+def localHeap (r : Relation) (t : TableLinks) : Bool :=
   t.permanent && t.ofType.isNone && !t.partition && !t.transitionTrigger &&
     t.parents.isEmpty && !r.hasChildren && t.fields.all (fun a => a.isLocal && a.inheritanceCount == 0) &&
     r.columns.all (fun c => c.generated.isEmpty && c.identity.isEmpty && c.defaultSql.isNone)

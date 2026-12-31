@@ -58,6 +58,7 @@ import SQLean.HandlerContract.Checker
 import SQLean.TextSearchContract.Checker
 import SQLean.CopyContract.Checker
 import SQLean.RelationAlterContract.Checker
+import SQLean.RelationAlterContract.ConstraintRename
 import SQLean.WrittenDomainContract.Checker
 import SQLean.TypeDefinitionContract.Checker
 import SQLean.BaseTypeContract.Checker
@@ -642,7 +643,7 @@ def Evidence (ctx : Context) (stmt : Advanced.Statement) (spelling : Option Stri
   | .relationSettings c => RelationSettingsContract.Certificate ctx.relationSettings c
   | .schemaMove c => SchemaMoveContract.Certificate ctx.schemaMoves c
   | .catalogObject c => CatalogObjectContract.Certificate ctx.catalogObjects c
-  | .objectRename c => RenameContract.Certificate ctx.renameState c
+  | .objectRename c => RelationAlterContract.ConstraintRename.Registered c ctx.renameState ctx.relationAlterState
   | .objectOwner c => ObjectOwnerContract.Certificate ctx.objectOwners c
   | .handlerDDL c => HandlerContract.Certificate ctx.handlerState c
   | .textSearch c => TextSearchContract.Certificate ctx.textSearchState c
@@ -774,7 +775,7 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
     else CatalogObjectContract.check ctx.catalogObjects c fuel
   | .objectRename c =>
     if !ctx.parameters.isEmpty then .error (unsupported "rename.parameters" "RENAME has no parameter slots")
-    else RenameContract.check ctx.renameState c fuel
+    else RelationAlterContract.ConstraintRename.check c fuel ctx.catalog.isEmpty ctx.renameState ctx.relationAlterState
   | .objectOwner c =>
     if !ctx.parameters.isEmpty then .error (unsupported "object_owner.parameters" "Ownership transfer has no parameter slots")
     else ObjectOwnerContract.check ctx.objectOwners c fuel

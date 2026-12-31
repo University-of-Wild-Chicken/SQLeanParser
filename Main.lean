@@ -542,6 +542,7 @@ import SQLean.ForeignTableContract.Json
 import SQLean.ForeignTableContract.Prerequisites
 import SQLean.ForeignTableContract.Creation
 import SQLean.RelationAlterContract.Json
+import SQLean.RelationAlterContract.ConstraintRename
 import SQLean.RelationRuleLookup
 import SQLean.RelationIdentityLookup
 import SQLean.RenameContract.Lookup
@@ -2306,6 +2307,16 @@ private def reportRename (level : Assurance.Level) (source : String) (params : B
     report level bad none (some d) (profileName := name)
   | .error (.unsupported d) =>
     if supplied && state.isNone then
+      if let some c := RelationAlterContract.ConstraintRename.inspect? source cmd then
+        let conditions := RelationAlterContract.ConstraintRename.conditions
+        match c.decision with
+        | .accepted cert =>
+          return ← report level (if level == .declarative then "valid" else "checked")
+            (some []) none (cert.after == c.before) (some []) name conditions
+            (extraFields := [("outputRelationAlterState",toJson cert.after)])
+        | .rejected code _ _ _ =>
+          return ← report level bad none (some (RelationAlterContract.ConstraintRename.rejection code))
+            (profileName := name) (externalConditions := conditions)
       if let some c := RenameContract.Lookup.inspect? source cmd then
         let conditions := [
           "Stable PostgreSQL 16.15 relation names and effective search path with schema USAGE. No concurrent DDL or event triggers."]

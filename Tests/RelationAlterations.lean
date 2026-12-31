@@ -1,5 +1,6 @@
 import SQLean.RelationAlterContract.Checker
 import SQLean.RelationAlterContract.Json
+import SQLean.StatementContract
 import SQLean.AdvancedParser
 import Tests.Support
 
@@ -155,5 +156,58 @@ private def dropDeferred (links : Option (List UniqueIndex)) : Bool :=
 #guard (successor? nulls ordinary).any fun after =>
   deferred {after with relationships := after.relationships.map fun l =>
     {l with uniqueIndexes := some [link true]}} removeKey
+
+private def inspectRename? (s : State) (sql : String) : Option (Except String State) := do
+  let .objectRename cmd ← (Advanced.parse sql).toOption | none
+  let source := (Lean.Json.mkObj [("tables",Lean.Json.arr #[]),("relationAlterState",Lean.toJson s)]).compress
+  let checked ← ConstraintRename.inspect? source cmd
+  match checked.decision with
+  | .accepted cert => return .ok cert.after
+  | .rejected code _ _ _ => return .error code
+
+private def moveKey := "ALTER TABLE item RENAME CONSTRAINT n_key TO moved"
+private def moveIndex := "ALTER INDEX public.n_key RENAME TO moved"
+private def initial := {nulls with superuser := true, closedNames := ["item","n_key","moved"]}
+
+private def publicRename? (s : State) (sql : String) : Option State := do
+  let ctx : StatementContract.Context := {relationAlterState := some s}
+  let checked ← (StatementContract.parsePostgreSQL ctx sql).toOption
+  let ⟨.objectRename cmd,_,cert⟩ := checked.typed | none
+  let result : ConstraintRename.Certificate s cmd := cert
+  return result.after
+
+#guard (inspectRename? initial "ALTER INDEX IF EXISTS n_key RENAME TO moved").any fun result =>
+  result.toOption == some initial
+#guard inspectRename? initial "ALTER TABLE IF EXISTS item RENAME CONSTRAINT n_key TO moved"
+  matches some (.error "42704")
+
+-- Both routes move all the names, leaving attnum 2, nullable data and
+-- the index attribute in slot 1. DROP consumes that exact successor.
+#guard Id.run do
+  let some keyed := successor? initial ordinary | return false
+  let some (.ok a) := inspectRename? keyed moveKey | return false
+  let some (.ok b) := inspectRename? keyed moveIndex | return false
+  let some links := a.relationships | return false
+  let changed := {link false with constraintName := "moved", index := ⟨"public","moved"⟩}
+  return a == b && publicRename? keyed moveKey == some a && publicRename? keyed moveIndex == some b &&
+    links.uniqueIndexes == some [changed] &&
+    successor? a "ALTER TABLE item DROP CONSTRAINT moved" == some initial
+
+#guard (successor? initial ordinary).any fun s =>
+  let openName := {s with closedNames := ["item","n_key"]}
+  let unknown := {s with relationships := s.relationships.map fun l => {l with uniqueIndexes := none}}
+  (inspectRename? openName moveKey).isNone && (inspectRename? unknown moveKey).isNone &&
+    (inspectRename? unknown moveIndex).isNone && (inspectRename? {s with superuser := false} moveIndex).isNone &&
+    (inspectRename? s "ALTER INDEX n_key RENAME TO item" matches some (.error "42P07"))
+
+-- A CHECK does not claim a relation name, even when the table has it.
+#guard (successor? initial (add ++ " NOT VALID")).any fun s =>
+  let sql := "ALTER TABLE item RENAME CONSTRAINT nonnegative TO item"
+  match inspectRename? s sql with
+  | some (.ok after) =>
+    after.relationships == s.relationships &&
+    after.relations.any (fun r => r.constraints == [⟨"item","c",false,false,false,true⟩]) &&
+    (inspectRename? after sql matches some (.error "42704"))
+  | _ => false
 
 end SQLean.Tests.RelationChecks.UniqueConstraints

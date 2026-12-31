@@ -15,6 +15,17 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 constraint renames
+
+The [relation alteration catalog](relation-alter-prerequisites.md#carrying-a-constraint-through-rename)
+can now carry a named CHECK or UNIQUE key through ADD, RENAME and DROP.
+The same public Lean parser successor results from renaming the key or
+its index. The [native comparison](corpus/typed-coverage-v0.37/2026-12-31-constraint-renames/README.md)
+checks projections, PostgreSQL addresses and SQLSTATEs. It adds 12
+successful transitions and nine rejections across 58 statement and
+catalog pairs. The compact replay below still starts each statement
+independently, without those heap and dependency facts.
+
 ## December 31 cursor LIMIT lookup
 
 The [cursor replay](corpus/typed-coverage-v0.37/2026-12-31-cursor-limits/README.md) rules out a

@@ -236,3 +236,38 @@ DROP undecided. A verified inbound foreign key requires
 `referenced: true`, a dependent constraint and removal of the heap
 from `independentHeaps`. A restrictive DROP then fails with `2BP01`.
 Cascading effects on the other relation remain outside this projection.
+
+## Carrying a constraint through RENAME
+
+Start with a detailed `relationAlterState` and `"tables": []`. Supply
+the `outputRelationAlterState` from each command as the next command's
+`relationAlterState`. The same state is available to Lean callers via
+`StatementContract.parsePostgreSQL`.
+
+```sql
+ALTER TABLE onek ADD CONSTRAINT onek_unique1_constraint UNIQUE (unique1);
+ALTER INDEX onek_unique1_constraint RENAME TO onek_unique1_constraint_foo;
+ALTER TABLE onek DROP CONSTRAINT onek_unique1_constraint_foo;
+```
+
+The [rename rule](../SQLean/RelationAlterContract/ConstraintRename.lean)
+requires a superuser, a stable search path and a complete relation
+inventory for the source name. A write requires an owned, independent
+permanent heap with local fields, no inheritance or partitions and an
+independent constraint. The rule also accepts a qualified target.
+An explicit `renameState` takes priority and retains its OID-based
+output. The JSON route requires an isolated relation alteration catalog.
+
+For a UNIQUE key, include both index names in `closedNames` before
+ADD. Either `ALTER INDEX` or `ALTER TABLE ... RENAME CONSTRAINT` updates
+the heap constraint, index name and both index links. The new name
+must be free in the index's schema (`42P07`) and among the table's
+constraints (`42710`). A CHECK needs only the second test. It keeps
+its validation flag even if existing rows violate a `NOT VALID` check.
+
+`IF EXISTS` guards the table or index. A missing relation then leaves
+the catalog unchanged. A missing constraint on an existing table
+still gives `42704`. A missing UNIQUE link, an open destination for an
+index or incomplete heap dependencies can leave the decision pending.
+See the [PostgreSQL comparison](corpus/typed-coverage-v0.37/2026-12-31-constraint-renames/README.md)
+for all three sequences.

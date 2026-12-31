@@ -1,5 +1,10 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [constraint rename comparison](2026-12-31-constraint-renames/README.md)
+carries one detailed catalog through ADD, RENAME and DROP for a CHECK
+and both ways of renaming a UNIQUE key. It settles 21 additional
+statement and catalog pairs, with 12 successes and nine rejections.
+
 The [cursor LIMIT replay](2026-12-31-cursor-limits/README.md) brings
 static decisions to 512 of 572 upstream non-SELECT statements with
 nine supplied tables and an explicitly empty public routine registry.
