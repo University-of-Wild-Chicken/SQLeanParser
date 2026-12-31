@@ -148,6 +148,8 @@ import SQLean.PLpgSQL.ResolvedLocals
 import SQLean.SuppliedCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
+import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedField
 import SQLean.PLpgSQL.ClosedQuery
 import SQLean.SuppliedUtility

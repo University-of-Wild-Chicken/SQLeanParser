@@ -155,6 +155,16 @@ private def expr? (read : Subquery) (ss : Scopes) : Nat → E → Option Field
       let [b] ← read ss q | none
       guard (sameRow a b)
       return make "?column?" .bool true
+    | .inQuery (.column none r none) q =>
+      -- A column wins over a relation alias, including in the outer scope.
+      let a ← recE (.column none r none)
+      let [b] ← read ss q | none
+      unless sameRow a b do
+        let x ← regular a
+        let y ← regular b
+        guard (integral x.type.base && integral y.type.base &&
+          (equalityOverload (.known x.type) (.known y.type)).isSome)
+      return make "?column?" .bool true
     | .inQuery (.row xs) q =>
       let left ← xs.mapM fun x => do regular (← recE x)
       let right ← (← read ss q).mapM regular
@@ -348,12 +358,24 @@ private def staged (f : Field) : Option Col := do
   guard c.type.base.numericRank.isSome
   return c
 
+/-- At the top level of a VALUES row, r.* expands before the implicit
+column names are assigned. A bare r instead supplies just one expression. -/
+private def expanded? (ss : Scopes) (r : Name) : Option (List Field) := do
+  guard (ident r)
+  let rel ← relation? r ss
+  let .base _ := rel.origin | none
+  guard (!rel.columns.isEmpty && rel.columns.length ≤ 1664)
+  return rel.columns.zipIdx.map fun (c,i) =>
+    .regular {c with name := "column" ++ toString (i+1)}
+
 inductive Rule (ts : Catalog) (read : Subquery) (outer : Scopes) : Q → List Field → Prop where
   | select (input : SourceIn ts read outer .empty src r)
       (checked : project read outer r items pred = some fields)
       (width : fields.length ≤ 1664)
       (order : ordered fields orders = true) :
       Rule ts read outer ⟨.select ⟨items,src,pred,[],none,false,[]⟩,[],false,orders,none,none,[],false⟩ fields
+  | expanded (checked : expanded? outer r = some fields) :
+      Rule ts read outer ⟨.values [[.pgScalar (.recordStar [r]) []]],[],false,[],none,none,[],false⟩ fields
   | values (checked : expr? read outer 128 x = some f) :
       Rule ts read outer ⟨.values [[x]],[],false,[],none,none,[],false⟩ [rename "column1" f]
   | unionAll (left : read outer l = some a) (right : read outer r = some b)
@@ -376,6 +398,9 @@ private def step (ts : Catalog) (read : Subquery) (outer : Scopes) (q : Q) :
     if ok : fields.length ≤ 1664 ∧ ordered fields orders = true then
       return ⟨fields,shape.symm ▸ Rule.select input.property h ok.1 ok.2⟩
     none
+  | ⟨.values [[.pgScalar (.recordStar [r]) []]],[],false,[],none,none,[],false⟩ =>
+    let some ⟨fields,h⟩ := (expanded? outer r).attach | none
+    return ⟨fields,shape.symm ▸ Rule.expanded h⟩
   | ⟨.values [[x]],[],false,[],none,none,[],false⟩ =>
     let some ⟨f,h⟩ := (expr? read outer 128 x).attach | none
     return ⟨[rename "column1" f],shape.symm ▸ Rule.values h⟩

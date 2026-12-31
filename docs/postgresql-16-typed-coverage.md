@@ -15,6 +15,23 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 composite rows and temporary views
+
+The [view replay](corpus/typed-coverage-v0.37/2026-12-31-composite-views/README.md)
+adds three positive judgments on the same 572 upstream non-SELECT
+inputs. The nine-table snapshot decides 413. Adding an explicit empty
+public routine registry decides 439, with 326 valid, 113 invalid and
+133 deferred. Earlier decisions stay unchanged in both snapshots.
+
+A lateral `VALUES` projection preserves the named row type through
+renaming. A correlated `IN` can compare that type against a single
+matching row column. Explicit star expansion and a column shadowing
+the alias have separate tests. The temporary aggregate view rule
+checks the existing descriptor, effective ownership and temporary
+namespace when supplied. Its native replay preserves the view and row
+type identities across two replacements. One view still needs a type
+inventory in the snapshot with the empty routine registry.
+
 ## December 31 SQL wrappers and aggregate views
 
 The [view and wrapper replay](corpus/typed-coverage-v0.37/2026-12-31-missing-routine-calls/README.md)

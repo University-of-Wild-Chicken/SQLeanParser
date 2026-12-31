@@ -1,0 +1,279 @@
+{
+  "binarySha256": "3a6f1ae47e7860ca9a5365d367a5c661db0b25f662c9733634c4ea741bc86ec9",
+  "changed": [
+    [
+      "tables",
+      "lateral",
+      "view"
+    ],
+    [
+      "tables",
+      "member",
+      "view"
+    ],
+    [
+      "tables",
+      "member",
+      "select"
+    ],
+    [
+      "tables",
+      "labels",
+      "view"
+    ],
+    [
+      "tables",
+      "partial",
+      "view"
+    ],
+    [
+      "tables",
+      "aliases",
+      "view"
+    ],
+    [
+      "tables",
+      "renamed",
+      "view"
+    ],
+    [
+      "tables",
+      "renamed",
+      "select"
+    ],
+    [
+      "tables",
+      "star",
+      "view"
+    ],
+    [
+      "tables",
+      "correlated",
+      "view"
+    ],
+    [
+      "tables",
+      "correlated",
+      "select"
+    ],
+    [
+      "tables",
+      "shadow",
+      "view"
+    ],
+    [
+      "tables",
+      "scalar",
+      "view"
+    ],
+    [
+      "tables",
+      "expanded",
+      "view"
+    ],
+    [
+      "tables",
+      "expanded",
+      "select"
+    ],
+    [
+      "tables",
+      "duplicate",
+      "view"
+    ],
+    [
+      "tables",
+      "excess",
+      "view"
+    ],
+    [
+      "closed",
+      "lateral",
+      "view"
+    ],
+    [
+      "closed",
+      "member",
+      "view"
+    ],
+    [
+      "closed",
+      "member",
+      "select"
+    ],
+    [
+      "closed",
+      "labels",
+      "view"
+    ],
+    [
+      "closed",
+      "partial",
+      "view"
+    ],
+    [
+      "closed",
+      "aliases",
+      "view"
+    ],
+    [
+      "closed",
+      "renamed",
+      "view"
+    ],
+    [
+      "closed",
+      "renamed",
+      "select"
+    ],
+    [
+      "closed",
+      "star",
+      "view"
+    ],
+    [
+      "closed",
+      "correlated",
+      "view"
+    ],
+    [
+      "closed",
+      "correlated",
+      "select"
+    ],
+    [
+      "closed",
+      "shadow",
+      "view"
+    ],
+    [
+      "closed",
+      "scalar",
+      "view"
+    ],
+    [
+      "closed",
+      "expanded",
+      "view"
+    ],
+    [
+      "closed",
+      "expanded",
+      "select"
+    ],
+    [
+      "closed",
+      "duplicate",
+      "view"
+    ],
+    [
+      "closed",
+      "excess",
+      "view"
+    ]
+  ],
+  "cohorts": {
+    "closed": {
+      "invalid": 4,
+      "unsupported": 10,
+      "valid": 24
+    },
+    "column": {
+      "unsupported": 2
+    },
+    "extra": {
+      "unsupported": 2
+    },
+    "nonempty": {
+      "unsupported": 2
+    },
+    "path": {
+      "unsupported": 2
+    },
+    "table": {
+      "unsupported": 2
+    },
+    "tables": {
+      "invalid": 4,
+      "unsupported": 10,
+      "valid": 24
+    }
+  },
+  "contexts": 86,
+  "counts": {
+    "invalid": 8,
+    "unsupported": 30,
+    "valid": 48
+  },
+  "directAssuranceChecks": 344,
+  "driverSha256": "b9a31f424dc8b1c214732916bf306fc77c016ceee12350bd9a340ff9c8262285",
+  "fixtureTypedChecks": 38,
+  "formsSha256": "2145f72bd2d48c2c398e91cbce0adbc05e0b72af1f81d3c7044f0c6c284b89b2",
+  "lateralColumns": [
+    {
+      "collation": null,
+      "name": "q1",
+      "nullable": true,
+      "type": "bigint"
+    },
+    {
+      "collation": null,
+      "name": "q2",
+      "nullable": true,
+      "type": "bigint"
+    },
+    {
+      "collation": null,
+      "name": "column1",
+      "nullable": true,
+      "type": "\"public\".\"int8_tbl\"",
+      "typeIdentity": {
+        "array": false,
+        "name": "int8_tbl",
+        "schema": "public"
+      }
+    }
+  ],
+  "nativeChecks": 76,
+  "nativeSha256": "0a29f7267c6f02a0329d901c5a146f9c108482b264a413b220ddbf3296032abb",
+  "nativeStates": {
+    "select": {
+      "00000": 14,
+      "42601": 1,
+      "42703": 3,
+      "42883": 1
+    },
+    "view": {
+      "00000": 12,
+      "42601": 2,
+      "42701": 1,
+      "42703": 3,
+      "42883": 1
+    }
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "d1cb447b0489ab46ad3c2a8fa68615e441536bd90df71d9bd39c9497b4f7f53b",
+  "priorCounts": {
+    "invalid": 4,
+    "unsupported": 64,
+    "valid": 18
+  },
+  "priorSha256": "7efe5f18defc860a2958f13e4a39a450ebf5292eec80c144724435943bceac95",
+  "regressionIndices": {
+    "76": [
+      671,
+      "c970313aeaffa6c9d9979bada515770ba02e3a3c94763483af747cbe7adba052"
+    ],
+    "77": [
+      676,
+      "948f4acba55f0b17b073f2e958394bf2fe6808a43c7980f926b2babf81fe162d"
+    ]
+  },
+  "reportsSha256": "744a76a750fc7e619f8d4ca8be7e152c30dc960ee1b99a68462d8ce53d8aa8a0",
+  "retained": 52,
+  "retainedSha256": "ce666d528017ad2466ed70f7f7c211569feaff53c7badd33ab15e0e0b2dbf2ce",
+  "serverVersion": 160015,
+  "source": "src/test/regress/sql/create_view.sql",
+  "typedChecks": 172
+}

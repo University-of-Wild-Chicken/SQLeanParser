@@ -3,6 +3,8 @@ import SQLean.SetReturningContract.Checker
 import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
+import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedAggregateLevels
 import SQLean.SuppliedGroupExpressions
 import SQLean.SuppliedWindowExpressions
@@ -118,5 +120,43 @@ private def aggregateView (input sql : String) : Option (List (Name × Bool)) :=
 #guard (aggregateView schema "CREATE VIEW src AS SELECT count(*) FROM src").isNone
 #guard (aggregateView schema "CREATE VIEW counts(a,a) AS SELECT x, count(*) FROM src GROUP BY x").isNone
 #guard (aggregateView schema "CREATE VIEW counts AS SELECT y, count(*) FROM src GROUP BY x").isNone
+
+private def lateral := " AS SELECT * FROM src r, LATERAL (VALUES (r)) v"
+private def member := " AS SELECT * FROM src r WHERE r IN (VALUES (r))"
+
+#guard (SuppliedCompositeView.parsePostgreSQL? schema ("CREATE VIEW rows_v(a,b,whole)" ++ lateral)).any fun c =>
+  (c.proof.output[2]? matches some (.composite "public" "src" "column1" false)) &&
+  (c.proof.columns[2]? matches some (.composite "public" "src" "whole" true))
+#guard (SuppliedCompositeView.parsePostgreSQL? emptyPath ("CREATE VIEW rows_v" ++ member)).any fun c =>
+  c.proof.issue.isNone && c.proof.columns.length == 2 && c.proof.after == [⟨"public","rows_v"⟩]
+#guard (SuppliedCompositeView.parsePostgreSQL? schema
+  "CREATE VIEW rows_v AS SELECT * FROM src r, LATERAL (VALUES(r.*)) v").any fun c =>
+  c.proof.columns.length == 4 && (c.proof.columns[3]? matches some (.regular ⟨"column2",_,_⟩))
+#guard (SuppliedCompositeView.parsePostgreSQL? schema
+  "CREATE VIEW rows_v AS SELECT * FROM src x, LATERAL (VALUES(x)) v").any fun c =>
+  c.proof.columns[2]? matches some (.regular ⟨"column1",⟨.int32,true⟩,_⟩)
+#guard (SuppliedCompositeView.parsePostgreSQL? schema ("CREATE VIEW rows_v(a,b,a)" ++ lateral)).any fun c =>
+  c.proof.after.isEmpty && c.proof.columns.isEmpty && c.proof.issue.any (·.code == "postgresql.42701")
+#guard (SuppliedCompositeView.parsePostgreSQL? schema ("CREATE VIEW rows_v(a,b,c)" ++ member)).any fun c =>
+  c.proof.after.isEmpty && c.proof.issue.any (·.code == "postgresql.42601")
+#guard (SuppliedCompositeView.parsePostgreSQL? schema ("CREATE VIEW src" ++ lateral)).isNone
+#guard (SuppliedCompositeView.parsePostgreSQL? schema
+  "CREATE VIEW rows_v AS SELECT * FROM src r WHERE r IN (VALUES (r.x))").isNone
+#guard (SuppliedCompositeView.parsePostgreSQL? schema
+  "CREATE VIEW rows_v AS SELECT * FROM src r, (VALUES (r)) v").isNone
+#guard (SuppliedCompositeView.parsePostgreSQL? (schema.replace "src" "pg_class")
+  ("CREATE VIEW rows_v" ++ lateral.replace "src" "pg_class")).isNone
+
+private def temporary := "CREATE OR REPLACE TEMP VIEW v AS SELECT 2+2+4+(SELECT max(x) FROM src) AS f1"
+private def priorView := "{\"tables\":" ++ tables ++
+  r#","viewDefinitions":{"temporarySchema":"pg_temp_4","canCreateTemporary":true,"views":[{"schema":"pg_temp_4","name":"v","owned":true,"columns":[{"name":"f1","type":"integer","collation":null}]}]}}"#
+
+#guard (SuppliedTempAggregateView.parsePostgreSQL? schema temporary).any fun c =>
+  !c.proof.replaced && c.proof.columns == [⟨"f1",⟨.int32,true⟩,none⟩]
+#guard (SuppliedTempAggregateView.parsePostgreSQL? priorView temporary).any fun c =>
+  c.proof.replaced && c.proof.id == ("pg_temp_4","v")
+#guard (SuppliedTempAggregateView.parsePostgreSQL? (priorView.replace "integer" "bigint") temporary).isNone
+#guard (SuppliedTempAggregateView.parsePostgreSQL? (priorView.replace "true" "false") temporary).isNone
+#guard (SuppliedTempAggregateView.parsePostgreSQL? schema (temporary.replace "max(x)" "max(z)")).isNone
 
 end SQLean.Tests.SuppliedRelation

@@ -129,6 +129,8 @@ import SQLean.SuppliedRelation
 import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedAggregateView
+import SQLean.SuppliedCompositeView
+import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedRelationInputs
 import SQLean.SuppliedGroupedInto
 import SQLean.SuppliedRowAggregates
@@ -4211,13 +4213,36 @@ private def reportSelectInto (level : Assurance.Level) (tables : Advanced.Catalo
   | .error (.invalid e) => return ← report level bad none (some e) (profileName := name)
   | .error (.inconclusive e) => return ← report level "inconclusive" none (some e) (profileName := name)
 
+private def viewAttribute (c : SelectContract.OutputColumn) : Lean.Json :=
+  Lean.Json.mkObj [("name",toJson c.name),("type",toJson (contractSqlTypeName c.type.base)),
+    ("nullable",toJson c.type.nullable),("collation",toJson (c.collation.map CollationId.label))]
+
+private def reportDefinedView (level : Assurance.Level) (id : String × String)
+    (replaced temporary : Bool) (options : List (String × String))
+    (columns : List SelectContract.OutputColumn) (conditions : List String) : IO AssuranceReply :=
+  report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+    (some ViewDefinitionContract.profileName) conditions
+    (extraFields := [("viewSchema",toJson id.1),("viewName",toJson id.2),("viewReplaced",toJson replaced),
+      ("viewTemporary",toJson temporary),("viewOptions",toJson options),
+      ("viewColumns",toJson (columns.map viewAttribute))])
+
+private def reportCompositeView (level : Assurance.Level)
+    (c : SuppliedCompositeView.Certificate schema cmd) : IO AssuranceReply := do
+  let profile := some ViewContract.profileName
+  let conditions := SuppliedCompositeView.conditions
+  if let some issue := c.issue then
+    return ← report level (if level == .declarative then "invalid" else "rejected") none (some issue)
+      (profileName := profile) (externalConditions := conditions)
+  let stored := c.columns.map fun f => match f with
+    | .regular col => viewAttribute col
+    | _ => (physicalColumn f).setObjVal! "collation" .null
+  report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
+    profile conditions (extraFields := [("outputViews",ViewContract.catalogJson c.after),("viewColumns",toJson stored)])
+
 private def reportViewResult (level : Assurance.Level) (output : Option (List SelectContract.OutputColumn))
     (after : ViewContract.Catalog) (conditions : List String) : IO AssuranceReply := do
   let columns := output.toList.map fun cols =>
-    let descriptor := cols.map fun c => Lean.Json.mkObj [
-      ("name", toJson c.name), ("type", toJson (contractSqlTypeName c.type.base)),
-      ("nullable", toJson c.type.nullable), ("collation", toJson (c.collation.map CollationId.label))]
-    ("viewColumns", toJson descriptor)
+    ("viewColumns", toJson (cols.map viewAttribute))
   report level (if level == .declarative then "valid" else "checked") (some []) none false (some [])
     (some ViewContract.profileName) conditions
     (extraFields := ("outputViews", ViewContract.catalogJson after) :: columns)
@@ -4241,14 +4266,10 @@ private def reportView (level : Assurance.Level) (profile : SelectContract.Profi
     let full := some ViewDefinitionContract.profileName
     match ViewDefinitionContract.check profile tables ns st d fuel with
     | .ok c =>
-      let descriptor := (ViewContract.viewColumns d.aliases c.output).map fun col => Lean.Json.mkObj [
-        ("name",toJson col.name),("type",toJson (contractSqlTypeName col.type.base)),
-        ("nullable",toJson col.type.nullable),("collation",toJson (col.collation.map CollationId.label))]
-      return ← report level (if level == .declarative then "valid" else "checked") (some []) none false (some []) full
+      return ← reportDefinedView level c.id c.replaced (c.id.1 == st.temporarySchema) c.options
+        (ViewContract.viewColumns d.aliases c.output)
         ["The supplied namespace, view attributes, effective ownership and privileges describe this session. The default inventory uses public and the session's temporary namespace.",
          "The result describes the view target, column descriptor and stored options. Active users of the view, event triggers and concurrent changes are external."]
-        (extraFields := [("viewSchema",toJson c.id.1),("viewName",toJson c.id.2),("viewReplaced",toJson c.replaced),
-          ("viewTemporary",toJson (c.id.1 == st.temporarySchema)),("viewOptions",toJson c.options),("viewColumns",toJson descriptor)])
     | .error (.invalid e) => return ← report level bad none (some e) (profileName := full)
     | .error (.unsupported e) => return ← report level "unsupported" none (some e) (profileName := full)
     | .error (.inconclusive e) => return ← report level "inconclusive" none (some e) (profileName := full)
@@ -13445,7 +13466,9 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
   let definition := reply.exitCode == 3 && match statement with
     | .routine _ => reason == some "routine_signature"
     | .view (.create ..) => reason.any (["named_function_signature","function_signature",
-        "group_by","aggregate","expanded.rejected"].contains ·)
+        "group_by","aggregate","expanded.rejected","lateral_source","subquery_correlation",
+        "whole_row_reference","pg_scalar_operands"].contains ·)
+    | .view (.define _) => reason.any (["aggregate","expanded.rejected"].contains ·)
     | _ => false
   unless definition || (statement matches .query _ | .explain .. | .explainCommand .. | .cursor (.declare _)) do
     return reply
@@ -13456,6 +13479,12 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
   let bad := if level == .declarative then "invalid" else "rejected"
   if definition then
     if let .view cmd := statement then
+      if let .define d := cmd then
+        if let some c := SuppliedTempAggregateView.check? schema d then
+          return ← reportDefinedView level c.id c.replaced true c.options c.columns SuppliedTempAggregateView.conditions
+        return reply
+      if let some c := SuppliedCompositeView.check? schema cmd then
+        return ← reportCompositeView level c
       if reason.any (["group_by","aggregate","expanded.rejected"].contains ·) then
         if let some c := SuppliedAggregateView.check? schema cmd then
           return ← reportViewResult level (some c.columns) c.after SuppliedAggregateView.conditions
@@ -13475,6 +13504,12 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
     return reply
   match statement with
   | .query q =>
+    if reason == some "expanded.rejected" && SuppliedCompositeView.correlated q &&
+        SuppliedAbsentCall.definitionInput schema then
+      let input := (SuppliedAbsentCall.tablesOnly? schema).getD schema
+      if let some c := SuppliedCompositeScopes.check? input q then
+        return ← reportPhysicalFields level c.columns (some SuppliedCompositeScopes.profileName)
+          SuppliedCompositeScopes.conditions []
     if reason.any (fun d => ["cast_type","relation_schema_metadata","expanded.rejected"].contains d) then
       if let some c := SuppliedCompositeCasts.check? schema q then
         return ← reportPhysicalFields level c.fields (some SuppliedCompositeCasts.profileName)

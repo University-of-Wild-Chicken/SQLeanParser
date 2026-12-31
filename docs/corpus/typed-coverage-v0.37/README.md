@@ -1,6 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
-The [view and wrapper replay](2026-12-31-missing-routine-calls/README.md)
+The [composite and temporary view replay](2026-12-31-composite-views/README.md)
+adds three valid definitions. Across 572 upstream non-SELECT inputs,
+413 have static decisions with nine supplied tables. An explicitly
+empty public routine registry brings the count to 439, leaving 133
+deferred.
+
+The earlier [view and wrapper replay](2026-12-31-missing-routine-calls/README.md)
 checks an ordered aggregate view and three missing routine calls. Of
 572 upstream non-SELECT inputs, 410 have decisions with nine supplied
 tables. An explicitly empty public routine registry brings that count
