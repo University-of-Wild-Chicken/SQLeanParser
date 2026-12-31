@@ -94,7 +94,7 @@ def run(binary, bins, path, prior):
                 native.append(result)
                 contract = direct(binary, path, sql, "contract")
                 checked = direct(binary, path, sql, "checked")
-                verify(kind, (state, [], [field]), row, contract, checked)
+                verify(kind, (state, [], [field]), row, contract, checked, registered=True)
                 reports.append((row["static"], contract, checked))
             states[state] += 1
             stages[kind + "/" + state] += 1

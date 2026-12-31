@@ -1,5 +1,12 @@
 # PostgreSQL corpus replay for the v0.37 typed parser
 
+The [PL/pgSQL registration replay](2026-12-31-plpgsql-registration/README.md)
+raises static decisions from 466 to 481 of 572 upstream non-SELECT
+statements with nine tables and an explicitly empty public routine
+registry. PostgreSQL installs 13 of the newly decided functions and
+rejects two cursor argument lists. With tables alone, 438 statements
+have decisions.
+
 The [routine and rule target replay](2026-12-31-closed-targets/README.md)
 raises static decisions from 464 to 466 of 572 upstream non-SELECT
 statements with nine supplied tables and an explicitly empty public

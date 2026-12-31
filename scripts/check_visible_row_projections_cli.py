@@ -194,7 +194,7 @@ def run(binary, bins, path, prior):
                         actual = observe_program(db, kind, sql)
                         require(actual == expected, (sql, actual, expected))
                         native.append(actual)
-                        verify_body(kind, (state, [], []), row, doc, checked)
+                        verify_body(kind, (state, [], []), row, doc, checked, registered=True)
                     else:
                         result = native_query(db, sql, params, state, row_oid, ids)
                         native.append((state, result))

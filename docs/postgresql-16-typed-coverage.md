@@ -15,6 +15,16 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## December 31 PL/pgSQL registration with supplied tables
+
+The [registration replay](corpus/typed-coverage-v0.37/2026-12-31-plpgsql-registration/README.md)
+decides 15 additional CREATE FUNCTION statements with nine tables and
+a complete, empty public routine registry. Of 572 non-SELECT statements,
+362 are valid, 119 invalid and 91 deferred. The tables-only count stays
+at 438 decisions. Three installed functions fail on their first call.
+The checker keeps registration separate from the static body judgment
+and from execution, including for SETOF results with a supplied row type.
+
 ## December 31 missing routine, rule and policy targets
 
 The [target replay](corpus/typed-coverage-v0.37/2026-12-31-closed-targets/README.md)

@@ -21,7 +21,7 @@ from check_postgresql_grammar_cli import require
 from check_postgresql_raw_actions_cli import digest
 from check_session_parameters_cli import direct
 from check_visible_nominal_bodies_cli import body_contract
-from check_visible_row_bodies_cli import observe_program, wrappers
+from check_visible_row_bodies_cli import observe_program, verify_registration, wrappers
 from check_visible_scalar_catalog_cli import PROFILE
 from check_visible_system_row_calls_cli import TYPES, evidence
 from check_visible_table_expressions_cli import table_snapshot
@@ -88,9 +88,8 @@ def collation(db, sql, name):
         return result[2]
 
 
-def verify(row, doc, checked, kind, state, calls, coll):
+def verify(row, doc, checked, kind, state, calls, coll, *, registered=False):
     sql = row["source"]
-    typed_report(kind, "resolved", row, doc)
     visible = {k: v for k, v in doc.items() if k.startswith("visible")}
     require(doc["profile"] == PROFILE and doc["assurance"] == "declarative" and doc["externalConditions"]
             and visible == dict(calls, visibleRoutines=[]), (sql, calls, doc))
@@ -109,6 +108,10 @@ def verify(row, doc, checked, kind, state, calls, coll):
                 and doc["diagnostic"]["code"] == "postgresql." + state
                 and not {"outputColumns", "outputCollations"}.intersection(doc), (sql, state, doc))
         target = dict(doc, assurance="executable", status="rejected")
+    if registered and kind == "plpgsql-function":
+        verify_registration(row, doc, checked, target)
+        return
+    typed_report(kind, "resolved", row, doc)
     if kind.startswith("plpgsql"):
         creation = doc["creationAssurance"]
         require(creation["stage"] == "plpgsql-creation" and creation["assurance"] == "declarative"
@@ -162,7 +165,7 @@ def run(binary, bins, path, prior):
                         native_stages["plpgsql-first-use/" + result[1]] += 1
                 doc = direct(binary, path, sql, "contract")
                 checked = direct(binary, path, sql, "checked")
-                verify(row, doc, checked, kind, state, calls, coll)
+                verify(row, doc, checked, kind, state, calls, coll, registered=True)
                 reports.append((row["static"], doc, checked))
             if kind != "select":
                 states[state] += 1

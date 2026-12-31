@@ -90,7 +90,7 @@ structure Resolved (s : State) (l : Layout) : Type where
     typeOid s ⟨.named none item.1,[]⟩ = .ok (16384 + 2*item.2) ∧
     typeOid s ⟨.array (.named none item.1),[]⟩ = .ok (16384 + 2*item.2 + 1)
 
-private def resolve? (s : State) (l : Layout) : Option (Resolved s l) := do
+def resolve? (s : State) (l : Layout) : Option (Resolved s l) := do
   if wf : legal s = true then
     if enabled : s.checkFunctionBodies = true then
       if ordinary : s.superuser = false then
@@ -209,7 +209,7 @@ def conditions := [
   "The actor can create in the target schema. The signature is fresh, including for OR REPLACE. No application tables, competing overloads, event hooks or concurrent changes intervene.",
   "Enable check_function_bodies. This judgment checks registration only. The independent body report covers invocation under its own assumptions."]
 
-private def typeJson (s : State) (oid : Nat) : Json :=
+def typeJson (s : State) (oid : Nat) : Json :=
   match s.types.find? (·.oid == oid) with
   | some t => if t.schema == "public" then Json.mkObj [("schema",t.schema),("name",t.name)] else toJson oid
   | none => .null

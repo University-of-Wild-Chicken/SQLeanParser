@@ -159,7 +159,25 @@ def observe_queries(db, path, queries, choices, all_sql):
     return evidence
 
 
-def verify(kind, observation, row, contract, checked):
+def verify_registration(row, contract, checked, expected):
+    sql = row["source"]
+    # Empty public registry, ordinary visible tables and the stock
+    # validator. The RETURN query may still fail at first use.
+    body = contract.copy()
+    creation = body.pop("creationAssurance")
+    conditions = creation["externalConditions"]
+    require(conditions and creation == dict(
+        assurance="declarative", evidence="declarative-derivation", externalConditions=conditions,
+        outputCollations=[], outputColumns=[], profile="sqlean-pg16-language-routines-v0.1",
+        routineCompilation=dict(args=[], kind="f", name="f", result=25, schema="public", set=False),
+        stage="plpgsql-creation", status="valid", typePrecision="exact"), (sql, creation))
+    expected["creationAssurance"] = dict(creation, assurance="executable", status="checked",
+                                        evidence="checker-acceptance", typePrecision="family")
+    require(row["static"] == dict(creation, bodyAssurance=body) and checked == expected,
+            (sql, row["static"], checked, expected))
+
+
+def verify(kind, observation, row, contract, checked, *, registered=False):
     state, calls, fields = observation
     sql = row["source"]
     stage = "plpgsql-inline" if kind == "do" else "plpgsql-body" if kind.startswith("plpgsql") else "sql-body"
@@ -179,6 +197,9 @@ def verify(kind, observation, row, contract, checked):
                 and contract["diagnostic"]["code"] == "postgresql." + state
                 and "outputColumns" not in contract and "outputCollations" not in contract, (sql, state, contract))
         expected = dict(contract, assurance="executable", status="rejected")
+    if registered and kind == "plpgsql-function":
+        verify_registration(row, contract, checked, expected)
+        return
     if kind.startswith("plpgsql"):
         registration = contract["creationAssurance"]
         require(registration["stage"] == "plpgsql-creation" and registration["assurance"] == "declarative"

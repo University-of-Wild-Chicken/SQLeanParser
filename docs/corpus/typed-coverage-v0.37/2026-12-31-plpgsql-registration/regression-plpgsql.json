@@ -1,0 +1,466 @@
+{
+  "binarySha256": "b29fd05d123ac92a2bcb89e0041fd20444e891c6aa323c25e553499dcc243e24",
+  "boundaryChecks": 50,
+  "boundarySha256": "5eb8e78b4eba33339964e06eef222a8e7945ef87947daf9b9c9c83766f54c9dd",
+  "controls": {
+    "body": {
+      "invalid": 3,
+      "unsupported": 4,
+      "valid": 11
+    },
+    "closedCreation": {
+      "invalid": 2,
+      "valid": 16
+    },
+    "creation": {
+      "00000": 16,
+      "0A000": 1,
+      "22005": 1
+    },
+    "firstUse": {
+      "00000": 12,
+      "22003": 2,
+      "22004": 1,
+      "42703": 1
+    },
+    "resolved": [
+      "maximum",
+      "minimum",
+      "above",
+      "below",
+      "null",
+      "no-formals",
+      "count-column",
+      "offset-count",
+      "no-row",
+      "refcursor"
+    ],
+    "statements": 18
+  },
+  "directAssuranceChecks": 264,
+  "driverSha256": "c6f90a0e731a73b629819f87953c3ffe58b3cc241b8f472317c0e0fe7f1756be",
+  "firstCalls": 64,
+  "formsSha256": "ba267baffae782c8dd7b64768b0328fa3ead7b222b5c2e62fe3ce4ecdc5982f1",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "nativeSha256": "6f94b8f0742d17d4593dc9ce10f611673ad8b8e163e08e3935652a3d86655683",
+  "ordinaryRole": {
+    "firstCalls": 64,
+    "nativeSha256": "6f94b8f0742d17d4593dc9ce10f611673ad8b8e163e08e3935652a3d86655683",
+    "registrationAttempts": 72
+  },
+  "outcomes": [
+    [
+      334,
+      [
+        "42601",
+        null,
+        null
+      ],
+      null
+    ],
+    [
+      335,
+      [
+        "42601",
+        null,
+        null
+      ],
+      null
+    ],
+    [
+      336,
+      [
+        "00000",
+        "22012",
+        null
+      ],
+      null
+    ],
+    [
+      337,
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      [
+        "00000",
+        "00000",
+        [
+          [
+            2
+          ]
+        ]
+      ]
+    ],
+    [
+      338,
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      [
+        "00000",
+        "00000",
+        [
+          [
+            3
+          ]
+        ]
+      ]
+    ],
+    [
+      339,
+      [
+        "00000",
+        "00000",
+        [
+          [
+            null
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      340,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      341,
+      [
+        "00000",
+        "55000",
+        null
+      ],
+      null
+    ],
+    [
+      342,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      343,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      344,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      345,
+      [
+        "00000",
+        "42702",
+        null
+      ],
+      null
+    ],
+    [
+      346,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      347,
+      [
+        "00000",
+        "00000",
+        []
+      ],
+      null
+    ],
+    [
+      469,
+      [
+        "00000",
+        "00000",
+        "text plan"
+      ],
+      null
+    ],
+    [
+      "maximum",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            2147483647
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "minimum",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            -2147483648
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "above",
+      [
+        "00000",
+        "22003",
+        null
+      ],
+      null
+    ],
+    [
+      "below",
+      [
+        "00000",
+        "22003",
+        null
+      ],
+      null
+    ],
+    [
+      "null",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            null
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "no-formals",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "count-column",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "offset-count",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            2147483647
+          ]
+        ]
+      ],
+      [
+        "00000",
+        "22003",
+        null
+      ]
+    ],
+    [
+      "no-row",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            null
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "not-null",
+      [
+        "00000",
+        "22004",
+        null
+      ],
+      null
+    ],
+    [
+      "constant",
+      [
+        "22005",
+        null,
+        null
+      ],
+      null
+    ],
+    [
+      "smallint",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "bigint",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "two-slots",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "many",
+      [
+        "0A000",
+        null,
+        null
+      ],
+      null
+    ],
+    [
+      "unknown",
+      [
+        "00000",
+        "42703",
+        null
+      ],
+      null
+    ],
+    [
+      "refcursor",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ],
+    [
+      "into",
+      [
+        "00000",
+        "00000",
+        [
+          [
+            0
+          ]
+        ]
+      ],
+      null
+    ]
+  ],
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "60f1a69b328a9e90a962b7c43eac20e3b3a7bbb73939c5b15032ce38050e76ba",
+  "priorStaticSha256": "6fa7b4917dd04edb730fe5fa4feb24841d9c12843f07d9b1717f33393f105135",
+  "registrationAttempts": 72,
+  "registrationPriorBinarySha256": "3dba249274b46e31af9159bbab24b9da427038fab7f68f48d3d5d519876a9dca",
+  "registrationPriorStaticSha256": "641d0b54899a66ee1c4cc1c897224485def2709671c36f0e8987a203e833a4d4",
+  "regression": {
+    "body": {
+      "invalid": 3,
+      "valid": 12
+    },
+    "closedCreation": {
+      "invalid": 2,
+      "valid": 13
+    },
+    "creation": {
+      "00000": 13,
+      "42601": 2
+    },
+    "firstUse": {
+      "00000": 10,
+      "22012": 1,
+      "42702": 1,
+      "55000": 1
+    },
+    "resolved": [
+      337,
+      338
+    ],
+    "statements": 15
+  },
+  "retainedSha256": "6210a8d880dbbe64dac2dc9704c08477f24ceae5fe342163e424190e75e8bf67",
+  "serverVersion": 160015,
+  "staticSha256": "2cdf60003d365cb7f53218c1eab06835e031de81f8b8d4194737ffb257e85dd6",
+  "typedChecks": 132
+}

@@ -490,6 +490,7 @@ import SQLean.PLScopedDestinations.Checker
 import SQLean.CursorContract.Scan
 import SQLean.CursorContract.ScanJson
 import SQLean.PLpgSQL.FreshRegistration
+import SQLean.PLpgSQL.SuppliedRegistration
 import SQLean.SelectContract.JointLookup
 import SQLean.SelectContract.ObligationLookup
 import SQLean.SelectContract.Obligations

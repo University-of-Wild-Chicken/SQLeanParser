@@ -88,6 +88,7 @@ import Tests.PLQualifiedRows
 import Tests.PLScopedDestinations
 import Tests.CursorScan
 import Tests.PLRegistration
+import Tests.SuppliedRegistration
 import Tests.RoutineRemovalEffects
 import Tests.SelectObligations
 import Tests.PLLoopForms

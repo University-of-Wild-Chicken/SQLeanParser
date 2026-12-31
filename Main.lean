@@ -72,6 +72,7 @@ import SQLean.RoutineContract.SQLSignature
 import SQLean.RoutineContract.SQLSignatureActions
 import SQLean.RoutineContract.NamespaceSignature
 import SQLean.PLpgSQL.FreshRegistration
+import SQLean.PLpgSQL.SuppliedRegistration
 import SQLean.PLpgSQL.CreationActions
 import SQLean.PLpgSQL.SignatureActions
 import SQLean.PLpgSQL.RegisteredCall
@@ -6792,19 +6793,25 @@ private def reportUnregisteredRoutine (script : Bool) (source : String) (level :
             (extraFields := fields)
         return ← report level (if level == .declarative then "valid" else "checked")
           (some []) none false (some []) profileName conditions (extraFields := fields)
+      let installed := fun (assumptions : List String) (summary : Lean.Json) =>
+        report level (if level == .declarative then "valid" else "checked")
+          (some []) none false (some []) (some LanguageRoutineContract.profileName) assumptions
+          (extraFields := [("stage",toJson "plpgsql-creation"),("routineCompilation",summary)])
+      let refused := fun (assumptions : List String) (diagnostic : SelectContract.Diagnostic) =>
+        report level (if level == .declarative then "invalid" else "rejected")
+          none (some diagnostic) (profileName := some LanguageRoutineContract.profileName)
+          (externalConditions := assumptions)
+          (extraFields := [("stage",toJson "plpgsql-creation"),("refutation","plpgsql-registration")])
       if let some ⟨_,_,decision⟩ := PLpgSQL.FreshRegistration.check? schema source definition then
         let assumptions := PLpgSQL.FreshRegistration.conditions
-        let profileName := some LanguageRoutineContract.profileName
         match decision with
-        | .accept ok =>
-          return ← report level (if level == .declarative then "valid" else "checked")
-            (some []) none false (some []) profileName assumptions
-            (extraFields := [("stage",toJson "plpgsql-creation"),("routineCompilation",ok.report)])
-        | .reject bad =>
-          return ← report level (if level == .declarative then "invalid" else "rejected")
-            none (some bad.diagnostic) (profileName := profileName)
-            (externalConditions := assumptions)
-            (extraFields := [("stage",toJson "plpgsql-creation"),("refutation","plpgsql-registration")])
+        | .accept ok => return ← installed assumptions ok.report
+        | .reject bad => return ← refused assumptions bad.diagnostic
+      if let some ⟨_,_,decision⟩ := PLpgSQL.SuppliedRegistration.check? schema source definition then
+        let assumptions := PLpgSQL.SuppliedRegistration.conditions
+        match decision with
+        | .accept ok => return ← installed assumptions ok.report
+        | .reject bad => return ← refused assumptions bad.diagnostic
       if let some proof := RoutineContract.SQLSignature.Inventory.check? schema source definition then
         return ← report level (if level == .declarative then "invalid" else "rejected")
           none (some RoutineContract.SQLSignature.Inventory.diagnostic)
