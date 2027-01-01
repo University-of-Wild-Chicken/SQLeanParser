@@ -201,6 +201,23 @@ def deleteAddresses (s : State) (roots : List Address) (cascade : Bool) : Result
     require (parents.isEmpty || parents.any (fun e => covers deleted e.referenced)) "2BP01"
   return (remove s deleted,deleted)
 
+/-- An index internally owned by a constraint cannot be deleted as the
+sole root. This check precedes traversal even under CASCADE. -/
+theorem ownedIndexRefusal (s : State) (i c : Nat) (cascade : Bool)
+    (closed : s.closed.contains ⟨"pg_class",i,0⟩ = true)
+    (linked : ⟨⟨"pg_class",i,0⟩,⟨"pg_constraint",c,0⟩,"i"⟩ ∈ s.dependencies) :
+    deleteAddresses s [⟨"pg_class",i,0⟩] cascade = .error (.sql "2BP01") := by
+  let index : Address := ⟨"pg_class",i,0⟩
+  have blocked : s.dependencies.any (fun e => e.dependent == index &&
+      implicitlyOwned e.kind && !covers [index] e.referenced) = true := by
+    refine List.any_eq_true.mpr ⟨_,linked,?_⟩
+    have same : (index == index) = true := by
+      change ("pg_class" == "pg_class" && (i == i && (0 : Int) == 0)) = true
+      simp
+    simp [same,implicitlyOwned,covers,index]
+  rw [deleteAddresses,List.forIn_cons,closed,blocked,Bool.not_true,Bool.and_false]
+  rfl
+
 /-- Column type references require pg_attribute. All other argument
 identities can be checked from the name and signature inventory. -/
 def needsColumns (cmd : RoutineRemoval) : Bool :=

@@ -19,6 +19,9 @@ The [constraint rename comparison](docs/corpus/typed-coverage-v0.37/2026-12-31-c
 carries one detailed catalog through ADD, RENAME and DROP for a CHECK
 and both ways of renaming a UNIQUE key. It settles 21 additional
 statement and catalog pairs, with 12 successes and nine rejections.
+The [direct DROP INDEX checks](docs/corpus/typed-coverage-v0.37/2027-01-01-constraint-index-drop/README.md)
+also reject removal of a UNIQUE constraint’s backing index before and
+after the rename.
 
 The [cursor LIMIT replay](docs/corpus/typed-coverage-v0.37/2026-12-31-cursor-limits/README.md) brings
 static decisions to 512 of 572 upstream non-SELECT statements with

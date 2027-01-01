@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 1 constraint-owned indexes
+
+Two upstream [DROP INDEX statements](../fixtures/statement_families/sources/postgres/src/test/regress/sql/alter_table.sql#L293)
+now have a static rejection before and after the UNIQUE constraint
+changes name. The [ownership check](relation-alter-prerequisites.md#dropping-the-index-of-a-unique-constraint)
+uses the preceding ALTER output. The [comparison](corpus/typed-coverage-v0.37/2027-01-01-constraint-index-drop/README.md)
+includes five more rejections and 24 unchanged cases. The independent
+nine-table replay supplies no such links.
+
 ## December 31 constraint renames
 
 The [relation alteration catalog](relation-alter-prerequisites.md#carrying-a-constraint-through-rename)

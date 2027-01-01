@@ -1,0 +1,56 @@
+{
+  "binarySha256": "311c483fa975172416388b3622710acd6d36e8b9092d3208229199d75112a747",
+  "changed": [
+    "probe_old",
+    "probe_new",
+    "guarded_drop",
+    "cascade",
+    "qualified",
+    "guarded_cascade",
+    "nulls_equal"
+  ],
+  "contexts": 31,
+  "counts": {
+    "invalid": 9,
+    "unsupported": 17,
+    "valid": 5
+  },
+  "directAssuranceChecks": 124,
+  "driverSha256": "29ea5e85c6fdd5d6dfb92cfea1b4fd5fdbbb11b0d789f0667219e254f2c3f3ac",
+  "formsSha256": "e909c74d6bb8977457093a704a4041ac732b9def479f00595c273c0fe9201f44",
+  "nativeChecks": 72,
+  "nativeSha256": "3f88c2b0e8cb5267db41d51240629b1f6355b0a2ea51926215855fdc0b7f5d87",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "predecessors": {
+    "cascade": "add_index",
+    "guarded_cascade": "add_index",
+    "guarded_drop": "add_index",
+    "nulls_equal": "add_nnd",
+    "probe_new": "key",
+    "probe_old": "add_key",
+    "qualified": "add_index"
+  },
+  "priorBinarySha256": "0fe8cb8cb9a0f13cda26be32c7a3e72528b6c9fbbf55135021ee0e1633329b7b",
+  "priorSha256": "624b948c5a4df41a380569743fed0287eaf8f1838d53b59f392fdc47e767dff3",
+  "reportsSha256": "cf5c83d841a7b35f9f456df8ff30dc9fce1aa01d027e78d9639254bf2a76a5b6",
+  "retainedSha256": "0dba6ab8cac74f9508e37494e8b7b16f175b70d5047271933a95b6c74ab1a5a7",
+  "serverVersion": 160015,
+  "sites": {
+    "add_check": 288,
+    "add_index": 283,
+    "add_key": 293,
+    "check": 289,
+    "drop_check": 290,
+    "drop_index_key": 285,
+    "drop_key": 297,
+    "index": 284,
+    "key": 295,
+    "probe_new": 296,
+    "probe_old": 294
+  },
+  "typedChecks": 62,
+  "upstreamFormsSha256": "4f96419f14d7621611315925be2799cd0812c351928123aa64ceab376ee1d322",
+  "upstreamNativeSha256": "625fa88844feafed541471943ff8110506838a3a3b5e76a159e086e67e00b74a",
+  "upstreamSourcesSha256": "8ad40592bb229c55bf4f4bd5e637584b35908f7bd13913c2ea98374f8cb52aa5"
+}

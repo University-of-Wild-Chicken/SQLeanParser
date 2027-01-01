@@ -271,3 +271,26 @@ still gives `42704`. A missing UNIQUE link, an open destination for an
 index or incomplete heap dependencies can leave the decision pending.
 See the [PostgreSQL comparison](corpus/typed-coverage-v0.37/2026-12-31-constraint-renames/README.md)
 for all three sequences.
+
+## Dropping the index of a UNIQUE constraint
+
+After either of the first two commands above, PostgreSQL rejects
+a direct `DROP INDEX` of the backing index with `2BP01`. Use the
+catalog from the preceding successful ALTER for the next command.
+A failed DROP returns no successor. To remove both objects, drop
+the table constraint.
+
+The [lookup](../SQLean/RelationAlterContract/OwnedIndex.lean)
+requires a single nonconcurrent index target, a writable session
+and the same superuser, search path and independent heap facts as
+the rename. It checks the first visible relation and its full schema
+and name against the `uniqueIndexes` link. The link must agree with
+the physical attribute, the heap's UNIQUE constraint and the index
+relation. Identical names alone leave ownership undecided.
+
+For every matching [dependency graph](../SQLean/ObjectDropContract/Spec.lean),
+the index has an internal dependency on the constraint. PostgreSQL
+checks that dependency before following dependents, so `CASCADE`
+cannot bypass it. `IF EXISTS` still resolves the existing target.
+The CLI reports `constraint-owned-index` as the refutation. An
+explicit `objectDropState` or shared `removalState` takes priority.

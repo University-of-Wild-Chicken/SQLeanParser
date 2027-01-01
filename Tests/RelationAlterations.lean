@@ -200,6 +200,28 @@ private def publicRename? (s : State) (sql : String) : Option State := do
     (inspectRename? unknown moveIndex).isNone && (inspectRename? {s with superuser := false} moveIndex).isNone &&
     (inspectRename? s "ALTER INDEX n_key RENAME TO item" matches some (.error "42P07"))
 
+private def indexResult (s : State) (sql : String) : String :=
+  let ctx : StatementContract.Context := {relationAlterState := some s}
+  match StatementContract.parsePostgreSQL ctx sql with
+  | .error (.typed (.contract (.invalid d))) => d.code
+  | .error (.typed (.contract (.unsupported _))) => "unsupported"
+  | _ => "unexpected"
+
+-- Ownership follows both rename routes. IF EXISTS does not suppress
+-- the dependency error, and CASCADE does not change the deletion root.
+#guard (successor? initial ordinary).any fun s =>
+  let unknown := {s with relationships := s.relationships.map fun l => {l with uniqueIndexes := none}}
+  let broken := {s with relationships := s.relationships.map fun l =>
+    {l with uniqueIndexes := some [{link false with attnum := 1}]}}
+  let sql := "DROP INDEX n_key"
+  indexResult s sql == "postgresql.2BP01" &&
+    indexResult unknown sql == "unsupported" && indexResult broken sql == "unsupported" &&
+    indexResult s "DROP INDEX n_key, missing" == "unsupported" &&
+    indexResult s "DROP INDEX CONCURRENTLY n_key" == "unsupported" &&
+    [moveKey,moveIndex].all fun rename => (publicRename? s rename).any fun after =>
+      indexResult after sql == "unsupported" &&
+      indexResult after "DROP INDEX IF EXISTS public.moved CASCADE" == "postgresql.2BP01"
+
 -- A CHECK does not claim a relation name, even when the table has it.
 #guard (successor? initial (add ++ " NOT VALID")).any fun s =>
   let sql := "ALTER TABLE item RENAME CONSTRAINT nonnegative TO item"

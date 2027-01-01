@@ -59,6 +59,7 @@ import SQLean.TextSearchContract.Checker
 import SQLean.CopyContract.Checker
 import SQLean.RelationAlterContract.Checker
 import SQLean.RelationAlterContract.ConstraintRename
+import SQLean.RelationAlterContract.OwnedIndex
 import SQLean.WrittenDomainContract.Checker
 import SQLean.TypeDefinitionContract.Checker
 import SQLean.BaseTypeContract.Checker
@@ -746,6 +747,12 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
     else if ctx.objectDropState.isNone && ctx.sessionSettings.any
         (fun s => (ObjectDropContract.blockedIndex? s c).isSome) then
       .error (.invalid ObjectDropContract.blockError)
+    else if fuel > 0 && ctx.catalog.isEmpty && ctx.objectDropState.isNone && ctx.typeCatalog.isNone &&
+        ctx.routineDropState.isNone && ctx.renameState.isNone && ctx.objectOwners.isNone &&
+        ctx.catalogObjects.isNone && ctx.tableNamespace.isNone && ctx.sessionSettings.isNone &&
+        ctx.transactionControl.isNone && ctx.transactionState == .idle &&
+        ctx.relationAlterState.any (fun s => (RelationAlterContract.OwnedIndex.refute? s c).isSome) then
+      .error (.invalid RelationAlterContract.OwnedIndex.diagnostic)
     else ObjectDropContract.Effect.check c ctx.catalog fuel
       (ctx.objectOwners.isNone && ctx.renameState.isNone &&
        ctx.catalogObjects.isNone && ctx.routineDropState.isNone &&

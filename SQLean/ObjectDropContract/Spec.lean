@@ -311,6 +311,17 @@ theorem noCertificate (failure : transition s cmd = .error issue) :
   rw [failure] at step
   contradiction
 
+/-- Once mode checks and lookup succeed, every graph completion with
+the internal dependency rejects an independent DROP of this index. -/
+theorem ownedIndexRefusal (s : State) (cmd : ObjectRemoval) (i c : Nat)
+    (mode : checkMode s cmd = .ok ())
+    (resolved : lookupTargets (nameSlice s cmd) cmd = .ok [some ⟨"pg_class",i,0⟩])
+    (closed : s.graph.closed.contains ⟨"pg_class",i,0⟩ = true)
+    (linked : ⟨⟨"pg_class",i,0⟩,⟨"pg_constraint",c,0⟩,"i"⟩ ∈ s.graph.dependencies) :
+    transition s cmd = .error (.sql "2BP01") := by
+  have refused := RoutineDropContract.ownedIndexRefusal s.graph i c cmd.cascade closed linked
+  simp [transition,mode,removeTargets,resolved,List.reduceOption,refused,bind,Except.bind]
+
 /-- PreventInTransactionBlock runs before the single-index and RESTRICT
 checks, and before all catalog lookup and dependency checks. -/
 theorem concurrent_blocked {s : State} (busy : s.inTransactionBlock = some true)

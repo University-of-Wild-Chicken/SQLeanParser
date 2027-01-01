@@ -543,6 +543,7 @@ import SQLean.ForeignTableContract.Prerequisites
 import SQLean.ForeignTableContract.Creation
 import SQLean.RelationAlterContract.Json
 import SQLean.RelationAlterContract.ConstraintRename
+import SQLean.RelationAlterContract.OwnedIndex
 import SQLean.RelationRuleLookup
 import SQLean.RelationIdentityLookup
 import SQLean.RenameContract.Lookup
@@ -1729,6 +1730,10 @@ private def reportObjectRemoval (level : Assurance.Level) (source : String) (par
           return ← report level bad none (some ObjectDropContract.blockError) (profileName := name)
             (externalConditions := ["The validated active, writable transaction describes this command at entry."])
             (extraFields := [("refutation",toJson "concurrent-index-transaction")])
+    if let some _ := RelationAlterContract.OwnedIndex.inspect? source cmd then
+      return ← report level bad none (some RelationAlterContract.OwnedIndex.diagnostic)
+        (profileName := name) (externalConditions := RelationAlterContract.OwnedIndex.conditions)
+        (extraFields := [("refutation",toJson "constraint-owned-index")])
     if let some c := ObjectDropContract.Lookup.inspect? source cmd then
       let assumptions := ObjectDropContract.Lookup.conditions
       match c.result with
