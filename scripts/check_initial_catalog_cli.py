@@ -7,7 +7,9 @@ from tempfile import TemporaryDirectory
 
 from check_assurance_cli import ROOT, EXIT_CODES, invoke
 from check_create_schema_cli import native, canonical
+from check_index_definitions_cli import INSPECT
 from check_postgresql_cli import connection
+from check_supplied_indexes_cli import COMPACT as SUPPLIED_INDEX
 from initial_catalog_calls import CALLS
 
 INVENTORY = ROOT / "SQLean/InitialCatalog/Relations.lean"
@@ -340,10 +342,18 @@ def check_scoping(pg):
         contract("DROP TABLE IF EXISTS missing,information_schema.tables", "invalid", "42809")
         contract("CREATE STATISTICS pg_temp.control ON oid,typname FROM pg_catalog.pg_type", "invalid", "42501")
         contract("DROP EXTENSION plpgsql CASCADE", "valid")
-        # A supplied relation changes how the application statement binds.
+        # The same name failed with 42P01 in the bootstrap catalog above.
+        # Supplying its heap now determines the physical B-tree key.
         sql = "CREATE INDEX g ON missing(i)"
-        contract(sql, "unsupported", supplied=with_table)
-        native(pg, "BEGIN; CREATE TABLE missing(i int);" + sql + ";ROLLBACK")
+        for form in (sql, canonical(sql)):
+            reply = contract(form, "valid", supplied=with_table)
+            assert reply["profile"] == SUPPLIED_INDEX and reply["catalogUnchanged"] is False, reply
+            assert reply["externalConditions"] and "outputCatalog" not in reply, reply
+            actual = native(pg, "BEGIN; CREATE TABLE missing(i int);" + form.rstrip(";") + ";"
+                            + INSPECT.format(name="'g'") + ";ROLLBACK")
+            entry, expression, predicate = actual.split("|")
+            assert not expression and not predicate, actual
+            assert reply["indexDefinition"] == dict(index=json.loads(entry), guarded=False, predicate=None), reply
         sql = "CREATE STATISTICS st ON x,y FROM ONLY (public.items)"
         with_table.write_text(json.dumps({"tables": [{"schema": "public", "name": "items",
             "exposeUnqualified": True, "columns": [{"name": n, "type": "int"} for n in ("x", "y")]}]}))

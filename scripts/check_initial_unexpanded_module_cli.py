@@ -95,9 +95,11 @@ def signature(db, statement):
         output = "record"
     oid = db.execute("SELECT to_regtype(%s)::oid", (output,)).fetchone()[0]
     require(oid is not None or output == "rum_distance_query", ("missing result", statement))
+    # The general C signature checker now handles index_am_handler results.
+    # Only anyarray inputs still need the extra unexpanded-module rule here.
     return dict(result, stage="c-validator", symbol=symbol or fn, allTypes=types, inputs=inputs,
                 result=oid, shell=output if oid is None else None, returnsSet=bool(many),
-                extraPseudo=2277 in inputs or oid == 325)
+                extraPseudo=2277 in inputs)
 
 
 def replay(binary_dir, pairs):
@@ -166,7 +168,8 @@ def guard_controls(binary, pairs):
     first, scalar = pairs[0][0], pairs[2][0]
     renamed = first.replace("rumhandler", "standalone_handler")
     alias = typed(binary, renamed)["static"]["moduleLookup"]
-    require(alias["routine"] == alias["symbol"] == "standalone_handler", "implicit link name")
+    original = typed(binary, first)["static"]["moduleLookup"]
+    require(alias == dict(original, routine="standalone_handler", symbol="standalone_handler"), "implicit link name")
     for text in (first.replace(PLACEHOLDER, "caller_library"),
                  first.replace("rumhandler", "other_schema.handler"),
                  scalar.replace("STRICT", "STRICT STRICT"),
@@ -190,8 +193,17 @@ def main():
         pairs = list(zip(original, pool.map(lambda text: parser(args.binary, text), original), strict=True))
     receipts = replay(args.local_bin, pairs)
     counts = Counter(r["sqlstate"] for r in receipts)
+    # Reconstruct the previous pin with only the handler's proof path changed.
+    handler = receipts[0]["lookup"]
+    require(handler["routine"] == "rumhandler" and handler["inputs"] == [2281]
+            and handler["result"] == 325 and handler["extraPseudo"] is False
+            and sum(r["lookup"].get("extraPseudo", False) for r in receipts) == 6,
+            "changed C pseudo-type signatures")
+    previous = [dict(receipts[0], lookup=dict(handler, extraPseudo=True)), *receipts[1:]]
+    require(digest(encoded(previous)) == "2ccfb054b3124a64ae66df99f8c099274f9e86ddfebc9893489625bce22cb0bd",
+            "changed historical type or loader observations")
     require(counts == {"58P01": 148, "42704": 2}
-            and digest(encoded(receipts)) == "2ccfb054b3124a64ae66df99f8c099274f9e86ddfebc9893489625bce22cb0bd",
+            and digest(encoded(receipts)) == "78abf48fa3246c2537be5fb04ee69639eef25967956ac09e522fd8f24ca292eb",
             "changed type or loader observations")
     with TemporaryDirectory() as folder, ThreadPoolExecutor(max_workers=3) as pool:
         empty = Path(folder) / "empty.json"

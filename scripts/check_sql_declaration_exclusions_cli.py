@@ -15,7 +15,7 @@ from check_polymorphic_obligations_cli import BASE, typed
 from check_polymorphic_search_path_cli import reports
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
-from check_sql_polymorphic_families_cli import assurance
+from check_sql_polymorphic_families_cli import UNNEST2_COMMA, UNNEST2_CROSS, UNNEST2_SOURCE, assurance
 from check_vendored_postgresql_cli import vendored_sources
 
 PRIOR = BASE.parent / "2026-12-19-settings" / "explicit-sql-replay.json"
@@ -26,6 +26,14 @@ OBSERVATIONS = "5d7f33233fcc393ae5a707052c71d081d363f190f34ad471ac43db9820123eba
 
 # Zero-based positions in the original 434-row replay.
 TARGETS = {94: "conflicting-bodies", 149: "procedure-option"}
+# Only these two quoted bodies in the pinned population now preserve the
+# source FROM commas. Retain the source and former CROSS JOIN hashes too.
+COMMA_BODIES = {
+    46: (UNNEST2_SOURCE, UNNEST2_CROSS, UNNEST2_COMMA),
+    334: ("b09d79cfb33ef73dcfcb1fd2095e600323ace81fa27a8e63a74a63dffd7ba322",
+          "e671e558fbbd617ac387157fb557f0e0ba3b62be5a97622e46d7c29cfdee7f94",
+          "86aa2438a50e25bc7ab13db94b203305f3f2326194dc574edfb56ff1a4a6599d"),
+}
 CODES = {"procedure-option": ("42P13", "invalid attribute in procedure definition"),
          "duplicate-option": ("42601", "conflicting or redundant options"),
          "conflicting-bodies": ("42P13", "duplicate function body specified")}
@@ -86,8 +94,18 @@ def check_population(args, path, source):
     changes = {}
     pairs = {}
     for i, (left, right) in enumerate(zip(original, printed, strict=True)):
+        expected = source[i][1]
+        if i in COMMA_BODIES and not args.baseline:
+            raw, archived, expected = COMMA_BODIES[i]
+            command, = left["ast"]["routine"]["definition"]["body"]["quoted"]["commands"]
+            body = command["query"]["value"]["body"]
+            join = body[body["constructor"]]["source"]
+            require(digest(source[i][0].encode()) == raw and source[i][1] == archived
+                    and join["condition"] == {"constructor": "comma"} and left["static"] == right["static"],
+                    ("changed comma body", i))
+            pairs[i] = (source[i][0], left["canonical"])
         require(left["ast"] == right["ast"] and left["canonical"] == right["canonical"] and
-                digest(left["canonical"].encode()) == source[i][1], ("round trip", i))
+                digest(left["canonical"].encode()) == expected, ("round trip", i))
         for item in (left, right):
             doc = item["static"]
             current = disposition(doc)
@@ -198,6 +216,19 @@ def compare(args, db, path, pair, rule):
 
 
 def controls(args, db, path, pairs):
+    # Exercise each rendering independently, including the specialization
+    # of unnest2 at an actual two-dimensional array.
+    if not args.baseline:
+        for i, call, expected in [(46, "unnest2(ARRAY[[1,2],[3,4]])", [(1,), (2,), (3,), (4,)]),
+                                  (334, "rngfunc(2)", [(1, 1), (1, 2), (2, 1), (2, 2)])]:
+            docs = reports(args, pairs[i], path, {"tables": []})
+            require(docs[:2] == docs[2:] and [d["status"] for d in docs[:2]] == ["valid", "checked"],
+                    ("changed assurance", i, docs))
+            for sql in pairs[i]:
+                with db.transaction(force_rollback=True):
+                    db.execute(sql)
+                    result = db.execute(f"SELECT * FROM {call}").fetchall()
+                    require(sorted(result) == expected, (i, sql, result))
     # Neither a completed catalog nor a role with fewer privileges is
     # part of the empty descriptor list. Earlier checks may win natively.
     modes = [[], ["CREATE TABLE cp_test(k integer, v text)"],

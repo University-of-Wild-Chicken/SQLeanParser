@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare event registration with PostgreSQL 16.15 on an isolated cluster."""
 
+from check_definition_prerequisites_cli import code, direct, paired
 from check_domain_production_pairs_cli import typed
 from check_postgresql_grammar_cli import require
 from transition_replay import changed_inputs, execute, replay
@@ -69,10 +70,24 @@ def controls(args, db, path):
     rows = typed(args.binary, path, [query], dict(tables=[], extra=[]))
     row = rows[0]["static"]
     require(row["status"] == "unsupported" and "eventRegistration" not in row, row)
-    # The stock name is known but its result is outside this projection.
-    skipped, = typed(args.binary, path, [
-        "CREATE EVENT TRIGGER e ON sql_drop EXECUTE FUNCTION now()"], dict(tables=[]))
-    require(skipped["static"]["status"] == "unsupported", skipped)
+    # The bootstrap lookup resolves now() to a non-event function. The
+    # partial catalog still needs the zero-argument handler inventory.
+    query = "CREATE EVENT TRIGGER e ON sql_drop EXECUTE FUNCTION now()"
+    forms, rows = paired(args.binary, path, dict(tables=[]), [query])
+    row, = rows
+    direct(args.binary, path, [(0, query, forms[0])], rows)
+    for sql in (query, forms[0]):
+        require(execute(db, sql) == "42P17", sql)
+    partial, = typed(args.binary, path, [query], dict(tables=[], extra=[]))
+    prior = partial["static"]
+    require(prior["status"] == "unsupported" and code(prior) == "event_trigger.catalog", prior)
+    if args.baseline:
+        require(row["status"] == "unsupported" and code(row) == code(prior), row)
+    else:
+        require(row["status"] == "invalid" and code(row) == "postgresql.42P17"
+                and row["externalConditions"] and "eventRegistration" not in row
+                and row["standaloneObjects"] == dict(rule="object-lookup", sqlstate="42P17",
+                                                     priorDiagnostic=prior["diagnostic"]), row)
 
 
 if __name__ == "__main__":

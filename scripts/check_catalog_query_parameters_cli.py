@@ -26,6 +26,8 @@ BASE = Path(__file__).resolve().parents[1] / "docs/corpus/typed-coverage-v0.37/2
 INDEX = "c3f124a4f98685dce625ad70ff2c690392d80b355bc2a3fab3407c913868ce09"
 DEFERRED = "f1c5642fc26881bcf375dfcf34626ab9b3d6081ae1c7c014fe0d6a9cdb083f17"
 NATIVE = "b28cb3366c46b30dcc68189b1569d9ff4c209fd2dd5ec532c43e0aa1b71b1af9"
+COMMA_QUERY = "e2b0c260a1b71acc66638b439fbc64f8c3d4891d89b8657c8d114430e9e7628a"
+COMMA_TREE = "eef24cb8390102b98d2445655435cbf28d42fe38754293a0f302b8e5e9157883"
 MODES = {"fresh": None, "explicit": {"tables": []},
          "application": {"tables": [dict(name="witness_1", columns=[dict(name="i", type="int")])]}}
 RETAINED = {
@@ -61,15 +63,31 @@ def reviewed():
     return rows, texts
 
 
+def historical_cross(rendering):
+    clause = 'FROM "pg_proc", "pg_type"'
+    require(rendering.count(clause) == 1, ("changed catalog FROM list", rendering))
+    return rendering.replace(clause, 'FROM ("pg_proc" CROSS JOIN "pg_type")')
+
+
 def paired(binary, path, schema, rows, texts):
     left = typed(binary, path, texts, schema)
     canonical = [item["canonical"] for item in left]
     right = typed(binary, path, canonical, schema)
     for row, q, c, a, b in zip(rows, texts, canonical, left, right, strict=True):
         key = row["sqlSha256"]
+        spelling, tree = c, a["ast"]
+        if key == COMMA_QUERY:
+            # Only the join condition changed from none to comma. Pin the new
+            # tree and replay the explicit join against both historical hashes.
+            require(fingerprint(tree) == COMMA_TREE, ("changed FROM list tree", key))
+            spelling = historical_cross(c)
+            cross, = typed(binary, path, [spelling], schema)
+            require(cross["canonical"] == spelling and cross["static"] == a["static"],
+                    ("changed explicit join", key))
+            tree = cross["ast"]
         require(a["source"] == q and b["source"] == c.removesuffix(";") and b["canonical"] == c
-                and sha(c) == row["canonicalSha256"], ("changed spelling", key))
-        require(set(a["ast"]) == {"query"} and fingerprint(a["ast"]) == row["astSha256"]
+                and sha(spelling) == row["canonicalSha256"], ("changed spelling", key))
+        require(set(a["ast"]) == {"query"} and fingerprint(tree) == row["astSha256"]
                 and a["ast"] == b["ast"], ("changed typed query", key))
         require(a["static"] == b["static"], ("static rendering drift", key, a["static"], b["static"]))
     return canonical, [item["static"] for item in left]
@@ -94,6 +112,9 @@ def native(bins, texts, canonical):
         for text, rendering in zip(texts, canonical, strict=True):
             observation = describe(db.pgconn, text)
             require(observation == describe(db.pgconn, rendering), ("native rendering drift", sha(text)))
+            if sha(text) == COMMA_QUERY:
+                require(observation == describe(db.pgconn, historical_cross(rendering)) == ["42883", []],
+                        ("native explicit join drift", COMMA_QUERY))
             results.append([sha(text), observation])
     require(fingerprint(results) == NATIVE, "native SQLSTATE or descriptor drift")
     return results

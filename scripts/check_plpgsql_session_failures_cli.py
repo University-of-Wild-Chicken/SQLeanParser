@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from check_assurance_cli import EXE
 from check_dynamic_obligations_cli import pairs
 from check_initial_database_transitions_cli import local_cluster
-from check_plpgsql_session_commands_cli import FLAGS, PHASES
+from check_plpgsql_session_commands_cli import FLAGS, PHASES, check as check_command
 from check_polymorphic_obligations_cli import typed
 from check_polymorphic_source_calls import digest, encoded
 from check_postgresql_grammar_cli import require
@@ -120,8 +120,24 @@ def compare(args, path, forms, kind, env, exp):
                 require(typed(args.binary, form, path)["static"]["bodyAssurance"] == doc, (form, env, doc))
 
 
-def controls(binary, path, programs):
-    form = next(pair[0] for name, _, pair in programs if name == "set_analysis")
+def unbound(binary, path, db, forms):
+    # The empty catalog checks two successful PREPARE examples. Neither
+    # identifies the caller's command or implies an exception return.
+    for sql in forms:
+        check_command(binary, path, sql, {"tables": []}, "set_analysis")
+        body = typed(binary, sql, path)["static"]["bodyAssurance"]
+        caller = body["invocationAssurance"]
+        require("sessionFailure" not in body and "sessionFailure" not in caller
+                and caller["staticContract"]["derivation"]["preparedName"] == "set_probe", (sql, body))
+        for binding in body["commandContext"]["bindings"]:
+            check_command(binary, path, sql, binding, "set_analysis")
+            result = observe(db, sql, "set_analysis", [binding["plpgsqlCommandText"]])
+            require(result == "00000", (sql, binding, result))
+
+
+def controls(binary, path, programs, db, baseline):
+    forms = next(pair for name, _, pair in programs if name == "set_analysis")
+    form = forms[0]
     base = environment(["SELECT 'x'::int"], False)
     envs = [
         {}, dict(plpgsqlInitialCatalog=False), dict(plpgsqlCommandText=None),
@@ -140,6 +156,9 @@ def controls(binary, path, programs):
         environment(["SELECT $1"], True),
     ]
     for env in envs:
+        if not env and not baseline:
+            unbound(binary, path, db, forms)
+            continue
         path.write_text(json.dumps({"tables": [], **env}))
         doc = assurance(binary, form, "contract", path)
         require(doc["status"] == "unsupported" and "sessionFailure" not in doc, (env, doc))
@@ -178,7 +197,7 @@ def main():
                 compare(args, path, forms, kind, env, exp)
                 observations.append([forms, env, exp])
                 counts[exp["command"], state] += 1
-        held = controls(args.binary, path, programs)
+        held = controls(args.binary, path, programs, db, args.baseline)
     result = digest(encoded(observations))
     print("PL/pgSQL session failures", len(programs), len(seen), dict(sorted(counts.items())), "guards", held, result)
     require(result == PIN and len(seen) == 388 and held == 21, "changed session failure replay")

@@ -32,13 +32,22 @@ ARCHIVE = {
 PAIRS = "ca8be7f7a2714bcf9be7dc612bc65375face273495ce9dfaa91339da8d706468"
 NATIVE = "034a38071df0224a36f7b8e7b0e8dd4ec273f25d65095b6704acf7950d2470a0"
 PRIOR = "a15951155548444b5cbec3ad2c4578644ddb701b621229afa044d3907b12edae"
-RICH = "78fe44225e17fb106bff9f9b4a8d3de3d23da3fa2172dc85c9cb62b962bef814"
+PRIOR_RICH = "78fe44225e17fb106bff9f9b4a8d3de3d23da3fa2172dc85c9cb62b962bef814"
+RICH = "f81b2ec4649c6463d41f94e26ca6cbf8606caf90de943709234b2a5a32a93d61"
 FIXED = "1af17c0ce2fd7b42b62c4f0dd2f88a8140234e422dbd4a675e7fa5c8b42b7379"
 PROFILES = {"fresh": None, "explicit": {"tables": []}}
 RICHER = {"variables": dict(tables=[], rawModeVariables=["v"]),
           "relation": dict(tables=[dict(name="another_table", columns=[dict(name="x", type="integer")])])}
 FOCUS = {0, 1, 3, 5, 12, 14, 28, 29, 35, 41, 48, 55, 61, 66,
          69, 70, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 144, 147, 159, 174, 180, 186}
+# The pinned PAIRS inventory fixes these pg_collation_for queries by index.
+# The basic checker now gets past the name-to-text coercion in current_setting.
+# The remaining signature diagnostic is also recorded by the stock session rule.
+REWORDED = {1, 2, 4, 5, 8, 9, 11, 12, 63, 64, 66, 67, 189}
+SIGNATURE = dict(code="function_signature",
+                 message="User-defined functions and other built-ins require a separate signature profile")
+PRIOR_SIGNATURE = dict(code="function_signature",
+                       message="These arguments require inference outside the exact built-in signature profile")
 
 # Add multiple result columns so name[] parameter identity, C collation,
 # and the distinction between text from names and ordinary text are visible.
@@ -297,6 +306,32 @@ def judgment(old, doc, changed):
                 changed=changed, priorSha256=fingerprint(old), reportSha256=fingerprint(doc))
 
 
+def application_reports(binary, path, rows, observations):
+    # The stock session rule cannot assume an empty environment when a
+    # variable or application relation is supplied. Keep these calls open.
+    unsupported = dict(assurance="declarative", profile="sqlean-basic-select-v0.37",
+                       status="unsupported", evidence="none", diagnostic=SIGNATURE)
+    rejected = dict(assurance="executable", profile="sqlean-expanded-v0", status="rejected", evidence="none",
+                    diagnostic=dict(code="expanded.rejected", message="unsupported scalar function/conditional signature"))
+    current, prior = {}, {}
+    checks = 0
+    for mode, schema in RICHER.items():
+        docs = replay(binary, path, rows, schema)
+        current[mode] = docs
+        prior[mode] = docs.copy()
+        for i in sorted(REWORDED):
+            state, inputs, fields = observations[2*i]
+            require(state == "00000" and not inputs and fields and all(t == 25 for _, t in fields)
+                    and docs[2*i] == unsupported, (mode, rows[i]["source"], fields, docs[2*i]))
+            for sql in forms([rows[i]]):
+                require(params.direct(binary, path, sql, "contract") == unsupported
+                        and params.direct(binary, path, sql, "checked") == rejected, (mode, sql))
+                checks += 2
+            prior[mode][2*i:2*i+2] = [dict(unsupported, diagnostic=PRIOR_SIGNATURE)] * 2
+    require(fingerprint(current) == RICH and fingerprint(prior) == PRIOR_RICH, "application context changed")
+    return sum(map(len, current.values())), checks
+
+
 def run(args, path):
     binary = args.binary.resolve()
     before = digest(binary)
@@ -305,24 +340,30 @@ def run(args, path):
     observations, fixed = native(args.local_bin, rows)
     require(fingerprint([observations, fixed]) == NATIVE, "native session outcome changed")
     controls = supplied(binary, path, rows, fixed)
-    richer = {mode: replay(binary, path, rows, schema) for mode, schema in RICHER.items()}
-    require(fingerprint(richer) == RICH, "application context changed")
-    historical, decisions, profiles = {}, {}, {}
+    richer_count, checks = application_reports(binary, path, rows, observations)
+    historical, decisions, prior_decisions, profiles = {}, {}, {}, {}
     records = [evidence(row, obs) for row, obs in zip(rows, observations[::2], strict=True)]
-    checks = 0
+    prior_records = [r.copy() for r in records]
     for mode, schema in PROFILES.items():
         docs = replay(binary, path, rows, schema)
         decisions[mode] = docs
+        prior_decisions[mode] = docs.copy()
         historical[mode] = []
         states = {family: Counter() for family in ("nested", "array", "projection", "fixture", "open")}
         for i, (r, a, obs) in enumerate(zip(rows, docs[::2], observations[::2], strict=True)):
-            old, changed = compare(r, a, obs, mode)
+            archived_report = a
+            if i in REWORDED:
+                require(a["priorDiagnostic"] == SIGNATURE, (mode, r["source"], a))
+                archived_report = dict(a, priorDiagnostic=PRIOR_SIGNATURE)
+                prior_decisions[mode][2*i:2*i+2] = [archived_report] * 2
+            old, changed = compare(r, archived_report, obs, mode)
             # replay verified that both spellings have the same complete report.
             historical[mode].extend([old, old])
             records[i][mode] = judgment(old, a, changed)
+            prior_records[i][mode] = judgment(old, archived_report, changed)
             if changed:
                 states[r["family"]][obs[0]] += 1
-            if i in FOCUS or r["family"] in ("projection", "open", "fixture"):
+            if i in FOCUS or i in REWORDED or r["family"] in ("projection", "open", "fixture"):
                 for sql in forms([r]):
                     params.tiers(binary, path if schema else None, sql, a)
                     checks += 2
@@ -336,25 +377,27 @@ def run(args, path):
     require(all(s == dict(valid=120, sqlstate=60, otherDiagnostic=9) for s in summary.values()), summary)
     require(fingerprint(historical) == PRIOR and digest(binary) == before, "prior reports or executable changed")
     attempts = observations + [result for _, _, _, pair in fixed for result in pair]
-    # Preserve the session-arrays checkpoint for every inferred and richer
-    # report. The individual changed flags remain relative to catalog-parameters.
+    # Preserve the session-arrays checkpoint after restoring only the reviewed
+    # diagnostic text. The changed flags remain relative to catalog-parameters.
     require(digest(CHECKPOINT) == CHECKPOINT_SHA, "changed session-arrays archive")
     checkpoint = json.loads(CHECKPOINT.read_bytes())
     require(checkpoint["binarySha256"] == CHECKPOINT_BINARY and checkpoint["declaredSha256"] == FIXED
-            and checkpoint["decisionsSha256"] == fingerprint(decisions) and checkpoint["richerSha256"] == RICH
-            and fingerprint(checkpoint["records"] + checkpoint["additionalRecords"]) == fingerprint(records),
+            and checkpoint["decisionsSha256"] == fingerprint(prior_decisions)
+            and checkpoint["richerSha256"] == PRIOR_RICH
+            and fingerprint(checkpoint["records"] + checkpoint["additionalRecords"]) == fingerprint(prior_records),
             "unexpected session-arrays report change")
     return dict(binarySha256=before, priorBinarySha256=CHECKPOINT_BINARY, driverSha256=digest(Path(__file__)),
                 discoveryBinarySha256=PRIOR_BINARY, checkpointSha256=CHECKPOINT_SHA,
                 postgresSha256=digest(args.local_bin / "postgres"), serverVersion=160015,
                 archiveSha256=ARCHIVE, pairsSha256=PAIRS, nativeSha256=NATIVE, previousSha256=PRIOR,
                 projectionCorrectionsSha256=CORRECTIONS_SHA,
-                richerSha256=RICH, decisionsSha256=fingerprint(decisions),
+                richerSha256=RICH, priorRicherSha256=PRIOR_RICH, decisionsSha256=fingerprint(decisions),
+                priorDecisionsSha256=checkpoint["decisionsSha256"], rewordedQueries=len(REWORDED),
                 queries=189, nested=69, array=120, openQueries=1, fixtureControls=3, projections=len(EXTRA),
                 pairs=len(rows), nativeParseAttempts=len(attempts),
                 nativeDescriptions=sum(code == "00000" for code, _, _ in attempts),
                 completeVectors=len(fixed)-1, truncatedVectors=1, **controls,
-                richerReports=sum(map(len, richer.values())), assuranceChecks=checks, profiles=profiles,
+                richerReports=richer_count, assuranceChecks=checks, profiles=profiles,
                 summary=summary, records=records[:189], additionalRecords=records[189:])
 
 
@@ -368,4 +411,4 @@ if __name__ == "__main__":
     print(report["pairs"], "session query pairs,", report["assuranceChecks"], "direct checks,",
           report["correctedDeclaredChecks"], "corrected declared checks,",
           report["preservedDeclaredChecks"], "unchanged declared checks,",
-          report["richerReports"], "unchanged application reports")
+          report["richerReports"], "application reports,", report["rewordedQueries"], "reworded diagnostics")

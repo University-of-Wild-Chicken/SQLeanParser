@@ -102,6 +102,32 @@ def digest(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+# The December 15 compiler index predates preservation of comma lists.
+# Reconstruct only these FROM clauses for the historical digest check.
+# The CLI and PostgreSQL both receive the actual current rendering.
+COMMA_SOURCES = {
+    ("src/test/regress/sql/fast_default.sql", "10"): ('"pg_class" AS "c"', '"pg_namespace" AS "s"'),
+    ("src/test/regress/sql/fast_default.sql", "22"): ('"m"', '"pg_class" AS "c"', '"pg_namespace" AS "s"'),
+    ("src/test/regress/sql/plpgsql.sql", "1054"): ('"hub" AS "h"', '"hslot" AS "hs"'),
+}
+
+
+def indexed_rendering(row, printed):
+    if row["language"] != "plpgsql":
+        return printed
+    # The PL compiler replay hashes SQL without its final terminator.
+    text = printed.removesuffix(";")
+    relations = COMMA_SOURCES.get((row["source"], row["line"]))
+    if relations:
+        clause = " FROM " + ", ".join(relations) + " WHERE "
+        assert text.count(clause) == 1, (row["source"], row["line"], text)
+        joined = relations[0]
+        for relation in relations[1:]:
+            joined = f"({joined} CROSS JOIN {relation})"
+        text = text.replace(clause, f" FROM {joined} WHERE ")
+    return text
+
+
 def declarations():
     """Select the pinned CREATE statements independently of the current CLI."""
     index = ROOT / "docs/corpus/typed-coverage-v0.37/2026-12-15-lookups/definition-replay.tsv"
@@ -347,9 +373,7 @@ def replay(pg, directory):
         row, source = case
         item = typed(source)
         printed = item["canonical"]
-        # The PL compiler replay hashes its SQL without the final terminator.
-        reference = printed.removesuffix(";") if row["language"] == "plpgsql" else printed
-        assert digest(reference) == row["canonicalSha256"], source
+        assert digest(indexed_rendering(row, printed)) == row["canonicalSha256"], source
         pair = [(source, item), (printed, typed(printed))]
         for sql, statement in pair:
             if row["language"] == "plpgsql":

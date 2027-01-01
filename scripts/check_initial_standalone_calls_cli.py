@@ -98,10 +98,12 @@ GCD_TYPED_AFTER = "3d2e9e151e2f0fe0030877e6b56c797552ef0583d595b88362ce96b0f03f5
 GCD_BEFORE = "c8c663e1a9df630b75bd9ef0b2edc028d9687cd8ef946e279aa7e2ae453b60af"
 GCD_AFTER = "1fed85c37334ac5ad19e16ac717ff1a267dde98c496f86f80af5e448708888f7"
 GCD_SUPPLIED = "ddd739b2ca21c72f1315fdb47eb39688b3d72347687d45433bae2520494c7e1f"
-TABLE_SUPPLIED = "c254c1ae6d15365527f37abc52d315678feac5e0c9ae7dfbb3f7e0f7aa4c2fb6"
+PRE_NESTED_ROW = "c254c1ae6d15365527f37abc52d315678feac5e0c9ae7dfbb3f7e0f7aa4c2fb6"
+TABLE_SUPPLIED = "000443fb905db83b1c08b901eb6c4e4a12c1bf58072fa077464af8ae7756dcaa"
+ROW_IN = "SELECT (2,3) IN (SELECT k.x, 3) FROM (SELECT 2 AS x) k"
 CORRELATED = {
-    "SELECT (2,3) IN (SELECT k.x, 3) FROM (SELECT 2 AS x) k": ("composite", True),
-    "SELECT 1 = ALL(SELECT src.k) FROM (SELECT 1 AS k) src": ("nested", False),
+    ROW_IN: True,
+    "SELECT 1 = ALL(SELECT src.k) FROM (SELECT 1 AS k) src": False,
 }
 NULL_SUPPLIED = "5f69a8e9f87d34432555762223ba7e4e26e68af7b7dc0fde17b81491d2af45a4"
 UNKNOWN_AMBIGUITY = "The unknown inputs do not select a unique stock overload"
@@ -355,8 +357,8 @@ def observations(bins, texts, fresh):
 
 
 def check_correlation(binary, path, schema, sql, item, result, native):
-    kind, nullable = CORRELATED[sql]
-    profile = f"sqlean-pg16-supplied-{kind}-scopes-v0.1"
+    nullable = CORRELATED[sql]
+    profile = "sqlean-pg16-supplied-nested-scopes-v0.1"
     printed, = typed(binary, path, [item["canonical"]], schema)
     require(printed["static"] == result and printed["ast"] == item["ast"]
             and native["status"] == "described" and len(native["columns"]) == 1
@@ -366,8 +368,10 @@ def check_correlation(binary, path, schema, sql, item, result, native):
         contract = assurance(binary, text, "contract", path)
         checked = assurance(binary, text, "checked", path)
         require(contract == result and result["status"] == "valid" and result["typePrecision"] == "exact"
-                and result["evidence"] == "declarative-derivation" and checked["status"] == "checked"
-                and checked["evidence"] == "checker-acceptance", (text, result, contract, checked))
+                and result["evidence"] == "declarative-derivation" and result["catalogUnchanged"] is True
+                and checked == dict(result, assurance="executable", status="checked",
+                                    typePrecision="family", evidence="checker-acceptance"),
+                (text, result, contract, checked))
         for report in (contract, checked):
             require(report["profile"] == profile and report["externalConditions"]
                     and report["outputColumns"] == [dict(name="?column?", type="bool", nullable=nullable)]
@@ -461,6 +465,19 @@ def check(binary, bins, path, prior_binary=None, before_delete_binary=None, befo
         if schema == tables:
             require({q for q, r in zip(texts, supplied, strict=True) if r != baseline[q]} == CORRELATED.keys(),
                     "unexpected difference between table and collation inventories")
+            # The nested rule now proves the row-valued IN before the composite
+            # rule. Only the proof profile and its catalog assumptions changed.
+            earlier = supplied.copy()
+            row = texts.index(ROW_IN)
+            earlier[row] = dict(supplied[row], profile="sqlean-pg16-supplied-composite-scopes-v0.1",
+                                externalConditions=[
+                                    "The supplied public tables are the ordinary visible relations and supply their "
+                                    "named composite types. Table aliases preserve type identity. Join aliases have "
+                                    "anonymous record type.",
+                                    "The stock PostgreSQL 16.15 scalar signatures, comparison operators, casts, "
+                                    "aggregate functions and sampling handlers are unchanged. Query analysis does "
+                                    "not establish cardinality or execution success."])
+            require(fingerprint(earlier) == PRE_NESTED_ROW, "changed pre-nested row comparison")
             for i, sql in enumerate(texts):
                 if sql in CORRELATED:
                     check_correlation(binary, path, schema, sql, fresh[i], supplied[i], native[i])
@@ -517,7 +534,7 @@ def check(binary, bins, path, prior_binary=None, before_delete_binary=None, befo
     require(digest(binary) == before, "binary changed during comparison")
     return dict(postgresql="16.15", binarySha256=before, reviewedSha256=REVIEWED, priorSha256=PRIOR,
                 nativeSha256=NATIVE, priorSuppliedSha256=PRIOR_SUPPLIED, suppliedSha256=TABLE_SUPPLIED, collationSuppliedSha256=NULL_SUPPLIED,
-                preNullSuppliedSha256=GCD_SUPPLIED,
+                preNestedRowSuppliedSha256=PRE_NESTED_ROW, preNullSuppliedSha256=GCD_SUPPLIED,
                 preGcdSuppliedSha256=TO_CHAR_SUPPLIED, directGcdCalls=len(gcd),
                 gcdReportsSha256=GCD_AFTER, priorGcdReportsSha256=GCD_BEFORE if before_gcd_binary else None,
                 preToCharSuppliedSha256=DELETE_SUPPLIED, directToCharCalls=len(formats),

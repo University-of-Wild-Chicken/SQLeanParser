@@ -91,6 +91,7 @@ def compare(prior, binary, bins, jobs):
                 sourceSha256=SOURCE_SHA, acceptedSha256=ACCEPTED_SHA, rawCorpusSha256=raw_hash,
                 inputs=len(population), accepted=len(records), groups=groups,
                 unchanged=None if prior is None else len(records) - len(changed),
+                decisionsSha256=snapshot([[r["id"], r["current"]["status"]] for r in records]),
                 receiptsSha256=snapshot(records), currentSha256=current_hash,
                 transitions=changed, remaining=pending)
 

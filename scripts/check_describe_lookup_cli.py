@@ -20,6 +20,8 @@ from raw_obligations import deferred
 CODES = ("system_catalog_snapshot", "system_view_snapshot", "backend_arguments", "function_signature",
          "named_function_signature", "aggregate_query", "call_environment", "set_returning_select", "guc.catalog")
 SYNTAX = "33094958db7074de44fe062c63b35a555820a4ddcbd5d6d2c75bf9ffe895b77c"
+# r8168 and r8204 retain their comma joins in both the AST and canonical SQL.
+LIST_SYNTAX = "7fcf2964b37ffed9af1e4040e235c4f15a42492dea406fb9ec2e81a75edc4bc2"
 PREVIOUS = "288377be31ac5475c0118a17fdcaa4490c9e211856b74680b44342e2a99e7861"
 PROFILE = "sqlean-pg16-supplied-describe-v0.1"
 VARIANTS = [
@@ -106,8 +108,22 @@ def run(args, db, path):
     inputs = deferred(*CODES)
     path.write_text(json.dumps(EMPTY))
     rows = [(label, sql, item(args.binary, path, sql)) for label, sql in inputs]
-    require(len(rows) == 35 and snapshot([(i, q, r["canonical"], r["ast"]) for i, q, r in rows]) == SYNTAX,
+    syntax = [(i, q, r["canonical"], r["ast"]) for i, q, r in rows]
+    require(len(rows) == 35 and snapshot(syntax) == (SYNTAX if args.baseline else LIST_SYNTAX),
             "unreviewed source, canonical form or AST")
+    if not args.baseline:
+        # Reproduce the prior pin through the explicit CROSS JOIN spelling.
+        # Preserve the original source in the comparison and check that both
+        # syntactic forms still describe exactly the same recursive SELECT.
+        previous = []
+        for label, sql, record in rows:
+            if label in ("r8168", "r8204"):
+                cross = item(args.binary, path, sql.replace("t a1, t a2", "t a1 CROSS JOIN t a2"))
+                require(cross["ast"] != record["ast"] and cross["static"] == record["static"]
+                        and observe(db, cross["canonical"], {}) == observe(db, sql, {}), label)
+                record = cross
+            previous.append((label, sql, record["canonical"], record["ast"]))
+        require(snapshot(previous) == SYNTAX, "changed prior CROSS JOIN rendering or AST")
     original = [(i, r["static"]["diagnostic"] if args.baseline else lookup(r["static"])["priorDiagnostic"],
                  r["static"].get("staticContract")) for i, _, r in rows]
     require(snapshot(original) == PREVIOUS, "lost an earlier diagnostic or binding requirement")
@@ -170,7 +186,8 @@ def main():
     require(counts == {"00000": 24, "42883": 8, "3F000": 1, "42704": 1, "42P01": 1}, counts)
     if args.report_json:
         args.report_json.write_text(json.dumps(dict(parserSha256=binary, postgres=160015, baseline=args.baseline,
-            syntaxSha256=SYNTAX, priorSha256=PREVIOUS, records=records[:35], controls=records[35:]),
+            syntaxSha256=SYNTAX if args.baseline else LIST_SYNTAX, priorSha256=PREVIOUS,
+            records=records[:35], controls=records[35:]),
             sort_keys=True, indent=2) + "\n")
     print("Supplied Parse/Describe and inline SET", counts, "plus", len(records)-35, "controls")
 

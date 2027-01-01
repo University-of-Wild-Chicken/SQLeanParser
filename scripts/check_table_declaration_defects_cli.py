@@ -36,6 +36,8 @@ CASES = [
      "22023", "heap_setting"),
 ]
 REVIEWED = "f13d21b3494c0ff050c42c607e7787f384e866fbbed2f219aae1fe6273de5faa"
+# Guarded declarations resolved by the initial heap rules on a vacant target.
+GUARDED_HEAP = {10, 11, 12, 16, *range(25, 44), 46}
 CONTROLS = [
     "(a int) WITH (fillfactor=10)", "(a int) WITH (fillfactor=100)",
     "(a int) WITH (fillfactor=10.1)", "(a int) WITH (fillfactor=1e2)",
@@ -96,21 +98,26 @@ def main():
         require((forms, reports) == paired(args.binary, path, EMPTY, texts), "empty variable drift")
         n = len(names)
         require(digest(sorted(zip(names, forms[:n], strict=True))) == REVIEWED, "unreviewed table pairs")
-        for i, (_, _, expected) in enumerate(cases):
+        for i, (_, state, expected) in enumerate(cases):
             before, after = reports[i], reports[n+i]
             contract = before["staticContract"]
             require(code(before) == expected and before["status"] == contract["status"] == "invalid"
                     and before["refutation"] == "table-declaration" and not contract["guarded"]
                     and contract["resolution"] == "declaration-refutation", (i, before))
-            if i in (18, 24):  # Guarded partition identity overrides.
+            require("refutation" not in after and after["staticContract"]["target"] == contract["target"]
+                    and after["staticContract"]["guarded"] and after["staticContract"]["status"] == "unsupported",
+                    (i, after))
+            if i in GUARDED_HEAP:
+                from check_isolated_registrations_cli import initial_table_history
+                after = initial_table_history(after, state, "heap-fillfactor" if i == 30 else "heap")
+            elif i in (18, 24):  # Guarded partition identity overrides.
                 from check_definition_lookup_cli import refusal
-                after = refusal(after, "table", cases[i][1])
-            require(code(after) == "ddl_shape" and after["status"] == "unsupported" and
-                    after["staticContract"]["guarded"] and "refutation" not in after, (i, after))
+                after = refusal(after, "table", state)
+            require(code(after) == "ddl_shape" and after["status"] == "unsupported", (i, after))
         for i in range(2*n, len(reports)):
             require(reports[i]["status"] in ("valid", "unsupported") and "refutation" not in reports[i],
                     (texts[i], reports[i]))
-        indices = [0, 1, 3, n, n+1, n+3]
+        indices = [0, 1, 3, n, n+1, n+3, n+10, n+30]
         direct(args.binary, path, [(i, texts[i], forms[i]) for i in indices], [reports[i] for i in indices])
         hidden = Counter()
         with local_cluster(args.local_bin) as db:

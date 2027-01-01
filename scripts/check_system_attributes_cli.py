@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 import psycopg
 from psycopg import pq
 
+from audit_application_contracts import observe as describe_types
 from check_assurance_cli import EXE, EXIT_CODES, ROOT
 from check_postgresql_cli import connection
 from check_qualified_names_cli import setup
@@ -253,6 +254,33 @@ def namespaces(conn, binary):
             assert report["status"] == ("valid" if state == "00000" else "invalid"), (text, report)
 
 
+def public_row(conn, binary, path, sql, table):
+    # The supplied composite scope assumes unqualified tables are visible
+    # in public. The qualified fixture would otherwise resolve qa.users.
+    path.write_text(json.dumps({"tables": [table]}))
+    namespace, name = "public", table["name"]
+    identity = dict(schema=namespace, name=name, array=False)
+    with conn.transaction(force_rollback=True):
+        conn.execute(f"SET LOCAL search_path = {namespace}")
+        conn.execute(f"CREATE TABLE {namespace}.{name} (id int)")
+        for text, contract, checked in forms(binary, sql, path):
+            native = describe_types(conn, text, {})
+            assert native == dict(status="described", parameters=[], columns=[[name, name]],
+                                  catalog_types={"0": identity}), (text, native)
+            direct = invoke(binary, ["--assurance", "contract", "--schema", path], text)
+            assert direct.returncode == 0 and json.loads(direct.stdout) == contract, (text, direct)
+            assert contract["externalConditions"] == checked["externalConditions"] and contract["externalConditions"]
+            for result, status, precision, evidence in (
+                (contract, "valid", "exact", "declarative-derivation"),
+                (checked, "checked", "family", "checker-acceptance"),
+            ):
+                assert result["profile"] == "sqlean-pg16-supplied-composite-scopes-v0.1", (text, result)
+                assert result["status"] == status and result["evidence"] == evidence, (text, result)
+                assert result["catalogUnchanged"] and result["typePrecision"] == precision, (text, result)
+                assert result["outputCollations"] == [None] and "systemAttributes" not in result, (text, result)
+                described(text, result, [(name, (namespace, name))])
+
+
 def guards(conn, binary, root):
     namespaces(conn, binary)
     for sql, typ in (("SELECT u FROM qa.users u(u)", "int32"), ("SELECT u.ctid FROM qa.users u(ctid)", "int32"),
@@ -262,11 +290,13 @@ def guards(conn, binary, root):
             assert result["outputColumns"][0]["type"] == typ and "systemAttributes" not in result, result
             assert observe(conn, text)[1][0][1] == typ
     schema = json.loads(SCHEMA.read_text())
+    users = {"name": "users", "columns": [{"name": "id", "type": "int"}]}
+    whole_row = "SELECT users FROM users"
+    public_row(conn, binary, root / "public.json", whole_row, users)
     cases = [
         ({**schema, "views": []}, "SELECT ctid FROM qa.users", "system_column"),
         ({"tables": [{**schema["tables"][0], "kind": "view"}]}, "SELECT ctid FROM qa.users", "system_column"),
-        ({"tables": [{"name": "users", "columns": [{"name": "id", "type": "int"}]}]},
-         "SELECT users FROM users", "whole_row_reference"),
+        ({"tables": [users], "views": []}, whole_row, "whole_row_reference"),
         ({"tables": [{"name": "r", "columns": [{"name": "ctid", "type": "int"}]}]},
          "SELECT tableoid FROM r", "system_column"),
         (schema, "SELECT qa.users.absent FROM qa.users", "whole_row_function"),

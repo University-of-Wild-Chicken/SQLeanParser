@@ -1948,20 +1948,35 @@ def witness_controls(pg, binary, inputs):
             for tier in ("contract", "checked"):
                 result = command(binary, sql, ["--assurance", tier])
                 require(result["status"] == "unsupported", (key, result))
-    # PostgreSQL formats a row for %s but cannot unify that row with
-    # text[] as an anycompatiblearray element. Check the firing stage.
-    nontext = ["new", "old", "tg_nargs", "tg_relid::regclass"]
-    for element in nontext:
+    # TG_NARGS is an integer, so stock array_append cannot unify it
+    # with text[]. TG_NAME can be coerced to text. Record expressions
+    # and the regclass cast still need additional typing evidence.
+    elements = [
+        ("tg_name", "valid", None, None),
+        ("tg_nargs", "invalid", "postgresql.42883", "42883"),
+        ("new", "unsupported", "plpgsql_expression", "42883"),
+        ("old", "unsupported", "plpgsql_expression", "42883"),
+        ("tg_relid::regclass", "unsupported", "cast_type", "42883"),
+    ]
+    for element, status, code, state in elements:
         source = ("CREATE FUNCTION tr() RETURNS trigger LANGUAGE plpgsql AS $$"
                   f"DECLARE a text[]; BEGIN a:=array_append(a,{element}); RETURN NEW; END;$$")
         for sql in (source, canon(binary, source)):
             body = command(binary, sql, ["--assurance", "contract"])
-            require(body["status"] == "unsupported", body)
+            creation = body.pop("creationAssurance")
+            require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid" and
+                    body["stage"] == "plpgsql-body" and body["status"] == status and
+                    body.get("diagnostic", {}).get("code") == code, (element, body, creation))
+            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=body), element)
+            checked = command(binary, sql, ["--assurance", "checked"])
+            require(checked["creationAssurance"]["status"] == "checked" and checked["stage"] == "plpgsql-body" and
+                    checked["status"] == {"valid": "checked", "invalid": "rejected"}.get(status, status) and
+                    checked.get("diagnostic") == body.get("diagnostic"), (element, checked))
             result = native(pg, f"BEGIN; {sql}; CREATE TABLE probe(i integer); "
                             "CREATE TRIGGER t BEFORE INSERT ON probe FOR EACH ROW EXECUTE FUNCTION tr(); "
-                            "SELECT 'firing'; INSERT INTO probe VALUES(1); ROLLBACK;", "42883")
-            require(result == "firing", (element, result))
-    return len(cases) + len(mutations) + len(nontext)
+                            "SELECT 'firing'; INSERT INTO probe VALUES(1) RETURNING i; ROLLBACK;", state)
+            require(result == ("firing" if state else "firing\n1"), (element, result))
+    return len(cases) + len(mutations) + len(elements)
 
 
 def specialization_controls(pg, binary, inputs, folder):

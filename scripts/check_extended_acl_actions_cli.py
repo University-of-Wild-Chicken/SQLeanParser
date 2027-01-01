@@ -321,7 +321,24 @@ def replay(args, db, path, pairs, commands, compact, label):
 ABSENT_TARGET = [
     "GRANT EXECUTE ON FUNCTION priv_testfunc1(int) TO PUBLIC WITH GRANT OPTION",
     "GRANT EXECUTE ON FUNCTION priv_testfunc1(int) TO CURRENT_ROLE GRANTED BY SESSION_USER",
+    "GRANT ALL ON LARGE OBJECT 1005, 1.25 TO CURRENT_ROLE",
 ]
+
+
+def initial_controls(args, db, path):
+    # PostgreSQL looks up 1005 before converting the malformed second OID.
+    forms, rows = paired(args.binary, path, EMPTY, ABSENT_TARGET)
+    for query, form, row, state in zip(ABSENT_TARGET, forms, rows, ("42883", "42883", "42704"), strict=True):
+        require(native(db, query)[0] == native(db, form)[0] == state, query)
+        if not args.baseline:
+            require(row["status"] == "invalid" and code(row) == "postgresql." + state
+                    and row["priorDiagnostic"]["code"] == "extended_privilege.catalog"
+                    and row["externalConditions"] and row["staticContract"]["status"] == "unsupported", row)
+    if not args.baseline:
+        require(rows[2]["controlPrincipal"] == dict(rule="privilege-lookup", sqlstate="42704"), rows[2])
+        richer = paired(args.binary, path, dict(EMPTY, rawModeVariables=["x"]), ABSENT_TARGET)[1]
+        require(all(r["status"] == "unsupported" and code(r) == "extended_privilege.catalog"
+                    and "priorDiagnostic" not in r for r in richer), richer)
 
 
 def controls(args, db, path, commands):
@@ -330,26 +347,24 @@ def controls(args, db, path, commands):
     queries = ["GRANT USAGE ON FUNCTION priv_testfunc1(int) TO regress_priv_user3",
                "GRANT USAGE ON FUNCTION missing(int) TO regress_priv_user3",
                "GRANT USAGE ON FUNCTION priv_testfunc1(int) TO missing",
-               "REVOKE GRANT OPTION FOR SET ON PARAMETER work_mem FROM regress_host_resource_admin",
-               *ABSENT_TARGET,
-               "GRANT ALL ON LARGE OBJECT 1005, 1.25 TO CURRENT_ROLE"]
+               "REVOKE GRANT OPTION FOR SET ON PARAMETER work_mem FROM regress_host_resource_admin"]
     forms, rows = paired(args.binary, path, EMPTY, queries)
-    states = ["0LP01", "42883", "42704", "00000", "0LP01", "00000", "22P02"]
+    states = ["0LP01", "42883", "42704", "00000"]
     for query, form, state in zip(queries, forms, states, strict=True):
         require(native(db, query)[0] == native(db, form)[0] == state, query)
     if not args.baseline:
         require(all(code(r) == "extended_privilege.mask" and r["status"] == "invalid" for r in rows[:3]), rows[:3])
         require(rows[3]["staticContract"]["effect"]["operation"] == "clear-option", rows[3])
-        require(all(r["status"] == "invalid" and code(r) == "postgresql.42883"
-                    and r["priorDiagnostic"]["code"] == "extended_privilege.catalog"
-                    and r["externalConditions"] and r["staticContract"] for r in rows[4:6]), rows[4:6])
-        require(rows[6]["status"] == "unsupported" and code(rows[6]) == "extended_privilege.catalog", rows[6])
-        richer = paired(args.binary, path, dict(EMPTY, rawModeVariables=["x"]), ABSENT_TARGET)[1]
-        require(all(r["status"] == "unsupported" and code(r) == "extended_privilege.catalog"
-                    and "priorDiagnostic" not in r for r in richer), richer)
     for extra in (dict(rawModeVariables=["x"]), dict(extendedPrivilegeState={}), dict(routineDropState={})):
-        for row in paired(args.binary, path, dict(EMPTY, **extra), queries[:4])[1]:
+        for row in paired(args.binary, path, dict(EMPTY, **extra), queries)[1]:
             require("staticContract" not in row and row["status"] != "valid", row)
+
+    # With the targets installed, explicit inventories reach the second OID.
+    forms, rows = paired(args.binary, path, snapshot(db, commands), ABSENT_TARGET)
+    for query, form, row, state in zip(ABSENT_TARGET, forms, rows, ("0LP01", "00000", "22P02"), strict=True):
+        require(native(db, query)[0] == native(db, form)[0] == state, query)
+        expected = ("valid", None) if state == "00000" else ("invalid", "postgresql." + state)
+        require((row["status"], code(row)) == expected and "staticContract" not in row, row)
 
     # The direct-owner plan is conditional on the absence of delegated
     # paths. Cascading away an option affects the recipient's outgoing ACL.
@@ -381,9 +396,7 @@ def main():
         path = Path(tmp) / "schema.json"
         pairs, commands, reports = reviewed(args, path)
         stages["initial"] = replay(args, db, path, pairs, commands, reports, "initial")
-        # The same grants have different outcomes once install() creates the target.
-        for query in ABSENT_TARGET:
-            require(native(db, query)[0] == "42883", query)
+        initial_controls(args, db, path)
         install(db, commands)
         stages["targets"] = replay(args, db, path, pairs, commands, reports, "targets")
         fixture = compile_parameter_fixture(args.local_bin, path)

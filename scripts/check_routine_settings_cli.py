@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 from check_assurance_cli import EXE
 from check_initial_definitions_cli import typed as supplied
 from check_initial_routine_options_cli import assurance, fingerprint, typed
+from check_initial_sql_definitions_cli import STOCK_CONDITIONS_SHA
 from check_language_routines_cli import SNAPSHOT_SQL
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
@@ -114,9 +115,26 @@ def installed(binary, path, sql, config, value, key):
         require(body["routineSettings"] == settings, (sql, body))
 
 
+def sql_body_only(binary, form, empty, richer):
+    # An empty snapshot can reuse stock SQL body analysis under its extra
+    # assumptions. Neither it nor the richer session registers the setting.
+    for tier, status in [("contract", "valid"), ("checked", "checked")]:
+        fresh = assurance(binary, form, tier)
+        require(fresh["status"] == status and fresh["stage"] == "sql-body" and
+                not {"routineSettings", "creationAssurance", "outputRoutine"} & fresh.keys(), (form, fresh))
+        abstract = assurance(binary, form, tier, richer)
+        require(abstract["status"] == "unsupported" and abstract["diagnostic"]["code"] == "routine_property"
+                and "snapshotObligation" not in abstract and "routineSettings" not in abstract, (form, abstract))
+        projected = assurance(binary, form, tier, empty)
+        conditions = fresh["externalConditions"]
+        extra = projected["externalConditions"][len(conditions):]
+        require(fingerprint(extra) == STOCK_CONDITIONS_SHA and
+                projected == dict(fresh, snapshotObligation=abstract["diagnostic"],
+                                  externalConditions=conditions + extra), (form, projected))
+
+
 def boundaries(binary, path, state, rows):
-    # Initial registration closes these inventories itself. An explicit
-    # empty catalog does not inherit those assumptions.
+    # Initial PL/pgSQL registration closes these inventories itself.
     for pair in rows[10:12]:
         for sql in pair:
             result = assurance(binary, sql, "contract")
@@ -126,8 +144,13 @@ def boundaries(binary, path, state, rows):
             require(result["routineSettings"]["proconfig"] ==
                     result["creationAssurance"]["outputRoutine"]["configuration"], result)
     path.write_text('{"tables":[]}')
+    richer = path.with_name("custom-session.json")
+    richer.write_text('{"tables":[],"rawModeVariables":["x"]}')
     for i, (_, config, value, key) in enumerate(CASES):
         for form in rows[i]:
+            if i in (8, 9):  # SQL role and text search configuration.
+                sql_body_only(binary, form, path, richer)
+                continue
             body = assurance(binary, form, "contract", path)
             if config[0].split("=")[0] in {"role", "default_text_search_config"}:
                 require(body["status"] == "unsupported" and "routineSettings" not in body, (form, body))
