@@ -344,6 +344,105 @@ def certify? (hs : PLHandlers) : Option {code // Escapes hs code} :=
 
 end MissingCallHandler
 
+namespace ProtectedPrefix
+
+inductive Outcome where
+  | earlyReturn | zeroDivisor | quotient | absent | exception | rethrow
+
+def Outcome.report : Outcome → Except SelectContract.Diagnostic String
+  | .earlyReturn => .ok "An integer RETURN exits the protected block before the later call."
+  | .zeroDivisor => .error ⟨"postgresql.22012",
+      "The first protected operation divides by zero with no matching exception handler."⟩
+  | .quotient => .ok "The selected exception handler returns an integer quotient with a nonzero divisor."
+  | .absent => .error ⟨"postgresql.42883","The selected exception handler calls an absent function."⟩
+  | .exception => .error ⟨"postgresql.P0001","The selected exception handler raises a plain exception."⟩
+  | .rethrow => .error ⟨"postgresql.42883",
+      "The selected exception handler emits a notice and rethrows the protected error."⟩
+
+/-- The selected arm runs outside the failed subtransaction. A plain
+exception uses P0001. A NOTICE followed by bare RAISE propagates the
+original SQLSTATE. Neither fault can be handled by a sibling arm. -/
+inductive Selected (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) : Outcome → Prop where
+  | quotient (arm : Selects "42883" hs
+        (.returnValue (.binary .div (.literal (.int a)) (.literal (.int b))) .done))
+      (bounds : a ≤ 2147483647 ∧ 0 < b ∧ b ≤ 2147483647)
+      (checked : ValidProgram .basicV37 ctx.forHandler [] (handlerLocals locals)
+        (.returnValue (.binary .div (.literal (.int a)) (.literal (.int b))) .done)) :
+      Selected s ctx locals hs .quotient
+  | absent (arm : Selects "42883" hs (.returnValue (.call [n] [.literal (.int i)]) .done))
+      (missing : (missingCall s [n] [.literal (.int i)]).isSome = true) :
+      Selected s ctx locals hs .absent
+  | exception (arm : Selects "42883" hs (.raiseMessage .exception msg [] .done))
+      (plain : msg.contains '%' = false) : Selected s ctx locals hs .exception
+  | rethrow (arm : Selects "42883" hs (.raiseMessage .notice msg [] (.rethrow .done)))
+      (plain : msg.contains '%' = false) : Selected s ctx locals hs .rethrow
+
+private def selected? (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
+    Option {out // Selected s ctx locals hs out} := do
+  let arm ← choose "42883" hs
+  match shape : arm.action with
+  | .returnValue (.binary .div (.literal (.int a)) (.literal (.int b))) .done =>
+    if fits : a ≤ 2147483647 ∧ 0 < b ∧ b ≤ 2147483647 then
+      let checked ← (checkProgram .basicV37 ctx.forHandler 256 [] (handlerLocals locals) arm.action).toOption
+      return ⟨.quotient,.quotient (a := a) (b := b)
+        (by rw [← shape]; exact arm.selected) fits (shape ▸ checked.down)⟩
+    none
+  | .returnValue (.call [n] [.literal (.int i)]) .done =>
+    if bad : (missingCall s [n] [.literal (.int i)]).isSome then
+      return ⟨.absent,.absent (n := n) (i := i) (by rw [← shape]; exact arm.selected) bad⟩
+    none
+  | .raiseMessage .exception msg [] .done =>
+    if plain : msg.contains '%' = false then
+      return ⟨.exception,.exception (msg := msg) (by rw [← shape]; exact arm.selected) plain⟩
+    none
+  | .raiseMessage .notice msg [] (.rethrow .done) =>
+    if plain : msg.contains '%' = false then
+      return ⟨.rethrow,.rethrow (msg := msg) (by rw [← shape]; exact arm.selected) plain⟩
+    none
+  | _ => none
+
+/-- The first definite exit prevents any later statement from running.
+For a division fault, exclude every handler for that SQLSTATE rather
+than consulting handlers for an unreachable call. -/
+inductive First (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
+    PLProgram → Outcome → Prop where
+  | early (fits : n ≤ 2147483647)
+      (typed : ValidProgram .basicV37 ctx [] locals (.returnValue (.literal (.int n)) .done)) :
+      First s ctx locals hs (.returnValue (.literal (.int n)) tail) .earlyReturn
+  | divide (fits : n ≤ 2147483647) (escapes : ∀ a, ¬ Selects "22012" hs a) :
+      First s ctx locals hs (.perform (.binary .div (.literal (.int n)) (.literal (.int 0))) tail) .zeroDivisor
+  | caught (missing : (missingCall s [n] [.literal (.int i)]).isSome = true)
+      (arm : Selected s ctx locals hs out) :
+      First s ctx locals hs (.perform (.call [n] [.literal (.int i)]) tail) out
+
+def certify? (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
+    (action : PLProgram) → Option {out // First s ctx locals hs action out}
+  | .returnValue (.literal (.int n)) (.perform (.call [name] [.literal (.int i)]) .done) => do
+    guard (missingCall s [name] [.literal (.int i)]).isSome
+    if fits : n ≤ 2147483647 then
+      let typed ← (checkProgram .basicV37 ctx 256 [] locals (.returnValue (.literal (.int n)) .done)).toOption
+      return ⟨.earlyReturn,.early fits typed.down⟩
+    none
+  | .perform (.binary .div (.literal (.int n)) (.literal (.int 0)))
+      (.perform (.call [name] [.literal (.int i)]) (.returnValue (.literal (.int _)) .done)) => do
+    guard (missingCall s [name] [.literal (.int i)]).isSome
+    if fits : n ≤ 2147483647 then
+      match found : choose "22012" hs with
+      | none => return ⟨.zeroDivisor,.divide fits (by
+          intro a hit
+          have h := MissingCallHandler.selected hit
+          simp [found] at h)⟩
+      | some _ => none
+    else none
+  | .perform (.call [n] [.literal (.int i)]) (.returnValue (.literal (.int _)) .done) => do
+    if bad : (missingCall s [n] [.literal (.int i)]).isSome then
+      let arm ← selected? s ctx locals hs
+      return ⟨arm.val,.caught bad arm.property⟩
+    none
+  | _ => none
+
+end ProtectedPrefix
+
 private def handled (r : Routine) (b : PLProgram) : Option (Except SelectContract.Diagnostic String) := do
   guard ((RoutineContract.triggerKind? r).isNone && r.defaults.isEmpty && r.schema.isNone && r.properties.all
     (fun p => p matches .volatility "immutable" | .volatility "volatile" | .volatility "stable"))
@@ -370,6 +469,11 @@ private def handled (r : Routine) (b : PLProgram) : Option (Except SelectContrac
     names := decl.name :: names
     locals := bindLocal locals decl ty
   let s : Scope := {self := some r.name, scalars := locals.map (·.name)}
+  if (b matches .handled [] _ _ .done) && r.arguments.isEmpty && r.properties.isEmpty &&
+      r.typeColumns.isEmpty && r.writtenTypes.isEmpty && r.result == .scalar ⟨.int,[]⟩ &&
+      ctx.result == some .int32 then
+    if let some proof := ProtectedPrefix.certify? s ctx locals hs action then
+      return proof.val.report
   let state ← protectedError s fixed action
   -- Only a top-level protected block with a proved first missing call
   -- supplies this 42883. No enclosing exception handler can intercept it.
@@ -1357,6 +1461,7 @@ inductive Outcome where
   | proceed
   | returned
   | mismatch
+  | zeroDivisor
 
 /-- Only fallthrough reaches the continuation. An unknown operation
 blocks a verdict about any later statement on the same path. -/
@@ -1366,6 +1471,8 @@ def run (texts arrays : List Name) : Nat → PLProgram → Option Outcome
     match b with
     | .done => some .proceed
     | .returnValue (.column none "new" none) _ => some .returned
+    | .perform (.binary .div (.literal (.int n)) (.literal (.int 0))) _ =>
+      if !arrays.isEmpty && n ≤ 2147483647 then some .zeroDivisor else none
     | .branch test yes no next =>
       match predicate 4 test with
       | none => none
@@ -1386,10 +1493,14 @@ def run (texts arrays : List Name) : Nat → PLProgram → Option Outcome
       guard (arrays.contains n)
       run texts arrays fuel next
     | .assign n (.call path [.column none a none,e]) next =>
-      if SelectContract.builtinName path == some "array_append" && arrays.contains n && a == n then
+      if SelectContract.builtinName path == some "array_append" && arrays.contains a then
         match element? texts 8 e with
-        | some .incompatible => some .mismatch
-        | some .compatible => run texts arrays fuel next
+        | some .incompatible =>
+          -- A whole NEW record prevents lookup before assignment
+          -- coercion, even when writing a different declared local.
+          if a == n || ((e matches .column none "new" none) && (arrays.contains n || texts.contains n))
+          then some .mismatch else none
+        | some .compatible => if a == n then run texts arrays fuel next else none
         | none => none
       else none
     | .assign n e next | .selectInto [e] false [n] none next => do
@@ -1407,6 +1518,22 @@ theorem firstMismatch {path : List Name} {n : Name} {e : Advanced.Expr}
       some .mismatch := by
   simp [run,stock,bad]
   simpa using array
+
+theorem wholeNewMismatch {path : List Name} {src dst : Name} {texts arrays : List Name}
+    (stock : SelectContract.builtinName path = some "array_append")
+    (array : arrays.contains src = true) (writable : (arrays.contains dst || texts.contains dst) = true)
+    (fuel : Nat) (next : PLProgram) :
+    run texts arrays (fuel+1)
+      (.assign dst (.call path [.column none src none,.column none "new" none]) next) =
+      some .mismatch := by
+  simp only [run,stock,array,writable,element?]
+  simp
+
+theorem firstDivision {texts arrays : List Name} {n : Nat}
+    (active : arrays.isEmpty = false) (fits : n ≤ 2147483647) (fuel : Nat) (next : PLProgram) :
+    run texts arrays (fuel+1) (.perform (.binary .div (.literal (.int n)) (.literal (.int 0))) next) =
+      some .zeroDivisor := by
+  simp [run,active,fits]
 
 /-- The unchosen arm cannot affect the outcome. A return, a mismatch or
 a lack of evidence in the selected arm also excludes the continuation. -/
@@ -1435,6 +1562,9 @@ private def metadataInsert (b : PLProgram) : Option Entry := do
   | .mismatch =>
     rowEntry "INSERT" ["i"] "integer" (.error ⟨"postgresql.42883",
       "The stock array_append function cannot combine text[] with this trigger expression."⟩)
+  | .zeroDivisor =>
+    rowEntry "INSERT" ["i"] "integer" (.error ⟨"postgresql.22012",
+      "The selected trigger path divides by zero before executing its continuation."⟩)
 
 /-- Bind a COPY-progress projection in a plain INSERT trigger. No COPY is
 active in this backend, so non-STRICT INTO installs a typed null field. -/

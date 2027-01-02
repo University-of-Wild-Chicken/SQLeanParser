@@ -72,6 +72,14 @@ row, field and output. This is a body judgment. Installing or invoking
 the wrapper requires separate evidence. Another table with identical
 columns has a different row type.
 
+The [failure replay](corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
+checks lookup before assignment. If the sole candidate requires
+a different named row, the wrapper reports `42883`. With matching
+rows, a checked result mismatch gives `42P13`. The assignment uses
+the helper's declared result type. For example, a helper projecting
+a bigint field can still declare a text result. The checker leaves
+unmodeled conversions open.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`
@@ -436,6 +444,14 @@ The [language registration replay](../scripts/check_initial_language_creation_cl
 With the implicit initial catalog, the [SQL invocation checks](../scripts/check_initial_sql_bodies_cli.py) cover session settings, utility statements and an array-valued window query. The native replay verifies successful registration before observing the result, setting change or SQLSTATE of each call. For example, creating a function that grants a privilege can succeed even when the named role is absent. The first call then fails with `42704`.
 
 The [PL/pgSQL first-use rules](../SQLean/PLpgSQL/Initial.lean) follow declarations and the initial executable statements in lexical scope. They account for local scalar names and the newly registered routine itself. They require successful creation or inline compilation before assigning an execution error. The [first-use controls](../scripts/check_initial_pl_bodies_cli.py) compare the original and rendered programs, including the primary diagnostic, and check that earlier uncertain operations stop the analysis. Supplying an explicit schema disables this fallback.
+
+For a protected block, an early return prevents a later missing
+call from running. An earlier division by zero can escape if no
+handler matches `22012`. After a missing call, the selected handler
+can return a checked quotient, raise a fresh exception or rethrow
+the original failure after a notice. The
+[comparison](corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
+records the first observable exit separately from registration.
 
 The [first-use replay](../scripts/check_initial_pl_bodies_cli.py) preserves 157 earlier observations and adds 25 judgments. It covers 182 occurrences at 180 distinct commands. Each judgment records its call or firing conditions. Trigger checks specify the event, table fields and active trigger state. Six cases assume valid regular expressions and results that fit PostgreSQL text. A changed caller, row, dynamic string or catalog can change the result. These are checks of particular execution paths.
 

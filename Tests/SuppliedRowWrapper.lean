@@ -29,4 +29,47 @@ private def resolves (catalog sql : String) : Option (String × String × String
 #guard (resolves installed (wrapper.replace "ret1 int8" "ret1 boolean")).isNone
 #guard (resolves installed (wrapper.replace "offset 0" "offset 1")).isNone
 
+private def failure (catalog sql : String) : Option String := do
+  let .routine r ← (Advanced.parse sql).toOption | none
+  let site ← SQLean.SuppliedRowWrapper.site? catalog r
+  return (← site.refute?).issue.code
+
+private def twin := table.replace "int8_tbl" "wrapper_twin"
+private def siblings := installed.replace table (table ++ "," ++ twin)
+private def different := wrapper.replace "t int8_tbl" "t wrapper_twin"
+private def wrong := wrapper.replace "ret1 int8" "ret1 boolean"
+
+-- Two equal layouts still denote different input types. The failed
+-- lookup precedes the independent return-type check.
+#guard failure siblings different == some "postgresql.42883"
+#guard failure siblings (different.replace "ret1 int8" "ret1 boolean") == some "postgresql.42883"
+#guard failure siblings (different.replace "project(t) offset 0" "project($1)") == some "postgresql.42883"
+#guard failure installed wrong == some "postgresql.42P13"
+#guard failure (installed.replace "project" "renamed") (wrong.replace "project" "renamed") ==
+  some "postgresql.42P13"
+
+-- Use the declared helper result after checking its field assignment.
+-- The projected integer field itself would otherwise fit the wrapper.
+#guard failure (installed.replace "returns int8" "returns text") wrapper == some "postgresql.42P13"
+#guard failure (installed.replace "bigint" "integer") wrong == some "postgresql.42P13"
+#guard (failure (installed.replace "bigint" "integer") wrapper).isNone
+#guard (failure (installed.replace "returns int8" "returns integer") wrapper).isNone
+#guard (failure installed (wrapper.replace "ret1 int8" "ret1 integer")).isNone
+#guard (failure installed wrapper).isNone
+
+-- Decline an unresolved parameter, competing overload, hidden table,
+-- invalid helper, attribute, recursive call or stock function.
+#guard (failure installed different).isNone
+#guard (failure installed (wrong.replace "project(t)" "project($2)")).isNone
+#guard (failure installed (wrong.replace "project(t)" "project(x)")).isNone
+#guard (failure (schema []) wrong).isNone
+#guard (failure (schema [helper,helper.replace "t int8_tbl" "t wrapper_twin"]) wrong).isNone
+#guard (failure (installed.replace "public.project" "other.project") wrong).isNone
+#guard (failure (installed.replace "t.q2" "t.missing") wrong).isNone
+#guard (failure (installed.replace "returns int8" "returns boolean") wrong).isNone
+#guard (failure (installed.replace "project" "q2") (wrong.replace "project" "q2")).isNone
+#guard (failure (installed.replace "project" "wrap") (wrong.replace "project" "wrap")).isNone
+#guard (failure (installed.replace "project" "pg_column_size") (wrong.replace "project" "pg_column_size")).isNone
+#guard (failure installed (wrong.replace "offset 0" "offset 1")).isNone
+
 end SQLean.Tests.SuppliedRowWrapper

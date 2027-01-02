@@ -233,21 +233,136 @@ def native_wrapper(db, key, schema, definition):
         return ["00000", columns, rows]
 
 
-def wrapper_controls(binary, bins, path, schema, forms, before=False):
+# The earlier checker deferred both ways a resolved projection can fail.
+WRAPPER_PRIOR = "fb5aa4ea75510eac6f7419197fa81512a702b4eb5134f014e59a8c809182161d"
+FAILURE_FORMS = "af00197bec5263fb112821c0d500b4bf6f550a3e6dfe8aef56a995a69da20179"
+FAILURE_HELD = "ecf5c5f2c1cb6a4ca8753eb3be8cf05e0717e3ba9f8be0f0a8dfc0aeb11640bb"
+FAILURE_NATIVE = "6f962606e4fd5493b26d12f2768ecc6b00b3a9bccd009e408e7fcdbd600ef78e"
+
+
+def unresolved_wrapper():
+    return [dict(assurance=level, status="unsupported", evidence="none",
+                 profile="sqlean-pg16-routine-body-v0.1",
+                 diagnostic=dict(code="routine_signature",
+                                 message="Routine argument names or declared types exceed the supported signature profile"))
+            for level in ("declarative", "executable")]
+
+
+def refusal(pair, code, *, actual="int8_tbl", formal="int8_tbl", field="q2", helper_type="bigint",
+            declared="bigint", name="extractq2", result="ret1"):
+    expected = dict(callee=name, schema="public", input=actual, inputSchema="public", expectedInput=formal,
+                    expectedInputSchema="public", field=field, helperType=helper_type, result=result, declaredType=declared)
+    reason = "nominal-row-mismatch" if actual != formal else "wrapper-result-assignment"
+    require(code == ("42883" if actual != formal else "42P13"), (expected, code))
+    for tier, status, row in zip(("declarative", "executable"), ("invalid", "rejected"), pair, strict=True):
+        require(row["status"] == status and row["assurance"] == tier and row["evidence"] == "none"
+                and row["profile"] == "sqlean-pg16-routine-body-v0.1" and row["stage"] == "sql-body"
+                and row["diagnostic"]["code"] == "postgresql." + code and row["diagnostic"]["message"]
+                and row["refutation"] == reason and row["wrapperFailure"] == expected and row["externalConditions"]
+                and not any(k.startswith("output") for k in row)
+                and {"creationAssurance", "invocationAssurance", "compositeCall", "missingFunction"}.isdisjoint(row), row)
+
+
+def failure_inputs(schema, forms):
+    helper = forms["extractq2"][0]
+    other = helper.replace("int8_tbl", "int4_tbl").replace("returns int8", "returns int4").replace("t.q2", "t.f1")
+    text = helper.replace("returns int8", "returns text")
+    table, = [t for t in schema["tables"] if t["name"] == "int8_tbl"]
+    tables = [*schema["tables"], dict(table, name="wrapper_twin")]
+    source = forms["offset"][0]
+
+    def registry(*ddls, twin=False):
+        return dict(tables=tables if twin else schema["tables"],
+                    routineRegistry=dict(searchPath=["public"], definitions=list(ddls)))
+
+    different = dict(formal="int4_tbl", field="f1", helper_type="integer")
+    for k in ("plain", "offset"):
+        yield k + "-argument", registry(other), forms[k][0], "42883", different
+        yield k + "-assignment", registry(text), forms[k][0], "42P13", dict(helper_type="text")
+    # The return type is also wrong, but the planner must bind the call first.
+    both = source.replace("t int8_tbl", "t wrapper_twin").replace("ret1 int8", "ret1 boolean")
+    yield "precedence", registry(helper, twin=True), both, "42883", dict(actual="wrapper_twin", declared="boolean")
+    yield "position", registry(text), source.replace("extractq2(t)", "extractq2($1)"), "42P13", dict(helper_type="text")
+    renamed = helper.replace("extractq2", "project_field").replace("t.q2", "t.q1")
+    yield "renamed", registry(renamed), source.replace("extractq2(t)", "project_field(t)").replace(
+        "ret1 int8", "value_out boolean"), "42P13", dict(field="q1", name="project_field",
+                                                         result="value_out", declared="boolean")
+    # A different overload, auxiliary data, or a different body requires its own evidence.
+    yield "two-helpers", registry(other, helper), source, None, {}
+    yield "two-overloads", registry(other, text), source, None, {}
+    yield "extra", dict(registry(text), rawModeVariables=[]), source, None, {}
+    yield "value", registry(text), source.replace("offset 0", "offset 1"), None, {}
+    yield "unbound", registry(text), forms["unbound"][0], None, {}
+    yield "other-path", registry(text.replace("public.", "elsewhere.")), source, None, {}
+    yield "bad-helper", registry(text.replace("t.q2", "t.unknown_field")), source, None, {}
+
+
+def failure_controls(binary, bins, path, schema, forms, before):
+    cases = list(failure_inputs(schema, forms))
+    path.write_text(json.dumps(schema))
+    syntax = typed(binary, path, [s for _, _, s, _, _ in cases])
+    entries = [[s, r["canonical"], r["ast"]] for (_, _, s, _, _), r in zip(cases, syntax, strict=True)]
+    pin = fingerprint([cases, entries])
+    require(pin == FAILURE_FORMS, ("wrapper failure syntax", pin))
+    current, history, observations = {}, {}, {}
+    with local_cluster(bins) as db:
+        db.execute("SET search_path TO public")
+        db.execute("CREATE TABLE public.int4_tbl (f1 integer)")
+        for name in ("int8_tbl", "wrapper_twin"):
+            db.execute(f"CREATE TABLE public.{name} (q1 bigint, q2 bigint)")
+        for (key, env, _, code, facts), entry in zip(cases, entries, strict=True):
+            path.write_text(json.dumps(env))
+            (_, pair), = inspect(binary, path, [entry], [0])
+            current[key] = pair
+            if code is None:
+                require(all("wrapperFailure" not in doc for doc in pair), (key, pair))
+                history[key] = pair
+                continue
+            history[key] = unresolved_wrapper()
+            if before:
+                require(pair == history[key], (key, pair))
+            else:
+                refusal(pair, code, **facts)
+            helper, = env["routineRegistry"]["definitions"]
+            for sql in entry[:2]:
+                with db.transaction(force_rollback=True):
+                    db.execute(helper)
+                    try:
+                        db.execute(sql)
+                    except psycopg.Error as exc:
+                        require(exc.sqlstate == code, (key, sql, code, exc.sqlstate))
+                        observations.setdefault(key, []).append(exc.sqlstate)
+                    else:
+                        raise AssertionError(("expected SQL body failure", key, sql))
+    require(fingerprint(observations) == FAILURE_NATIVE, ("wrapper failure observations", fingerprint(observations)))
+    require(fingerprint(history) == FAILURE_HELD, ("wrapper prior", fingerprint(history)))
+    return dict(controls=len(cases), native=observations, priorSha256=FAILURE_HELD, formsSha256=FAILURE_FORMS,
+                reportsSha256=fingerprint(current), nativeSha256=FAILURE_NATIVE, typedChecks=len(cases)*2,
+                directAssuranceChecks=len(cases)*4)
+
+
+def wrapper_controls(binary, bins, path, schema, forms, before=False, before_failures=False):
     cases = list(wrapper_inputs(schema, forms))
     path.write_text(json.dumps(schema))
     batch = typed(binary, path, [text for _, _, text in cases])
     all_forms = [[text, item["canonical"], item["ast"]] for (_, _, text), item in zip(cases, batch, strict=True)]
     source_pin = fingerprint([cases, all_forms])
     require(len(cases) == 21 and source_pin == WRAPPER_FORMS, ("wrapper syntax or input drift", source_pin))
-    reports, native, held = [], {}, []
+    reports, native, held, prior = [], {}, [], []
     for (key, obj, _), entry in zip(cases, all_forms, strict=True):
         path.write_text(json.dumps(obj))
         (_, pair), = inspect(binary, path, [entry], [0])
         reports.append([key, pair])
+        negative = key in ("same_shape", "wrong_output") and not (before or before_failures)
+        prior.append([key, unresolved_wrapper()] if negative else reports[-1])
         if key not in ("position", "renamed"):
-            held.append(reports[-1])
-        if key in ("position", "renamed") and not before:
+            held.append(prior[-1])
+        if negative:
+            if key == "same_shape":
+                refusal(pair, "42883", actual="wrapper_twin")
+            else:
+                refusal(pair, "42P13", declared="boolean")
+        elif key in ("position", "renamed") and not before:
             if key == "renamed":
                 wrapper(pair, "q1", "project_field", "value_out")
             else:
@@ -257,8 +372,8 @@ def wrapper_controls(binary, bins, path, schema, forms, before=False):
             require(pair[0]["status"] == "unsupported" and pair[0]["diagnostic"]["code"] == reason
                     and all("compositeCall" not in row for row in pair), (key, pair))
     require(fingerprint(held) == WRAPPER_HELD, ("changed wrapper boundaries", fingerprint(held)))
-    if before:
-        require(fingerprint(reports) == WRAPPER_BEFORE, ("changed wrapper baseline", fingerprint(reports)))
+    require(fingerprint(prior) == (WRAPPER_BEFORE if before else WRAPPER_PRIOR),
+            ("changed wrapper baseline", fingerprint(prior)))
     with local_cluster(bins) as db:
         for table in ("int8_tbl", "wrapper_twin"):
             db.execute(f"CREATE TABLE public.{table} (q1 bigint, q2 bigint)")
@@ -268,7 +383,8 @@ def wrapper_controls(binary, bins, path, schema, forms, before=False):
                 require(left == right, (key, left, right))
                 native[key] = left
     require(fingerprint(native) == WRAPPER_NATIVE, ("wrapper observations changed", fingerprint(native)))
-    return dict(contexts=len(cases), retained=len(held), nativeChecks=2 * len(native),
+    return dict(contexts=len(cases), retained=len(held) if before or before_failures else len(held)-2,
+                restoredSha256=fingerprint(prior), nativeChecks=2 * len(native),
                 native=native, nativeSha256=WRAPPER_NATIVE, formsSha256=source_pin,
                 priorSha256=WRAPPER_BEFORE, retainedSha256=WRAPPER_HELD,
                 reportsSha256=fingerprint(reports), typedChecks=2*len(cases), directAssuranceChecks=4*len(cases))
@@ -493,7 +609,10 @@ def run(args, root):
         old_sources, old_info = shadow_replay(args.prior_binary, path, schema, forms, shadows, prior=True)
         require(digest(args.prior_binary) == original, "changed prior binary")
     after, result = replay(args.binary, path, schema, forms, before_wrappers=args.before_wrappers)
-    result["wrapperControls"] = wrapper_controls(args.binary, args.local_bin, path, schema, forms, args.before_wrappers)
+    result["wrapperControls"] = wrapper_controls(args.binary, args.local_bin, path, schema, forms, args.before_wrappers,
+                                                  args.before_wrapper_failures)
+    result["failureControls"] = failure_controls(args.binary, args.local_bin, path, schema, forms,
+                                                 args.before_wrappers or args.before_wrapper_failures)
     result["beforeWrappersSha256"] = BEFORE_WRAPPERS
     new_sources, info = shadow_replay(args.binary, path, schema, forms, shadows)
     if before is not None:
@@ -525,6 +644,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--before-wrapper-failures", action="store_true",
+                        help="require the previous deferrals for incompatible SQL wrappers")
     parser.add_argument("--before-wrappers", action="store_true",
                         help="check the preceding executable including its two unresolved installed wrappers")
     parser.add_argument("--local-bin", type=Path, required=True)

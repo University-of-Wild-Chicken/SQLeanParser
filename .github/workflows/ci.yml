@@ -651,7 +651,7 @@ jobs:
           python3 scripts/check_stock_table_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_record_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_sql_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
-          python3 scripts/check_initial_pl_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_initial_pl_bodies_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/pl-controls.json
           python3 scripts/check_plpgsql_initial_inline_type_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_pl_inline_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_initial_foreign_cli.py --local-bin /usr/lib/postgresql/16/bin

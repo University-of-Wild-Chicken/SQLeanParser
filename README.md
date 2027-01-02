@@ -19,6 +19,10 @@ The [routine body replay](docs/corpus/typed-coverage-v0.37/2027-01-02-routine-bo
 checks two upstream SQL wrappers with their row-field helper installed.
 The separate PL/pgSQL controls add 33 first-use decisions for trigger
 arrays and exception handlers. All 69 functions still register.
+The [failure replay](docs/corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
+checks both wrappers with incompatible helpers. It also settles ten
+more PL/pgSQL first uses, including early returns and errors raised
+inside handlers. Fifteen controls still defer at first use.
 The [installed helper replay](docs/corpus/typed-coverage-v0.37/2027-01-02-installed-helpers/README.md)
 also checks ten upstream EXPLAIN statements over a PL/pgSQL identity
 and a cursor limit returned by a stable SQL function.

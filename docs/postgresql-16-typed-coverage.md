@@ -15,6 +15,21 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 SQL wrapper failures and PL/pgSQL exits
+
+The [failure comparison](corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
+checks two upstream SQL definitions against two incompatible helpers.
+When the row types differ, PostgreSQL cannot find a matching overload
+(`42883`). When lookup succeeds but the helper returns text instead
+of the required bigint, the SQL validator rejects the wrapper (`42P13`).
+Five generated failures also gain decisions.
+
+The PL/pgSQL checker follows the first reachable return or error
+through the protected block and the selected handler. Ten further
+first uses gain decisions. Across 69 generated controls this gives
+23 successes, 31 failures and 15 deferred first uses. All 69 still
+register successfully.
+
 ## January 2 membership after a PL/pgSQL call
 
 The [membership comparison](corpus/typed-coverage-v0.37/2027-01-02-identity-membership/README.md)

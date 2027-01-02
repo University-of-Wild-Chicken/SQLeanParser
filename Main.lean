@@ -13729,9 +13729,14 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
             return ← reportSuppliedSQL level options.postgresTyped facts [] c.proof.issue
               (reportTableAs level c.proof.body.tableAs profile facts [stage])
       unless reason == some "routine_signature" do return reply
-      if let some c := SuppliedRowWrapper.check? schema r then
-        return ← report level good (some []) none false (some []) profile SuppliedRowWrapper.conditions
-          (extraFields := c.fields contractSqlTypeName)
+      if let some site := SuppliedRowWrapper.site? schema r then
+        if let some c := site.accept? then
+          return ← report level good (some []) none false (some []) profile SuppliedRowWrapper.conditions
+            (extraFields := c.fields contractSqlTypeName)
+        if let some failure := site.refute? then
+          return ← report level bad none (some failure.issue) (profileName := profile)
+            (externalConditions := SuppliedRowWrapper.failureConditions)
+            (extraFields := failure.fields contractSqlTypeName)
     if statement matches .materialization _ | .queryInto _ then
       if let some c := SuppliedTableAs.check? schema statement then
         return ← reportTableAs level c

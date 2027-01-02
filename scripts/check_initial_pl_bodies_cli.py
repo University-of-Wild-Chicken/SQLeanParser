@@ -14,7 +14,9 @@ from plpgsql_signature_context import signature_caller
 from plpgsql_argument_context import argument_caller
 from plpgsql_installed_context import installed_caller, installed_entries
 from plpgsql_composite_context import composite_caller, same
-from check_assurance_cli import EXE, EXIT_CODES
+from check_assurance_cli import EXE, EXIT_CODES, ROOT
+from check_postgresql_bootstrap_cli import fingerprint
+from check_postgresql_raw_actions_cli import digest
 import check_initial_pl_stock_relations_cli as pl_stock
 from check_postgresql_cli import connection
 from check_postgresql_grammar_cli import require
@@ -1833,13 +1835,16 @@ def handler_cases():
     ]:
         yield start + arm + "; END", None, "22012", "invalid"
 
-    # Keep dynamic operands, other RAISE forms, prefixes, and enclosing or
-    # nested exception handlers outside this proof, even for the same SQLSTATE.
     for arm, value, state in [
         ("RETURN 1/1", "1", None),
         ("RETURN missing_again(2)", None, "42883"),
         ("RAISE EXCEPTION 'failed'", None, "P0001"),
         ("RAISE NOTICE 'here'; RAISE", None, "42883"),
+    ]:
+        yield start + "others THEN " + arm + "; END", value, state, "invalid" if state else "valid"
+
+    # Large and dynamic operands and nested handlers still require separate checks.
+    for arm, value, state in [
         ("RETURN 2147483648/0", None, "22012"),
         ("RETURN 1/(length(sqlstate)-5)", None, "22012"),
         ("BEGIN RETURN 1/0; EXCEPTION WHEN division_by_zero THEN RETURN 6; END", "6", None),
@@ -1848,35 +1853,19 @@ def handler_cases():
     for body, value, state in [
         ("BEGIN BEGIN PERFORM missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END; "
          "EXCEPTION WHEN others THEN RETURN 3; END", "3", None),
+    ]:
+        yield body, value, state, "unsupported"
+    for body, value, state in [
         ("BEGIN PERFORM 1/0; PERFORM missing(1); RETURN 0; EXCEPTION WHEN undefined_function THEN RAISE; END",
          None, "22012"),
         ("BEGIN RETURN 8; PERFORM missing(1); EXCEPTION WHEN others THEN RAISE; END", "8", None),
+    ]:
+        yield body, value, state, "invalid" if state else "valid"
+    for body, value, state in [
         ("BEGIN PERFORM missing(1/0); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
         ("BEGIN PERFORM public.missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
     ]:
         yield body, value, state, "unsupported"
-
-
-def handler_controls(pg, binary):
-    cases = list(handler_cases())
-    for body, value, state, status in cases:
-        source = f"CREATE FUNCTION test_first() RETURNS int LANGUAGE plpgsql AS $$ {body} $$"
-        code = "function_signature" if status == "unsupported" else "postgresql." + state if state else None
-        for sql in (source, canon(binary, source)):
-            report = command(binary, sql, ["--assurance", "contract"])
-            creation = report.pop("creationAssurance")
-            require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid"
-                    and report["stage"] == "plpgsql-body" and report["status"] == status
-                    and report.get("diagnostic", {}).get("code") == code, (sql, creation, report))
-            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=report), sql)
-            checked = command(binary, sql, ["--assurance", "checked"])
-            require(checked["creationAssurance"]["status"] == "checked" and checked["stage"] == "plpgsql-body"
-                    and checked["status"] == {"valid": "checked", "invalid": "rejected"}.get(status, status)
-                    and checked.get("diagnostic") == report.get("diagnostic")
-                    and checked.get("externalConditions") == report.get("externalConditions"), (sql, checked))
-            observed = native(pg, f"BEGIN; {sql}; SELECT 'created'; SELECT test_first(); ROLLBACK;", state)
-            require(observed == ("created" if state else "created\n" + value), (sql, observed))
-    return len(cases)
 
 
 def boundary_controls(pg, binary, inputs):
@@ -2041,11 +2030,12 @@ def metadata_cases():
     yield "", f"FOR j IN 0..tg_nargs-1 LOOP {bad} END LOOP;", None, None
     yield "", f"{bad} PERFORM 1/0;", "42883", None
 
-    # Earlier errors, unknown predicates, shadowed trigger locals, non-stock
-    # names and other field or destination shapes need their own evidence.
+    yield "", f"PERFORM 1/0; {bad}", "22012", None
+    yield "", f"IF tg_op='INSERT' THEN PERFORM 1/0; END IF; {bad}", "22012", None
+
+    # Unknown predicates, shadowed trigger locals, non-stock names and
+    # other field shapes need their own evidence.
     gap = "plpgsql_expression"
-    yield "", f"PERFORM 1/0; {bad}", "22012", gap
-    yield "", f"IF tg_op='INSERT' THEN PERFORM 1/0; END IF; {bad}", "22012", gap
     yield "", f"IF new.i=1 THEN {bad} END IF;", None, gap
     yield " tg_op text;", f"IF tg_op='INSERT' THEN {bad} END IF;", None, gap
     yield " tg_relid text;", "a:=array_append(a,tg_relid::regclass);", "42883", "function_signature"
@@ -2055,42 +2045,144 @@ def metadata_cases():
     yield "", "a:=array_append(a,tg_relid::public.regclass);", "42704", "cast_type"
     yield "", "a:=array_append(a,new::public.text);", "42704", gap
     yield "", "a:=array_append(a,new.no_such_field);", "42703", gap
-    yield " b text[];", "a:=array_append(b,new);", "42883", gap
-    yield " b text;", "b:=array_append(a,new);", "42883", gap
+    # The incompatible source expression fails before either assignment.
+    yield " b text[];", "a:=array_append(b,new);", "42883", None
+    yield " b text;", "b:=array_append(a,new);", "42883", None
 
 
-def metadata_controls(pg, binary):
-    # The first three cases already have scalar typing without a firing
-    # witness. A local named OLD hides the implicit record.
+# Indices in the 27 protected-call and 42 firing controls. The archived
+# report fixes both SQL spellings, registration, native results and bodies.
+CONTROL_ARCHIVE = ROOT / "docs/corpus/typed-coverage-v0.37/2027-01-02-routine-bodies/pl-controls.json"
+CONTROL_ARCHIVE_SHA = "63464e1c989d3dc6c41d4269ed78aa370cffffc12918fcda25d47c09475882d3"
+NEW_FIRST_USES = {15: "00000", 16: "42883", 17: "P0001", 18: "42883", 23: "22012", 24: "00000",
+                  56: "22012", 57: "22012", 67: "42883", 68: "42883"}
+
+
+def control_cases():
+    for body, value, state, status in handler_cases():
+        source = f"CREATE FUNCTION test_first() RETURNS int LANGUAGE plpgsql AS $$ {body} $$"
+        yield "handlers", source, value, state, status, "function_signature" if status == "unsupported" else None
+    # The first three cases have scalar typing without a firing witness.
+    # A local named OLD hides the implicit record.
     scalar = [("", "a:=array_append(a,tg_name);", None, None),
               ("", "a:=array_append(a,tg_nargs);", "42883", None),
               (" old text;", "a:=array_append(a,old);", None, None)]
-    cases = scalar + list(metadata_cases())
-    for extra, steps, state, gap in cases:
+    for extra, steps, state, gap in scalar + list(metadata_cases()):
         source = ("CREATE FUNCTION tr() RETURNS trigger LANGUAGE plpgsql AS $$"
                   f"DECLARE a text[];{extra} BEGIN {steps} RETURN NEW; END;$$")
-        status = "unsupported" if gap else "invalid" if state else "valid"
+        yield "triggers", source, "2", state, "unsupported" if gap else "invalid" if state else "valid", gap
+
+
+def as_checked(report):
+    result = dict(report, assurance="executable")
+    if report["status"] == "valid":
+        result.update(status="checked", evidence="checker-acceptance", typePrecision="family")
+    elif report["status"] == "invalid":
+        result["status"] = "rejected"
+    return result
+
+
+def first_use_pair(binary, forms):
+    registrations, bodies = [], []
+    for sql in forms:
+        body = command(binary, sql, ["--assurance", "contract"])
+        creation = body.pop("creationAssurance")
+        require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid"
+                and body["stage"] == "plpgsql-body", (sql, creation, body))
+        require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=body), sql)
+        checked = command(binary, sql, ["--assurance", "checked"])
+        require(checked == dict(as_checked(body), creationAssurance=as_checked(creation)), (sql, checked))
+        registrations.append(creation)
+        bodies.append(body)
+    require(bodies[0] == bodies[1], ("inconsistent body analysis", forms, bodies))
+    body = bodies[0]
+    return body, dict(registration=fingerprint(registrations), body=fingerprint(body),
+                      status=body["status"], code=body.get("diagnostic", {}).get("code"))
+
+
+def first_use_native(pg, section, forms, value, state, name="test_first"):
+    for sql in forms:
+        if section == "handlers":
+            invocation = f"SELECT 'created'; SELECT {name}();"
+            marker = "created"
+        else:
+            invocation = ("CREATE TABLE probe(i integer); "
+                          "CREATE TRIGGER t BEFORE INSERT ON probe FOR EACH ROW EXECUTE FUNCTION tr(); "
+                          "SELECT 'firing'; INSERT INTO probe VALUES(2) RETURNING i;")
+            marker = "firing"
+        observed = native(pg, f"BEGIN; {sql}; {invocation} ROLLBACK;", state)
+        require(observed == (marker if state else marker + "\n" + value), (sql, observed))
+
+
+def first_use_guards(pg, binary, prior, cases):
+    # A same-name call, a compatible expression with distinct variables and
+    # unmodeled earlier work all need separate evidence.
+    changes = [(16, "test_first()", "missing_again()", "42883"),
+               (67, "array_append(b,new)", "array_append(b,new::text)", None),
+               (23, "PERFORM 1/0", "PERFORM 2/1", "42883"),
+               (56, "PERFORM 1/0", "PERFORM 2/1", "42883")]
+    results, probes = [], []
+    for i, before, after, state in changes:
+        section, sql, *_ = cases[i]
+        require(sql.count(before) == 1, ("changed guard", i, before))
+        source = sql.replace(before, after)
+        forms = source, canon(binary, source)
+        _, row = first_use_pair(binary, forms)
+        require(row["status"] == "unsupported", ("guard", i, row))
+        if prior:
+            require(canon(prior, source) == forms[1] and first_use_pair(prior, forms)[1] == row, (i, row))
+        results.append(dict(row, index=i, source=sha(source), canonical=sha(forms[1]), native=state or "00000"))
+        probes.append((i, section, forms, state))
+    require(fingerprint(results) == "81fb39b89c3474c3507245375777bb8fa2046bf31bdd4b1052b41470f115c99c",
+            ("changed guard evidence", fingerprint(results)))
+    for i, section, forms, state in probes:
+        first_use_native(pg, section, forms, "2", state, "missing_again" if i == 16 else "test_first")
+    return results
+
+
+def first_use_controls(pg, binary, prior=None):
+    require(digest(CONTROL_ARCHIVE) == CONTROL_ARCHIVE_SHA, "changed first-use evidence")
+    archive = json.loads(CONTROL_ARCHIVE.read_bytes())
+    cases = list(control_cases())
+    require(len(cases) == len(archive["cases"]) == 69, "changed first-use controls")
+    inputs = [(section, sql, state, "unsupported" if i in NEW_FIRST_USES else status)
+              for i, (section, sql, _, state, status, _) in enumerate(cases)]
+    require(fingerprint(inputs) == archive["inputsSha256"], "changed first-use population")
+    rows, changed = [], []
+    for i, (case, old) in enumerate(zip(cases, archive["cases"], strict=True)):
+        section, source, value, state, status, gap = case
+        forms = source, canon(binary, source)
+        require(old["section"] == section and old["source"] == sha(source) and old["canonical"] == sha(forms[1])
+                and old["native"] == (state or "00000") and old["expected"] == old["status"], (i, old))
+        saved = {k: old[k] for k in ("registration", "body", "status", "code")}
+        if prior:
+            require(canon(prior, source) == forms[1] and first_use_pair(prior, forms)[1] == saved,
+                    ("prior binary differs from the archive", i))
+        body, row = first_use_pair(binary, forms)
         code = gap or ("postgresql." + state if state else None)
-        for sql in (source, canon(binary, source)):
-            body = command(binary, sql, ["--assurance", "contract"])
-            creation = body.pop("creationAssurance")
-            require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid" and
-                    body["stage"] == "plpgsql-body" and body["status"] == status and
-                    body.get("diagnostic", {}).get("code") == code, (sql, body, creation))
-            if not gap and (extra, steps, state, gap) not in scalar:
-                require(any('Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe("i" integer)' in line
-                            and "Each NEW field is 2." in line for line in body["externalConditions"]), (sql, body))
-            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=body), sql)
-            checked = command(binary, sql, ["--assurance", "checked"])
-            require(checked["creationAssurance"]["status"] == "checked" and checked["stage"] == "plpgsql-body" and
-                    checked["status"] == {"valid": "checked", "invalid": "rejected"}.get(status, status) and
-                    checked.get("externalConditions") == body.get("externalConditions") and
-                    checked.get("diagnostic") == body.get("diagnostic"), (sql, checked))
-            result = native(pg, f"BEGIN; {sql}; CREATE TABLE probe(i integer); "
-                            "CREATE TRIGGER t BEFORE INSERT ON probe FOR EACH ROW EXECUTE FUNCTION tr(); "
-                            "SELECT 'firing'; INSERT INTO probe VALUES(2) RETURNING i; ROLLBACK;", state)
-            require(result == ("firing" if state else "firing\n2"), (sql, result))
-    return len(cases)
+        require(row["registration"] == old["registration"] and row["status"] == status and row["code"] == code,
+                (i, forms, old, row, body))
+        if i in NEW_FIRST_USES:
+            require(old["status"] == "unsupported" and NEW_FIRST_USES[i] == old["native"]
+                    and status == ("invalid" if state else "valid") and body["externalConditions"], (i, row))
+            if state:
+                require(body["evidence"] == "none" and body["diagnostic"]["message"], body)
+            else:
+                require(body["evidence"] == "declarative-derivation" and body["typePrecision"] == "exact"
+                        and body["outputColumns"] == body["outputCollations"] == [], body)
+            changed.append(i)
+        else:
+            require(row == saved, ("unexpected first-use change", i, saved, row))
+        if section == "triggers" and i >= 30 and not gap:
+            require(any('Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe("i" integer)' in line
+                        and "Each NEW field is 2." in line for line in body["externalConditions"]), (i, body))
+        first_use_native(pg, section, forms, value, state)
+        rows.append(dict(row, section=section, source=old["source"], canonical=old["canonical"],
+                         expected=status, native=old["native"], prior={k: old[k] for k in ("body", "status", "code")}))
+    require(changed == sorted(NEW_FIRST_USES), changed)
+    guards = first_use_guards(pg, binary, prior, cases)
+    return dict(inputsSha256=archive["inputsSha256"], archiveSha256=CONTROL_ARCHIVE_SHA, guards=guards,
+                archivedParserSha256=archive["parserSha256"], changed=changed, cases=rows)
 
 
 def specialization_controls(pg, binary, inputs, folder):
@@ -2182,7 +2274,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--local-bin", type=Path, required=True)
+    parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()
+    binaries = [args.binary] + ([args.prior_binary] if args.prior_binary else [])
+    before = [digest(p) for p in binaries]
     _, _, selected = complete_definitions([])
     inputs = {sha(item[-1]): item[-1] for item, *_ in selected if sha(item[-1]) in ALL}
     require(inputs.keys() == ALL.keys(), "changed PL/pgSQL source population")
@@ -2212,9 +2308,16 @@ def main():
         controls = check_controls(pg, args.binary) + boundary_controls(pg, args.binary, inputs)
         controls += firing_controls(pg, args.binary, Path(folder), inputs)
         controls += witness_controls(pg, args.binary, inputs)
-        controls += metadata_controls(pg, args.binary)
-        controls += handler_controls(pg, args.binary)
+        first_use = first_use_controls(pg, args.binary, args.prior_binary)
+        controls += len(first_use["cases"]) + len(first_use["guards"])
         controls += specialization_controls(pg, args.binary, inputs, Path(folder))
+    require(before == [digest(p) for p in binaries], "changed parser binary")
+    if args.report_json:
+        first_use.update(parserSha256=before[0], driverSha256=digest(Path(__file__)),
+                         postgresSha256=digest(args.local_bin / "postgres"))
+        if args.prior_binary:
+            first_use["priorBinarySha256"] = before[1]
+        args.report_json.write_text(json.dumps(first_use, sort_keys=True, indent=2) + "\n")
     print(f"PostgreSQL 16.15 matched {len(inputs)} reviewed first uses and {controls} controls on both spellings.")
 
 

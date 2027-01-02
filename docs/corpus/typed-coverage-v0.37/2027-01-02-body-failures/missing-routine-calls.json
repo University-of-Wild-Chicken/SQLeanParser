@@ -1,0 +1,257 @@
+{
+  "beforeWrappersSha256": "f0d015b8462011f4cf25beaf1976fbb558acd38a1d6425a1fe46d8c1fc9c1447",
+  "binarySha256": "9b1a90b925701e9e714ffe1bda0d4f11b6e7753157c89e6d2d5077786eefa720",
+  "changed": [
+    [
+      "empty",
+      "offset"
+    ],
+    [
+      "empty",
+      "plain"
+    ],
+    [
+      "empty",
+      "view"
+    ],
+    [
+      "empty",
+      "later"
+    ],
+    [
+      "public",
+      "offset"
+    ],
+    [
+      "public",
+      "plain"
+    ],
+    [
+      "public",
+      "view"
+    ],
+    [
+      "public",
+      "later"
+    ],
+    [
+      "installedFunction",
+      "offset"
+    ],
+    [
+      "installedFunction",
+      "plain"
+    ]
+  ],
+  "cohorts": {
+    "empty": {
+      "invalid": 5,
+      "unsupported": 8
+    },
+    "extra": {
+      "unsupported": 2
+    },
+    "hidden": {
+      "unsupported": 2
+    },
+    "installedFunction": {
+      "valid": 2
+    },
+    "installedViewHelper": {
+      "valid": 1
+    },
+    "malformed": {
+      "invalid": 1,
+      "unsupported": 1
+    },
+    "noTable": {
+      "invalid": 1,
+      "unsupported": 1
+    },
+    "nonempty": {
+      "unsupported": 2
+    },
+    "open": {
+      "unsupported": 3
+    },
+    "path": {
+      "unsupported": 2
+    },
+    "public": {
+      "invalid": 4
+    }
+  },
+  "contexts": 35,
+  "counts": {
+    "invalid": 11,
+    "unsupported": 21,
+    "valid": 3
+  },
+  "directAssuranceChecks": 140,
+  "driverSha256": "931837bc0211f826901f0c101dbeffd7be3bba6781c0d41eab320bd8648928ee",
+  "failureControls": {
+    "controls": 14,
+    "directAssuranceChecks": 56,
+    "formsSha256": "af00197bec5263fb112821c0d500b4bf6f550a3e6dfe8aef56a995a69da20179",
+    "native": {
+      "offset-argument": [
+        "42883",
+        "42883"
+      ],
+      "offset-assignment": [
+        "42P13",
+        "42P13"
+      ],
+      "plain-argument": [
+        "42883",
+        "42883"
+      ],
+      "plain-assignment": [
+        "42P13",
+        "42P13"
+      ],
+      "position": [
+        "42P13",
+        "42P13"
+      ],
+      "precedence": [
+        "42883",
+        "42883"
+      ],
+      "renamed": [
+        "42P13",
+        "42P13"
+      ]
+    },
+    "nativeSha256": "6f962606e4fd5493b26d12f2768ecc6b00b3a9bccd009e408e7fcdbd600ef78e",
+    "priorSha256": "ecf5c5f2c1cb6a4ca8753eb3be8cf05e0717e3ba9f8be0f0a8dfc0aeb11640bb",
+    "reportsSha256": "69157cd09bd3c81d2498fdc56ca6995ae9b934851012c43435187e2195492777",
+    "typedChecks": 28
+  },
+  "fixtureTypedChecks": 15,
+  "formsSha256": "8f1fad66ac8fa4d380bab4a3b0ada81f0a44df180c62d5ada9782caf6be5b08b",
+  "indexInventory": {
+    "indexes": 124,
+    "namesSha256": "e20dde15efdbdd24cb780a758464e80420d5503758ecafeafc17fd8ef4670550",
+    "nativeChecks": 248,
+    "reportsSha256": "da79f04d5789a20b673305f64b6a92c052534321e935cda14e4d177969076640",
+    "sqlstate": "42809",
+    "typedChecks": 248
+  },
+  "nativeChecks": 52,
+  "nativeSha256": "23148eed818718c62f701f7395f540115f51fc51a0d4df4c8090e0a5769d6796",
+  "nativeStates": {
+    "empty": {
+      "00000": 3,
+      "42703": 3,
+      "42883": 7
+    },
+    "installed": {
+      "00000": 7,
+      "42703": 4,
+      "42883": 2
+    }
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "f03a3e3d46a9f7ba7c0758c109aea8700105f001ecf07dfbac9f188705b4b631",
+  "regressionIndices": {
+    "offset": 406,
+    "plain": 408,
+    "view": 348
+  },
+  "reportsSha256": "2db781f683d7c1e1978513491e58329e8deac79b1775c182a77de28ef3e5460a",
+  "retained": 25,
+  "retainedSha256": "ecef2cecbc58ab2e31681d65a2a3a6b0e0d89c28175eaf514646aae78d6e6313",
+  "serverVersion": 160015,
+  "sourceShadows": {
+    "changed": [
+      [
+        "closed",
+        "pg_class_oid_index.positional"
+      ],
+      [
+        "closed",
+        "pg_class_oid_index.named"
+      ],
+      [
+        "closed",
+        "pg_index_indexrelid_index.positional"
+      ],
+      [
+        "closed",
+        "pg_index_indexrelid_index.named"
+      ]
+    ],
+    "contexts": 37,
+    "counts": {
+      "invalid": 6,
+      "unsupported": 31
+    },
+    "directAssuranceChecks": 148,
+    "fixtureTypedChecks": 12,
+    "formsSha256": "6ce7d4015694def28514a30898c3f00c67fecf0a53aa6ed1279078ee760a5634",
+    "nativeChecks": 24,
+    "nativeSha256": "49ae4dfcda123cb0a69b925757a3d1f2e832fc80a2af36885ba383a0b594835b",
+    "nativeStates": {
+      "42703": 2,
+      "42809": 4,
+      "42883": 6
+    },
+    "priorSha256": "46c82cdc214f4bd909d389558a14a9d59307f7ddc74c24a8a564450fe9d5d33c",
+    "reportsSha256": "e74d5cb8c9da08cf424a3720ddeece593605737431ee230cbd961b1d0229c9f2",
+    "retained": 33,
+    "retainedSha256": "0a7599508d349d0b013bcef6d4f8483922c9935e37b8516c702a88430f8e9671",
+    "typedChecks": 74
+  },
+  "typedChecks": 70,
+  "wrapperControls": {
+    "contexts": 21,
+    "directAssuranceChecks": 84,
+    "formsSha256": "a99eb87bb15eb37b9c12fe48d759beac5e1c89f07042345311f6a46f25d824b4",
+    "native": {
+      "position": [
+        "00000",
+        [
+          [
+            "ret1",
+            20
+          ]
+        ],
+        [
+          [
+            43
+          ]
+        ]
+      ],
+      "renamed": [
+        "00000",
+        [
+          [
+            "value_out",
+            20
+          ]
+        ],
+        [
+          [
+            19
+          ]
+        ]
+      ],
+      "same_shape": [
+        "42883"
+      ],
+      "wrong_output": [
+        "42P13"
+      ]
+    },
+    "nativeChecks": 8,
+    "nativeSha256": "5e71ebef9999f0b481ed66340c1fcf59c4c0ff8bde41ce035990391accad051e",
+    "priorSha256": "7c41d8bc812392d58b15ea2ace80c87c3a7f610a97b470571af47ca50a8ca7ea",
+    "reportsSha256": "7211a6620c31b2754deadeebda0da881fa4650f25ebb3046e1af66f92da09772",
+    "restoredSha256": "fb5aa4ea75510eac6f7419197fa81512a702b4eb5134f014e59a8c809182161d",
+    "retained": 17,
+    "retainedSha256": "e2585d406e08938a4ddbfbe93c5705874fbf1a1f252c13dbd54e10dccc4b7852",
+    "typedChecks": 42
+  }
+}
