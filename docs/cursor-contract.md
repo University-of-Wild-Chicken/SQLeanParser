@@ -97,6 +97,36 @@ judgment is conditional. It includes no `outputCursorState`. If
 for example when a join takes a subquery as an input. Use
 `cursorState` to check a particular session.
 
+### Installed SQL function in LIMIT
+
+For the [upstream cursor](../fixtures/statement_families/sources/postgres/src/test/regress/sql/portals.sql#L563),
+the LIMIT expression is `nochange(3)`. With the table snapshot alone,
+routine resolution is open. An empty public routine registry excludes
+the call. To supply the helper for the conditional opening, include
+this registry alongside the tables.
+
+```json
+{
+  "routineRegistry": {
+    "searchPath": ["public"],
+    "definitions": [
+      "CREATE FUNCTION public.nochange(int) RETURNS int AS 'select $1 limit 1' LANGUAGE sql STABLE"
+    ]
+  }
+}
+```
+
+The [registered LIMIT proof](../SQLean/SuppliedCursorLimit.lean)
+checks the definition and its quoted body, the registered function
+chosen for the integer argument, and the single value returned by
+`SELECT $1 LIMIT 1`. The `registeredLimit` field preserves the original
+canonical declaration and identifies a second declaration with the
+proven literal limit. The opening requirements and portal descriptor
+are checked on that second declaration. Existing cursor state or
+partial session information still takes precedence. This rule cannot
+open a concrete cursor in a supplied session or determine the
+scrollability chosen by a plan.
+
 ### Session requirements
 
 Without `cursorState`, a [Lean derivation](../SQLean/CursorContract/Requirements.lean)

@@ -29,6 +29,16 @@ Five protected calls propagate `42883` and six raise `22012` in a
 selected exception handler. All 69 registration judgments stay
 unchanged. Twenty-five first uses still defer.
 
+## January 2 installed helpers in EXPLAIN and DECLARE
+
+The [installed helper comparison](corpus/typed-coverage-v0.37/2027-01-02-installed-helpers/README.md)
+adds plan descriptors for ten upstream joins over an immutable
+PL/pgSQL integer identity. It also checks the upstream cursor with
+`LIMIT nochange(3)` against the stable SQL helper defined immediately
+before it. That declaration and four variants have a conditional
+opening with their respective helper installed. Neither the table-only
+snapshot nor the empty public routine registry supplies those definitions.
+
 ## January 2 read-only declarations
 
 The [read-only replay](corpus/typed-coverage-v0.37/2027-01-02-read-only-cursors/README.md)

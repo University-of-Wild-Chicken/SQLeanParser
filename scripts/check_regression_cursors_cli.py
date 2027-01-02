@@ -29,6 +29,7 @@ OPENING_REPORTS = {
     "closed": "cfb3ccf10478c01836cc176c3a7217bf1d292ff53dd8ff70a131e6103abd3182",
 }
 CLOSED_IMPLICIT = "4a7d92d333c842d4328cbb7a5635c71f5d78cdce1582582ee10a440f0068849d"
+LIMIT_PRIOR_CONTROLS = "d418bc58eda6b186c15268c6ebc610713e3d9398242be3eaaaa1dd31bea2e652"
 PRIOR_CONTROLS = "a212481eea6fbb8a9865eed2b7b3e52cdd8392dba6da362496541dc08d922ae0"
 READ_ONLY = {
     "tables": "998117a9d2ceefd54dea7a678fc5896aeab220f45d8c8f2c4a117be22fe4d1d4",
@@ -637,6 +638,23 @@ def routine_controls(binary, root, closed, row, prior=None, opening_prior=None):
         old_result = result
         if label == "builtin":
             old_result = previous(decl, result)
+        elif label == "registered":
+            # This is the only installed-function case in the routine controls.
+            # Keep its source distinct from the certified literal child. No
+            # installed routine is supplied to the two 55-declaration cohorts.
+            opening = dict(result, profile=OPENING_PROFILE)
+            bound = opening.pop("registeredLimit")
+            require(result["profile"] == "sqlean-pg16-supplied-cursor-limit-v0.1" and
+                    bound == dict(declaration=case["canonical"], schema="public", name="nochange",
+                                  literalChild='DECLARE "c" CURSOR FOR SELECT * FROM "int8_tbl" LIMIT 3;',
+                                  argumentOid=23, resultOid=23, definition=FUNCTION, body="select $1 limit 1",
+                                  volatility="stable", argument=3, limit=3), result)
+            previous(decl, opening)
+            contract = opening["staticContract"]
+            require(contract["readOnlyAdmitted"] and contract["portalCollations"] == [None, None] and
+                    contract["portalColumns"] == [dict(name=q, type="bigint", nullable=True)
+                                                   for q in ("q1", "q2")], contract)
+            old_result = IMPLICIT
         elif missing:
             check_exclusion(decl, result, missing)
         else:
@@ -669,9 +687,12 @@ def routine_controls(binary, root, closed, row, prior=None, opening_prior=None):
     check("failed", dict(closed, cursorState=dict(active, transaction="failed")), query,
           "cursor_failed_transaction")
     check("damaged", dict(closed, cursorState=dict(active, transaction="bad")), query, "environment.cursorState")
-    old = dict(results, builtin=dict(IMPLICIT, staticContract=results["builtin"]["staticContract"]))
+    last = dict(results, registered=IMPLICIT)
+    require(fingerprint(last) == LIMIT_PRIOR_CONTROLS, "changed controls preceding registered LIMIT")
+    old = dict(last, builtin=dict(IMPLICIT, staticContract=last["builtin"]["staticContract"]))
     require(fingerprint(old) == PRIOR_CONTROLS, "changed earlier routine controls")
     return dict(cases=len(results), reportsSha256=fingerprint(results), priorReportsSha256=PRIOR_CONTROLS,
+                limitPriorReportsSha256=LIMIT_PRIOR_CONTROLS, installedSchemaSha256=fingerprint(installed),
                 typedForms=2 * len(results),
                 directAssuranceChecks=4 * len(results) + 1,
                 diagnostics={k: r.get("diagnostic", {}).get("code") for k, r in results.items()})

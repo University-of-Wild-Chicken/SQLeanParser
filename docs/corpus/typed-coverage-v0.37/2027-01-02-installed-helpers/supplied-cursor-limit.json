@@ -1,0 +1,88 @@
+{
+  "baselineOnly": false,
+  "binarySha256": "43cf994a8e17fb96cd92f50acc37857cee954c3c36848901b09a767488a6743f",
+  "controls": 33,
+  "controlsSha256": "063d889c9f0ef34d97e84d838a6ce69a48f9d424644385503ba772a6ebfc3417",
+  "directAssuranceChecks": 244,
+  "driverSha256": "7fcf9c7fe954f5b4c291b0b9260ff6359c0ea9f7b3cea9788c22ba991906fb28",
+  "fixtureSha256": "2c2a8f1483002e89a94da1bffd20e32f9665d4cd10a22763768ca6fd2686b121",
+  "generatedControls": {
+    "count": 18,
+    "inputsSha256": "51e7b7cd5bd881d839d211b01b580eabc16311393ef24c6399902a07290f9f8f",
+    "labels": [
+      "negative",
+      "numeric",
+      "null",
+      "cast",
+      "two",
+      "filter",
+      "skip",
+      "null-limit",
+      "named",
+      "two-rows",
+      "definer",
+      "cost",
+      "parallel",
+      "settings",
+      "replacement",
+      "set",
+      "variables",
+      "drop"
+    ],
+    "reportsSha256": "465ef833c40b00b686937a287babfa4f74b6ce02c0da1f6f19f334e315de9246"
+  },
+  "installedCases": 5,
+  "installedSchemaSha256": "695c41acc8e5c773fe879e8f3bb1c1a1b0a620a1171e7a9f9798aab8ecd6b660",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "nativeFetches": 20,
+  "nativeSha256": "bcdcbf93669f4309468034b70d371c3bfdff38177788689e833dcc19122fc354",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "643b3ad1c01c30c13bd3ac42572f45e7c7fc9e0c942cd379dbac9abaab43b172",
+  "registrations": [
+    {
+      "argument": 3,
+      "declaration": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT \"nochange\"(3);",
+      "definition": "CREATE FUNCTION public.nochange(int) RETURNS int AS 'select $1 limit 1' LANGUAGE sql STABLE",
+      "literalChild": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT 3;",
+      "schemaSha256": "695c41acc8e5c773fe879e8f3bb1c1a1b0a620a1171e7a9f9798aab8ecd6b660",
+      "status": "valid"
+    },
+    {
+      "argument": 0,
+      "declaration": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT \"nochange\"(0);",
+      "definition": "CREATE FUNCTION public.nochange(int) RETURNS int AS 'select $1 limit 1' LANGUAGE sql STABLE",
+      "literalChild": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT 0;",
+      "schemaSha256": "695c41acc8e5c773fe879e8f3bb1c1a1b0a620a1171e7a9f9798aab8ecd6b660",
+      "status": "valid"
+    },
+    {
+      "argument": 2147483647,
+      "declaration": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT \"nochange\"(2147483647);",
+      "definition": "CREATE FUNCTION public.nochange(int) RETURNS int AS 'select $1 limit 1' LANGUAGE sql STABLE",
+      "literalChild": "DECLARE \"c\" CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT 2147483647;",
+      "schemaSha256": "695c41acc8e5c773fe879e8f3bb1c1a1b0a620a1171e7a9f9798aab8ecd6b660",
+      "status": "valid"
+    },
+    {
+      "argument": 1,
+      "declaration": "DECLARE \"c\" SCROLL CURSOR WITH HOLD FOR SELECT * FROM \"int8_tbl\" AS \"t\" LIMIT \"nochange\"(1);",
+      "definition": "CREATE FUNCTION public.nochange(int) RETURNS int AS 'select $1 limit 1' LANGUAGE sql STABLE",
+      "literalChild": "DECLARE \"c\" SCROLL CURSOR WITH HOLD FOR SELECT * FROM \"int8_tbl\" AS \"t\" LIMIT 1;",
+      "schemaSha256": "695c41acc8e5c773fe879e8f3bb1c1a1b0a620a1171e7a9f9798aab8ecd6b660",
+      "status": "valid"
+    },
+    {
+      "argument": 2,
+      "declaration": "DECLARE \"c\" NO SCROLL CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT \"echo_int\"(2);",
+      "definition": "CREATE FUNCTION public.echo_int(int) RETURNS int AS 'SELECT $1 LIMIT 1' LANGUAGE sql STABLE",
+      "literalChild": "DECLARE \"c\" NO SCROLL CURSOR FOR SELECT * FROM \"int8_tbl\" LIMIT 2;",
+      "schemaSha256": "8f0847d269a1188dcd94ed330e1a69857675cc234962a6220ff5a279cbd31ff4",
+      "status": "valid"
+    }
+  ],
+  "reportsSha256": "641b97bdd9f508ff05b4b3817ad482bd70c9e82dbe5d291caef0bb9aa739798a",
+  "schemaSha256": "ba531a2bb0896c2889333b0b03e8538a93cb006306df2158faac25de7e5161d5",
+  "serverVersion": 160015,
+  "typedForms": 122
+}

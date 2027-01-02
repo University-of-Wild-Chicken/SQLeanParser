@@ -154,6 +154,7 @@ import Tests.SuppliedAnalysis
 import Tests.SuppliedRelation
 import Tests.SuppliedJoinScopes
 import Tests.SuppliedExplain
+import Tests.SuppliedIdentityPlan
 import Tests.TableShapeFailures
 import Tests.SQLRowConstructor
 import Tests.SuppliedScopes

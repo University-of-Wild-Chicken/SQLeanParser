@@ -152,7 +152,9 @@ import SQLean.SuppliedNestedScopes
 import SQLean.SuppliedCompositeScopes
 import SQLean.SuppliedCompositeCasts
 import SQLean.SuppliedCursorCall
+import SQLean.SuppliedCursorLimit
 import SQLean.SuppliedExplain
+import SQLean.SuppliedIdentityPlan
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
 import SQLean.AggregateProjection
@@ -13748,6 +13750,10 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           (some InitialCatalog.SystemRelations.profileName) SuppliedInformation.conditions
           (extraFields := [("sqlOutputTypes",toJson types)])
   | .explain opts q =>
+    if reason == some "table_function_descriptor" || reason == some "expanded.rejected" then
+      if let some c := SuppliedIdentityPlan.check? schema opts q then
+        return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+          SuppliedIdentityPlan.conditions c.fields
     if let some c := SuppliedExplain.check? schema opts q then
       let fields := [("explainedProfile",toJson c.result.profile)]
       if let some issue := c.result.issue then
@@ -13766,6 +13772,10 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           SuppliedPlanDestination.conditions [("explainedProfile",toJson SuppliedPlanDestination.profileName)]
   | .cursor (.declare decl) =>
     if reason == some "cursor_environment" then
+      if let some c := SuppliedCursorLimit.check? schema decl then
+        return ← report level (if level == .declarative then "valid" else "checked")
+          (some []) none true (some []) (some SuppliedCursorLimit.profileName)
+          SuppliedCursorLimit.conditions (extraFields := c.fields contractColumnJson)
       if let some c := SuppliedCursorCall.exclude? schema decl then
         return ← report level bad none
           (some ⟨"cursor.missing_routine","No visible routine supplies the cursor LIMIT expression"⟩)

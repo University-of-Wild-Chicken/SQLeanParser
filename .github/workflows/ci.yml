@@ -839,7 +839,9 @@ jobs:
           python3 scripts/check_supplied_nested_inputs_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-nested-inputs.json
           python3 scripts/check_supplied_plans_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-plans.json
           python3 scripts/check_regression_cursors_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-cursors.json
+          python3 scripts/check_supplied_cursor_limit_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-cursor-limit.json
           python3 scripts/check_regression_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-explain.json
+          python3 scripts/check_installed_identity_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-identity-explain.json
           python3 scripts/check_regression_tables_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-tables.json
           python3 scripts/check_table_shape_failures_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_plpgsql_foreach_rejection_cli.py --local-bin /usr/lib/postgresql/16/bin
