@@ -253,7 +253,18 @@ def controls(args, db, path):
         rows = paired(args.binary, path, schema, inputs)[1]
         expected = ([("valid", None)] * 2 if definitions else
                     [("invalid", "call_missing"), ("invalid", "postgresql.42883")])
-        expected += [("invalid", "postgresql.42883"), ("unsupported", "drop_routine_type")]
+        expected.append(("invalid", "postgresql.42883"))
+        # An explicitly empty public registry lets the independent DROP
+        # checker rule out concat(text, anyarray) by its exact input OIDs.
+        # The installed procedure and the historical baseline still defer.
+        if definitions or args.baseline:
+            expected.append(("unsupported", "drop_routine_type"))
+        else:
+            expected.append(("invalid", "postgresql.42883"))
+            drop = rows[-1]
+            require(drop.get("refutation") == "missing-stock-signature" and
+                    drop.get("dropSignature") == dict(name="concat", inputOids=[25, 2277]) and
+                    drop.get("externalConditions"), drop)
         require(all("procedureTransition" not in r for r in rows) and
                 [(r["status"], r.get("diagnostic", {}).get("code")) for r in rows] == expected, rows)
     rows = paired(args.binary, path, dict(tables=[], extra="opaque"), inputs)[1]
