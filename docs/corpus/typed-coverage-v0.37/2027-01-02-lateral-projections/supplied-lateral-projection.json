@@ -1,0 +1,1278 @@
+{
+  "baselineOnly": false,
+  "binarySha256": "e464a029b1e0b085aced91167b9b0514b5ba14f6d51eb0e470630d7a4f379d20",
+  "completeRegistryReports": [
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": false
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": false
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2_opt",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2_opt",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          null
+        ],
+        "outputColumns": [
+          {
+            "name": "x",
+            "nullable": true,
+            "type": "bigint"
+          }
+        ],
+        "profile": "sqlean-pg16-lateral-projection-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": false
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": false
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "catalogUnchanged": true,
+        "evidence": "declarative-derivation",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2_opt",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "valid",
+        "typePrecision": "exact"
+      },
+      {
+        "assurance": "executable",
+        "catalogUnchanged": true,
+        "evidence": "checker-acceptance",
+        "explainedProfile": "sqlean-pg16-lateral-projection-v0.1",
+        "externalConditions": [
+          "The registry enumerates all user routines on the public search path. Stock pg_catalog precedes public.",
+          "The supplied tables give the visible application row types. No other application type, conversion or parser hook supplies the written name. The stock catalog is PostgreSQL 16.15.",
+          "The supplied SQL functions are installed with these exact signatures and bodies. The public tables have the supplied names, types and field order. No temporary objects, inheritance, policies or concurrent changes affect lookup.",
+          "The caller can read the table and execute the functions. The descriptor does not predict physical plans or row order.",
+          "Plans depend on the server, statistics and settings. ANALYZE executes the child query. Privileges, locks, expression effects and runtime errors are external."
+        ],
+        "lateralProjection": {
+          "alias": "f",
+          "callee": "extractq2_2_opt",
+          "column": "x",
+          "field": "q2",
+          "helper": "extractq2",
+          "lateral": false,
+          "schema": "public",
+          "table": "int8_tbl",
+          "typeOid": 20,
+          "wrapper": true
+        },
+        "outputCollations": [
+          "default"
+        ],
+        "outputColumns": [
+          {
+            "name": "QUERY PLAN",
+            "nullable": false,
+            "type": "text"
+          }
+        ],
+        "profile": "sqlean-pg16-explain-v0.1",
+        "status": "checked",
+        "typePrecision": "family"
+      }
+    ]
+  ],
+  "contexts": 51,
+  "controls": 27,
+  "directAssuranceChecks": 204,
+  "driverSha256": "dd9bf5df77cae3c6309b6cf25ea0aeaedfb6aa606b674b6ec226d5bc35c08270",
+  "explainFormsSha256": "2bff05cb4775e321e7cf667717e658f2a91c8a32a78c22e332cc32a782b2941c",
+  "explainIndices": [
+    405,
+    407,
+    409
+  ],
+  "inputsSha256": "4ccb9634d3b4e1aa1863334225b8d45d7a97ae41e2a3fadc8620922be36f123d",
+  "installed": {
+    "valid": 24
+  },
+  "native": {
+    "ambiguous": [
+      [
+        "42702",
+        null
+      ]
+    ],
+    "complete": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "computed": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "empty": [
+      [
+        "42883",
+        null
+      ],
+      [
+        "42883",
+        null
+      ],
+      [
+        "42883",
+        null
+      ],
+      [
+        "42883",
+        null
+      ],
+      [
+        "42883",
+        null
+      ],
+      [
+        "42883",
+        null
+      ]
+    ],
+    "extractq2": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "extractq2_2": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "extractq2_2_opt": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "field": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "lateral": [
+      [
+        "00000",
+        [
+          [
+            "value_out",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "limit": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "nominal": [
+      [
+        "42883",
+        null
+      ]
+    ],
+    "printed": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "renamed": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "reversed": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "shadow": [
+      [
+        "42883",
+        null
+      ]
+    ],
+    "shape": [
+      [
+        "42703",
+        null
+      ],
+      [
+        "42712",
+        null
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "42883",
+        null
+      ]
+    ],
+    "source": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ],
+        [
+          [
+            -4294967297,
+            1
+          ],
+          [
+            91,
+            2
+          ],
+          [
+            null,
+            2
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "stable": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "unrelated": [
+      [
+        "00000",
+        [
+          [
+            "x",
+            20,
+            -1
+          ]
+        ]
+      ]
+    ]
+  },
+  "nativeChecks": 112,
+  "nativeSha256": "e0a1cce4f6e193e8f6502df43415e37a496a4ac00f687389e1f0061950adacb9",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8d1683b7d1f0fc4176d8b646d5cf132e1687dbd5f1119d2addd92cda2e368571",
+  "priorReportsSha256": "05ac9a3d857c1d37ca90cc91a9724b112d3200c47bd96d5d9ac05504ed2bf286",
+  "reportsSha256": "550fb59eff27de36178f07de607feba9216e4ebb6a8b71e557172ca8d9101c82",
+  "retainedSha256": "a1a268c5dc19719217e17a20f6727ff071a05f34b1197acb67883f06255b73e1",
+  "schemaSha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "selectFormsSha256": "717b4dffe186f49d3ace78ee910cb29318b608e0bd4ef6c77e1a0de6b665fa2a",
+  "selectIndices": [
+    293,
+    294,
+    295
+  ],
+  "serverVersion": 160015,
+  "syntaxSha256": "2ffeea2056216424a20690ebdc57ed5b89682e5bd6d14e591058b46300a9458b",
+  "typedChecks": 108
+}

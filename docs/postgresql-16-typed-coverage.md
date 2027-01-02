@@ -15,6 +15,16 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 lateral calls over whole rows
+
+The [caller replay](corpus/typed-coverage-v0.37/2027-01-02-lateral-projections/README.md)
+checks three SELECTs and three non-executing EXPLAINs from `rangefuncs.sql`.
+Each receives a decision with its required helpers installed, with
+all three functions installed, and with the same registry reversed.
+Six additional variations bring the total to 24 new decisions.
+The 27 controls keep their earlier results, including those with
+no supplied definitions.
+
 ## January 2 PL/pgSQL assignments from bigint
 
 The [assignment comparison](corpus/typed-coverage-v0.37/2027-01-02-query-assignments/README.md)

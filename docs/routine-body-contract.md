@@ -80,6 +80,17 @@ the helper's declared result type. For example, a helper projecting
 a bigint field can still declare a text result. The checker leaves
 unmodeled conversions open.
 
+### Using the installed helper as a range function
+
+After installation the [caller certificate](corpus/typed-coverage-v0.37/2027-01-02-lateral-projections/README.md)
+can check a scalar field projection or a one-column wrapper in FROM.
+The table supplying the argument appears to the left. The rule
+requires a unique public definition and verifies every wrapper
+against the sole scalar projection. For `extractq2_2(int8_tbl) f(x)`,
+`x` names the result in the outer query. If an input column also
+has that name, the unqualified reference needs a separate judgment.
+A non-executing EXPLAIN carries the child profile in `explainedProfile`.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`

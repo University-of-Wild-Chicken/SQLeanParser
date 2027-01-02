@@ -156,6 +156,7 @@ import Tests.SuppliedJoinScopes
 import Tests.SuppliedExplain
 import Tests.SuppliedIdentityPlan
 import Tests.SuppliedIdentityMembership
+import Tests.SuppliedLateralProjection
 import Tests.TableShapeFailures
 import Tests.SQLRowConstructor
 import Tests.SuppliedScopes

@@ -158,6 +158,7 @@ import SQLean.SuppliedCursorLimit
 import SQLean.SuppliedExplain
 import SQLean.SuppliedIdentityPlan
 import SQLean.SuppliedIdentityMembership
+import SQLean.SuppliedLateralProjection
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
 import SQLean.AggregateProjection
@@ -13410,6 +13411,12 @@ private def scopedStatementReport (options : Options) (level : Assurance.Level) 
           if (reply.exitCode == 3 || level == .executable) && (routineOnly || reason.toOption.any (fun code =>
               ["function_signature","pg_scalar_operands","named_function_signature","whole_row_reference",
                "window.declarations","table_function_descriptor","expanded.rejected"].contains code)) then
+            if reason.toOption.any (["whole_row_reference","expanded.rejected"].contains ·) then
+              if let some c := SuppliedLateralProjection.check? schema q then
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some [contractColumnJson c.output]) none true (some [none])
+                  (some SuppliedLateralProjection.profileName) SuppliedLateralProjection.conditions
+                  (extraFields := c.fields)
             if let some r := if routineOnly then none else SuppliedRelationInputs.check? schema q then
               let need := r.miss.need
               return ← report level (if level == .declarative then "invalid" else "rejected") none
@@ -13790,6 +13797,11 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           (some InitialCatalog.SystemRelations.profileName) SuppliedInformation.conditions
           (extraFields := [("sqlOutputTypes",toJson types)])
   | .explain opts q =>
+    if reason == some "whole_row_reference" || reason == some "expanded.rejected" then
+      if let some c := SuppliedLateralProjection.plan? schema opts q then
+        return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+          SuppliedLateralProjection.conditions
+          (("explainedProfile",toJson SuppliedLateralProjection.profileName) :: c.child.fields)
     if reason == some "table_function_descriptor" || reason == some "expanded.rejected" then
       if let some c := SuppliedIdentityPlan.check? schema opts q then
         return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]

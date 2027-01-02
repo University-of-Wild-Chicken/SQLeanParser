@@ -842,6 +842,7 @@ jobs:
           python3 scripts/check_supplied_cursor_limit_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-cursor-limit.json
           python3 scripts/check_regression_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-explain.json
           python3 scripts/check_installed_identity_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-identity-explain.json
+          python3 scripts/check_supplied_lateral_projection_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-lateral-projection.json
           python3 scripts/check_identity_membership_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/identity-membership.json
           python3 scripts/check_regression_tables_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-tables.json
           python3 scripts/check_supplied_join_record_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --regression-report .lake/regression-tables.json --report-json .lake/supplied-join-record.json

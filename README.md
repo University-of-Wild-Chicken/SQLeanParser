@@ -47,6 +47,11 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [whole-row replay](docs/corpus/typed-coverage-v0.37/2027-01-02-lateral-projections/README.md)
+checks three upstream SELECTs and three EXPLAINs with their SQL
+helpers installed. It resolves an implicit lateral reference to a
+named table row and checks the result through both wrapper bodies.
+
 The [membership replay](docs/corpus/typed-coverage-v0.37/2027-01-02-identity-membership/README.md)
 derives the Boolean or NULL result of 15 upstream IN and NOT IN
 queries with their PL/pgSQL identity functions installed.
