@@ -91,6 +91,16 @@ against the sole scalar projection. For `extractq2_2(int8_tbl) f(x)`,
 has that name, the unqualified reference needs a separate judgment.
 A non-executing EXPLAIN carries the child profile in `explainedProfile`.
 
+### Parallel declarations on scalar calls
+
+The [parallel call contract](corpus/typed-coverage-v0.37/2027-01-02-parallel-functions/README.md)
+requires a single installed public PL/pgSQL function on int4.
+It checks a return of the formal argument or that argument plus a
+bounded integer literal. The caller's `parallelCall` field identifies
+the function, argument and result OIDs, safety declaration, addend
+and query shape. The certificate describes the caller's output.
+Whether the planner starts parallel workers remains external.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`

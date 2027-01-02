@@ -47,6 +47,10 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [parallel function replay](docs/corpus/typed-coverage-v0.37/2027-01-02-parallel-functions/README.md)
+checks four upstream EXPLAIN statements and their SELECT children
+with the PL/pgSQL functions installed at each source location.
+
 The [whole-row replay](docs/corpus/typed-coverage-v0.37/2027-01-02-lateral-projections/README.md)
 checks three upstream SELECTs and three EXPLAINs with their SQL
 helpers installed. It resolves an implicit lateral reference to a

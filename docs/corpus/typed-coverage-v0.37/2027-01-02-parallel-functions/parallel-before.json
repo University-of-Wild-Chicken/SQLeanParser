@@ -1,0 +1,323 @@
+{
+  "ambiguousSort": {
+    "sql": "EXPLAIN (COSTS OFF) SELECT ten, sp_parallel_restricted(ten) AS ten FROM tenk1 ORDER BY ten;",
+    "sqlstate": "42702",
+    "substitutedState": "00000"
+  },
+  "baselineOnly": true,
+  "binarySha256": "e464a029b1e0b085aced91167b9b0514b5ba14f6d51eb0e470630d7a4f379d20",
+  "cases": {
+    "add": {
+      "call": {
+        "addend": 10,
+        "callee": "sp_simple_func",
+        "inputOid": 23,
+        "kind": "projection",
+        "resultOid": 23,
+        "safety": "safe",
+        "schema": "public"
+      },
+      "declarationLine": 270,
+      "file": "src/test/regress/sql/select_parallel.sql",
+      "helper": "create function public.sp_simple_func(var1 integer) returns integer\nas $$\nbegin\n        return var1 + 10;\nend;\n$$ language plpgsql PARALLEL SAFE;",
+      "index": 472,
+      "line": 277,
+      "parameter": "var1",
+      "printed": "EXPLAIN (COSTS OFF, VERBOSE) SELECT \"ten\", \"sp_simple_func\"(\"ten\") FROM \"tenk1\" WHERE (\"ten\" < 100) ORDER BY \"ten\" ASC;",
+      "renderedHelper": "CREATE FUNCTION \"public\".\"sp_simple_func\"(\"var1\" INTEGER) RETURNS INTEGER PARALLEL \"safe\" LANGUAGE plpgsql AS 'BEGIN RETURN (\"var1\" + 10); END';",
+      "source": "create function sp_simple_func(var1 integer) returns integer\nas $$\nbegin\n        return var1 + 10;\nend;\n$$ language plpgsql PARALLEL SAFE;",
+      "sql": "explain (costs off, verbose)\n    select ten, sp_simple_func(ten) from tenk1 where ten < 100 order by ten;"
+    },
+    "group": {
+      "call": {
+        "addend": null,
+        "callee": "sp_parallel_restricted",
+        "inputOid": 23,
+        "kind": "grouped-sum",
+        "resultOid": 23,
+        "safety": "restricted",
+        "schema": "public"
+      },
+      "declarationLine": 5,
+      "file": "src/test/regress/sql/select_parallel.sql",
+      "helper": "create function public.sp_parallel_restricted(int) returns int as\n  $$begin return $1; end$$ language plpgsql parallel restricted;",
+      "index": 452,
+      "line": 97,
+      "parameter": null,
+      "printed": "EXPLAIN (COSTS OFF) SELECT SUM(\"sp_parallel_restricted\"(\"unique1\")) FROM \"tenk1\" GROUP BY \"sp_parallel_restricted\"(\"unique1\");",
+      "renderedHelper": "CREATE FUNCTION \"public\".\"sp_parallel_restricted\"(INTEGER) RETURNS INTEGER PARALLEL \"restricted\" LANGUAGE plpgsql AS 'BEGIN RETURN $1; END';",
+      "source": "create function sp_parallel_restricted(int) returns int as\n  $$begin return $1; end$$ language plpgsql parallel restricted;",
+      "sql": "explain (costs off)\n\tselect  sum(sp_parallel_restricted(unique1)) from tenk1\n\tgroup by(sp_parallel_restricted(unique1));"
+    },
+    "restricted": {
+      "call": {
+        "addend": null,
+        "callee": "sp_parallel_restricted",
+        "inputOid": 23,
+        "kind": "projection",
+        "resultOid": 23,
+        "safety": "restricted",
+        "schema": "public"
+      },
+      "declarationLine": 5,
+      "file": "src/test/regress/sql/select_parallel.sql",
+      "helper": "create function public.sp_parallel_restricted(int) returns int as\n  $$begin return $1; end$$ language plpgsql parallel restricted;",
+      "index": 449,
+      "line": 83,
+      "parameter": null,
+      "printed": "EXPLAIN (VERBOSE, COSTS OFF) SELECT \"sp_parallel_restricted\"(\"unique1\") FROM \"tenk1\" WHERE (\"stringu1\" = 'GRAAAA') ORDER BY 1 ASC;",
+      "renderedHelper": "CREATE FUNCTION \"public\".\"sp_parallel_restricted\"(INTEGER) RETURNS INTEGER PARALLEL \"restricted\" LANGUAGE plpgsql AS 'BEGIN RETURN $1; END';",
+      "source": "create function sp_parallel_restricted(int) returns int as\n  $$begin return $1; end$$ language plpgsql parallel restricted;",
+      "sql": "explain (verbose, costs off)\nselect sp_parallel_restricted(unique1) from tenk1\n  where stringu1 = 'GRAAAA' order by 1;"
+    },
+    "safe": {
+      "call": {
+        "addend": null,
+        "callee": "distinct_func",
+        "inputOid": 23,
+        "kind": "distinct",
+        "resultOid": 23,
+        "safety": "safe",
+        "schema": "public"
+      },
+      "declarationLine": 142,
+      "file": "src/test/regress/sql/select_distinct.sql",
+      "helper": "CREATE OR REPLACE FUNCTION public.distinct_func(a INT) RETURNS INT AS $$\n  BEGIN\n    RETURN a;\n  END;\n$$ LANGUAGE plpgsql PARALLEL SAFE;",
+      "index": 438,
+      "line": 149,
+      "parameter": "a",
+      "printed": "EXPLAIN (COSTS OFF) SELECT DISTINCT \"distinct_func\"(1) FROM \"tenk1\";",
+      "renderedHelper": "CREATE OR REPLACE FUNCTION \"public\".\"distinct_func\"(\"a\" INTEGER) RETURNS INTEGER PARALLEL \"safe\" LANGUAGE plpgsql AS 'BEGIN RETURN \"a\"; END';",
+      "source": "CREATE OR REPLACE FUNCTION distinct_func(a INT) RETURNS INT AS $$\n  BEGIN\n    RETURN a;\n  END;\n$$ LANGUAGE plpgsql PARALLEL SAFE;",
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT DISTINCT distinct_func(1) FROM tenk1;"
+    },
+    "unsafe": {
+      "call": {
+        "addend": null,
+        "callee": "distinct_func",
+        "inputOid": 23,
+        "kind": "distinct",
+        "resultOid": 23,
+        "safety": "unsafe",
+        "schema": "public"
+      },
+      "declarationLine": 131,
+      "file": "src/test/regress/sql/select_distinct.sql",
+      "helper": "CREATE OR REPLACE FUNCTION public.distinct_func(a INT) RETURNS INT AS $$\n  BEGIN\n    RETURN a;\n  END;\n$$ LANGUAGE plpgsql PARALLEL UNSAFE;",
+      "index": 438,
+      "line": 138,
+      "parameter": "a",
+      "printed": "EXPLAIN (COSTS OFF) SELECT DISTINCT \"distinct_func\"(1) FROM \"tenk1\";",
+      "renderedHelper": "CREATE OR REPLACE FUNCTION \"public\".\"distinct_func\"(\"a\" INTEGER) RETURNS INTEGER PARALLEL \"unsafe\" LANGUAGE plpgsql AS 'BEGIN RETURN \"a\"; END';",
+      "source": "CREATE OR REPLACE FUNCTION distinct_func(a INT) RETURNS INT AS $$\n  BEGIN\n    RETURN a;\n  END;\n$$ LANGUAGE plpgsql PARALLEL UNSAFE;",
+      "sql": "EXPLAIN (COSTS OFF)\nSELECT DISTINCT distinct_func(1) FROM tenk1;"
+    }
+  },
+  "cohortSha256": "2bff05cb4775e321e7cf667717e658f2a91c8a32a78c22e332cc32a782b2941c",
+  "controls": {
+    "invalid": 10,
+    "unsupported": 33
+  },
+  "controlsSha256": "5c3f8da90a3eafecad61a758c3638de305d857596682cf326998ad9564dddf0c",
+  "directAssuranceChecks": 252,
+  "driverSha256": "8632db53d8774671ac9f8a010031e65bb51939aeacdac4afcb114dd5eea141c3",
+  "indices": [
+    438,
+    449,
+    452,
+    472
+  ],
+  "inputsSha256": "2130771c654407b8f307c6e80c659851adfa630b9a02b82c58c2f9d36012d0d1",
+  "installed": {
+    "unsupported": 20
+  },
+  "native": {
+    "add": {
+      "absent": [
+        "42883",
+        null
+      ],
+      "explain": [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          2,
+          12
+        ],
+        [
+          12,
+          22
+        ]
+      ],
+      "select": [
+        "00000",
+        [
+          [
+            "ten",
+            23,
+            -1
+          ],
+          [
+            "sp_simple_func",
+            23,
+            -1
+          ]
+        ]
+      ]
+    },
+    "group": {
+      "absent": [
+        "42883",
+        null
+      ],
+      "explain": [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          null
+        ]
+      ],
+      "select": [
+        "00000",
+        [
+          [
+            "sum",
+            20,
+            -1
+          ]
+        ]
+      ]
+    },
+    "restricted": {
+      "absent": [
+        "42883",
+        null
+      ],
+      "explain": [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          2
+        ],
+        [
+          5
+        ]
+      ],
+      "select": [
+        "00000",
+        [
+          [
+            "sp_parallel_restricted",
+            23,
+            -1
+          ]
+        ]
+      ]
+    },
+    "safe": {
+      "absent": [
+        "42883",
+        null
+      ],
+      "explain": [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "select": [
+        "00000",
+        [
+          [
+            "distinct_func",
+            23,
+            -1
+          ]
+        ]
+      ]
+    },
+    "unsafe": {
+      "absent": [
+        "42883",
+        null
+      ],
+      "explain": [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "select": [
+        "00000",
+        [
+          [
+            "distinct_func",
+            23,
+            -1
+          ]
+        ]
+      ]
+    }
+  },
+  "nativeChildExecutions": 30,
+  "nativeDescriptions": 84,
+  "nativePlans": 30,
+  "nativeSha256": "4dab2fb82d67d679670ae140b341746badbb4766b91c3bcd24401416a8cb2161",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorReportsSha256": "6ba9c3380e48c9f82c9c641333b36a1d693b36ad02b4dab61e747ad8aa7c1561",
+  "reportsSha256": "6ba9c3380e48c9f82c9c641333b36a1d693b36ad02b4dab61e747ad8aa7c1561",
+  "schemaSha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "serverVersion": 160015,
+  "sourceSites": 5,
+  "syntaxSha256": "c56a80d5e3c28d3c88ce85c976cdb299ccaad7ba063409e9869d3272fa55e282",
+  "typedChecks": 126
+}

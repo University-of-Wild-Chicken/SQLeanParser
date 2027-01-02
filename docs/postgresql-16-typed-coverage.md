@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 parallel declarations on PL/pgSQL functions
+
+The [parallel function replay](corpus/typed-coverage-v0.37/2027-01-02-parallel-functions/README.md)
+covers four distinct plans at five source locations. The same DISTINCT
+query runs under two different safety declarations. Checking each
+plan and its SELECT with two renderings of the installed definition
+resolves 20 previously open contexts. The 43 controls retain their
+prior judgments, including an ambiguous ORDER BY.
+
 ## January 2 lateral calls over whole rows
 
 The [caller replay](corpus/typed-coverage-v0.37/2027-01-02-lateral-projections/README.md)

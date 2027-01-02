@@ -159,6 +159,7 @@ import SQLean.SuppliedExplain
 import SQLean.SuppliedIdentityPlan
 import SQLean.SuppliedIdentityMembership
 import SQLean.SuppliedLateralProjection
+import SQLean.SuppliedParallelCall
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
 import SQLean.AggregateProjection
@@ -13411,6 +13412,14 @@ private def scopedStatementReport (options : Options) (level : Assurance.Level) 
           if (reply.exitCode == 3 || level == .executable) && (routineOnly || reason.toOption.any (fun code =>
               ["function_signature","pg_scalar_operands","named_function_signature","whole_row_reference",
                "window.declarations","table_function_descriptor","expanded.rejected"].contains code)) then
+            if reason.toOption.any (["function_signature","group_key","expanded.rejected"].contains ·) then
+              if let some c := SuppliedParallelCall.check? schema q then
+                let cols := c.descriptor.output
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some (cols.map contractColumnJson)) none true
+                  (some (cols.map (·.collation.map CollationId.label)))
+                  (some SuppliedParallelCall.profileName) SuppliedParallelCall.conditions
+                  (extraFields := c.fields)
             if reason.toOption.any (["whole_row_reference","expanded.rejected"].contains ·) then
               if let some c := SuppliedLateralProjection.check? schema q then
                 return ← report level (if level == .declarative then "valid" else "checked")
@@ -13797,6 +13806,11 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           (some InitialCatalog.SystemRelations.profileName) SuppliedInformation.conditions
           (extraFields := [("sqlOutputTypes",toJson types)])
   | .explain opts q =>
+    if reason.any (["function_signature","group_key","expanded.rejected"].contains ·) then
+      if let some c := SuppliedParallelCall.plan? schema opts q then
+        return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+          SuppliedParallelCall.conditions
+          (("explainedProfile",toJson SuppliedParallelCall.profileName) :: c.child.fields)
     if reason == some "whole_row_reference" || reason == some "expanded.rejected" then
       if let some c := SuppliedLateralProjection.plan? schema opts q then
         return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
