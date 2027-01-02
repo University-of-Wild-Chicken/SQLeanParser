@@ -45,6 +45,14 @@ outside the judgment. In particular, a valid descriptor can still overflow
 on a supplied integer, and a missing table in an unselected arm need not
 prevent this firing.
 
+The [array append comparison](corpus/typed-coverage-v0.37/2027-01-02-trigger-rows/README.md)
+checks a text array local and a whole `NEW` record in a BEFORE INSERT
+trigger. The composite row type is incompatible with the array element
+type under stock overloads. The firing reports `42883` only when the
+assignment is reached. With a guard of `NEW.i = 1`, the image `[1]`
+reaches the error, while `[2]` and `[null]` return NEW. The fixed
+fresh-catalog example uses 2. A supplied firing requires its own images.
+
 For data effects, `triggerRelation` supplies the complete contents of one
 additional visible, writable public heap in catalog column order. For
 example, `{"schema":"public","name":"child","complete":true,"rows":[[5,8],[5,8]]}`

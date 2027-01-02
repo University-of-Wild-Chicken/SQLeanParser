@@ -1,0 +1,80 @@
+{
+  "baselineOnly": false,
+  "binarySha256": "8d27e63891c5d15c014ad210a5b30d5d3567da221bb90ed64da370e26d17289f",
+  "changed": [
+    [
+      "original",
+      1
+    ],
+    [
+      "inverted",
+      2
+    ]
+  ],
+  "directAssuranceChecks": 68,
+  "driverSha256": "0b24eb0cb6804e4ba2dae614c4062d39851ea54ca721af200440d979b08d051c",
+  "formsSha256": "09580f8e1f5ed95012c47957bae543dd33f93a36419dca0c3b85bb328393b471",
+  "guards": 11,
+  "native": [
+    [
+      "original",
+      2,
+      "00000"
+    ],
+    [
+      "original",
+      1,
+      "42883"
+    ],
+    [
+      "original",
+      null,
+      "00000"
+    ],
+    [
+      "inverted",
+      2,
+      "42883"
+    ],
+    [
+      "inverted",
+      1,
+      "00000"
+    ],
+    [
+      "inverted",
+      null,
+      "00000"
+    ],
+    [
+      "integer",
+      1,
+      "42883"
+    ],
+    [
+      "cast",
+      1,
+      "00000"
+    ],
+    [
+      "old",
+      1,
+      "42883"
+    ],
+    [
+      "separate",
+      1,
+      "42883"
+    ]
+  ],
+  "nativeChecks": 20,
+  "nativeSha256": "439ad58915bce9a8686dfbd5f1394be180b111fc8c82047bb8fa0842776c4af2",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "9b1a90b925701e9e714ffe1bda0d4f11b6e7753157c89e6d2d5077786eefa720",
+  "priorReportsSha256": "2b1c8a53cdca06634f2a5e9935780b39f0629559202774c97ca8f0dcd6b6e7f1",
+  "replayedPriorSha256": "9b1a90b925701e9e714ffe1bda0d4f11b6e7753157c89e6d2d5077786eefa720",
+  "reportsSha256": "f51dc667a2e3158db3e0ea9efa44287100cb61019c5dd6189eca56efe4c56b42",
+  "serverVersion": 160015,
+  "typedForms": 34
+}

@@ -22,7 +22,11 @@ arrays and exception handlers. All 69 functions still register.
 The [failure replay](docs/corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
 checks both wrappers with incompatible helpers. It also settles ten
 more PL/pgSQL first uses, including early returns and errors raised
-inside handlers. Fifteen controls still defer at first use.
+inside handlers.
+The [trigger and handler replay](docs/corpus/typed-coverage-v0.37/2027-01-02-trigger-rows/README.md)
+settles the remaining 15 first uses in this set. With the specified
+inputs, 27 succeed and 42 fail. A separate firing test changes
+`NEW.i` to check which branch runs.
 The [installed helper replay](docs/corpus/typed-coverage-v0.37/2027-01-02-installed-helpers/README.md)
 also checks ten upstream EXPLAIN statements over a PL/pgSQL identity
 and a cursor limit returned by a stable SQL function.

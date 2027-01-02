@@ -453,6 +453,15 @@ the original failure after a notice. The
 [comparison](corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)
 records the first observable exit separately from registration.
 
+A [second comparison](corpus/typed-coverage-v0.37/2027-01-02-trigger-rows/README.md)
+checks a handler inside another handler, propagation to an enclosing
+block and failures while binding arguments. In `missing(1/0)`, lookup
+of the missing function fails before evaluation of the division.
+A newly declared local can also hide a trigger variable. An uninitialized
+text local named `tg_op` starts as NULL, so comparing it to 'INSERT'
+does not select the true branch. See the [firing inputs](plpgsql-trigger-bodies.md#row-trigger-firings-with-supplied-images)
+for the difference between the fixed example and an actual caller's row.
+
 The [first-use replay](../scripts/check_initial_pl_bodies_cli.py) preserves 157 earlier observations and adds 25 judgments. It covers 182 occurrences at 180 distinct commands. Each judgment records its call or firing conditions. Trigger checks specify the event, table fields and active trigger state. Six cases assume valid regular expressions and results that fit PostgreSQL text. A changed caller, row, dynamic string or catalog can change the result. These are checks of particular execution paths.
 
 Of the 25 additions, 24 succeed and one DO block fails with 42883. The [polymorphic proofs](../SQLean/PLpgSQL/InitialPolymorphic.lean) cover 35 calls across 18 declarations. Seventeen declarations use two independent substitutions with bigint and numeric families. The last uses an explicitly installed enum. The other seven additions cover two ordinary definitions and five DO blocks. The public inline compilation report retains the same initial catalog through a successful compilation and its first-use decision.

@@ -1120,6 +1120,7 @@ jobs:
         if: matrix.suite == 'bodies'
         run: |
           python3 scripts/check_plpgsql_trigger_transfer_cli.py --local-bin /usr/lib/postgresql/16/bin
+          python3 scripts/check_plpgsql_row_append_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/plpgsql-row-append.json
           python3 scripts/check_policy_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_routine_setting_stack_cli.py --local-bin /usr/lib/postgresql/16/bin
           python3 scripts/check_table_production_pairs_cli.py --local-bin /usr/lib/postgresql/16/bin

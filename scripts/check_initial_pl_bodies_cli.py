@@ -1840,32 +1840,21 @@ def handler_cases():
         ("RETURN missing_again(2)", None, "42883"),
         ("RAISE EXCEPTION 'failed'", None, "P0001"),
         ("RAISE NOTICE 'here'; RAISE", None, "42883"),
-    ]:
-        yield start + "others THEN " + arm + "; END", value, state, "invalid" if state else "valid"
-
-    # Large and dynamic operands and nested handlers still require separate checks.
-    for arm, value, state in [
         ("RETURN 2147483648/0", None, "22012"),
         ("RETURN 1/(length(sqlstate)-5)", None, "22012"),
         ("BEGIN RETURN 1/0; EXCEPTION WHEN division_by_zero THEN RETURN 6; END", "6", None),
     ]:
-        yield start + "others THEN " + arm + "; END", value, state, "unsupported"
+        yield start + "others THEN " + arm + "; END", value, state, "invalid" if state else "valid"
     for body, value, state in [
         ("BEGIN BEGIN PERFORM missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END; "
          "EXCEPTION WHEN others THEN RETURN 3; END", "3", None),
-    ]:
-        yield body, value, state, "unsupported"
-    for body, value, state in [
         ("BEGIN PERFORM 1/0; PERFORM missing(1); RETURN 0; EXCEPTION WHEN undefined_function THEN RAISE; END",
          None, "22012"),
         ("BEGIN RETURN 8; PERFORM missing(1); EXCEPTION WHEN others THEN RAISE; END", "8", None),
-    ]:
-        yield body, value, state, "invalid" if state else "valid"
-    for body, value, state in [
         ("BEGIN PERFORM missing(1/0); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
         ("BEGIN PERFORM public.missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
     ]:
-        yield body, value, state, "unsupported"
+        yield body, value, state, "invalid" if state else "valid"
 
 
 def boundary_controls(pg, binary, inputs):
@@ -2033,18 +2022,17 @@ def metadata_cases():
     yield "", f"PERFORM 1/0; {bad}", "22012", None
     yield "", f"IF tg_op='INSERT' THEN PERFORM 1/0; END IF; {bad}", "22012", None
 
-    # Unknown predicates, shadowed trigger locals, non-stock names and
-    # other field shapes need their own evidence.
-    gap = "plpgsql_expression"
-    yield "", f"IF new.i=1 THEN {bad} END IF;", None, gap
-    yield " tg_op text;", f"IF tg_op='INSERT' THEN {bad} END IF;", None, gap
-    yield " tg_relid text;", "a:=array_append(a,tg_relid::regclass);", "42883", "function_signature"
-    yield "", "a:=public.array_append(a,new);", "42883", gap
-    yield "", "a:=other.array_append(a,old);", "3F000", gap
-    yield "", "a:=array_append(a,public.format('%s',new));", "42883", gap
-    yield "", "a:=array_append(a,tg_relid::public.regclass);", "42704", "cast_type"
-    yield "", "a:=array_append(a,new::public.text);", "42704", gap
-    yield "", "a:=array_append(a,new.no_such_field);", "42703", gap
+    # The first INSERT supplies NEW.i = 2. A declared tg_op starts NULL
+    # and shadows the implicit trigger variable.
+    yield "", f"IF new.i=1 THEN {bad} END IF;", None, None
+    yield " tg_op text;", f"IF tg_op='INSERT' THEN {bad} END IF;", None, None
+    yield " tg_relid text;", "a:=array_append(a,tg_relid::regclass);", "42883", None
+    yield "", "a:=public.array_append(a,new);", "42883", None
+    yield "", "a:=other.array_append(a,old);", "3F000", None
+    yield "", "a:=array_append(a,public.format('%s',new));", "42883", None
+    yield "", "a:=array_append(a,tg_relid::public.regclass);", "42704", None
+    yield "", "a:=array_append(a,new::public.text);", "42704", None
+    yield "", "a:=array_append(a,new.no_such_field);", "42703", None
     # The incompatible source expression fails before either assignment.
     yield " b text[];", "a:=array_append(b,new);", "42883", None
     yield " b text;", "b:=array_append(a,new);", "42883", None
@@ -2052,10 +2040,15 @@ def metadata_cases():
 
 # Indices in the 27 protected-call and 42 firing controls. The archived
 # report fixes both SQL spellings, registration, native results and bodies.
-CONTROL_ARCHIVE = ROOT / "docs/corpus/typed-coverage-v0.37/2027-01-02-routine-bodies/pl-controls.json"
-CONTROL_ARCHIVE_SHA = "63464e1c989d3dc6c41d4269ed78aa370cffffc12918fcda25d47c09475882d3"
-NEW_FIRST_USES = {15: "00000", 16: "42883", 17: "P0001", 18: "42883", 23: "22012", 24: "00000",
-                  56: "22012", 57: "22012", 67: "42883", 68: "42883"}
+ORIGINAL_CONTROLS = ROOT / "docs/corpus/typed-coverage-v0.37/2027-01-02-routine-bodies/pl-controls.json"
+ORIGINAL_SHA = "63464e1c989d3dc6c41d4269ed78aa370cffffc12918fcda25d47c09475882d3"
+PREVIOUS_FIRST_USES = {15: "00000", 16: "42883", 17: "P0001", 18: "42883", 23: "22012", 24: "00000",
+                       56: "22012", 57: "22012", 67: "42883", 68: "42883"}
+CONTROL_ARCHIVE = ROOT / "docs/corpus/typed-coverage-v0.37/2027-01-02-body-failures/pl-controls.json"
+CONTROL_ARCHIVE_SHA = "2470f70b3cbf0ed539fd2ddfacac93b30a13d46afab20b0af952af182ab2425f"
+NEW_FIRST_USES = {19: "22012", 20: "22012", 21: "00000", 22: "00000", 25: "42883", 26: "42883",
+                  58: "00000", 59: "00000", 60: "42883", 61: "42883", 62: "3F000", 63: "42883",
+                  64: "42704", 65: "42704", 66: "42703"}
 
 
 def control_cases():
@@ -2114,40 +2107,99 @@ def first_use_native(pg, section, forms, value, state, name="test_first"):
         require(observed == (marker if state else marker + "\n" + value), (sql, observed))
 
 
-def first_use_guards(pg, binary, prior, cases):
-    # A same-name call, a compatible expression with distinct variables and
-    # unmodeled earlier work all need separate evidence.
-    changes = [(16, "test_first()", "missing_again()", "42883"),
-               (67, "array_append(b,new)", "array_append(b,new::text)", None),
-               (23, "PERFORM 1/0", "PERFORM 2/1", "42883"),
-               (56, "PERFORM 1/0", "PERFORM 2/1", "42883")]
-    results, probes = [], []
-    for i, before, after, state in changes:
+def first_use_guards(pg, binary, prior, cases, archive):
+    # Preserve the four earlier controls before adding integer, handler,
+    # argument-analysis, shadowing and trigger-field boundaries.
+    changes = [
+        (16, "test_first()", "missing_again()", None, "42883"),
+        (67, "array_append(b,new)", "array_append(b,new::text)", "2", None),
+        (23, "PERFORM 1/0", "PERFORM 2/1", None, "42883"),
+        (56, "PERFORM 1/0", "PERFORM 2/1", None, "42883"),
+        (19, "2147483648", "9223372036854775808", None, "22012"),
+        (20, "sqlstate)-5", "sqlstate)-4", "1", None),
+        (21, "WHEN division_by_zero", "WHEN undefined_function", None, "22012"),
+        (22, "WHEN others THEN RETURN 3", "WHEN division_by_zero THEN RETURN 3", None, "42883"),
+        (25, "missing(1/0)", "missing(1/'x'::int)", None, "22P02"),
+        (26, "public.missing", "other.missing", None, "3F000"),
+        (59, " tg_op text;", " tg_op text := 'INSERT';", None, "42883"),
+        (60, " tg_relid text;", " tg_relid text := 'not_there';", None, "42883"),
+        (66, "new.no_such_field", "new.i", None, "42883"),
+        (66, "a:=array_append(a,new.no_such_field);",
+         "IF new.i=1 THEN a:=array_append(a,new.no_such_field); END IF;", "2", None),
+        (66, "a:=array_append(a,new.no_such_field);", "RETURN NEW; a:=array_append(a,new.no_such_field);", "2", None),
+        (58, "new.i=1", "new.i=2", None, "42883"),
+        (58, "new.i=1", "new.i<>1", None, "42883"),
+        (58, "new.i=1", "new.i<>2", "2", None),
+        (58, "new.i=1", "new.i=2147483648", "2", None),
+    ]
+    results, history, probes = [], [], []
+    for i, before, after, value, state in changes:
         section, sql, *_ = cases[i]
         require(sql.count(before) == 1, ("changed guard", i, before))
         source = sql.replace(before, after)
         forms = source, canon(binary, source)
         _, row = first_use_pair(binary, forms)
-        require(row["status"] == "unsupported", ("guard", i, row))
+        previous = row
+        # The fresh INSERT supplies i=2. Both selected returns and
+        # failures must reproduce the earlier path-specific evidence.
+        if (i == 58 and after in {"new.i=2", "new.i<>1", "new.i<>2"}) or (i == 66 and after.startswith("IF ")):
+            expected = archive["cases"][30 if state else 49]
+            keys = ("body", "status", "code")
+            require(all(row[k] == expected[k] for k in keys), (i, after, row))
+            previous = dict(row, **{k: archive["cases"][58][k] for k in keys})
+        elif i == 25:
+            # A malformed constant cast fails before function lookup.
+            require(row["status"] == "invalid" and row["code"] == "postgresql.22P02", (i, row))
+        elif i == 66 and after.startswith("RETURN"):
+            require(row["status"] == "valid", (i, row))
+        else:
+            require(row["status"] == "unsupported", ("guard", i, row))
         if prior:
-            require(canon(prior, source) == forms[1] and first_use_pair(prior, forms)[1] == row, (i, row))
-        results.append(dict(row, index=i, source=sha(source), canonical=sha(forms[1]), native=state or "00000"))
-        probes.append((i, section, forms, state))
-    require(fingerprint(results) == "81fb39b89c3474c3507245375777bb8fa2046bf31bdd4b1052b41470f115c99c",
-            ("changed guard evidence", fingerprint(results)))
-    for i, section, forms, state in probes:
-        first_use_native(pg, section, forms, "2", state, "missing_again" if i == 16 else "test_first")
+            require(canon(prior, source) == forms[1] and first_use_pair(prior, forms)[1] == previous, (i, row))
+        identity = dict(index=i, source=sha(source), canonical=sha(forms[1]), native=state or "00000")
+        history.append(dict(previous, **identity))
+        results.append(dict(row, **identity))
+        probes.append((i, section, forms, value, state))
+    require(fingerprint(history[:4]) == "81fb39b89c3474c3507245375777bb8fa2046bf31bdd4b1052b41470f115c99c",
+            ("changed guard evidence", fingerprint(history[:4])))
+    require(fingerprint(history[4:15]) == "37c69ddeb522dde7427a62b62587a216cbb2f7ce65edfcee082ea6467592234a",
+            ("changed boundary evidence", fingerprint(history[4:15])))
+    require(fingerprint(history[15:]) == "27c204ff104c768ad504744145d5015af48bf837365b3dcf815fefb20004adb2",
+            ("changed comparison evidence", fingerprint(history[15:])))
+    for i, section, forms, value, state in probes:
+        first_use_native(pg, section, forms, value, state, "missing_again" if i == 16 else "test_first")
     return results
 
 
-def first_use_controls(pg, binary, prior=None):
-    require(digest(CONTROL_ARCHIVE) == CONTROL_ARCHIVE_SHA, "changed first-use evidence")
+def control_history(cases):
+    require(digest(ORIGINAL_CONTROLS) == ORIGINAL_SHA and digest(CONTROL_ARCHIVE) == CONTROL_ARCHIVE_SHA,
+            "changed first-use evidence")
+    original = json.loads(ORIGINAL_CONTROLS.read_bytes())
     archive = json.loads(CONTROL_ARCHIVE.read_bytes())
-    cases = list(control_cases())
-    require(len(cases) == len(archive["cases"]) == 69, "changed first-use controls")
-    inputs = [(section, sql, state, "unsupported" if i in NEW_FIRST_USES else status)
+    require(archive["archiveSha256"] == ORIGINAL_SHA and archive["changed"] == sorted(PREVIOUS_FIRST_USES)
+            and len(cases) == len(archive["cases"]) == len(original["cases"]) == 69, "changed control history")
+    # Recover the population as first published, including all previously
+    # deferred sites. Compare each intermediate decision independently.
+    inputs = [(section, sql, state, "unsupported" if i in PREVIOUS_FIRST_USES or i in NEW_FIRST_USES else status)
               for i, (section, sql, _, state, status, _) in enumerate(cases)]
-    require(fingerprint(inputs) == archive["inputsSha256"], "changed first-use population")
+    require(fingerprint(inputs) == original["inputsSha256"] == archive["inputsSha256"],
+            "changed first-use population")
+    for i, (first, old) in enumerate(zip(original["cases"], archive["cases"], strict=True)):
+        require(all(old[k] == first[k] for k in ("section", "source", "canonical", "registration", "native"))
+                and old["prior"] == {k: first[k] for k in ("body", "status", "code")}, ("changed history", i))
+        if i in PREVIOUS_FIRST_USES:
+            state = PREVIOUS_FIRST_USES[i]
+            require(first["status"] == "unsupported" and old["native"] == state and
+                    old["status"] == ("valid" if state == "00000" else "invalid") and
+                    old["code"] == (None if state == "00000" else "postgresql." + state), ("changed prior", i))
+        else:
+            require(all(old[k] == first[k] for k in ("body", "status", "code", "expected")), (i, first, old))
+    return archive
+
+
+def first_use_controls(pg, binary, prior=None):
+    cases = list(control_cases())
+    archive = control_history(cases)
     rows, changed = [], []
     for i, (case, old) in enumerate(zip(cases, archive["cases"], strict=True)):
         section, source, value, state, status, gap = case
@@ -2180,7 +2232,8 @@ def first_use_controls(pg, binary, prior=None):
         rows.append(dict(row, section=section, source=old["source"], canonical=old["canonical"],
                          expected=status, native=old["native"], prior={k: old[k] for k in ("body", "status", "code")}))
     require(changed == sorted(NEW_FIRST_USES), changed)
-    guards = first_use_guards(pg, binary, prior, cases)
+    guards = first_use_guards(pg, binary, prior, cases, archive)
+    require(guards[:4] == archive["guards"], "changed prior guards")
     return dict(inputsSha256=archive["inputsSha256"], archiveSha256=CONTROL_ARCHIVE_SHA, guards=guards,
                 archivedParserSha256=archive["parserSha256"], changed=changed, cases=rows)
 

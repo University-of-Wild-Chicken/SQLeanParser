@@ -348,6 +348,7 @@ namespace ProtectedPrefix
 
 inductive Outcome where
   | earlyReturn | zeroDivisor | quotient | absent | exception | rethrow
+  | wideDivision | stateDivision | innerReturn | outerReturn | lookup
 
 def Outcome.report : Outcome → Except SelectContract.Diagnostic String
   | .earlyReturn => .ok "An integer RETURN exits the protected block before the later call."
@@ -358,6 +359,80 @@ def Outcome.report : Outcome → Except SelectContract.Diagnostic String
   | .exception => .error ⟨"postgresql.P0001","The selected exception handler raises a plain exception."⟩
   | .rethrow => .error ⟨"postgresql.42883",
       "The selected exception handler emits a notice and rethrows the protected error."⟩
+  | .wideDivision => .error ⟨"postgresql.22012",
+      "The selected exception handler divides an int8 by int4 zero."⟩
+  | .stateDivision => .error ⟨"postgresql.22012",
+      "The selected exception handler divides by zero using the length of SQLSTATE."⟩
+  | .innerReturn => .ok "The nested handler returns an integer after catching division by zero."
+  | .outerReturn => .ok "The enclosing handler returns an integer after the inner handler rethrows."
+  | .lookup => .error ⟨"postgresql.42883",
+      "The protected call fails during lookup before its argument can run. The handler rethrows that error."⟩
+
+/-- Literal typing and operator selection happen before integer division.
+For int8/int4, division by zero also precedes the cast to the function's
+int4 result. Neither derivation admits numeric operands. -/
+theorem int4Division {n : Nat} (fits : n ≤ 2147483647) :
+    SelectContract.ExprValid [] .empty (.binary .div (.literal (.int n)) (.literal (.int 0)))
+      (some ⟨.int32,false⟩) [] :=
+  .binary (ua := []) (ub := []) (.int fits) (.int (by decide)) rfl rfl
+
+theorem int84Division {n : Nat} (fits : 2147483647 < n ∧ n ≤ 9223372036854775807) :
+    SelectContract.ExprValid [] .empty (.binary .div (.literal (.int n)) (.literal (.int 0)))
+      (some ⟨.int64,false⟩) [] :=
+  .binary (ua := []) (ub := []) (.bigInt fits.1 fits.2) (.int (by decide)) rfl rfl
+
+/-- Only a first matching handler with a checked terminal literal return
+can complete one of the nested blocks below. -/
+structure LiteralRecovery (ctx : Context) (locals : Locals) (state : String) (hs : PLHandlers) where
+  value : Nat
+  arm : Selects state hs (.returnValue (.literal (.int value)) .done)
+  fits : value ≤ 2147483647
+  typed : ValidProgram .basicV37 ctx.forHandler [] (handlerLocals locals)
+    (.returnValue (.literal (.int value)) .done)
+
+private def literalRecovery? (ctx : Context) (locals : Locals) (state : String) (hs : PLHandlers) :
+    Option (LiteralRecovery ctx locals state hs) := do
+  let arm ← choose state hs
+  match shape : arm.action with
+  | .returnValue (.literal (.int n)) .done =>
+    if fits : n ≤ 2147483647 then
+      let typed ← (checkProgram .basicV37 ctx.forHandler 256 [] (handlerLocals locals) arm.action).toOption
+      return ⟨n,by rw [← shape]; exact arm.selected,fits,shape ▸ typed.down⟩
+    none
+  | _ => none
+
+private def rethrow? (hs : PLHandlers) : Option (PLift (Selects "42883" hs (.rethrow .done))) := do
+  let arm ← choose "42883" hs
+  match shape : arm.action with
+  | .rethrow .done => return ⟨by rw [← shape]; exact arm.selected⟩
+  | _ => none
+
+/-- The installed zero-argument function is visible alongside the initial
+catalog. Exclude its name before reusing the initial lookup judgment. -/
+def bindingError (s : Scope) (path : List Name) (arg : Advanced.Expr) : Option QueryLookup.Error :=
+  if s.self = path.getLast? then none else QueryLookup.callFailure path [arg] false
+
+structure RejectedCall (s : Scope) (path : List Name) (arg : Advanced.Expr) : Prop where
+  typed : SelectContract.ExprValid [] .empty arg (some ⟨.int32,false⟩) []
+  absent : ∃ n, bindingError s path arg = some (.noRoutine n)
+
+/-- Parse analysis transforms the argument, then resolves the enclosing
+call. The error is independent of any subsequent argument evaluation,
+even when that evaluation would itself report 22012. -/
+theorem RejectedCall.beforeEvaluation {s : Scope} {path : List Name} {arg : Advanced.Expr}
+    (rejected : RejectedCall s path arg) {α : Type} (evaluate : Advanced.Expr → Except String α) :
+    (match bindingError s path arg with
+     | some error => Except.error error.code
+     | none => evaluate arg) = Except.error "42883" := by
+  obtain ⟨_,h⟩ := rejected.absent
+  simp [h,QueryLookup.Error.code]
+
+private def rejected? (s : Scope) (path : List Name) (arg : Advanced.Expr)
+    (typed : SelectContract.ExprValid [] .empty arg (some ⟨.int32,false⟩) []) :
+    Option (PLift (RejectedCall s path arg)) :=
+  match h : bindingError s path arg with
+  | some (.noRoutine n) => some ⟨⟨typed,n,h⟩⟩
+  | _ => none
 
 /-- The selected arm runs outside the failed subtransaction. A plain
 exception uses P0001. A NOTICE followed by bare RAISE propagates the
@@ -376,11 +451,54 @@ inductive Selected (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandler
       (plain : msg.contains '%' = false) : Selected s ctx locals hs .exception
   | rethrow (arm : Selects "42883" hs (.raiseMessage .notice msg [] (.rethrow .done)))
       (plain : msg.contains '%' = false) : Selected s ctx locals hs .rethrow
+  | wideDivision (arm : Selects "42883" hs
+        (.returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done))
+      (bounds : 2147483647 < n ∧ n ≤ 9223372036854775807)
+      (typed : SelectContract.ExprValid [] .empty (.binary .div (.literal (.int n)) (.literal (.int 0)))
+        (some ⟨.int64,false⟩) []) : Selected s ctx locals hs .wideDivision
+  | stateDivision (arm : Selects "42883" hs
+        (.returnValue (.binary .div (.literal (.int n))
+          (.binary .sub (.call ["length"] [.column none "sqlstate" none]) (.literal (.int k)))) .done))
+      (bounds : n ≤ 2147483647 ∧ k ≤ 2147483647)
+      (zero : Int.ofNat "42883".length - Int.ofNat k = 0)
+      (typed : ValidProgram .basicV37 ctx.forHandler [] (handlerLocals locals)
+        (.returnValue (.binary .div (.literal (.int n))
+          (.binary .sub (.call ["length"] [.column none "sqlstate" none]) (.literal (.int k)))) .done)) :
+      Selected s ctx locals hs .stateDivision
+  | innerReturn (arm : Selects "42883" hs
+        (.handled [] (.returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done) inner .done))
+      (known : knownHandlers inner = true)
+      (typed : SelectContract.ExprValid [] .empty (.binary .div (.literal (.int n)) (.literal (.int 0)))
+        (some ⟨.int32,false⟩) [])
+      (caught : LiteralRecovery ctx.forHandler (handlerLocals locals) "22012" inner) :
+      Selected s ctx locals hs .innerReturn
 
 private def selected? (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
     Option {out // Selected s ctx locals hs out} := do
   let arm ← choose "42883" hs
   match shape : arm.action with
+  | .returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done =>
+    if fits : 2147483647 < n ∧ n ≤ 9223372036854775807 then
+      return ⟨.wideDivision,.wideDivision (n := n)
+        (by rw [← shape]; exact arm.selected) fits (int84Division fits)⟩
+    none
+  | .returnValue (.binary .div (.literal (.int n))
+      (.binary .sub (.call ["length"] [.column none "sqlstate" none]) (.literal (.int k)))) .done =>
+    -- The read-only text local is the SQLSTATE of this selected arm.
+    -- Its decimal digits are all single characters. Use signed subtraction.
+    if fits : n ≤ 2147483647 ∧ k ≤ 2147483647 then
+      if zero : Int.ofNat "42883".length - Int.ofNat k = 0 then
+        let typed ← (checkProgram .basicV37 ctx.forHandler 256 [] (handlerLocals locals) arm.action).toOption
+        return ⟨.stateDivision,.stateDivision (n := n) (k := k)
+          (by rw [← shape]; exact arm.selected) fits zero (shape ▸ typed.down)⟩
+    none
+  | .handled [] (.returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done) inner .done =>
+    if known : knownHandlers inner then
+      if fits : n ≤ 2147483647 then
+        let caught ← literalRecovery? ctx.forHandler (handlerLocals locals) "22012" inner
+        return ⟨.innerReturn,.innerReturn (n := n) (inner := inner)
+          (by rw [← shape]; exact arm.selected) known (int4Division fits) caught⟩
+    none
   | .returnValue (.binary .div (.literal (.int a)) (.literal (.int b))) .done =>
     if fits : a ≤ 2147483647 ∧ 0 < b ∧ b ≤ 2147483647 then
       let checked ← (checkProgram .basicV37 ctx.forHandler 256 [] (handlerLocals locals) arm.action).toOption
@@ -414,6 +532,12 @@ inductive First (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) 
   | caught (missing : (missingCall s [n] [.literal (.int i)]).isSome = true)
       (arm : Selected s ctx locals hs out) :
       First s ctx locals hs (.perform (.call [n] [.literal (.int i)]) tail) out
+  | outerReturn (missing : (missingCall s [n] [.literal (.int i)]).isSome = true)
+      (known : knownHandlers inner = true) (propagates : Selects "42883" inner (.rethrow .done))
+      (caught : LiteralRecovery ctx locals "42883" hs) :
+      First s ctx locals hs (.handled [] (.perform (.call [n] [.literal (.int i)]) tail) inner .done) .outerReturn
+  | lookup (rejected : RejectedCall s path arg) (propagates : Selects "42883" hs (.rethrow .done)) :
+      First s ctx locals hs (.perform (.call path [arg]) tail) .lookup
 
 def certify? (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
     (action : PLProgram) → Option {out // First s ctx locals hs action out}
@@ -438,6 +562,25 @@ def certify? (s : Scope) (ctx : Context) (locals : Locals) (hs : PLHandlers) :
     if bad : (missingCall s [n] [.literal (.int i)]).isSome then
       let arm ← selected? s ctx locals hs
       return ⟨arm.val,.caught bad arm.property⟩
+    none
+  | .handled [] (.perform (.call [n] [.literal (.int i)])
+      (.returnValue (.literal (.int _)) .done)) inner .done => do
+    if bad : (missingCall s [n] [.literal (.int i)]).isSome then
+      if known : knownHandlers inner then
+        let propagates ← rethrow? inner
+        let caught ← literalRecovery? ctx locals "42883" hs
+        return ⟨.outerReturn,.outerReturn bad known propagates.down caught⟩
+    none
+  | .perform (.call [n] [.binary .div (.literal (.int i)) (.literal (.int 0))])
+      (.returnValue (.literal (.int _)) .done) => do
+    if fits : i ≤ 2147483647 then
+      let rejected ← rejected? s [n] _ (int4Division fits)
+      return ⟨.lookup,.lookup rejected.down (← rethrow? hs).down⟩
+    none
+  | .perform (.call ["public",n] [.literal (.int i)]) (.returnValue (.literal (.int _)) .done) => do
+    if fits : i ≤ 2147483647 then
+      let rejected ← rejected? s ["public",n] (.literal (.int i)) (.int fits)
+      return ⟨.lookup,.lookup rejected.down (← rethrow? hs).down⟩
     none
   | _ => none
 
@@ -885,6 +1028,11 @@ private def simpleNames (ns : List Name) :=
   ns.Nodup && ns.all (fun n => TableNamespace.idOK n && !n.contains '"' && !n.startsWith "$" &&
     !["tableoid","ctid","xmin","xmax","cmin","cmax","old","new","found","tg_op"].contains n)
 
+/-- The initial-catalog integer INSERT witness includes the concrete
+value of each incoming field. An arbitrary supplied firing uses its
+own trigger images instead. -/
+private def probeInteger : Nat := 2
+
 private def rowEntry (op : String) (ns : List Name) (ty : String)
     (outcome : Except SelectContract.Diagnostic String) : Option Entry := do
   guard (simpleNames ns && !ns.isEmpty)
@@ -893,7 +1041,7 @@ private def rowEntry (op : String) (ns : List Name) (ty : String)
     else if op == "DELETE" then "Each OLD field is 1."
     else if ty == "text" then "Each NEW field is 'bb'."
     else if ty == "date" then "Each NEW field is DATE '2006-02-10'."
-    else "Each NEW field is 2."
+    else "Each NEW field is " ++ toString probeInteger ++ "."
   return ⟨"Trigger t BEFORE " ++ op ++ " FOR EACH ROW on a fresh public.probe(" ++ fields ++
     "), without trigger arguments, other triggers or transition tables. " ++ values, outcome⟩
 
@@ -1413,11 +1561,22 @@ def predicate : Nat → Advanced.Expr → Option Bool
     let x ← predicate fuel a
     let y ← predicate fuel b
     return x && y
+  | _+1, .binary op (.column (some "new") "i" none) (.literal (.int n)) => do
+    guard (n ≤ 2147483647 && (op == .eq || op == .ne))
+    return (probeInteger == n) == (op == .eq)
   | _+1, .binary op (.column none n none) (.literal (.text v)) => do
     let value ← [("tg_op","INSERT"),("tg_level","ROW"),("tg_when","BEFORE")].lookup n
     guard (op == .eq || op == .ne)
     return (value == v) == (op == .eq)
   | _, _ => none
+
+/-- Only the INSERT witness on public.probe(i integer) is used by
+this evaluator. Its supported assignments never modify NEW. -/
+theorem incomingInteger {n : Nat} (fits : n ≤ 2147483647) (fuel : Nat) :
+    predicate (fuel+1) (.binary .eq (.column (some "new") "i" none) (.literal (.int n))) =
+      some (2 == n) := by
+  have self : (BinOp.eq == BinOp.eq) = true := rfl
+  simp [predicate, fits, probeInteger, guard, self]
 
 /-- Both categories admit %s formatting. Only the first unifies with the
 element of text[] in array_append(anycompatiblearray, anycompatible).
@@ -1457,11 +1616,75 @@ def element? (texts : List Name) : Nat → Advanced.Expr → Option Element
     return .compatible
   | _, _ => none
 
+/-- A qualified name is not a stock builtin by virtue of its last
+component. In this firing only the newly created trigger routine and
+the probe table have been added to the initial public namespace. -/
+inductive Lookup where
+  | routine (owner name : Name)
+  | publicType (name : Name)
+  | newField (name : Name)
+
+private def isolated (self : Name) (locals reserved : List Name) : Bool :=
+  simpleNames (self :: locals) && (self :: locals).all fun n =>
+    !n.startsWith "tg_" && !["probe","i","public","pg_catalog","array_append","format",
+      "regclass","text"].contains n && !reserved.contains n
+
+def Lookup.issue? (self : Name) (locals : List Name) : Lookup → Option SelectContract.Diagnostic
+  | .routine owner name => do
+    guard (TableNamespace.idOK owner && isolated self locals [owner,name])
+    if owner == "public" then
+      return ⟨"postgresql.42883",s!"The fresh public schema has no routine named '{name}'."⟩
+    guard (unknownSchema owner)
+    return ⟨"postgresql.3F000",s!"Schema '{owner}' does not exist."⟩
+  | .publicType name => do
+    guard (isolated self locals [name] && ["text","regclass"].contains name)
+    return ⟨"postgresql.42704",s!"The fresh public schema has no type named '{name}'."⟩
+  | .newField name => do
+    -- The probe has just one user field. System attributes and names
+    -- with another possible binding require a separate resolution rule.
+    guard (isolated self locals [name] && simpleNames [name] && name != "i" &&
+      !name.startsWith "tg_" && !routineNames.contains name && !catalogNames.contains name)
+    return ⟨"postgresql.42703",s!"The trigger record NEW has no field '{name}'."⟩
+
+def argumentLookup? : Advanced.Expr → Option Lookup
+  | .column (some "new") field none => some (.newField field)
+  | .cast (.column none "tg_relid" none) ⟨.named (some "public") "regclass",[]⟩ =>
+    some (.publicType "regclass")
+  | .cast (.column none "new" none) ⟨.named (some "public") "text",[]⟩ =>
+    some (.publicType "text")
+  | .call [owner,"format"] [.literal (.text _),.column none n none] =>
+    if n == "new" || n == "old" then some (.routine owner "format") else none
+  | _ => none
+
+private def qualifiedAppend? : List Name → Advanced.Expr → Option Lookup
+  | [owner,"array_append"],.column none arg none =>
+    if arg == "old" || arg == "new" then some (.routine owner "array_append") else none
+  | _,_ => none
+
 inductive Outcome where
   | proceed
   | returned
   | mismatch
   | zeroDivisor
+  | lookup (problem : Lookup)
+
+/-- These locals are fresh, uninitialized text declarations. A comparison
+with NULL cannot enter the THEN arm. Casting a local to regclass gives
+the argument that type before any runtime conversion of its value. -/
+def shadow? (a : Name) : Name → PLProgram → Option Outcome
+  | "tg_op", .branch (.binary .eq (.column none "tg_op" none) (.literal (.text _))) _
+      .done (.returnValue (.column none "new" none) _) => some .returned
+  | "tg_relid", .assign dest (.call path [.column none src none,
+      .cast (.column none "tg_relid" none) target]) _ => do
+    guard (src == a && dest == a && SelectContract.builtinName path == some "array_append" &&
+      SelectContract.isRegclassTarget target)
+    return .mismatch
+  | _,_ => none
+
+theorem nullShadowSkips (a value : Name) (arm next : PLProgram) :
+    shadow? a "tg_op" (.branch (.binary .eq (.column none "tg_op" none) (.literal (.text value)))
+      arm .done (.returnValue (.column none "new" none) next)) = some .returned := by
+  rfl
 
 /-- Only fallthrough reaches the continuation. An unknown operation
 blocks a verdict about any later statement on the same path. -/
@@ -1501,7 +1724,9 @@ def run (texts arrays : List Name) : Nat → PLProgram → Option Outcome
           if a == n || ((e matches .column none "new" none) && (arrays.contains n || texts.contains n))
           then some .mismatch else none
         | some .compatible => if a == n then run texts arrays fuel next else none
-        | none => none
+        | none => if a == n then (argumentLookup? e).map Outcome.lookup else none
+      else if a == n && arrays.contains a then
+        (qualifiedAppend? path e).map Outcome.lookup
       else none
     | .assign n e next | .selectInto [e] false [n] none next => do
       guard (texts.contains n && (element? texts 8 e).isSome)
@@ -1516,8 +1741,20 @@ theorem firstMismatch {path : List Name} {n : Name} {e : Advanced.Expr}
     (fuel : Nat) (next : PLProgram) :
     run texts arrays (fuel+1) (.assign n (.call path [.column none n none,e]) next) =
       some .mismatch := by
-  simp [run,stock,bad]
-  simpa using array
+  simp only [run,stock,array,bad]
+  simp
+
+/-- Argument transformation can fail before resolution of the outer call.
+Do not inspect any continuation until both have succeeded. -/
+theorem firstArgumentLookup {path : List Name} {n : Name} {e : Advanced.Expr}
+    {texts arrays : List Name} {problem : Lookup}
+    (stock : SelectContract.builtinName path = some "array_append")
+    (array : arrays.contains n = true) (unbound : element? texts 8 e = none)
+    (issue : argumentLookup? e = some problem) (fuel : Nat) (next : PLProgram) :
+    run texts arrays (fuel+1) (.assign n (.call path [.column none n none,e]) next) =
+      some (.lookup problem) := by
+  simp only [run,stock,array,unbound,issue]
+  simp
 
 theorem wholeNewMismatch {path : List Name} {src dst : Name} {texts arrays : List Name}
     (stock : SelectContract.builtinName path = some "array_append")
@@ -1547,15 +1784,23 @@ theorem branchStops {texts arrays : List Name} {fuel : Nat} {test : Advanced.Exp
 
 end MetadataInsert
 
-private def metadataInsert (b : PLProgram) : Option Entry := do
+private def metadataInsert (self : Name) (b : PLProgram) : Option Entry := do
   let .declared ds body .done := b | none
   let scope ← enter {} ds
   let names := scope.scalars
-  guard (!names.isEmpty && names.length ≤ 8 && simpleNames names && names.all (fun n => !n.startsWith "tg_"))
+  guard (!names.isEmpty && names.length ≤ 8)
   let texts := names.filter (fun n => ds.contains (scalarLocal n .text))
   let arrays := names.filter (fun n => ds.contains (scalarLocal n (.array .text)))
   guard (texts.length + arrays.length == ds.length)
-  match ← MetadataInsert.run texts arrays 32 body with
+  let outcome ← if names.any (fun n => n.startsWith "tg_") then do
+      let [a] := arrays | none
+      let [shadow] := texts | none
+      guard (MetadataInsert.isolated self [a] [])
+      MetadataInsert.shadow? a shadow body
+    else do
+      guard (simpleNames names)
+      MetadataInsert.run texts arrays 32 body
+  match outcome with
   | .proceed => none
   | .returned =>
     rowEntry "INSERT" ["i"] "integer" (.ok "The trigger metadata supplies an INSERT row with no trigger arguments. The executed path returns NEW.")
@@ -1565,6 +1810,8 @@ private def metadataInsert (b : PLProgram) : Option Entry := do
   | .zeroDivisor =>
     rowEntry "INSERT" ["i"] "integer" (.error ⟨"postgresql.22012",
       "The selected trigger path divides by zero before executing its continuation."⟩)
+  | .lookup problem =>
+    rowEntry "INSERT" ["i"] "integer" (.error (← MetadataInsert.Lookup.issue? self names problem))
 
 /-- Bind a COPY-progress projection in a plain INSERT trigger. No COPY is
 active in this backend, so non-STRICT INTO installs a typed null field. -/
@@ -1807,9 +2054,9 @@ private def invocationEntry (statement : Advanced.Statement) (reason : String) :
     guard (kind == .data)
     match reason with
     | "plpgsql_expression" | "plpgsql_dynamic_sql" =>
-      return ← lookupRow r b <|> rowResult b <|> depthFiring b <|> truncation b <|> metadataInsert b
+      return ← lookupRow r b <|> rowResult b <|> depthFiring b <|> truncation b <|> metadataInsert r.name b
     | "cte_row_sources" => copyProgress b
-    | "cast_type" | "function_signature" => metadataInsert b
+    | "cast_type" | "function_signature" => metadataInsert r.name b
     | "pg_scalar_operands" => return ← rowResult b
     | "plpgsql_assignment_cast" => return ← triggerArguments b
     | _ => none

@@ -5118,7 +5118,7 @@ private def reportBuiltinRoutine (level : Assurance.Level) (profile : SelectCont
               | .error (.unsupported d) => ("unsupported",some d.code)
               | .error (.inconclusive d) => ("inconclusive",some d.code)
             let fields := [("triggerTransfer",proof.report status reason)] ++ outputFields
-            let conditions := PLpgSQL.TriggerTransfer.conditions
+            let conditions := proof.firingConditions
             if let some issue := proof.issue then
               return ← report level bad none (some issue) (profileName := statementProfile)
                 (externalConditions := conditions) (extraFields := fields)

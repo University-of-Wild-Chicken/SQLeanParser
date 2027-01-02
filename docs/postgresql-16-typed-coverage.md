@@ -15,6 +15,17 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 trigger images and nested handlers
+
+The [first-use comparison](corpus/typed-coverage-v0.37/2027-01-02-trigger-rows/README.md)
+settles six handler cases and nine INSERT trigger cases. All 69
+generated programs register. Under the stated first-use conditions,
+27 succeed and 42 fail. The fresh INSERT supplies `NEW.i = 2`.
+A separate test fires one trigger over different supplied records.
+When the branch runs, PostgreSQL cannot append an entire `probe`
+row to a text array. When the branch is skipped, the trigger can
+return the input row. Missing images still leave the firing open.
+
 ## January 2 SQL wrapper failures and PL/pgSQL exits
 
 The [failure comparison](corpus/typed-coverage-v0.37/2027-01-02-body-failures/README.md)

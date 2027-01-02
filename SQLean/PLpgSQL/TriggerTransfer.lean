@@ -819,6 +819,16 @@ private def missingCall (e : Environment) (f : Frame) (name : Name) (fn : Name)
     | .literal (.int n) => n ≤ 2147483647
     | _ => (imageValue f arg).isSome
 
+/-- The first argument fixes a text array. A whole NEW row has a
+composite type even if every field in its supplied image is NULL.
+Stock array_append has no compatible element type for this pair. Only
+a reached assignment checks this, after the IF has selected its arm. -/
+def newRowAppendMismatch (e : Environment) (f : Frame) (dest : Name) : Advanced.Expr → Bool
+  | .call ["array_append"] [.column none src none, .column none "new" none] =>
+    e.callee.isNone && e.site.operation == "insert" && src == dest &&
+      ((f.locals.lookup src) matches some (.vector _))
+  | _ => false
+
 /-- A queue retains the enclosing continuation while an IF arm executes.
 RETURN and exceptions discard the continuation. A skipped statement never
 requests catalog evidence from an unreachable arm. -/
@@ -855,6 +865,7 @@ def step (e : Environment) (cfg : Config) : Option Move := do
       (.last [.sqlstate state] action) next =>
     protectedInsert? e f cmd state action (next::rest)
   | .assign name x next =>
+    if newRowAppendMismatch e f name x then return failure f "42883"
     if let .call [fn] args := x then
       if missingCall e f name fn args then return failure f "42883"
     assign? e f false name x (next::rest)
@@ -930,6 +941,15 @@ theorem skippedBranch (e : Environment) (f : Frame) (yes no next : PLProgram)
     Runs e ⟨f,.branch pred yes no next::rest⟩ result := by
   refine .advance ?_ ran
   simp [step,evaluates,notTrue]
+
+/-- A failed lookup precedes the assignment and discards the pending
+continuation. In particular the local vector and row are unchanged. -/
+theorem failedNewAppend (e : Environment) (f : Frame) (name : Name) (expr : Advanced.Expr)
+    (next : PLProgram) (rest : List PLProgram)
+    (bad : newRowAppendMismatch e f name expr = true) :
+    Runs e ⟨f,.assign name expr next :: rest⟩ ⟨f,.failed "42883"⟩ := by
+  apply Runs.final
+  simp [step,bad,failure]
 
 theorem abortBeforeWrite (e : Environment) (f : Frame) (command : Advanced.Expr) (action : PLProgram)
     (rest : List PLProgram) (raised : integerInsert? e f command rest = some (failure f state))
@@ -1088,6 +1108,11 @@ def Certificate.issue (c : Certificate catalog r site j) : Option Diagnostic :=
   match c.outcome.signal with
   | .returned _ => none
   | .failed state => some ⟨"postgresql." ++ state,"The supplied row trigger firing fails on its reached path"⟩
+
+def Certificate.firingConditions (c : Certificate catalog r site j) : List String :=
+  if c.outcome.signal == .failed "42883" && c.runtime.callee.isNone then
+    conditions ++ ["The reached array_append uses stock overloads. No additional overload or implicit cast makes a whole NEW row compatible with a text array."]
+  else conditions
 
 def Certificate.report (c : Certificate catalog r site j) (descriptor : String)
     (diagnostic : Option String) : Json :=

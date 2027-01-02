@@ -35,6 +35,22 @@ private def observe (p : PLProgram) : Option (Signal × Option Row) := do
 #guard (run? e 0 ⟨frame,[ret]⟩).isNone
 #guard (observe (.assignField "new" "absent" (.literal (.int 3)) ret)).isNone
 
+private def reachedAppend (i : Option Int) (cell : Datum) (dst := "a") : Option Signal := do
+  let current := [("i",Datum.integer i)]
+  let f : Frame := {old := [("i",.integer none)],current,locals := [("a",cell)]}
+  let expr := Advanced.Expr.call ["array_append"] [.column none "a" none,.column none "new" none]
+  let cond := Advanced.Expr.binary .eq (.column (some "new") "i" none) (.literal (.int 1))
+  let p := PLProgram.branch cond (.assign dst expr .done) .done ret
+  let proof ← run? e 16 ⟨f,[p]⟩
+  return proof.val.signal
+
+#guard reachedAppend (some 1) (.vector none) == some (.failed "42883")
+#guard reachedAppend (some 1) (.vector (some ["ok"])) == some (.failed "42883")
+#guard reachedAppend (some 2) (.vector none) == some (.returned (some "new"))
+#guard reachedAppend none (.vector none) == some (.returned (some "new"))
+#guard (reachedAppend (some 1) (.text none)).isNone
+#guard (reachedAppend (some 1) (.vector none) "other").isNone
+
 private def item (key val : Option Int) : Row := [("id",.integer key),("n",.integer val)]
 private def two : List Comparison := [⟨"id",.integer (some 2)⟩]
 private def input := [item (some 2) none,item none (some 5),item (some 2) (some 4)]
