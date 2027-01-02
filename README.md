@@ -47,6 +47,10 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [installed aggregate replay](docs/corpus/typed-coverage-v0.37/2027-01-02-installed-aggregates/README.md)
+checks six upstream SELECTs against their aggregate declarations
+and transition functions, including both forms of `newcnt`.
+
 The [temporary sequence replay](docs/corpus/typed-coverage-v0.37/2027-01-02-temporary-sequences/README.md)
 checks three SELECTs and two EXPLAINs with both fresh and exhausted
 counters in the active PostgreSQL session.

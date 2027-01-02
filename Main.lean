@@ -161,6 +161,7 @@ import SQLean.SuppliedIdentityMembership
 import SQLean.SuppliedLateralProjection
 import SQLean.SuppliedParallelCall
 import SQLean.SuppliedSequencePlan
+import SQLean.SuppliedAggregateSelect
 import SQLean.SuppliedExplainFilter
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
@@ -7314,6 +7315,11 @@ private def statementReportCore (options : Options) (level : Assurance.Level) (s
                     (some (cols.map contractColumnJson)) none true
                     (some (cols.map (·.collation.map CollationId.label))) (some AggregateContract.profileName)
                     RoutineContract.PolymorphicAggregateCalls.conditions (extraFields := [("sqlAggregate",c.report)])
+          if let some c := SuppliedAggregateSelect.check? schemaSource q then
+            return ← report level (if level == .declarative then "valid" else "checked")
+              (some [contractColumnJson c.output]) none true (some [none])
+              (some SuppliedAggregateSelect.profileName) SuppliedAggregateSelect.conditions
+              (extraFields := c.fields)
     if let some _ := UtilityAccess.fromSource? schemaSource statement then
       let refusal ← report level (if level == .declarative then "invalid" else "rejected") none
         (some ⟨"postgresql.25006","This statement requires a writable transaction"⟩)

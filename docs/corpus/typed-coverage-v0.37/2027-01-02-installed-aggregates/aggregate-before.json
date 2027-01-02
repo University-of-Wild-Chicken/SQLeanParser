@@ -1,0 +1,531 @@
+{
+  "baselineOnly": true,
+  "binarySha256": "44bcdee5975d9b9a9fe5ded82d48b84cf729fbebac61ec27792c4a5c911948a3",
+  "cohortSha256": "717b4dffe186f49d3ace78ee910cb29318b608e0bd4ef6c77e1a0de6b665fa2a",
+  "controls": {
+    "invalid": 6,
+    "unsupported": 29
+  },
+  "controlsSha256": "df78b5bb8e8996758a086cbf8772d0a9997259ba94250f8b32b05d71c735dbb7",
+  "declarationFile": "src/test/regress/sql/create_aggregate.sql",
+  "declarations": {
+    "6": [
+      "CREATE AGGREGATE newavg (\n   sfunc = int4_avg_accum, basetype = int4, stype = _int8,\n   finalfunc = int8_avg,\n   initcond1 = '{0,0}'\n);",
+      "CREATE AGGREGATE \"newavg\" (\"sfunc\" = \"int4_avg_accum\", \"basetype\" = \"int4\", \"stype\" = \"_int8\", \"finalfunc\" = \"int8_avg\", \"initcond1\" = '{0,0}');"
+    ],
+    "18": [
+      "CREATE AGGREGATE newsum (\n   sfunc1 = int4pl, basetype = int4, stype1 = int4,\n   initcond1 = '0'\n);",
+      "CREATE AGGREGATE \"newsum\" (\"sfunc1\" = \"int4pl\", \"basetype\" = \"int4\", \"stype1\" = \"int4\", \"initcond1\" = '0');"
+    ],
+    "24": [
+      "CREATE AGGREGATE newcnt (*) (\n   sfunc = int8inc, stype = int8,\n   initcond = '0', parallel = safe\n);",
+      "CREATE AGGREGATE \"newcnt\"(*) (\"sfunc\" = \"int8inc\", \"stype\" = \"int8\", \"initcond\" = '0', \"parallel\" = \"safe\");"
+    ],
+    "30": [
+      "CREATE AGGREGATE oldcnt (\n   sfunc = int8inc, basetype = 'ANY', stype = int8,\n   initcond = '0'\n);",
+      "CREATE AGGREGATE \"oldcnt\" (\"sfunc\" = \"int8inc\", \"basetype\" = 'ANY', \"stype\" = \"int8\", \"initcond\" = '0');"
+    ],
+    "36": [
+      "CREATE AGGREGATE newcnt (\"any\") (\n   sfunc = int8inc_any, stype = int8,\n   initcond = '0'\n);",
+      "CREATE AGGREGATE \"newcnt\"(\"any\") (\"sfunc\" = \"int8inc_any\", \"stype\" = \"int8\", \"initcond\" = '0');"
+    ],
+    "46": [
+      "create function sum3(int8,int8,int8) returns int8 as\n'select $1 + $2 + $3' language sql strict immutable;",
+      "CREATE FUNCTION \"sum3\"(\"int8\", \"int8\", \"int8\") RETURNS \"int8\" STRICT IMMUTABLE LANGUAGE sql AS 'SELECT (($1 + $2) + $3)';"
+    ],
+    "49": [
+      "create aggregate sum2(int8,int8) (\n   sfunc = sum3, stype = int8,\n   initcond = '0'\n);",
+      "CREATE AGGREGATE \"sum2\"(\"int8\", \"int8\") (\"sfunc\" = \"sum3\", \"stype\" = \"int8\", \"initcond\" = '0');"
+    ]
+  },
+  "directAssuranceChecks": 188,
+  "driverSha256": "d97b17dc6f748384aea6c3303e6b382a8aeff1fe810e8648fbc7279e809e65f4",
+  "forms": {
+    "7": [
+      "SELECT newavg(four) AS avg_1 FROM onek;",
+      "SELECT \"newavg\"(\"four\") AS \"avg_1\" FROM \"onek\";"
+    ],
+    "8": [
+      "SELECT newsum(four) AS sum_1500 FROM onek;",
+      "SELECT \"newsum\"(\"four\") AS \"sum_1500\" FROM \"onek\";"
+    ],
+    "9": [
+      "SELECT newcnt(four) AS cnt_1000 FROM onek;",
+      "SELECT \"newcnt\"(\"four\") AS \"cnt_1000\" FROM \"onek\";"
+    ],
+    "10": [
+      "SELECT newcnt(*) AS cnt_1000 FROM onek;",
+      "SELECT \"newcnt\"(*) AS \"cnt_1000\" FROM \"onek\";"
+    ],
+    "11": [
+      "SELECT oldcnt(*) AS cnt_1000 FROM onek;",
+      "SELECT \"oldcnt\"(*) AS \"cnt_1000\" FROM \"onek\";"
+    ],
+    "12": [
+      "SELECT sum2(q1,q2) FROM int8_tbl;",
+      "SELECT \"sum2\"(\"q1\", \"q2\") FROM \"int8_tbl\";"
+    ]
+  },
+  "indices": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "inputsSha256": "76ac719228806da7451e718621c6343bf6597f438646017d54bc24b703f5a7da",
+  "installed": {
+    "unsupported": 12
+  },
+  "installedSupport": [
+    "create function public.sum3(int8,int8,int8) returns int8 as\n'select $1 + $2 + $3' language sql strict immutable;",
+    "CREATE FUNCTION \"public\".\"sum3\"(\"int8\", \"int8\", \"int8\") RETURNS \"int8\" STRICT IMMUTABLE LANGUAGE sql AS 'SELECT (($1 + $2) + $3)';"
+  ],
+  "native": {
+    "7": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        1700,
+        "u",
+        "n",
+        0,
+        1016,
+        "{0,0}",
+        1964,
+        1963,
+        "pg_catalog",
+        "int4_avg_accum",
+        [
+          1016,
+          23
+        ],
+        1016,
+        true,
+        "i",
+        "f",
+        false,
+        "internal"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "avg_1",
+            1700,
+            -1
+          ]
+        ]
+      ],
+      "empty": null,
+      "seeded": 1
+    },
+    "8": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        23,
+        "u",
+        "n",
+        0,
+        23,
+        "0",
+        0,
+        177,
+        "pg_catalog",
+        "int4pl",
+        [
+          23,
+          23
+        ],
+        23,
+        true,
+        "i",
+        "f",
+        false,
+        "internal"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "sum_1500",
+            23,
+            -1
+          ]
+        ]
+      ],
+      "empty": 0,
+      "seeded": 2
+    },
+    "9": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        20,
+        "u",
+        "n",
+        0,
+        20,
+        "0",
+        0,
+        2804,
+        "pg_catalog",
+        "int8inc_any",
+        [
+          20,
+          2276
+        ],
+        20,
+        true,
+        "i",
+        "f",
+        false,
+        "internal"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "cnt_1000",
+            20,
+            -1
+          ]
+        ]
+      ],
+      "empty": 0,
+      "seeded": 2
+    },
+    "10": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        20,
+        "s",
+        "n",
+        0,
+        20,
+        "0",
+        0,
+        1219,
+        "pg_catalog",
+        "int8inc",
+        [
+          20
+        ],
+        20,
+        true,
+        "i",
+        "f",
+        false,
+        "internal"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "cnt_1000",
+            20,
+            -1
+          ]
+        ]
+      ],
+      "empty": 0,
+      "seeded": 3
+    },
+    "11": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        20,
+        "u",
+        "n",
+        0,
+        20,
+        "0",
+        0,
+        1219,
+        "pg_catalog",
+        "int8inc",
+        [
+          20
+        ],
+        20,
+        true,
+        "i",
+        "f",
+        false,
+        "internal"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "cnt_1000",
+            20,
+            -1
+          ]
+        ]
+      ],
+      "empty": 0,
+      "seeded": 3
+    },
+    "12": {
+      "catalog": [
+        "a",
+        false,
+        0,
+        20,
+        "u",
+        "n",
+        0,
+        20,
+        "0",
+        0,
+        null,
+        "public",
+        "sum3",
+        [
+          20,
+          20,
+          20
+        ],
+        20,
+        true,
+        "i",
+        "f",
+        false,
+        "sql"
+      ],
+      "descriptor": [
+        "00000",
+        [
+          [
+            "sum2",
+            20,
+            -1
+          ]
+        ]
+      ],
+      "empty": 0,
+      "seeded": 10
+    }
+  },
+  "nativeBoundaries": [
+    [
+      7,
+      "SELECT newavg(q1) FROM int8_tbl",
+      "42883"
+    ],
+    [
+      7,
+      "SELECT newavg(*) FROM onek",
+      "42883"
+    ],
+    [
+      8,
+      "SELECT newsum(q1) FROM int8_tbl",
+      "42883"
+    ],
+    [
+      9,
+      "SELECT newcnt(q1) FROM int8_tbl",
+      "00000"
+    ],
+    [
+      9,
+      "SELECT newcnt(*) FROM onek",
+      "42883"
+    ],
+    [
+      10,
+      "SELECT newcnt() FROM onek",
+      "42809"
+    ],
+    [
+      10,
+      "SELECT newcnt(four) FROM onek",
+      "42883"
+    ],
+    [
+      11,
+      "SELECT oldcnt(four) FROM onek",
+      "42883"
+    ],
+    [
+      11,
+      "SELECT oldcnt() FROM onek",
+      "42809"
+    ],
+    [
+      12,
+      "SELECT sum2(four,four) FROM onek",
+      "00000"
+    ],
+    [
+      12,
+      "SELECT sum2(q1) FROM int8_tbl",
+      "42883"
+    ]
+  ],
+  "nativeDescriptions": 92,
+  "nativeExecutions": 48,
+  "nativeSha256": "1bb58eb418b540ddbe268b71ff7ec08ab0774f3d115073944c9b2fd956361aae",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorReportsSha256": "3b34d9d05efe75d2ce5e98478a30327c648b8c8f07626c1924ed6761342ee30d",
+  "reportsSha256": "3b34d9d05efe75d2ce5e98478a30327c648b8c8f07626c1924ed6761342ee30d",
+  "schemaSha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "selectFile": "src/test/regress/sql/aggregates.sql",
+  "serverVersion": 160015,
+  "signatures": {
+    "7": {
+      "actualOids": [
+        23
+      ],
+      "finalOid": 1964,
+      "inputOids": [
+        23
+      ],
+      "name": "newavg",
+      "resultOid": 1700,
+      "schema": "public",
+      "star": false,
+      "stateOid": 1016,
+      "transitionName": [
+        "pg_catalog",
+        "int4_avg_accum"
+      ],
+      "transitionOid": 1963
+    },
+    "8": {
+      "actualOids": [
+        23
+      ],
+      "finalOid": 0,
+      "inputOids": [
+        23
+      ],
+      "name": "newsum",
+      "resultOid": 23,
+      "schema": "public",
+      "star": false,
+      "stateOid": 23,
+      "transitionName": [
+        "pg_catalog",
+        "int4pl"
+      ],
+      "transitionOid": 177
+    },
+    "9": {
+      "actualOids": [
+        23
+      ],
+      "finalOid": 0,
+      "inputOids": [
+        2276
+      ],
+      "name": "newcnt",
+      "resultOid": 20,
+      "schema": "public",
+      "star": false,
+      "stateOid": 20,
+      "transitionName": [
+        "pg_catalog",
+        "int8inc_any"
+      ],
+      "transitionOid": 2804
+    },
+    "10": {
+      "actualOids": [],
+      "finalOid": 0,
+      "inputOids": [],
+      "name": "newcnt",
+      "resultOid": 20,
+      "schema": "public",
+      "star": true,
+      "stateOid": 20,
+      "transitionName": [
+        "pg_catalog",
+        "int8inc"
+      ],
+      "transitionOid": 1219
+    },
+    "11": {
+      "actualOids": [],
+      "finalOid": 0,
+      "inputOids": [],
+      "name": "oldcnt",
+      "resultOid": 20,
+      "schema": "public",
+      "star": true,
+      "stateOid": 20,
+      "transitionName": [
+        "pg_catalog",
+        "int8inc"
+      ],
+      "transitionOid": 1219
+    },
+    "12": {
+      "actualOids": [
+        20,
+        20
+      ],
+      "finalOid": 0,
+      "inputOids": [
+        20,
+        20
+      ],
+      "name": "sum2",
+      "resultOid": 20,
+      "schema": "public",
+      "star": false,
+      "stateOid": 20,
+      "transitionName": [
+        "public",
+        "sum3"
+      ],
+      "transitionOid": null
+    }
+  },
+  "sites": [
+    [
+      7,
+      172,
+      6
+    ],
+    [
+      8,
+      173,
+      18
+    ],
+    [
+      9,
+      174,
+      36
+    ],
+    [
+      10,
+      175,
+      24
+    ],
+    [
+      11,
+      176,
+      30
+    ],
+    [
+      12,
+      177,
+      49
+    ]
+  ],
+  "syntaxSha256": "e8c908043c69287c9ba5e725ac04604e46cdecbb54361daa7778476850e245a3",
+  "typedChecks": 94
+}

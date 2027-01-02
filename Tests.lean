@@ -159,6 +159,7 @@ import Tests.SuppliedIdentityMembership
 import Tests.SuppliedLateralProjection
 import Tests.SuppliedParallelCall
 import Tests.SuppliedSequencePlan
+import Tests.SuppliedAggregateSelect
 import Tests.SuppliedExplainFilter
 import Tests.TableShapeFailures
 import Tests.SQLRowConstructor

@@ -15,6 +15,25 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 SELECT and EXPLAIN coverage with supplied objects
+
+The four replays below start from 27 distinct SELECTs and six
+EXPLAINs in the PostgreSQL regression suite. They settle 114
+previously unsupported cases with the required objects installed.
+A case counts one query in one supplied context. Different stored
+definitions and sequence states count separately, as do the SELECT
+children checked independently of their EXPLAINs. Reprinting the
+caller and checking both assurance levels do not multiply the count.
+The 14 standalone generic-plan corrections are separate.
+
+## January 2 installed aggregate calls
+
+The [aggregate replay](corpus/typed-coverage-v0.37/2027-01-02-installed-aggregates/README.md)
+checks six SELECTs with two renderings of the aggregate definitions.
+The 12 earlier deferrals gain descriptors and the 35 controls keep
+their earlier judgments. The aggregate's own signature determines
+the output. For example, `newsum(four)` returns int4.
+
 ## January 2 temporary sequence references
 
 The [sequence replay](corpus/typed-coverage-v0.37/2027-01-02-temporary-sequences/README.md)

@@ -120,6 +120,15 @@ and an explicitly empty public routine registry. It records OID 1574,
 the relation and the call site. The static report makes no prediction
 about the next sequence value or successor state.
 
+### SQL transition functions for aggregates
+
+The [installed aggregate contract](corpus/typed-coverage-v0.37/2027-01-02-installed-aggregates/README.md)
+checks the strict immutable SQL function used by `sum2` against
+three bigint arguments, the incoming state and two inputs.
+The declared aggregate and the caller must agree on argument,
+state and result types. Stock transition and final functions
+are identified by PostgreSQL OIDs.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`
