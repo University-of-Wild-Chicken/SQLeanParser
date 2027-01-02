@@ -157,6 +157,7 @@ import SQLean.SuppliedCursorCall
 import SQLean.SuppliedCursorLimit
 import SQLean.SuppliedExplain
 import SQLean.SuppliedIdentityPlan
+import SQLean.SuppliedIdentityMembership
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
 import SQLean.AggregateProjection
@@ -13428,6 +13429,11 @@ private def scopedStatementReport (options : Options) (level : Assurance.Level) 
           let target := reason.toOption.any (fun code =>
             ["function_signature","expanded.rejected","pg_scalar_operands","named_function_signature"].contains code)
           if target then
+            if let some c := SuppliedIdentityMembership.check? schema q then
+              return ← report level (if level == .declarative then "valid" else "checked")
+                (some [contractColumnJson c.column]) none true (some [none])
+                (some SuppliedIdentityMembership.profileName) SuppliedIdentityMembership.conditions
+                (extraFields := c.fields)
             if let some ⟨_,d⟩ := RoutineContract.RegisteredTargets.check? schema source q then
               return ← reportRegisteredTargets level d true
             if let some ⟨_,req,d⟩ := RoutineContract.RegisteredValues.check? schema source q then

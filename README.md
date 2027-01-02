@@ -35,6 +35,10 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [membership replay](docs/corpus/typed-coverage-v0.37/2027-01-02-identity-membership/README.md)
+derives the Boolean or NULL result of 15 upstream IN and NOT IN
+queries with their PL/pgSQL identity functions installed.
+
 The [routine DROP replay](docs/corpus/typed-coverage-v0.37/2027-01-02-stock-routine-drops/README.md)
 settles 64 additional signatures with an explicitly empty public
 routine registry. Of 354 upstream routine drops, 12 still need

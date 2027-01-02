@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 membership after a PL/pgSQL call
+
+The [membership comparison](corpus/typed-coverage-v0.37/2027-01-02-identity-membership/README.md)
+checks the two STABLE identity definitions from `expressions.sql`.
+With the helpers installed, 15 calls in IN and NOT IN expressions
+gain exact results. Four return TRUE, three return FALSE and eight
+return NULL. The bare table list and empty registry retain their
+earlier judgments. Text comparison requires a deterministic collation.
+
 ## January 2 routine removal by exact input types
 
 The [DROP comparison](corpus/typed-coverage-v0.37/2027-01-02-stock-routine-drops/README.md)

@@ -1,0 +1,122 @@
+{
+  "assuranceChecks": 380,
+  "before": false,
+  "binarySha256": "03ae454f9f0073fee902fb0f88b224eb95f6ebccc3769cb66e86cd5ec5e4ec55",
+  "controls": 50,
+  "controlsSha256": "b8ce6cc391a956f84323299d1baa8b05a7784055d7ca9bdfc2b82af99783267d",
+  "driverSha256": "6307f3c8831a48c3837591df0a493fc9885d8d7a174b5d89c43570169496ab21",
+  "extraQueries": 8,
+  "fixtureSha256": "74fe833c16e9f6faf297962bb8af947d00341c9d5a91b7c50dc3ad87ee8cd573",
+  "installedContexts": {
+    "int": 3,
+    "printed": 15,
+    "qualified": 23,
+    "reversed": 2,
+    "text": 2
+  },
+  "installedSha256": "f403c5bef55377af1b990d4c76e49752596f86e96a74dced9dfbdc8e89d57afe",
+  "nativeChecks": 230,
+  "nativeSha256": "dca5291e9c0ebbcb0b8be8b69cd2b4de11cac8dbe305a9863275e404e46063e5",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorSha256": "19d9a686c59ca0a3d0cac666444acb78300d11eae65059e990f606dd562348e3",
+  "resultCounts": {
+    "false": 3,
+    "null": 8,
+    "true": 4
+  },
+  "serverVersion": 160015,
+  "statements": [
+    {
+      "callee": "return_int_input",
+      "line": 118,
+      "negated": false,
+      "value": true
+    },
+    {
+      "callee": "return_int_input",
+      "line": 119,
+      "negated": false,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 120,
+      "negated": false,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 121,
+      "negated": false,
+      "value": true
+    },
+    {
+      "callee": "return_int_input",
+      "line": 122,
+      "negated": false,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 123,
+      "negated": false,
+      "value": null
+    },
+    {
+      "callee": "return_text_input",
+      "line": 124,
+      "negated": false,
+      "value": true
+    },
+    {
+      "callee": "return_int_input",
+      "line": 126,
+      "negated": true,
+      "value": false
+    },
+    {
+      "callee": "return_int_input",
+      "line": 127,
+      "negated": true,
+      "value": true
+    },
+    {
+      "callee": "return_int_input",
+      "line": 128,
+      "negated": true,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 129,
+      "negated": true,
+      "value": false
+    },
+    {
+      "callee": "return_int_input",
+      "line": 130,
+      "negated": true,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 131,
+      "negated": true,
+      "value": null
+    },
+    {
+      "callee": "return_int_input",
+      "line": 132,
+      "negated": true,
+      "value": null
+    },
+    {
+      "callee": "return_text_input",
+      "line": 133,
+      "negated": true,
+      "value": false
+    }
+  ],
+  "syntaxSha256": "a34a0a4c0a49168035cb625560b0df164ffcf6b26d5f4a26eb7b70d46ab376dd"
+}

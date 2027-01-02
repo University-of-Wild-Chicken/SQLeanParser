@@ -1,0 +1,688 @@
+{
+  "canonical": 571,
+  "closed": {
+    "changedIndices": [],
+    "current": {
+      "counts": {
+        "invalid": 120,
+        "unsupported": 7,
+        "valid": 445
+      },
+      "decisionsSha256": "f8c2cbd3622c4e9c7ab6f4905af90f470773509a1ed2ec473a9f4be974aed038",
+      "deferredByReason": {
+        "cast_type": 1,
+        "relation_alter.catalog": 4,
+        "rename.catalog": 2
+      },
+      "parserSha256": "03ae454f9f0073fee902fb0f88b224eb95f6ebccc3769cb66e86cd5ec5e4ec55"
+    },
+    "pending": [
+      {
+        "index": 30,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          283
+        ],
+        "sqlSha256": "0cdbea0e8f1037ab3bd5a25b1aaf56649c462c622fba83d361e2d49b94cad5b6"
+      },
+      {
+        "index": 31,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          285
+        ],
+        "sqlSha256": "bb3e810b618e98347326658c1962a01d5c9cc82880416e31009d8f753083ea8f"
+      },
+      {
+        "index": 32,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          288
+        ],
+        "sqlSha256": "f02fc8fa1d8c5013b80f3b3186448c0d66aa31ad5c670b5c9e955dbd9c54475a"
+      },
+      {
+        "index": 33,
+        "node": "RenameStmt",
+        "reason": "rename.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          289
+        ],
+        "sqlSha256": "7b87e252a039563ddc54f32fa6dedd4832c5f3e2fc3b7d138d30a94d1d2a22f8"
+      },
+      {
+        "index": 34,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          290
+        ],
+        "sqlSha256": "296fb1dceab91a0853f13ad3a1fd989181b67a6dc2637001f185b59e7917bb8a"
+      },
+      {
+        "index": 35,
+        "node": "RenameStmt",
+        "reason": "rename.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          295
+        ],
+        "sqlSha256": "86811858a12a3abecc5dddf63e95d252bb4d08e8f1ad039c057547c58aa3eaf2"
+      },
+      {
+        "index": 75,
+        "node": "ViewStmt",
+        "reason": "cast_type",
+        "source": [
+          "src/test/regress/sql/create_view.sql",
+          666
+        ],
+        "sqlSha256": "36df005d8e114ad5cb046454ab0d5399067fabd883c20d8c0c715ebdaa67e793"
+      }
+    ],
+    "pendingByNode": {
+      "AlterTableStmt": 4,
+      "RenameStmt": 2,
+      "ViewStmt": 1
+    },
+    "prior": {
+      "counts": {
+        "invalid": 120,
+        "unsupported": 7,
+        "valid": 445
+      },
+      "decisionsSha256": "f8c2cbd3622c4e9c7ab6f4905af90f470773509a1ed2ec473a9f4be974aed038",
+      "deferredByReason": {
+        "cast_type": 1,
+        "relation_alter.catalog": 4,
+        "rename.catalog": 2
+      },
+      "parserSha256": "1b9fdff4d984ac233e43b406d66cfc23a820a67cdda53a34adc65b7f9f4e3f79"
+    }
+  },
+  "inputSha256": "630bd28a2bcee90a2819a4a41a5125634997d0d9841f89187a8ac93f34bea4d1",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "scope": "All non-SelectStmt inputs from the accepted vendored population with a nine-table text match, shared snapshot without cursor state",
+  "statements": 572,
+  "tables": {
+    "changedIndices": [],
+    "current": {
+      "counts": {
+        "invalid": 89,
+        "unsupported": 51,
+        "valid": 432
+      },
+      "decisionsSha256": "ea3bdc13bfc4200375f399ce32ccf2857aa7c3d0ca7532f5b2551bd394a6b706",
+      "deferredByReason": {
+        "cast_type": 1,
+        "composite_field": 1,
+        "cursor_environment": 1,
+        "function_signature": 7,
+        "group_key": 1,
+        "named_function_signature": 1,
+        "plpgsql.creation_catalog": 15,
+        "relation_alter.catalog": 4,
+        "rename.catalog": 2,
+        "routine_drop.catalog": 1,
+        "routine_signature": 2,
+        "table_function_descriptor": 12,
+        "whole_row_reference": 3
+      },
+      "parserSha256": "03ae454f9f0073fee902fb0f88b224eb95f6ebccc3769cb66e86cd5ec5e4ec55"
+    },
+    "pending": [
+      {
+        "index": 25,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/aggregates.sql",
+          1248
+        ],
+        "sqlSha256": "39daac3715f1323d0adb681b7ec9e2359c8c6f99d409c259a4dcce3a4aefa8e6"
+      },
+      {
+        "index": 30,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          283
+        ],
+        "sqlSha256": "0cdbea0e8f1037ab3bd5a25b1aaf56649c462c622fba83d361e2d49b94cad5b6"
+      },
+      {
+        "index": 31,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          285
+        ],
+        "sqlSha256": "bb3e810b618e98347326658c1962a01d5c9cc82880416e31009d8f753083ea8f"
+      },
+      {
+        "index": 32,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          288
+        ],
+        "sqlSha256": "f02fc8fa1d8c5013b80f3b3186448c0d66aa31ad5c670b5c9e955dbd9c54475a"
+      },
+      {
+        "index": 33,
+        "node": "RenameStmt",
+        "reason": "rename.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          289
+        ],
+        "sqlSha256": "7b87e252a039563ddc54f32fa6dedd4832c5f3e2fc3b7d138d30a94d1d2a22f8"
+      },
+      {
+        "index": 34,
+        "node": "AlterTableStmt",
+        "reason": "relation_alter.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          290
+        ],
+        "sqlSha256": "296fb1dceab91a0853f13ad3a1fd989181b67a6dc2637001f185b59e7917bb8a"
+      },
+      {
+        "index": 35,
+        "node": "RenameStmt",
+        "reason": "rename.catalog",
+        "source": [
+          "src/test/regress/sql/alter_table.sql",
+          295
+        ],
+        "sqlSha256": "86811858a12a3abecc5dddf63e95d252bb4d08e8f1ad039c057547c58aa3eaf2"
+      },
+      {
+        "index": 75,
+        "node": "ViewStmt",
+        "reason": "cast_type",
+        "source": [
+          "src/test/regress/sql/create_view.sql",
+          666
+        ],
+        "sqlSha256": "36df005d8e114ad5cb046454ab0d5399067fabd883c20d8c0c715ebdaa67e793"
+      },
+      {
+        "index": 176,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1539
+        ],
+        "sqlSha256": "cbf39f3f4463309bb202d9dbebaa63210be4563c4327269c3a8093cdf70b55e0"
+      },
+      {
+        "index": 177,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1543
+        ],
+        "sqlSha256": "7a0dfc99cac49e7986ce80bb13e936da02b6d796e5099f3fdf6831950f0d48bf"
+      },
+      {
+        "index": 178,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1548
+        ],
+        "sqlSha256": "a9bc28a1f0e8aebceaf745db6e1370d8781609ed72ce211ecb6bc0f67ee058a7"
+      },
+      {
+        "index": 179,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1551
+        ],
+        "sqlSha256": "89c82583dea0683d4ed7f3f63508d7023e15aec3455b07699b983c840ceddbfd"
+      },
+      {
+        "index": 180,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1554
+        ],
+        "sqlSha256": "c6f8c26c747d87da6277362998a7cca4aca8b459ffb61803a637e2870cedc691"
+      },
+      {
+        "index": 181,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1557
+        ],
+        "sqlSha256": "214b0072eb031eaaaf5113945873d4449ca2c7bbe1babfc4c632005206ae5453"
+      },
+      {
+        "index": 182,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1560
+        ],
+        "sqlSha256": "ba6900dc507dc91e19abc29d3a2e4f1a516150dedaaa054a9048e1b602560e84"
+      },
+      {
+        "index": 183,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1563
+        ],
+        "sqlSha256": "e20b909be89f06e2268bb39909e1e022f5f32b3a57698379cf3aef8ac829a86f"
+      },
+      {
+        "index": 184,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1566
+        ],
+        "sqlSha256": "e51da34cd684e71f58330f58c49f8d3c4bb9f1bb1aad12796915d92844efef95"
+      },
+      {
+        "index": 185,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1570
+        ],
+        "sqlSha256": "9159301b84d99a72adedf1cbc1380b0726551a874141e4a4a81b259e3e0c02f7"
+      },
+      {
+        "index": 189,
+        "node": "ExplainStmt",
+        "reason": "composite_field",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1613
+        ],
+        "sqlSha256": "63e70e6112cb6d309fc7f57fbbe4f0916f585dde63a9309e5d30e7bb3082c09f"
+      },
+      {
+        "index": 190,
+        "node": "DropStmt",
+        "reason": "routine_drop.catalog",
+        "source": [
+          "src/test/regress/sql/join.sql",
+          1618
+        ],
+        "sqlSha256": "b3e758bb908827f6ed26391b85641558530b450f977de87b7bf13330d2ce2cac"
+      },
+      {
+        "index": 300,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/limit.sql",
+          102
+        ],
+        "sqlSha256": "560a24e41129cbecfb32c2b4b25996aa0e24e3896e3eb63b25eae83b30e2dc22"
+      },
+      {
+        "index": 301,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/limit.sql",
+          111
+        ],
+        "sqlSha256": "9dfd1c97a03f338bb6000a75ac9182c08e18d7f786540bbee9a350a13cbcf06f"
+      },
+      {
+        "index": 318,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/misc_functions.sql",
+          199
+        ],
+        "sqlSha256": "471adf8fdf11aa76b56bff567303fcd6f82e7923d90d74109eae887fa3a801a2"
+      },
+      {
+        "index": 319,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/misc_functions.sql",
+          221
+        ],
+        "sqlSha256": "8d154bdea9c103aafee8d4816a8b5b2c95ee47896207331374be8140f8cff2af"
+      },
+      {
+        "index": 320,
+        "node": "ExplainStmt",
+        "reason": "table_function_descriptor",
+        "source": [
+          "src/test/regress/sql/misc_functions.sql",
+          224
+        ],
+        "sqlSha256": "a9e81a9592613f12850b4b34702bda27565555ec241a9f7956849376e4f126af"
+      },
+      {
+        "index": 334,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2020
+        ],
+        "sqlSha256": "c1745423fc52dc9c636845af7a3b797fdea101334f8005a114006ed9634929fc"
+      },
+      {
+        "index": 335,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2030
+        ],
+        "sqlSha256": "e0fd87711bbd503d30af2e4e27c6a995eb6f93e20605e1774bba9c0a2501dd6c"
+      },
+      {
+        "index": 336,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2041
+        ],
+        "sqlSha256": "9fc16a8b14c8c3ccf6417b9cb7368e654e0bff6fe07e0f490e9a2d7016f5e1a0"
+      },
+      {
+        "index": 337,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2053
+        ],
+        "sqlSha256": "bbe144b90feeec7b99f5e6eb0d3383e3ba5aaad92a63c7a13f7ff38a82560456"
+      },
+      {
+        "index": 338,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2067
+        ],
+        "sqlSha256": "2c6e0f9e436109a47bebf354f276acaabb0838a31c29810e17515a289144e724"
+      },
+      {
+        "index": 339,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2291
+        ],
+        "sqlSha256": "fb19cf3546c7e4391a84deae825c88b7a88430866a55e2d5431c843f597153c4"
+      },
+      {
+        "index": 340,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2711
+        ],
+        "sqlSha256": "c39569f45728850ebb4185557fc14adabfbc2f75ecba464802cd476bf6967ffb"
+      },
+      {
+        "index": 341,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2728
+        ],
+        "sqlSha256": "2c6602e5810071c63746dcc1ccca8332ff03f6bb519a09406dbc7a02b2255b56"
+      },
+      {
+        "index": 342,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2745
+        ],
+        "sqlSha256": "3808373eb33b90d14cf211955f64e91581552aec3ab67991d93187b9ba4ba03f"
+      },
+      {
+        "index": 343,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2762
+        ],
+        "sqlSha256": "a7c7b7745ec1187852acb4a20c12440e119d8a42b224ab464b7b94315f762a0e"
+      },
+      {
+        "index": 344,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          2779
+        ],
+        "sqlSha256": "47f1281e683d0bfde5fab9a493e6affb0c8de6f03928e418a7a7112a4431e3e6"
+      },
+      {
+        "index": 345,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          3881
+        ],
+        "sqlSha256": "e04eb957dffa8dc2280accd8016209d91389d0534217a33831397d8d0de14b56"
+      },
+      {
+        "index": 346,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          3893
+        ],
+        "sqlSha256": "5607b1a048370030e2941ce11c71e741f44dbc9abccffb65024249c8dd586784"
+      },
+      {
+        "index": 347,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/plpgsql.sql",
+          3906
+        ],
+        "sqlSha256": "3567086df28a8416bf52407f9d4942580bf9b12be8b0dbb17cad91bdd6b3d8c9"
+      },
+      {
+        "index": 348,
+        "node": "ViewStmt",
+        "reason": "named_function_signature",
+        "source": [
+          "src/test/regress/sql/polymorphism.sql",
+          988
+        ],
+        "sqlSha256": "bf07d3959532c99007de793ac5db4b19751999ca0df6972092dbf197925568bd"
+      },
+      {
+        "index": 385,
+        "node": "DeclareCursorStmt",
+        "reason": "cursor_environment",
+        "source": [
+          "src/test/regress/sql/portals.sql",
+          563
+        ],
+        "sqlSha256": "d0b2f744e0b94ec6aa119fbabdf4fa9c0b2e170d1cd73b3d499b63df5f5749b0"
+      },
+      {
+        "index": 405,
+        "node": "ExplainStmt",
+        "reason": "whole_row_reference",
+        "source": [
+          "src/test/regress/sql/rangefuncs.sql",
+          768
+        ],
+        "sqlSha256": "3bd67dddf5f7e3e606e33b4c35a64cddecf88dd02892a15b1ee5c64d746ed5e7"
+      },
+      {
+        "index": 406,
+        "node": "CreateFunctionStmt",
+        "reason": "routine_signature",
+        "source": [
+          "src/test/regress/sql/rangefuncs.sql",
+          773
+        ],
+        "sqlSha256": "714a89e4540d531965e0dbcc97bc0f063fc981a95eb1167316a98c70e7407a5c"
+      },
+      {
+        "index": 407,
+        "node": "ExplainStmt",
+        "reason": "whole_row_reference",
+        "source": [
+          "src/test/regress/sql/rangefuncs.sql",
+          777
+        ],
+        "sqlSha256": "a786baaf76aadd8e15b7eff942d8bfa84952796ed97ff92ef932f4f78f5b046c"
+      },
+      {
+        "index": 408,
+        "node": "CreateFunctionStmt",
+        "reason": "routine_signature",
+        "source": [
+          "src/test/regress/sql/rangefuncs.sql",
+          784
+        ],
+        "sqlSha256": "8b546ce5cd2b1f1144466e4509f54c4b2549f8109af7322926e7f5b60c68d4be"
+      },
+      {
+        "index": 409,
+        "node": "ExplainStmt",
+        "reason": "whole_row_reference",
+        "source": [
+          "src/test/regress/sql/rangefuncs.sql",
+          788
+        ],
+        "sqlSha256": "bf8ef4327c5345305faaa048f0f7a2abd6740fa0fd7aa0b9f54dbb20599a0015"
+      },
+      {
+        "index": 438,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/select_distinct.sql",
+          138
+        ],
+        "sqlSha256": "21b57f79d2e39856e5e11092f3940ad34730acb907d7c7bacea7b2b146eea51d"
+      },
+      {
+        "index": 449,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/select_parallel.sql",
+          83
+        ],
+        "sqlSha256": "8651bda831ca6bd8be7c4ad8410a5446886463f9ff5cd7223f8ae841d9e0a996"
+      },
+      {
+        "index": 452,
+        "node": "ExplainStmt",
+        "reason": "group_key",
+        "source": [
+          "src/test/regress/sql/select_parallel.sql",
+          97
+        ],
+        "sqlSha256": "290ad197e909a6ec1f9f784f460778f19aab507568f6d7676a808609943fee7d"
+      },
+      {
+        "index": 469,
+        "node": "CreateFunctionStmt",
+        "reason": "plpgsql.creation_catalog",
+        "source": [
+          "src/test/regress/sql/select_parallel.sql",
+          224
+        ],
+        "sqlSha256": "0865a499ad5d1fe06c4551ef58f3446d6796b4b4ef97b87eee562cd94e77f301"
+      },
+      {
+        "index": 472,
+        "node": "ExplainStmt",
+        "reason": "function_signature",
+        "source": [
+          "src/test/regress/sql/select_parallel.sql",
+          277
+        ],
+        "sqlSha256": "95ff76856f7b9c11bbc4e956a5275a6347810c49ec07b6f606a8b541ee336594"
+      }
+    ],
+    "pendingByNode": {
+      "AlterTableStmt": 4,
+      "CreateFunctionStmt": 17,
+      "DeclareCursorStmt": 1,
+      "DropStmt": 1,
+      "ExplainStmt": 24,
+      "RenameStmt": 2,
+      "ViewStmt": 2
+    },
+    "prior": {
+      "counts": {
+        "invalid": 89,
+        "unsupported": 51,
+        "valid": 432
+      },
+      "decisionsSha256": "ea3bdc13bfc4200375f399ce32ccf2857aa7c3d0ca7532f5b2551bd394a6b706",
+      "deferredByReason": {
+        "cast_type": 1,
+        "composite_field": 1,
+        "cursor_environment": 1,
+        "function_signature": 7,
+        "group_key": 1,
+        "named_function_signature": 1,
+        "plpgsql.creation_catalog": 15,
+        "relation_alter.catalog": 4,
+        "rename.catalog": 2,
+        "routine_drop.catalog": 1,
+        "routine_signature": 2,
+        "table_function_descriptor": 12,
+        "whole_row_reference": 3
+      },
+      "parserSha256": "1b9fdff4d984ac233e43b406d66cfc23a820a67cdda53a34adc65b7f9f4e3f79"
+    }
+  }
+}
