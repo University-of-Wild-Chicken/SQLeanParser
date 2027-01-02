@@ -1,0 +1,364 @@
+{
+  "baselineOnly": false,
+  "binarySha256": "44bcdee5975d9b9a9fe5ded82d48b84cf729fbebac61ec27792c4a5c911948a3",
+  "controls": {
+    "invalid": 6,
+    "unsupported": 27
+  },
+  "controlsSha256": "9a8ae10977e24a1681161bdef05fbfe89267e2c449f4f6578abe72323d469dfb",
+  "declarations": [
+    "create temp sequence testseq;",
+    "create temp sequence ts1;"
+  ],
+  "directAssuranceChecks": 172,
+  "driverSha256": "53af86a58fc033a1d5783075b3d9d4589388ebe07fa2d6f7524572e0eecde1bc",
+  "explainSha256": "2bff05cb4775e321e7cf667717e658f2a91c8a32a78c22e332cc32a782b2941c",
+  "formsSha256": "fdc3ee3e1c719287f9197a9501db4933d966b68863cca4e32814e84a7b80d804",
+  "indices": [
+    263,
+    264,
+    401,
+    300,
+    301
+  ],
+  "installed": {
+    "exhausted": {
+      "valid": 5
+    },
+    "fresh": {
+      "valid": 5
+    }
+  },
+  "native": {
+    "descriptors": [
+      [
+        "00000",
+        [
+          [
+            "unique1",
+            23,
+            -1
+          ],
+          [
+            "unique2",
+            23,
+            -1
+          ],
+          [
+            "nextval",
+            20,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "unique1",
+            23,
+            -1
+          ],
+          [
+            "unique2",
+            23,
+            -1
+          ],
+          [
+            "nextval",
+            20,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "ten",
+            23,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ]
+    ],
+    "exhausted": "2200H",
+    "missing": "42P01",
+    "runtime": {
+      "counters": [
+        [
+          6,
+          true
+        ],
+        [
+          2,
+          true
+        ]
+      ],
+      "rows": [
+        [
+          [
+            5,
+            7,
+            1
+          ],
+          [
+            6,
+            9,
+            2
+          ],
+          [
+            2,
+            11,
+            3
+          ]
+        ],
+        [
+          [
+            6,
+            9,
+            4
+          ],
+          [
+            2,
+            11,
+            5
+          ],
+          [
+            5,
+            7,
+            6
+          ]
+        ],
+        [
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ]
+      ]
+    },
+    "shadowed": [
+      "00000",
+      [
+        [
+          "unique1",
+          23,
+          -1
+        ],
+        [
+          "unique2",
+          23,
+          -1
+        ],
+        [
+          "nextval",
+          23,
+          -1
+        ]
+      ]
+    ]
+  },
+  "nativeDescriptions": 32,
+  "nativePlans": 8,
+  "nativeSha256": "8ab342e167a087d85ec6830670052266d2296267ac799e8b228a30fd606b585b",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "prior": {
+    "binarySha256": "b8c290be4edb2705b6d35a1fdd8a9e6cab1aa9a5201fd6694fbae5386d49fe8d",
+    "controls": {
+      "invalid": 6,
+      "unsupported": 27
+    },
+    "controlsSha256": "9a8ae10977e24a1681161bdef05fbfe89267e2c449f4f6578abe72323d469dfb",
+    "directAssuranceChecks": 172,
+    "installed": {
+      "exhausted": {
+        "unsupported": 5
+      },
+      "fresh": {
+        "unsupported": 5
+      }
+    },
+    "reportsSha256": "a8eea2994d702750bf2b2fe390ffee96c8b1295b7febe43bc79408a1629c4804",
+    "typedChecks": 86
+  },
+  "priorReportsSha256": "a8eea2994d702750bf2b2fe390ffee96c8b1295b7febe43bc79408a1629c4804",
+  "reportsSha256": "b9be3a4f0d1adb38c94c0f9a69431f79955b19726f6271c9c2f93b6db591eae6",
+  "runtimeQueries": 14,
+  "schemaSha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "sequenceStates": {
+    "exhausted": {
+      "actor": "sqlean_test",
+      "closedNames": [
+        "testseq",
+        "ts1"
+      ],
+      "createSchemas": [
+        "public"
+      ],
+      "defaultAclSchemas": [],
+      "entries": [
+        {
+          "id": {
+            "name": "testseq",
+            "schema": "pg_temp_3"
+          },
+          "identity": false,
+          "ownedBy": null,
+          "owner": "sqlean_test",
+          "params": {
+            "cache": 1,
+            "called": true,
+            "cycle": false,
+            "increment": 1,
+            "last": 9223372036854775807,
+            "max": 9223372036854775807,
+            "min": 1,
+            "start": 1,
+            "type": "bigint"
+          },
+          "persistence": "t"
+        },
+        {
+          "id": {
+            "name": "ts1",
+            "schema": "pg_temp_3"
+          },
+          "identity": false,
+          "ownedBy": null,
+          "owner": "sqlean_test",
+          "params": {
+            "cache": 1,
+            "called": true,
+            "cycle": false,
+            "increment": 1,
+            "last": 9223372036854775807,
+            "max": 9223372036854775807,
+            "min": 1,
+            "start": 1,
+            "type": "bigint"
+          },
+          "persistence": "t"
+        }
+      ],
+      "tables": [],
+      "tempNamespace": "pg_temp_3",
+      "tempPrivilege": true,
+      "usageSchemas": [
+        "pg_temp_3",
+        "public"
+      ]
+    },
+    "fresh": {
+      "actor": "sqlean_test",
+      "closedNames": [
+        "testseq",
+        "ts1"
+      ],
+      "createSchemas": [
+        "public"
+      ],
+      "defaultAclSchemas": [],
+      "entries": [
+        {
+          "id": {
+            "name": "testseq",
+            "schema": "pg_temp_3"
+          },
+          "identity": false,
+          "ownedBy": null,
+          "owner": "sqlean_test",
+          "params": {
+            "cache": 1,
+            "called": false,
+            "cycle": false,
+            "increment": 1,
+            "last": 1,
+            "max": 9223372036854775807,
+            "min": 1,
+            "start": 1,
+            "type": "bigint"
+          },
+          "persistence": "t"
+        },
+        {
+          "id": {
+            "name": "ts1",
+            "schema": "pg_temp_3"
+          },
+          "identity": false,
+          "ownedBy": null,
+          "owner": "sqlean_test",
+          "params": {
+            "cache": 1,
+            "called": false,
+            "cycle": false,
+            "increment": 1,
+            "last": 1,
+            "max": 9223372036854775807,
+            "min": 1,
+            "start": 1,
+            "type": "bigint"
+          },
+          "persistence": "t"
+        }
+      ],
+      "tables": [],
+      "tempNamespace": "pg_temp_3",
+      "tempPrivilege": true,
+      "usageSchemas": [
+        "pg_temp_3",
+        "public"
+      ]
+    }
+  },
+  "serverVersion": 160015,
+  "sites": [
+    [
+      "src/test/regress/sql/limit.sql",
+      106
+    ],
+    [
+      "src/test/regress/sql/limit.sql",
+      115
+    ],
+    [
+      "src/test/regress/sql/subselect.sql",
+      785
+    ],
+    [
+      "src/test/regress/sql/limit.sql",
+      102
+    ],
+    [
+      "src/test/regress/sql/limit.sql",
+      111
+    ]
+  ],
+  "statementsSha256": "717b4dffe186f49d3ace78ee910cb29318b608e0bd4ef6c77e1a0de6b665fa2a",
+  "syntaxSha256": "11ffb8bb6468b831192bb89fe8a2b400c3e0eb4c97b6a6815f99e74c5b9c754f",
+  "typedChecks": 86
+}

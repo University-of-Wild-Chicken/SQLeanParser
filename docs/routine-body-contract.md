@@ -112,6 +112,14 @@ an incompatible pair of EXPLAIN options at cursor open. The SELECT
 itself still has a valid result descriptor. No other execution
 success or particular plan contents are implied.
 
+### Stock nextval on temporary sequences
+
+The [sequence binding contract](corpus/typed-coverage-v0.37/2027-01-02-temporary-sequences/README.md)
+requires the active temporary schema, an installed standalone sequence
+and an explicitly empty public routine registry. It records OID 1574,
+the relation and the call site. The static report makes no prediction
+about the next sequence value or successor state.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`

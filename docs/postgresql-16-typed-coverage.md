@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 temporary sequence references
+
+The [sequence replay](corpus/typed-coverage-v0.37/2027-01-02-temporary-sequences/README.md)
+resolves `nextval` in a SELECT target or a predicate using a supplied
+temporary namespace, sequence inventory and empty public routine
+registry. The five upstream statements receive descriptors with both
+fresh and exhausted counters. Execution can still raise `2200H`.
+All 33 controls retain their prior results.
+
 ## January 2 installed plan filters and generic plans
 
 The [filter replay](corpus/typed-coverage-v0.37/2027-01-02-explain-filters/README.md)

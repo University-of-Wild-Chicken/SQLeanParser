@@ -843,6 +843,7 @@ jobs:
           python3 scripts/check_regression_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-explain.json
           python3 scripts/check_installed_identity_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-identity-explain.json
           python3 scripts/check_parallel_function_plans_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/parallel-function-plans.json
+          python3 scripts/check_supplied_sequence_plan_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-sequence-plan.json
           python3 scripts/check_supplied_lateral_projection_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-lateral-projection.json
           python3 scripts/check_installed_explain_filters_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-explain-filters.json
           python3 scripts/check_identity_membership_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/identity-membership.json

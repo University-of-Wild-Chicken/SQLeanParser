@@ -160,6 +160,7 @@ import SQLean.SuppliedIdentityPlan
 import SQLean.SuppliedIdentityMembership
 import SQLean.SuppliedLateralProjection
 import SQLean.SuppliedParallelCall
+import SQLean.SuppliedSequencePlan
 import SQLean.SuppliedExplainFilter
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
@@ -13420,6 +13421,13 @@ private def scopedStatementReport (options : Options) (level : Assurance.Level) 
                   (some [contractColumnJson col]) none true (some [col.collation.map CollationId.label])
                   (some SuppliedExplainFilter.profileName) SuppliedExplainFilter.conditions
                   (extraFields := c.fields)
+            if reason.toOption.any (["function_signature","expanded.rejected"].contains ·) then
+              if let some c := SuppliedSequencePlan.check? schema q then
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some (c.output.map contractColumnJson)) none true
+                  (some (c.output.map (·.collation.map CollationId.label)))
+                  (some SuppliedSequencePlan.profileName) SuppliedSequencePlan.conditions
+                  (extraFields := c.fields)
             if reason.toOption.any (["function_signature","group_key","expanded.rejected"].contains ·) then
               if let some c := SuppliedParallelCall.check? schema q then
                 let cols := c.descriptor.output
@@ -13822,6 +13830,10 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
           (some InitialCatalog.SystemRelations.profileName) SuppliedInformation.conditions
           (extraFields := [("sqlOutputTypes",toJson types)])
   | .explain opts q =>
+    if reason.any (["function_signature","expanded.rejected"].contains ·) then
+      if let some c := SuppliedSequencePlan.plan? schema opts q then
+        return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
+          SuppliedSequencePlan.conditions c.fields
     if reason.any (["function_signature","group_key","expanded.rejected"].contains ·) then
       if let some c := SuppliedParallelCall.plan? schema opts q then
         return ← reportExplainedQuery level [⟨"QUERY PLAN",ExplainContract.resultType opts,false⟩]
