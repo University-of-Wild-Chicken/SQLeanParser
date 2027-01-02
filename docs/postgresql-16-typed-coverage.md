@@ -15,6 +15,16 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 installed plan filters and generic plans
+
+The [filter replay](corpus/typed-coverage-v0.37/2027-01-02-explain-filters/README.md)
+covers 18 upstream SELECTs in 72 installed contexts. Each caller
+gets a descriptor, including a call whose dynamic command fails
+at execution with `22023`. In a separate standalone EXPLAIN replay,
+the checker now infers int4 for `$1` in 14 cases previously rejected
+for lacking a parameter binding. The two replays preserve 46 and
+42 controls respectively.
+
 ## January 2 parallel declarations on PL/pgSQL functions
 
 The [parallel function replay](corpus/typed-coverage-v0.37/2027-01-02-parallel-functions/README.md)

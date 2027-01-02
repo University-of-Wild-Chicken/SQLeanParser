@@ -47,6 +47,10 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [installed plan filters](docs/corpus/typed-coverage-v0.37/2027-01-02-explain-filters/README.md)
+check 18 SELECTs and the commands inside three PL/pgSQL helpers.
+They also cover int4 inference for a generic plan's parameter.
+
 The [parallel function replay](docs/corpus/typed-coverage-v0.37/2027-01-02-parallel-functions/README.md)
 checks four upstream EXPLAIN statements and their SELECT children
 with the PL/pgSQL functions installed at each source location.

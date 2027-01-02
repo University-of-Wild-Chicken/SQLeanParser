@@ -1,0 +1,952 @@
+{
+  "arrayTypeNative": [
+    [
+      [
+        "22P02",
+        null
+      ],
+      null
+    ]
+  ],
+  "arrayTypeReports": [
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ]
+  ],
+  "baselineOnly": true,
+  "binarySha256": "2bf4cb78b10ccdcb6db045e1a67f1d5b72d7e585be5df185fcc3317c9838cefb",
+  "commandsSha256": "204faa52f6982e0db0433a515c0c0ac6b1605f9d970aceba7bbbaafce7c48834",
+  "contexts": 118,
+  "controls": 46,
+  "directAssuranceChecks": 472,
+  "driverSha256": "312ce0f8eee30bae23714e4a51ff4d0029de942137c4011526c6f6f137c66de8",
+  "embedded": [
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            142,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            114,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            114,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            114,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "22023"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            114,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "QUERY PLAN",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ]
+  ],
+  "formsSha256": "717b4dffe186f49d3ace78ee910cb29318b608e0bd4ef6c77e1a0de6b665fa2a",
+  "indices": [
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    272,
+    274,
+    276
+  ],
+  "inputsSha256": "55fe25fb955cfce685851f49456e8a13206c2eaf8f7482c0dfd99114fe1b0e94",
+  "installed": {
+    "unsupported": 72
+  },
+  "native": [
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "OK",
+            16,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "?column?",
+            3802,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "22023"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "jsonb_pretty",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_filter",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_memoize",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_memoize",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ],
+    [
+      [
+        "00000",
+        [
+          [
+            "explain_memoize",
+            25,
+            -1
+          ]
+        ]
+      ],
+      "00000"
+    ]
+  ],
+  "nativeCallerChecks": 236,
+  "nativeEmbeddedChecks": 18,
+  "nativeSha256": "ea1239f88eb3fa445c8a7af8a24d00860ba73b4489e56a780417ba5994089b12",
+  "originalPriorSha256": "c0c2b4790d9984bb968d25f211eca7c8b6e437ed72d9f27719c8c1fb5583bf64",
+  "originalRetainedSha256": "06e42575f5a971a2bb0b1bba5b26be9c46fd29e89804cfa600825ff3893a30ea",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": null,
+  "priorSha256": "ce32aaa024a52725ab7bc637c91ca602ad8c6192280ba11662f94133741ff095",
+  "qualifiedReports": [
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "table_function_descriptor",
+          "message": "Require a resolved positional table function and concrete result descriptor"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "table_function_descriptor",
+          "message": "Require a resolved positional table function and concrete result descriptor"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "JSON extraction requires exact scalar overload resolution; use the independent contract tier"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ],
+    [
+      {
+        "assurance": "declarative",
+        "diagnostic": {
+          "code": "function_signature",
+          "message": "User-defined functions and other built-ins require a separate signature profile"
+        },
+        "evidence": "none",
+        "profile": "sqlean-basic-select-v0.37",
+        "status": "unsupported"
+      },
+      {
+        "assurance": "executable",
+        "diagnostic": {
+          "code": "expanded.rejected",
+          "message": "unsupported scalar function/conditional signature"
+        },
+        "evidence": "none",
+        "profile": "sqlean-expanded-v0",
+        "status": "rejected"
+      }
+    ]
+  ],
+  "reportsSha256": "ce32aaa024a52725ab7bc637c91ca602ad8c6192280ba11662f94133741ff095",
+  "retainedSha256": "5706f8784750d1d3ed6bd08e7f38bbbff3252b31e884193f40cf8a6738d7e112",
+  "schemaSha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "serverVersion": 160015,
+  "syntaxSha256": "f56b8ec2b926f2d196b943547d5f0622a1a8434c03e268761cb5a7ccd3db8f1d",
+  "typedChecks": 242
+}

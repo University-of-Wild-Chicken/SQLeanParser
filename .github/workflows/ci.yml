@@ -844,6 +844,7 @@ jobs:
           python3 scripts/check_installed_identity_explain_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-identity-explain.json
           python3 scripts/check_parallel_function_plans_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/parallel-function-plans.json
           python3 scripts/check_supplied_lateral_projection_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-lateral-projection.json
+          python3 scripts/check_installed_explain_filters_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/installed-explain-filters.json
           python3 scripts/check_identity_membership_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/identity-membership.json
           python3 scripts/check_regression_tables_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/regression-tables.json
           python3 scripts/check_supplied_join_record_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --regression-report .lake/regression-tables.json --report-json .lake/supplied-join-record.json
@@ -1592,6 +1593,8 @@ jobs:
 
       - name: Verify EXPLAIN options and PostgreSQL result descriptors
         run: python3 scripts/check_explain_cli.py --local-bin /usr/lib/postgresql/16/bin
+      - name: Compare supplied GENERIC_PLAN parameter inference on PostgreSQL 16
+        run: python3 scripts/check_supplied_generic_explain_cli.py --binary .lake/build/bin/sqlean --local-bin /usr/lib/postgresql/16/bin
       - name: Check EXPLAIN child descriptors and effects
         run: python3 scripts/check_explain_children_cli.py --local-bin /usr/lib/postgresql/16/bin
       - name: Verify set-operation contracts and native observations

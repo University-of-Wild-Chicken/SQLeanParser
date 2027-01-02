@@ -1314,7 +1314,9 @@ private def filterAssignments (src : Name) : Nat → PLProgram → Bool
   | fuel+1, .assign n e next => src == n && filterAssignment src e && filterAssignments src fuel next
   | _, _ => false
 
-private def filterLoop (src : Name) (flag : Option Name) : Nat → PLProgram → Bool
+/-- A text cursor loop that filters or replaces lines before RETURN NEXT.
+The caller checks the local declarations and the cursor expression. -/
+def filterLoop (src : Name) (flag : Option Name) : Nat → PLProgram → Bool
   | 0, _ => false
   | _+1, .returnNext (.column none n none) .done => src == n
   | fuel+1, .assign n e next => src == n && filterAssignment src e && filterLoop src flag fuel next

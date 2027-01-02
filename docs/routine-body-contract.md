@@ -101,6 +101,17 @@ the function, argument and result OIDs, safety declaration, addend
 and query shape. The certificate describes the caller's output.
 Whether the planner starts parallel workers remains external.
 
+### Plan filters in PL/pgSQL
+
+For the [installed filters](corpus/typed-coverage-v0.37/2027-01-02-explain-filters/README.md),
+`explainFilter.embedded` is the exact SQL string the cursor opens.
+The caller certificate checks the selected declaration, loop and
+return shape. It handles text output, a Boolean-controlled filter
+and a JSONB accumulator. An `executionSqlstate` of `22023` records
+an incompatible pair of EXPLAIN options at cursor open. The SELECT
+itself still has a valid result descriptor. No other execution
+success or particular plan contents are implied.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`

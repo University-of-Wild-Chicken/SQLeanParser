@@ -160,6 +160,7 @@ import SQLean.SuppliedIdentityPlan
 import SQLean.SuppliedIdentityMembership
 import SQLean.SuppliedLateralProjection
 import SQLean.SuppliedParallelCall
+import SQLean.SuppliedExplainFilter
 import SQLean.SuppliedPlanDestination
 import SQLean.PrivilegeCall.Checker
 import SQLean.AggregateProjection
@@ -13412,6 +13413,13 @@ private def scopedStatementReport (options : Options) (level : Assurance.Level) 
           if (reply.exitCode == 3 || level == .executable) && (routineOnly || reason.toOption.any (fun code =>
               ["function_signature","pg_scalar_operands","named_function_signature","whole_row_reference",
                "window.declarations","table_function_descriptor","expanded.rejected"].contains code)) then
+            if reason.toOption.any (["function_signature","table_function_descriptor","expanded.rejected"].contains ·) then
+              if let some c := SuppliedExplainFilter.check? schema q then
+                let col := c.site.output
+                return ← report level (if level == .declarative then "valid" else "checked")
+                  (some [contractColumnJson col]) none true (some [col.collation.map CollationId.label])
+                  (some SuppliedExplainFilter.profileName) SuppliedExplainFilter.conditions
+                  (extraFields := c.fields)
             if reason.toOption.any (["function_signature","group_key","expanded.rejected"].contains ·) then
               if let some c := SuppliedParallelCall.check? schema q then
                 let cols := c.descriptor.output
@@ -13671,6 +13679,14 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
         | return reply
       return ← emptyVariablesBody options level source r schema reply
   let reason := (reply.result.getObjVal? "diagnostic" >>= (·.getObjValAs? String "code")).toOption
+  if let .explain opts q := statement then
+    if Advanced.explainFlag opts .genericPlan &&
+        reason.any (["parameter_binding","expanded.rejected"].contains ·) then
+      let some schema ← if schemaInput.isNone then options.schemaFile.mapM IO.FS.readFile else pure schemaInput
+        | return reply
+      if let some c := SuppliedGenericExplain.check? schema opts q then
+        return ← reportExplainedQuery level c.result.plan.output []
+          [("inferredParameterOids",toJson ([23] : List Nat))]
   if let .view cmd := statement then
     if (reply.exitCode == 3 && reason == some "cast_type") ||
         (level == .executable && reason == some "expanded.rejected") then
