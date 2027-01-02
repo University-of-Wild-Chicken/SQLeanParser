@@ -35,6 +35,12 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [routine DROP replay](docs/corpus/typed-coverage-v0.37/2027-01-02-stock-routine-drops/README.md)
+settles 64 additional signatures with an explicitly empty public
+routine registry. Of 354 upstream routine drops, 12 still need
+type or schema facts with an empty table list. A separate replay
+supplies those facts and checks the resulting decisions.
+
 The [grouped join replay](docs/corpus/typed-coverage-v0.37/2027-01-02-joined-records/README.md)
 checks the type and fields of an aliased join row in 18 generated
 INNER and RIGHT JOIN cases. The two upstream LEFT JOIN queries

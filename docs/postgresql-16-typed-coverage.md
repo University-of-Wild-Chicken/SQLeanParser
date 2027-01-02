@@ -15,6 +15,21 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 routine removal by exact input types
+
+The [DROP comparison](corpus/typed-coverage-v0.37/2027-01-02-stock-routine-drops/README.md)
+checks the stored input types for 64 additional function and procedure
+signatures. With an explicitly empty public registry, these give
+`42883` and their generated IF EXISTS variants skip the deletion.
+The comparison retains all 290 other upstream judgments in each
+registry context. Of 354 routine drops, 342 now have decisions with
+an empty table list and 343 with the nine supplied tables.
+
+The remaining cases depend on which types and schemas exist. The
+separate closed-name test provides those facts in two databases.
+For ten of the same statements the error changes from a missing type
+to a missing function when the corresponding type is installed.
+
 ## January 2 grouped rows from nested joins
 
 The [whole-row comparison](corpus/typed-coverage-v0.37/2027-01-02-joined-records/README.md)

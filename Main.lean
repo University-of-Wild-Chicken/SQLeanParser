@@ -131,6 +131,7 @@ import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
 import SQLean.SuppliedRowWrapper
 import SQLean.SuppliedTargets
+import SQLean.SuppliedStockRemoval
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
 import SQLean.SuppliedTableAs
@@ -1828,6 +1829,21 @@ private def reportCompositeDrop (level : Assurance.Level) (name : Option String)
     report level (if level == .declarative then "valid" else "checked") (some []) none true (some []) name conditions
       (extraFields := [("routineDropped",toJson false),("outputRoutineRegistry",CallContract.registryJson reg reg [])])
 
+private def reportStockDrop (level : Assurance.Level) (name : Option String)
+    (result : SuppliedStockRemoval.Decision source cmd) : IO AssuranceReply :=
+  let conditions := SuppliedStockRemoval.conditions
+  match result with
+  | .missing r .. =>
+    report level (if level == .declarative then "invalid" else "rejected") none
+      (some ⟨"postgresql.42883","No visible routine has the written stock input signature"⟩)
+      (profileName := name) (externalConditions := conditions)
+      (extraFields := [("refutation",toJson "missing-stock-signature"),("dropSignature",r.identity.json)])
+  | .skipped r .. =>
+    let reg := SuppliedStockRemoval.emptyRegistry
+    report level (if level == .declarative then "valid" else "checked") (some []) none true (some []) name conditions
+      (extraFields := [("routineDropped",toJson false),("outputRoutineRegistry",CallContract.registryJson reg reg []),
+        ("dropSignature",r.identity.json)])
+
 private def reportRoutineRemoval (level : Assurance.Level) (source : String) (params : Bool)
     (cmd : Advanced.RoutineRemoval) (fuel : Nat) (supplied : Bool := false) : IO AssuranceReply := do
   let name := some RoutineDropContract.profileName
@@ -1867,6 +1883,8 @@ private def reportRoutineRemoval (level : Assurance.Level) (source : String) (pa
         (profileName := name) (extraFields := [("staticContract",claim)])
     if let some result := SuppliedTargets.Removal.check? source cmd then
       return ← reportCompositeDrop level name result
+    if let some result := SuppliedStockRemoval.check? source cmd then
+      return ← reportStockDrop level name result
   if supplied && state.isNone && fuel > 0 then
     if let some c := RoutineDropContract.Lookup.inspect? source cmd then
       let assumptions := ObjectDropContract.Lookup.conditions
@@ -1919,6 +1937,8 @@ private def reportDropRoutine (level : Assurance.Level) (profile : SelectContrac
     if supplied && !params && fuel == 1024 && d.code == "drop_routine_type" then
       if let some result := SuppliedTargets.Removal.check? source cmd.asRemoval then
         return ← reportCompositeDrop level name result
+      if let some result := SuppliedStockRemoval.check? source cmd.asRemoval then
+        return ← reportStockDrop level name result
     if supplied && fuel == 1024 && state.isNone && CallContract.Prerequisites.compact source then
       if !params && catalog.isEmpty then
         if let some plan := CallContract.Removal.check? profile catalog cmd then

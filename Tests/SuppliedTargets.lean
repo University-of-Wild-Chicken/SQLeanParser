@@ -1,4 +1,5 @@
 import SQLean.SuppliedTargets
+import SQLean.SuppliedStockRemoval
 
 namespace SQLean.Tests.SuppliedTargets
 
@@ -69,5 +70,70 @@ private def policy := "CREATE POLICY visible ON public.rules_src USING (true)"
 #guard outcome (snapshot (tables.replace "\"exposeUnqualified\":true" "\"exposeUnqualified\":false")) rule == none
 #guard outcome (snapshot (tables.replace "\"public\"" "\"other\"")) rowDrop == none
 #guard outcome (snapshot (tables.replace "\"unique1\"" "\"ctid\"")) policy == none
+
+private def stock (schema sql : String) : Option (Bool × String × List Nat) := do
+  let c ← SuppliedStockRemoval.parsePostgreSQL? schema sql
+  match c.evidence with
+  | .missing r .. => return (false,r.identity.name,r.identity.inputOids)
+  | .skipped r .. => return (true,r.identity.name,r.identity.inputOids)
+
+-- Bind the stored OIDs for both AST representations. Argument names and
+-- variadic notation do not turn DROP into a polymorphic expression call.
+private def polymorphic := "DROP FUNCTION f1(anyelement)"
+#guard stock (snapshot "[]") polymorphic == some (false,"f1",[2283])
+#guard stock closed "DROP FUNCTION public.dup(IN p pg_catalog.anycompatiblerange)" ==
+  some (false,"dup",[5080])
+#guard stock closed "DROP FUNCTION IF EXISTS least_accum(anyelement, VARIADIC anyarray) CASCADE" ==
+  some (true,"least_accum",[2283,2277])
+#guard stock closed "DROP FUNCTION anyctest(VARIADIC anycompatiblearray)" ==
+  some (false,"anyctest",[5078])
+#guard stock closed "DROP FUNCTION concat(text,anyarray)" == some (false,"concat",[25,2277])
+#guard stock closed "DROP FUNCTION IF EXISTS public.concat(text,anyarray)" ==
+  some (true,"concat",[25,2277])
+#guard stock closed "DROP FUNCTION customcontsel(internal,oid,internal,int)" ==
+  some (false,"customcontsel",[2281,26,2281,23])
+#guard stock closed "DROP FUNCTION dummy_hashint4(a int4, seed int8)" ==
+  some (false,"dummy_hashint4",[23,20])
+#guard stock closed "DROP FUNCTION invert(x float8)" == some (false,"invert",[701])
+#guard stock closed "DROP FUNCTION z(record,cstring,regclass)" == some (false,"z",[2249,2275,2205])
+
+-- Mode projection uses every input once, regardless of output placement.
+#guard stock closed "DROP FUNCTION mix(IN f1 int, INOUT f2 int)" == some (false,"mix",[23,23])
+#guard stock closed "DROP FUNCTION expose(IN a int, OUT b int, OUT text)" ==
+  some (false,"expose",[23])
+#guard stock closed "DROP PROCEDURE IF EXISTS process(OUT int, int, int)" ==
+  some (true,"process",[23,23])
+#guard stock closed "DROP FUNCTION consume(VARIADIC a int[])" == some (false,"consume",[1007])
+#guard stock closed "DROP FUNCTION f1(OUT a app_type, IN b int)" == none
+#guard stock closed "DROP FUNCTION f1(VARIADIC int[], int)" == none
+#guard stock closed "DROP PROCEDURE f1(OUT int, anyelement)" == none
+
+-- Unknown types, unresolved signatures, and installed or uncertain
+-- overloads are outside this exact-miss certificate, even with IF EXISTS.
+#guard stock closed "DROP FUNCTION unnest(anyarray)" == none
+#guard stock closed "DROP FUNCTION public.unnest(anyarray)" == none
+#guard stock closed "DROP FUNCTION pg_catalog.concat(text,anyarray)" == none
+#guard stock closed "DROP FUNCTION concat(\"any\")" == none
+#guard stock closed "DROP FUNCTION IF EXISTS f1(anyelement,app_type)" == none
+#guard stock closed "DROP FUNCTION f1(public.anyarray)" == none
+#guard stock closed "DROP FUNCTION f1(anyelement[])" == none
+#guard stock closed "DROP FUNCTION f1(OUT p anyelement)" == none
+#guard stock closed "DROP FUNCTION f1(INOUT p anyelement)" == none
+#guard stock closed "DROP FUNCTION f1(VARIADIC anyarray, text)" == none
+#guard stock closed "DROP FUNCTION f1(VARIADIC anyelement)" == none
+#guard stock closed "DROP FUNCTION f1(anyelement), f2(anyelement)" == none
+#guard stock closed "DROP PROCEDURE f1(anyelement)" == none
+#guard stock closed "DROP ROUTINE f1(anyelement)" == none
+#guard stock closed "DROP FUNCTION other.f1(anyelement)" == none
+#guard stock closed "DROP FUNCTION f1(int,text)" == none
+#guard stock closed "DROP FUNCTION f1" == none
+#guard stock closed ("DROP FUNCTION f1(" ++ String.intercalate "," (List.replicate 101 "anyarray") ++ ")") == none
+#guard stock bare polymorphic == none
+#guard stock (snapshot tables r#","rawModeVariables":[]"#) polymorphic == none
+#guard stock (closed.replace "[\"public\"]" "[\"other\"]") polymorphic == none
+#guard stock (closed.replace "[]" r#"["CREATE FUNCTION public.f1(anyelement) RETURNS anyelement LANGUAGE sql AS 'SELECT $1'"]"#)
+  polymorphic == none
+#guard stock (closed.replace "[]" r#"[],"dropConditions":{"mayDropAll":true,"noDependents":true}"#)
+  polymorphic == none
 
 end SQLean.Tests.SuppliedTargets

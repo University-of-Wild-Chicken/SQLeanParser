@@ -1,0 +1,129 @@
+{
+  "binarySha256": "1b9fdff4d984ac233e43b406d66cfc23a820a67cdda53a34adc65b7f9f4e3f79",
+  "driverSha256": "c58d3ef3d0255a43c3b2a06d9f64ea98129b9ed1f6d20d2db22bd86aa3feef8a",
+  "locations": [
+    [
+      5,
+      "contrib/hstore_plperl/sql/hstore_plperlu.sql",
+      115
+    ],
+    [
+      6,
+      "contrib/hstore_plperl/sql/hstore_plperlu.sql",
+      116
+    ],
+    [
+      7,
+      "contrib/hstore_plperl/sql/hstore_plperlu.sql",
+      117
+    ],
+    [
+      8,
+      "contrib/hstore_plperl/sql/hstore_plperlu.sql",
+      118
+    ],
+    [
+      62,
+      "src/test/regress/sql/create_procedure.sql",
+      224
+    ],
+    [
+      78,
+      "src/test/regress/sql/create_type.sql",
+      198
+    ],
+    [
+      79,
+      "src/test/regress/sql/create_type.sql",
+      338
+    ],
+    [
+      90,
+      "src/test/regress/sql/drop_if_exists.sql",
+      254
+    ],
+    [
+      91,
+      "src/test/regress/sql/drop_if_exists.sql",
+      255
+    ],
+    [
+      109,
+      "src/test/regress/sql/enum.sql",
+      250
+    ],
+    [
+      126,
+      "src/test/regress/sql/inherit.sql",
+      277
+    ],
+    [
+      134,
+      "src/test/regress/sql/join.sql",
+      1618
+    ],
+    [
+      221,
+      "src/test/regress/sql/polymorphism.sql",
+      824
+    ],
+    [
+      243,
+      "src/test/regress/sql/privileges.sql",
+      1046
+    ],
+    [
+      269,
+      "src/test/regress/sql/rangefuncs.sql",
+      379
+    ],
+    [
+      270,
+      "src/test/regress/sql/rangefuncs.sql",
+      380
+    ]
+  ],
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "present": {
+    "closedNamesSha256": "4cfff9cde6e7630f05e6bbbef42cb0b13609ce6d7e768ae1a6b482eb1cd3c96c",
+    "directAssuranceChecks": 216,
+    "historicalSha256": "7209503d20bd3e5049ea92c0cb183ab1857f3075918dc6565cf17a23980e9d1f",
+    "native": {
+      "00000": 2,
+      "42883": 14
+    },
+    "nativeChecks": 36,
+    "openRoutinesDeferred": 14,
+    "openTypesDeferred": 18,
+    "snapshotSha256": "0c778bffe93823da2472834a5508233637f0d6b1804afd17feb37b8980a5fc7c",
+    "typedForms": 108,
+    "unguarded": [
+      "42704",
+      "3F000"
+    ]
+  },
+  "selected": 16,
+  "serverVersion": 160015,
+  "sourcesSha256": "5858a8f73e7f9741171964ce7badf5ff0e9886665e3bff45d95a12471180d6f5",
+  "syntaxSha256": "bdc51e2cb2ad7ad0d124ac1ffbdc1f451e8b3c38fe66d2debb92d56a6a50fbfd",
+  "vacant": {
+    "closedNamesSha256": "4cfff9cde6e7630f05e6bbbef42cb0b13609ce6d7e768ae1a6b482eb1cd3c96c",
+    "directAssuranceChecks": 216,
+    "historicalSha256": "bd6c12dee13af2a8bf38a4113410aae415035f6cf1d5514dcf470b4e74a5c4d4",
+    "native": {
+      "00000": 2,
+      "42704": 10,
+      "42883": 4
+    },
+    "nativeChecks": 36,
+    "openRoutinesDeferred": 4,
+    "openTypesDeferred": 18,
+    "snapshotSha256": "941da5b6776ebdb984695b719617db91f97c7c2055362696e80e9e3b3dc26b76",
+    "typedForms": 108,
+    "unguarded": [
+      "42704",
+      "3F000"
+    ]
+  }
+}

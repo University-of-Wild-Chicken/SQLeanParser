@@ -861,6 +861,8 @@ jobs:
           python3 scripts/check_constraint_rename_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/constraint-rename.json
           python3 scripts/check_constraint_index_drop_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/constraint-index-drop.json
           python3 scripts/check_closed_targets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/closed-targets.json
+          python3 scripts/check_supplied_stock_drop_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-stock-drop.json
+          python3 scripts/check_supplied_drop_lookup_cli.py --local-bin /usr/lib/postgresql/16/bin --vendored-report .lake/postgresql-vendored-statements.json --report-json .lake/supplied-drop-lookup.json
           python3 scripts/check_supplied_table_as_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-table-as.json
           python3 scripts/check_supplied_table_creation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-table-creation.json
           python3 scripts/check_supplied_composite_creation_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-composite-creation.json

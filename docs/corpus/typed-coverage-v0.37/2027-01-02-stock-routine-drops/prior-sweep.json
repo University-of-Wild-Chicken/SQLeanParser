@@ -1,0 +1,65 @@
+{
+  "canonical": 354,
+  "closed": {
+    "snapshotSha256": "45c22f0b9c7c1df8d7bf28ac89f1ecbb3ec2390fa700fe0ba3cadeb5629f9a67",
+    "summary": {
+      "counts": {
+        "invalid": 268,
+        "unsupported": 75,
+        "valid": 11
+      },
+      "decisionsSha256": "0d0d3b480183652009c17e5da23036bf30ef7d16b4fc861bdb4cb6854bfeb705",
+      "deferredByReason": {
+        "drop_routine_type": 44,
+        "routine_drop.catalog": 31
+      },
+      "parserSha256": "8234607c4ec7e4eddd767d361b59de4a3d76f2045d13388ae136cd277bf34f84"
+    }
+  },
+  "empty": {
+    "snapshotSha256": "cb2b03b89678ec1fb9db96f116e8e8ad81a81f6b9bbc2594bcb7d941e5234ecc",
+    "summary": {
+      "counts": {
+        "valid": 354
+      },
+      "decisionsSha256": "daa2a26dc51e3202618ef5ff43df49e92a7a61dc62e1d341af56e545ca37a407",
+      "deferredByReason": {},
+      "parserSha256": "8234607c4ec7e4eddd767d361b59de4a3d76f2045d13388ae136cd277bf34f84"
+    }
+  },
+  "empty-closed": {
+    "snapshotSha256": "9285c00544776ddda42a8073ebdc5482ceb0d6316aa133a19b77b131c7de21d2",
+    "summary": {
+      "counts": {
+        "invalid": 267,
+        "unsupported": 76,
+        "valid": 11
+      },
+      "decisionsSha256": "f6c78d417c5a8f22019ea7de47f3386bf36e85c11802f3aa359700c25ced3caa",
+      "deferredByReason": {
+        "drop_routine_type": 44,
+        "routine_drop.catalog": 32
+      },
+      "parserSha256": "8234607c4ec7e4eddd767d361b59de4a3d76f2045d13388ae136cd277bf34f84"
+    }
+  },
+  "inputSha256": "8a14fd7eb0d86804af1d047b65e5cf7f149cd48bf705a4d1c6c83ee6232a8855",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "schema": {
+    "snapshotSha256": "ba531a2bb0896c2889333b0b03e8538a93cb006306df2158faac25de7e5161d5",
+    "summary": {
+      "counts": {
+        "unsupported": 354
+      },
+      "decisionsSha256": "44c8636c328bfb1d892857bdcb484750901450a7be281dba6a7a17dc8685f0ba",
+      "deferredByReason": {
+        "call_environment": 271,
+        "routine_drop.catalog": 83
+      },
+      "parserSha256": "8234607c4ec7e4eddd767d361b59de4a3d76f2045d13388ae136cd277bf34f84"
+    }
+  },
+  "selection": "Canonical DROP FUNCTION, PROCEDURE or ROUTINE from every raw-accepted PostgreSQL 16.15 source slice",
+  "statements": 354
+}

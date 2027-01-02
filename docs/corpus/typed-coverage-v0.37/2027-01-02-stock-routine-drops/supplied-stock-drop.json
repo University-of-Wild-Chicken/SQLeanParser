@@ -1,0 +1,923 @@
+{
+  "baselineOnly": false,
+  "binarySha256": "1b9fdff4d984ac233e43b406d66cfc23a820a67cdda53a34adc65b7f9f4e3f79",
+  "closed": {
+    "counts": {
+      "invalid": 332,
+      "unsupported": 11,
+      "valid": 11
+    },
+    "directAssuranceChecks": 512,
+    "guarded": {
+      "valid": 64
+    },
+    "pairsSha256": "31be673f1ae9bbfd994690d94ed7ab2b0fe3218cfc83d5b80fc3577ba7c95787",
+    "priorStaticSha256": "947cf2e308998ca66a9a907fd2dfb661d446cf2db94b8c1b19ddb3836842fed8",
+    "retained": 290,
+    "retainedSha256": "d12de32db059435a0df76ef1746f5317e6c119801dcc5f6036cf99370ec2e366",
+    "schemaSha256": "45c22f0b9c7c1df8d7bf28ac89f1ecbb3ec2390fa700fe0ba3cadeb5629f9a67",
+    "source": {
+      "invalid": 64
+    },
+    "staticSha256": "a90d640a802c4c24783856fc7d08499efd1a0d929b0d07d85a248482a1f3f157",
+    "typedForms": 546
+  },
+  "controls": {
+    "catalog": 42,
+    "directAssuranceChecks": 352,
+    "generated": 16,
+    "outside": 30,
+    "priorSha256": "7ceee7296f04b1f5c32f5e61501427a60e45ce78e33b39995013f937d0b3311a",
+    "reportsSha256": "dcea60c3de13790a2e5eb4622df5f6ff924f6c74e9a67d16b4e9750e054c99f4",
+    "typedForms": 134
+  },
+  "driverSha256": "097b708138092b1f8fe6fa224f47e09ce3e4858d3581963f2844e32f7e196770",
+  "empty-closed": {
+    "counts": {
+      "invalid": 331,
+      "unsupported": 12,
+      "valid": 11
+    },
+    "directAssuranceChecks": 512,
+    "guarded": {
+      "valid": 64
+    },
+    "pairsSha256": "31be673f1ae9bbfd994690d94ed7ab2b0fe3218cfc83d5b80fc3577ba7c95787",
+    "priorStaticSha256": "3b671d91f37fa8f793e1056890971d0aa9754fcb8e920fdbba25a7704b44cdf9",
+    "retained": 290,
+    "retainedSha256": "870362fbe21b6eca0e8a26b1aaa32222fa5742b1137c4f01ac90755eb9b6419d",
+    "schemaSha256": "9285c00544776ddda42a8073ebdc5482ceb0d6316aa133a19b77b131c7de21d2",
+    "source": {
+      "invalid": 64
+    },
+    "staticSha256": "879084e48c1e1734491e312aa564e4a404bde6700c41bd48b0e5adf17975eca7",
+    "typedForms": 546
+  },
+  "formsSha256": "b0604b748a2426e7a95fe9b5959cd015c184a35b6ed011824c4269f347b897c5",
+  "installedModeChecksPerSchema": [
+    [
+      "drop procedure ptest10(out int, int, int);",
+      "00000"
+    ],
+    [
+      "DROP PROCEDURE \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+      "00000"
+    ],
+    [
+      "drop function dfunc(a variadic int[]);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION \"dfunc\"(VARIADIC \"a\" INTEGER[]);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION rngfuncr(in f2 int, out f1 int, out text);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION \"rngfuncr\"(IN \"f2\" INTEGER, OUT \"f1\" INTEGER, OUT TEXT);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION rngfuncb(in f1 int, inout f2 int);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION \"rngfuncb\"(IN \"f1\" INTEGER, INOUT \"f2\" INTEGER);",
+      "00000"
+    ],
+    [
+      "DROP PROCEDURE IF EXISTS ptest10(out int, int, int);",
+      "00000"
+    ],
+    [
+      "DROP PROCEDURE IF EXISTS \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS dfunc(a variadic int[]);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS \"dfunc\"(VARIADIC \"a\" INTEGER[]);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS rngfuncr(in f2 int, out f1 int, out text);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS \"rngfuncr\"(IN \"f2\" INTEGER, OUT \"f1\" INTEGER, OUT TEXT);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS rngfuncb(in f1 int, inout f2 int);",
+      "00000"
+    ],
+    [
+      "DROP FUNCTION IF EXISTS \"rngfuncb\"(IN \"f1\" INTEGER, INOUT \"f2\" INTEGER);",
+      "00000"
+    ],
+    [
+      "DROP PROCEDURE ptest10(int, int, int)",
+      "42725"
+    ],
+    [
+      "DROP PROCEDURE ptest10(in int, int, int)",
+      "00000"
+    ],
+    [
+      "drop procedure ptest10(out int, int, int);",
+      "42883"
+    ],
+    [
+      "DROP PROCEDURE \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+      "42883"
+    ],
+    [
+      "DROP PROCEDURE IF EXISTS ptest10(out int, int, int);",
+      "00000"
+    ],
+    [
+      "DROP PROCEDURE IF EXISTS \"ptest10\"(OUT INTEGER, INTEGER, INTEGER);",
+      "00000"
+    ]
+  ],
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "nativeChecks": 744,
+  "nativeSha256": "72a6e49493990fcebe15bb7cd26623138eb9e93836a6023f3ad3721e20a39f3d",
+  "nativeStatesPerSchema": {
+    "00000": 72,
+    "2BP01": 4,
+    "3F000": 1,
+    "42601": 1,
+    "42704": 2,
+    "42809": 1,
+    "42883": 92,
+    "54023": 1
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8234607c4ec7e4eddd767d361b59de4a3d76f2045d13388ae136cd277bf34f84",
+  "priorSelectedSha256": "69e7404cab0b5b29c26380c3e31536e1ec137f040ff1d0b18758cef2c59d74bc",
+  "selected": 64,
+  "serverVersion": 160015,
+  "signatures": [
+    [
+      1,
+      "contrib/hstore_plperl/sql/create_transform.sql",
+      38,
+      {
+        "inputOids": [
+          2281
+        ],
+        "name": "hstore_to_plperl"
+      }
+    ],
+    [
+      2,
+      "contrib/hstore_plperl/sql/create_transform.sql",
+      39,
+      {
+        "inputOids": [
+          2281
+        ],
+        "name": "plperl_to_hstore"
+      }
+    ],
+    [
+      14,
+      "contrib/postgres_fdw/sql/postgres_fdw.sql",
+      962,
+      {
+        "inputOids": [
+          2283,
+          2277
+        ],
+        "name": "least_accum"
+      }
+    ],
+    [
+      34,
+      "src/test/regress/sql/alter_operator.sql",
+      99,
+      {
+        "inputOids": [
+          2281,
+          26,
+          2281,
+          23
+        ],
+        "name": "customcontsel"
+      }
+    ],
+    [
+      36,
+      "src/test/regress/sql/alter_table.sql",
+      1718,
+      {
+        "inputOids": [
+          2205,
+          25
+        ],
+        "name": "check_ddl_rewrite"
+      }
+    ],
+    [
+      39,
+      "src/test/regress/sql/arrays.sql",
+      563,
+      {
+        "inputOids": [
+          2277
+        ],
+        "name": "unnest1"
+      }
+    ],
+    [
+      40,
+      "src/test/regress/sql/arrays.sql",
+      564,
+      {
+        "inputOids": [
+          2277
+        ],
+        "name": "unnest2"
+      }
+    ],
+    [
+      48,
+      "src/test/regress/sql/create_aggregate.sql",
+      97,
+      {
+        "inputOids": [
+          5077,
+          5077
+        ],
+        "name": "least_accum"
+      }
+    ],
+    [
+      62,
+      "src/test/regress/sql/create_procedure.sql",
+      224,
+      {
+        "inputOids": [
+          23,
+          23
+        ],
+        "name": "ptest10"
+      }
+    ],
+    [
+      77,
+      "src/test/regress/sql/create_type.sql",
+      197,
+      {
+        "inputOids": [
+          2275
+        ],
+        "name": "base_fn_in"
+      }
+    ],
+    [
+      84,
+      "src/test/regress/sql/domain.sql",
+      792,
+      {
+        "inputOids": [
+          2283,
+          2283
+        ],
+        "name": "sql_is_distinct_from"
+      }
+    ],
+    [
+      108,
+      "src/test/regress/sql/enum.sql",
+      248,
+      {
+        "inputOids": [
+          3500
+        ],
+        "name": "echo_me"
+      }
+    ],
+    [
+      139,
+      "src/test/regress/sql/multirangetypes.sql",
+      731,
+      {
+        "inputOids": [
+          2277,
+          4537
+        ],
+        "name": "anyarray_anymultirange_func"
+      }
+    ],
+    [
+      140,
+      "src/test/regress/sql/multirangetypes.sql",
+      764,
+      {
+        "inputOids": [
+          5078,
+          4538
+        ],
+        "name": "anycompatiblearray_anycompatiblemultirange_func"
+      }
+    ],
+    [
+      141,
+      "src/test/regress/sql/multirangetypes.sql",
+      774,
+      {
+        "inputOids": [
+          5080,
+          4538
+        ],
+        "name": "anycompatiblerange_anycompatiblemultirange_func"
+      }
+    ],
+    [
+      142,
+      "src/test/regress/sql/plpgsql.sql",
+      1573,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      143,
+      "src/test/regress/sql/plpgsql.sql",
+      1593,
+      {
+        "inputOids": [
+          2277
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      144,
+      "src/test/regress/sql/plpgsql.sql",
+      1619,
+      {
+        "inputOids": [
+          3831
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      145,
+      "src/test/regress/sql/plpgsql.sql",
+      1628,
+      {
+        "inputOids": [
+          5077,
+          5077
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      146,
+      "src/test/regress/sql/plpgsql.sql",
+      1639,
+      {
+        "inputOids": [
+          5080,
+          5077,
+          5077
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      147,
+      "src/test/regress/sql/plpgsql.sql",
+      1654,
+      {
+        "inputOids": [
+          5080,
+          5078
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      148,
+      "src/test/regress/sql/plpgsql.sql",
+      1674,
+      {
+        "inputOids": [
+          2283,
+          2277,
+          5077,
+          5077
+        ],
+        "name": "f1"
+      }
+    ],
+    [
+      150,
+      "src/test/regress/sql/plpgsql.sql",
+      1756,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "duplic"
+      }
+    ],
+    [
+      151,
+      "src/test/regress/sql/plpgsql.sql",
+      1768,
+      {
+        "inputOids": [
+          5080
+        ],
+        "name": "duplic"
+      }
+    ],
+    [
+      192,
+      "src/test/regress/sql/plpgsql.sql",
+      4072,
+      {
+        "inputOids": [
+          2277
+        ],
+        "name": "foreach_test"
+      }
+    ],
+    [
+      200,
+      "src/test/regress/sql/polymorphism.sql",
+      13,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      201,
+      "src/test/regress/sql/polymorphism.sql",
+      31,
+      {
+        "inputOids": [
+          2277
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      202,
+      "src/test/regress/sql/polymorphism.sql",
+      54,
+      {
+        "inputOids": [
+          3831
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      203,
+      "src/test/regress/sql/polymorphism.sql",
+      62,
+      {
+        "inputOids": [
+          5077,
+          5077
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      204,
+      "src/test/regress/sql/polymorphism.sql",
+      72,
+      {
+        "inputOids": [
+          5080,
+          5077,
+          5077
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      205,
+      "src/test/regress/sql/polymorphism.sql",
+      82,
+      {
+        "inputOids": [
+          4538,
+          5077,
+          5077
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      206,
+      "src/test/regress/sql/polymorphism.sql",
+      95,
+      {
+        "inputOids": [
+          5080,
+          5078
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      207,
+      "src/test/regress/sql/polymorphism.sql",
+      108,
+      {
+        "inputOids": [
+          4538,
+          5078
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      208,
+      "src/test/regress/sql/polymorphism.sql",
+      126,
+      {
+        "inputOids": [
+          2283,
+          2277,
+          5077,
+          5077
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      209,
+      "src/test/regress/sql/polymorphism.sql",
+      135,
+      {
+        "inputOids": [
+          3831
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      210,
+      "src/test/regress/sql/polymorphism.sql",
+      143,
+      {
+        "inputOids": [
+          4537
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      211,
+      "src/test/regress/sql/polymorphism.sql",
+      151,
+      {
+        "inputOids": [
+          5080
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      212,
+      "src/test/regress/sql/polymorphism.sql",
+      167,
+      {
+        "inputOids": [
+          4538
+        ],
+        "name": "polyf"
+      }
+    ],
+    [
+      213,
+      "src/test/regress/sql/polymorphism.sql",
+      687,
+      {
+        "inputOids": [
+          25,
+          2277
+        ],
+        "name": "concat"
+      }
+    ],
+    [
+      214,
+      "src/test/regress/sql/polymorphism.sql",
+      700,
+      {
+        "inputOids": [
+          2283,
+          2277
+        ],
+        "name": "formarray"
+      }
+    ],
+    [
+      220,
+      "src/test/regress/sql/polymorphism.sql",
+      800,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "dfunc"
+      }
+    ],
+    [
+      221,
+      "src/test/regress/sql/polymorphism.sql",
+      824,
+      {
+        "inputOids": [
+          1007
+        ],
+        "name": "dfunc"
+      }
+    ],
+    [
+      227,
+      "src/test/regress/sql/polymorphism.sql",
+      999,
+      {
+        "inputOids": [
+          2283,
+          2283,
+          16
+        ],
+        "name": "dfunc"
+      }
+    ],
+    [
+      228,
+      "src/test/regress/sql/polymorphism.sql",
+      1015,
+      {
+        "inputOids": [
+          5077,
+          5077
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      229,
+      "src/test/regress/sql/polymorphism.sql",
+      1040,
+      {
+        "inputOids": [
+          5077,
+          5078
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      230,
+      "src/test/regress/sql/polymorphism.sql",
+      1053,
+      {
+        "inputOids": [
+          5077,
+          5080
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      231,
+      "src/test/regress/sql/polymorphism.sql",
+      1063,
+      {
+        "inputOids": [
+          5080,
+          5080
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      232,
+      "src/test/regress/sql/polymorphism.sql",
+      1082,
+      {
+        "inputOids": [
+          5077,
+          4538
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      233,
+      "src/test/regress/sql/polymorphism.sql",
+      1092,
+      {
+        "inputOids": [
+          4538,
+          4538
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      234,
+      "src/test/regress/sql/polymorphism.sql",
+      1109,
+      {
+        "inputOids": [
+          5079,
+          5079
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      235,
+      "src/test/regress/sql/polymorphism.sql",
+      1122,
+      {
+        "inputOids": [
+          2283,
+          2277,
+          5077,
+          5077
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      236,
+      "src/test/regress/sql/polymorphism.sql",
+      1137,
+      {
+        "inputOids": [
+          5078
+        ],
+        "name": "anyctest"
+      }
+    ],
+    [
+      269,
+      "src/test/regress/sql/rangefuncs.sql",
+      379,
+      {
+        "inputOids": [
+          23
+        ],
+        "name": "rngfuncr"
+      }
+    ],
+    [
+      270,
+      "src/test/regress/sql/rangefuncs.sql",
+      380,
+      {
+        "inputOids": [
+          23,
+          23
+        ],
+        "name": "rngfuncb"
+      }
+    ],
+    [
+      271,
+      "src/test/regress/sql/rangefuncs.sql",
+      397,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "dup"
+      }
+    ],
+    [
+      272,
+      "src/test/regress/sql/rangefuncs.sql",
+      417,
+      {
+        "inputOids": [
+          5077,
+          5078
+        ],
+        "name": "dup"
+      }
+    ],
+    [
+      273,
+      "src/test/regress/sql/rangefuncs.sql",
+      425,
+      {
+        "inputOids": [
+          5080
+        ],
+        "name": "dup"
+      }
+    ],
+    [
+      280,
+      "src/test/regress/sql/rangetypes.sql",
+      509,
+      {
+        "inputOids": [
+          2277,
+          3831
+        ],
+        "name": "anyarray_anyrange_func"
+      }
+    ],
+    [
+      281,
+      "src/test/regress/sql/rangetypes.sql",
+      542,
+      {
+        "inputOids": [
+          5078,
+          5080
+        ],
+        "name": "anycompatiblearray_anycompatiblerange_func"
+      }
+    ],
+    [
+      298,
+      "src/test/regress/sql/stats_ext.sql",
+      1780,
+      {
+        "inputOids": [
+          2249,
+          2249
+        ],
+        "name": "op_leak"
+      }
+    ],
+    [
+      305,
+      "src/test/regress/sql/transactions.sql",
+      439,
+      {
+        "inputOids": [
+          701
+        ],
+        "name": "invert"
+      }
+    ],
+    [
+      345,
+      "src/test/regress/sql/updatable_views.sql",
+      1346,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "snoop"
+      }
+    ],
+    [
+      346,
+      "src/test/regress/sql/updatable_views.sql",
+      1347,
+      {
+        "inputOids": [
+          2283
+        ],
+        "name": "leakproof"
+      }
+    ],
+    [
+      350,
+      "src/test/regress/sql/update.sql",
+      669,
+      {
+        "inputOids": [
+          23,
+          20
+        ],
+        "name": "dummy_hashint4"
+      }
+    ]
+  ],
+  "sourcesSha256": "d225cc02d38aee8427b35fd0fd78ea112679259a67bc1e361c7c033074671c76",
+  "statements": 354,
+  "syntaxSha256": "4f72ef3e4204975034e8dd02152c26caef195bae42d5b7bf776ac4213f54c1c7"
+}
