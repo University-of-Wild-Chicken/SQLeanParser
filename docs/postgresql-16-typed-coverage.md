@@ -15,6 +15,20 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 SQL wrapper calls and PL/pgSQL first failures
+
+The [body comparison](corpus/typed-coverage-v0.37/2027-01-02-routine-bodies/README.md)
+certifies both `extractq2` wrappers in `rangefuncs.sql` when the
+helper's SQL definition and input row type are supplied. The
+registered helper is checked for a direct projection, with the same
+nominal input type and integer result required by the wrapper.
+
+On a separate set of 69 PL/pgSQL controls, 33 first-use decisions
+are new. Eleven trigger paths succeed and eleven fail with `42883`.
+Five protected calls propagate `42883` and six raise `22012` in a
+selected exception handler. All 69 registration judgments stay
+unchanged. Twenty-five first uses still defer.
+
 ## January 2 read-only declarations
 
 The [read-only replay](corpus/typed-coverage-v0.37/2027-01-02-read-only-cursors/README.md)

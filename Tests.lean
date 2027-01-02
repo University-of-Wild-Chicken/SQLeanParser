@@ -124,6 +124,7 @@ import Tests.ClosedMaintenance
 import Tests.CopyTargets
 import Tests.PLCursorTargets
 import Tests.RulePolicyTargets
+import Tests.SuppliedRowWrapper
 import Tests.SuppliedTargets
 import Tests.SuppliedTempTable
 import Tests.SuppliedCompositeCreation
@@ -353,6 +354,7 @@ import Tests.TransactionContract
 import Tests.PLQuery
 import Tests.PLCursor
 import Tests.PLDynamic
+import Tests.PLFirstFailure
 import Tests.RoutineCommands
 import Tests.RoutineOutputs
 import Tests.RoutineDropCatalog

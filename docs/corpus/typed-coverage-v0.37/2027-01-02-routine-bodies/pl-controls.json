@@ -1,0 +1,1112 @@
+{
+  "cases": [
+    {
+      "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+      "canonical": "ebed98e1d239127a6ba3b0ec7fb221979cf9d9cf5180cda68e8691e6b561d23a",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "b6b516b1ae02166ff97800eaee95a01fe9872c336a330912cd6555a830435a22",
+      "section": "handlers",
+      "source": "180abf1cdf11149b0d7f5271d55dece333eaa9fdbccd0b07be6b29b1164ca117",
+      "status": "valid"
+    },
+    {
+      "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+      "canonical": "c138558620f766cf080fc7f7a1ca7856e662c6bd66bbf9c5848c3d45d548bac1",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "8ce5149b9343ac88cf580df5e7438f0c9ac75a9906730ef5ea21c13b53e0b1b9",
+      "section": "handlers",
+      "source": "80137c5bf81138814d3482613b82ff0266da4291a3083cd4388da75587db6ea4",
+      "status": "valid"
+    },
+    {
+      "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+      "canonical": "75bdc8d71b31126491047d9b5df2d15ab76d791ccae15b1ac2914d8b66d42e3c",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "a150c37f0d6e2b1d42d2041c41fb0b9013b03dff8b18398d1844ce60acfce745",
+      "section": "handlers",
+      "source": "9f9ee613259e2b19209d7b34e0223749009450fd0708823b8713944912093e97",
+      "status": "valid"
+    },
+    {
+      "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+      "canonical": "5d2df02cf1146614f56464b6f2f47fe945094a1d9f8ceef378ffb360cd80edca",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "7f351bbfffc5858bff81b5ac69862330a9f95a8a887bf1ba2392aab954e6b2b2",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "70a59e14ce1e33c19bff119a6a8f068c118be646f814e833222ff9245b448a43",
+      "section": "handlers",
+      "source": "f98c744a07bf3fa1b1b5a83377deafdacfafe86e88119153d83e1f178d22f89e",
+      "status": "valid"
+    },
+    {
+      "body": "e5813fccdb412774b4262faefb8686f9c357a045dc2720d938cfa163fb40c8f3",
+      "canonical": "d9f20d119cf0d80217f54601d7dcadaffbb2c7bcd211d842a5b9192583c23120",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "6e5f37840164df9e8c5a9b08fc503ecd200b0fac707b12d438c3757db57516b9",
+      "section": "handlers",
+      "source": "ef0269c9ac03311ff20729c38fc15db36ce9d4bd8864edd5e2bb83d9dd608ac0",
+      "status": "invalid"
+    },
+    {
+      "body": "e5813fccdb412774b4262faefb8686f9c357a045dc2720d938cfa163fb40c8f3",
+      "canonical": "8dd07655835a315fa9cb975b64c1e825930239c3da9072a99f33dc3b2807e2d6",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "c4dcd9e70309d3a7208ca772bf0214dbe595db7a2a02da23907b5f6dfbddf68e",
+      "section": "handlers",
+      "source": "0c66084a9049e4f66099c844eff32f79795bc3396e95f498f615fe1d8b3a6b6c",
+      "status": "invalid"
+    },
+    {
+      "body": "e5813fccdb412774b4262faefb8686f9c357a045dc2720d938cfa163fb40c8f3",
+      "canonical": "c352f87b7367d68741b72e0d09e054ea665812dde991581f1ff753f4e584bd8c",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "4aa94ef303f6bf7b9d2c68f4f88f2f2c8213a6d7f9f63839d65bb92cf3224f8e",
+      "section": "handlers",
+      "source": "dc9c3fb6e93aca4872b8ae9839955f58613a4b5a3f61447323216894f8018c1e",
+      "status": "invalid"
+    },
+    {
+      "body": "e5813fccdb412774b4262faefb8686f9c357a045dc2720d938cfa163fb40c8f3",
+      "canonical": "c26a8633a50f1300790fa2242923c92629ad8c8d556f3657d18b486ab39da1b2",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "3ef02b99a74f66d045571e2d0f0b36dfe31e814189bab77b1c38255aab11a12c",
+      "section": "handlers",
+      "source": "a6c83a97e6d396fa6cc48d5660053bfcf64c446bd26ab76b9f4bf05b27e89552",
+      "status": "invalid"
+    },
+    {
+      "body": "e5813fccdb412774b4262faefb8686f9c357a045dc2720d938cfa163fb40c8f3",
+      "canonical": "0c0536ee48f24853f6e9acfc2ee408594e16b082d5ffac91d50f7dde899658c7",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "ea0ed58315a7c037bc795918119a9ccf264f82a66fbaf0378a1310e52e5d643c",
+      "section": "handlers",
+      "source": "394d989628b6baf8b899b890eb5a3996f6c9956652c03f0b6a9a055a2f282543",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "4076b23b68e0160ef0932ca4e25d34d694635ce51a46172e5ce8e1f769e6635f",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "d0b595d6bbfc9b26a5aec152666c735fdc5d4d2f4686938448b8f297ebee6a92",
+      "section": "handlers",
+      "source": "3960eab807f0c0fdb762940393354a973778bdad222b97a26608c3e336197235",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "4e316d4cd6f1c1577897439abe0fab699c0fa01c9b75ad6e2c1b97664c2b49a6",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "c07a9db25dc0f2d25ff193b30e8453e30c0288b207c3cbcc44fa01bb5282f126",
+      "section": "handlers",
+      "source": "c6a02ba57a100e460578493b5534e18f11b2fdb9cd473862baca3d01f8537105",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "fe6b81e5081b9f8e5f964ea592aed708526a53594b95d7e7c6210b3f02e6959b",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "18698886cf20aebcf9c013a445ebd1c1927ffede65a59fcb2a90347bf2133970",
+      "section": "handlers",
+      "source": "2687f046240563cd75d2ce127bce2245b5f2ac99d8176ee1940099358378ddee",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "6805b0650c3a6cb1985892c0a614b46b7012f72e0bb0e4f3c449ddc82cf7a4a7",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "9f103692bde8cd9e7fb0b6ed76d6ccdf67c12197ced759c9f86eb581d967f19b",
+      "section": "handlers",
+      "source": "8eaa07fafe3582f6fbbfd1dfd7bb6ad92b7c4d4e7fc40ad33ff1054bb19822f4",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "cac82b8f37c2638f09667c7320a1da65809dcc6c834ff0eab89fa60325a709d6",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "849fef0c14706fa19513e2bbd0e29c06970e0392863645bfb9a9b7a2f8acb9c8",
+      "section": "handlers",
+      "source": "50766678a8a49a7e5fa9ddf2683fba9b90e9d5e31b10e7aac4ed20091deaf0b3",
+      "status": "invalid"
+    },
+    {
+      "body": "0f87c224fb3eadabf252ec4c5a8df545ffb1ca2a4e3ccd504f5c11160d17f826",
+      "canonical": "455cf5b3ee86b9c48362722f1e199071251241120dfec6634e34a4e0687ff221",
+      "code": "postgresql.22012",
+      "expected": "invalid",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "bef427c031ea5d91c1f401a2866b14238ec87bf31f99efb06ff3110c0a942d7b",
+      "section": "handlers",
+      "source": "ed4774204f0e6630cba867585d4040047c092139f615a2173c456c864a5bf73e",
+      "status": "invalid"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "bdece0f5cd5c1ea5f1b2a54795c805bc6c8e350f54768f0b04045f23caf7fb9a",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "5034aaece35a3d942f08e02d833884fdb49124122dbea8a1cfcb308603eb47e7",
+      "section": "handlers",
+      "source": "46a24448c3eb6fb35232310d6e04c575aa9298056ab42466e19697da390d80dc",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "9cef0dbe237b8b03578d0971bb79dd16924b1f829baedbe6939ad627b4d21e0b",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "175d887a62ca35bf59b80397c0fc789616d0f3654c96bf1bd2839e2c121ca373",
+      "section": "handlers",
+      "source": "6b27e3cca8cb45f5394734ce038e8afc910abaa99a4e88c77c62b9cfe9c29264",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "3d16ca2050f66754ad732e83251b478e083bfeecb31d85f7119c814679591c23",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "P0001",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "8d45c78d5304e6173c84489842431b21e33ad551b67229b8a4178a2502fccf9d",
+      "section": "handlers",
+      "source": "0fb053ec41ad56a9f456f05e54ac0fa7426635de3063e12ceb38f66eac9635ef",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "314dd803996cf599b0054e0beca03c2bb78e105887bb3ad7761dd1fba73afbdf",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "5900c0c114cf7fc8da61e26727ed9afe861694f1a3931a713ca77ffa34656818",
+      "section": "handlers",
+      "source": "1724f0e309f21619199174803c295801237e0abb91723d16d249b50e57444d62",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "47d19901f5e13a8b8512cda9b231f16f05c0625886b9ea28892d0a8c7374ffc1",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "e1688c2b4eada93eede5c92b9c2a8e8b68d4352500e7297727873a2583713f80",
+      "section": "handlers",
+      "source": "f6b046bf97dd07f1c8009f7f32539d381bd2e9b37f4fac8d2b73cd08a92be4f7",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "352529b6b4023ccf13187a13b921c4f63baaf35d605c4b1639c6a1c84caecc52",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "175ffd6ba26dbb5dc60e85f2a5e9a0d50240d131423f9908badce9a43f8a5af5",
+      "section": "handlers",
+      "source": "2a4f79ce796dfb0d6f34e3a9f8f626670a7b3e50436b46b19c1e631499fcac6a",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "5a3026c675a8fb9c271e9020f0b8f4ef886f1935975b695f5f4491a858667259",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "d2fe603346ec8e1c12c3d1293dc11c84359dad91541c0ece599ed63dd62b12bb",
+      "section": "handlers",
+      "source": "4dcc2ecdbf5154f409fe744adbfc878f4fe9542868fa4837f12b111cafa6e8d0",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "bd4f8d5d2b5e5f188cddbcbf39d47bb0d323def40d1730b054bc8051081cbad2",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "fefc718f7e2c8954a11a9827397601d1087e47b596ab8401c901e99a7ad02354",
+      "section": "handlers",
+      "source": "a6932649dc8dfba9d1f88662b8dddcbd809d1e39be38671414c31e73b71d4488",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "3d61bdad88f55e5cc7c5c5222b799b292a483740f1f1d7cbe372988dbb61d416",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "22012",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "5e85097fc87544c724003b3388dd2c2618fab87ad022863d270a37ac57fb1d4e",
+      "section": "handlers",
+      "source": "1ed21067c61a5514939fd9696fdcbd38e493a6b2f8363fe494a0770653521206",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "2e1a7f87c2571a40fd44d031d41c5290306a634b130f9f87b42fab81447d5536",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "06670060e70d5f622fa600edf482d9561e57430bd38ffe6c1c9f8989cc1d9c59",
+      "section": "handlers",
+      "source": "fdae81e7826aa1478644d69b9b2c111f2bfdb422b67ce0b4018ab64bd01a066a",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "40db56cefe56bfcec594bca040211d917d4e7e44ddf5842844fce8b848252912",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "6e6fe1c7522a4cff97a3165d70ffd9120651d7dff9abac4578ae85d79598c6f6",
+      "section": "handlers",
+      "source": "503de1e36b5063badcceb197a45681e3326325fc5d05792eb39f8299fa682c2e",
+      "status": "unsupported"
+    },
+    {
+      "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+      "canonical": "71051deba4a20bd35cdd8008c2e853b7c3633ee2155555377642c06d982e76b9",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "e8765c436f723f8cbb3620bfa3461eeaeeb27e066ee02419935f7ac50aea39fc",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "c2ed14d5c63fec3d563b463ca6b9d246911e27f76d54ef460eaa6a097d9e6142",
+      "section": "handlers",
+      "source": "55b55f6c356026fe6e695b6f3b530ff56d700123040b1fae2e53e9983743582f",
+      "status": "unsupported"
+    },
+    {
+      "body": "87baeb72e554d9bec5f961901c63ad6f7139ad04e8393dbaaff088a1d93246d6",
+      "canonical": "e7dcd4bb63a5e9aeb266c5784cd27ce83a5f4a933c3b682bafda2871a04874ad",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "87baeb72e554d9bec5f961901c63ad6f7139ad04e8393dbaaff088a1d93246d6",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "45181597098a63ce669f897bf2b26aa1cece820d93a7db6c4a2bee96088987c9",
+      "section": "triggers",
+      "source": "67e938a75891e95578194ffd55a195a14c2f404b29396decfd85c6c8c0dd5d02",
+      "status": "valid"
+    },
+    {
+      "body": "eab21b7b8382003e5490dd15d0fda71013918a1356efb495c34734d39254b2ce",
+      "canonical": "5935a8381061e8f91060229d6bd051b1e027f3bd56f2a39bdd1f639d308ae666",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "eab21b7b8382003e5490dd15d0fda71013918a1356efb495c34734d39254b2ce",
+        "code": "postgresql.42883",
+        "status": "invalid"
+      },
+      "registration": "5e27490832f1ae31f532794f0d79a63c101d132de44f6464b261a6d4afd6b3f2",
+      "section": "triggers",
+      "source": "f1c91a43a9b430938fd6cde14742ffbec6b0321fb1b12353e0bf9c215a4f386f",
+      "status": "invalid"
+    },
+    {
+      "body": "87baeb72e554d9bec5f961901c63ad6f7139ad04e8393dbaaff088a1d93246d6",
+      "canonical": "f89a358735597d9212cdd6ba189eab9552d2368f2d0a22eb924e9210a7168961",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "87baeb72e554d9bec5f961901c63ad6f7139ad04e8393dbaaff088a1d93246d6",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "e265b586c66a1036ef56cdb2d83a3968f825b95f9a1c21ffe50c7ca4bd975d9e",
+      "section": "triggers",
+      "source": "690936d87d92b65a1aa3533cd340713006971e563111d4200149ee0055ee8c52",
+      "status": "valid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "dd1389290bc18f24e6df85f9dd854d715c2ec2ddcbac0f7f0f331649ed080c4b",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "6593dbde0cd61627343fc541f89a925eee8e4643f57a17f2796a86043c40f0aa",
+      "section": "triggers",
+      "source": "8c7c410c263e8fd639ff975f0974d312781a511af33e2da52f1489ebd350ad38",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "33bbbfd6f63d9ad7e7ccae53a2c673326c73b9876858c98c2ce66073a60d3535",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "901d4f3506a1cd02d36fb201f88bcada3ca463753df1e1e07dbb932a53379ced",
+      "section": "triggers",
+      "source": "6fcb50ceb02da69349c98fe438baa273ab56fb92623e3071c592593094734543",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "f5ba7d6829254a575e3933630dd7d40eb6eeec134ef417c085066074dc928b7d",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "7c82deb1d3d517bc1a1dd23c777d83e6b01fa2af8722cf472dfe47af76447943",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "66079c0050d77e77bc73b40378dc545c362f4b859597c8b1efb99384a8b89b08",
+      "section": "triggers",
+      "source": "78e71668cd614654182322ef08d7380a451eb48d2ddf0911b58d1ffb379b5be8",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "0c4c2e8cb5547f21c81dcf330436b832287942c00ede4cf2f2082a5c9159457f",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "8c3d590d0a42aaf320e33c1a9f2770f574513b590cbcbbc08d6e052e5c088c70",
+      "section": "triggers",
+      "source": "6a9f62dcaad97c3d88093e5421bf449ecf657060bb0c536d6b751757054e3b93",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "57f199213ea2046ba0e9c292b1f65beeb4c3e42d49cb1dec48c95d60d5d773e8",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "1d15361ab903510185d2c2f64cae0aeea3aa3f716ec7f43e76aaf200b80251be",
+      "section": "triggers",
+      "source": "fc70d14744444914f56d36133ebacb8c8511c8540c5db6ef707e0aae42b357d3",
+      "status": "invalid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "c61866a58c5f83a19287d1f4552d134f728acdb558e9f96d9ecf57ad8b9ac17b",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "0d49fe05308c657130884f2232b2f59ef5010065b1f0dd16a063304402e940c6",
+      "section": "triggers",
+      "source": "e7b2c5973273b3e50420c3f9f76ab44b7ae2c2e22d47b36b54c7bb863043c794",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "e8da74bc010fde65f7078f63dbdcee88ae3371e94d337da12bec2fc7fdd0ccfe",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "e8c2244f4453bd0f2335e823bba6fcf069b712f4d77fab0fc54d0f4e27235ba3",
+      "section": "triggers",
+      "source": "102b33ce1452aad55f1cd8983839cfe0f421858a04f1d34117cb411839c5ae52",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "955a45580e8ab8fdb0ad2e099d0250e273806c4250d6c4884226ff60a584a5aa",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "d1c8c13565295680cfcf33e484c99ea8f22ffdfde135fdfd091983fc0359c74a",
+      "section": "triggers",
+      "source": "510488e66d89eb72092955bcd3fa8371fbea0bff6a026b3fe6ac1a20ef501729",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "fce72af63a5e7bc1413393b8d78292bdd7f1b4dfab31b40054a0a9c779928884",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "2d0a47348e935a2bb6eb6faee50d7bb5a2ee1b2f17ab703c847e58f3b9a98a7f",
+      "section": "triggers",
+      "source": "9ba6f60073cafee607bf3ad6ec601f0a887079b69bfb5664724ef88a22379d75",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "a99930e89eba1d9161bfe93b35a4b958b8121b6398a9c61055cf47cedaf2f97c",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "7dbabceff5238aebb06377e0ba90f7b603691d58eb365f22fd77bd1bc66bce32",
+      "section": "triggers",
+      "source": "dce683eff3ccaf8130183da3e9d226126512ce84ebf741a72c2a9f280eb6f047",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "559162ea40c9bd2ebd13974a5bc5f7ae022983c1b6e2fdafb088d08f43240d58",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "e064171c58b90b1b5bf15d3e06da4d61c223629d0ba935de4182926662f5f0b4",
+      "section": "triggers",
+      "source": "cd283ff64b283981016acfcb19ec4576c28acac1b2ea5cbf44eebd39b557b890",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "92fca959e4056168d4d7bf99682a7fcb9bd68c6a586da8d8129795dd91102f72",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "9a3bf21d85a9e88c8114e9ec0dba68712e08bff5e655865e0ab847a6801c4a69",
+      "section": "triggers",
+      "source": "5f989593f8b917fd1db08a557d764a065af926ea5a80259f837aa5d3093e5c3a",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "522b2a12db7a4e30a4b58b2dac0e6a160e229acc03ac34d7d7533be4b98014af",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "b04f21b466b2970382228f382449a97783ca3a5d9b9616a1118d12a8023aa35c",
+      "section": "triggers",
+      "source": "8a330a427c6da171c8d6e38f5281cb365ce915d77b41197e38bab2cc9e6a171f",
+      "status": "valid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "3ed4d4ea0eea343be1bb6988bdeb884287bedb639b3fc270ead4b62a3950c0a3",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "acdb43f33979f97a31203685e7139a45e28c77ecc7a55b8dd7f6392361bb85b9",
+      "section": "triggers",
+      "source": "818d52a56e70099831ff0205ce6920ce9cf4a599363d3ac43eb78e78ce4e1034",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "fe97b460e77604b3d89ae07741e45066fe45cbc8c387121b0d50bfdae8aad416",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "1cd1793fbc9288d8e06e98d76fd73fc7b08f20083588519547b27c57befe1f0c",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "8cbcee39e54062fd25e5a57ba0c3a439e1413cf9d4d92c140c743e13eb569d4c",
+      "section": "triggers",
+      "source": "049d48a917d4c43e6ea9ab3f51291703727c7eabeac8628f48af1d500ca18bdf",
+      "status": "invalid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "8792a2234a7fae3485f3ba27149ff92027b5ec5f3512e40b86f7e6bfaa7360a2",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "5647f432649fc74ae2e4e584a806e23aa05ce4c435c856f9d85419a8e35e42b4",
+      "section": "triggers",
+      "source": "90b98d1e0e729e4b26b734fba08835676621cc0779cdb59c8a71c78589b8512f",
+      "status": "valid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "10dd807820f312f93741e26df6c6c3ec40aaa0ee3bab3a9a292b5bc419cb0042",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "ad6a16bc9ac86984c7427625526dfd9a061427158afcd8f9ff877ee9d163d255",
+      "section": "triggers",
+      "source": "8cca573953073b1eca059c6f5135a45b919abbd6f9fce85361036d96ec132930",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "2796ec6320d2ef9612560a81dd0017f74a2c9da7e939c1d7e1fd64821d42cab0",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "caf77245bf2c1f9c1c3fc744f15579de68e6c2ddbbe946038b2fd3bcc7229d92",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "703459d81003c0c52d7eb5eb4de26278556335c399dfe31439a02742ff7b0040",
+      "section": "triggers",
+      "source": "54f6d27f5c77f9d0acfed68db493da02f2be410727f44d2926df2dd5b2b10fa0",
+      "status": "invalid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "2b14e5069cc0953655f712274026ee1bd8adff61cbb364ef96347efe79a11023",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "ccd4072e26076f3e1caba25096b65f8b3c18233e0b2e247e293c83c15b8978b5",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "3ea6968c50c1ce8f771afb30d837f3a8ab9f3634c0a48f36c6e535a27bc75690",
+      "section": "triggers",
+      "source": "f038e31f992b5aaea5dec708756e2f30fbc8dda46431a4acfcdf71e39e562c1c",
+      "status": "invalid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "b5e4cf599ccf0b1c83e01df4a2d9657265888c4263ac96282d592f8fd612c85b",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "1c151874cac2792528c88b89f9d88af3bf87f71da3700529bc30d3b05e2cdee3",
+      "section": "triggers",
+      "source": "4977c85a502165d1d54726b949a392ad51b8dbf20654e0e66b15291b04994876",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "2fc19a1000ac367ead0ba02ed9c84f6e3b83fd408d73a672c3e000042240465b",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "e98e8688bd9e3a95b9698cf0b9c09e3ced581b911a033acfeb8be8158302551f",
+      "section": "triggers",
+      "source": "798799b577eb1a7283564ce08c1d4dbbe7027340f38d3433471f09eddf8d575d",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "1db31d7f266bf47e29e3720c92f08554b2f9cc7006db8b37381283904ecc3f19",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "cfc4fd72828c34f7d353cef3dd8e4d34849b16cc70fae013ccf155610923f233",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "a5830de7fdfb16fd58eb6b23aa6d9325c549758bf8961b63554b4cf734900c14",
+      "section": "triggers",
+      "source": "7d0c4b0acda32bee6167518c01a4dde36ecbd3d16aa11626ac6b1d874915ba68",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "b6a3f0784372c8d0057c62d21fd8d3116913d8fab7a9fab8eee371918037770d",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "1ed62aaced791b4ba15654abe3475fa6b8b77cd03374e4b0cb804e8c4b00345c",
+      "section": "triggers",
+      "source": "e14e4f50e06e28da5642f4f55102065e8ccc1ad7f953edfb06040741ca5b9f67",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "1c209a181e1730fd57847af3479bed2b2750b37f391c83453af3be302d0e7fa8",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "9e12c823e6fe6f6bdada16eb87cc9529e065b0c92f45ab4302f60b5793383633",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "35298a90f7c2fa929161f55b41f4180aabdcfe75ef670c5c7c3105afcec298fd",
+      "section": "triggers",
+      "source": "4f7bdb5a1aeb13e204520d7aec57aee50da03dd4f543102f058f19cb0356adda",
+      "status": "valid"
+    },
+    {
+      "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+      "canonical": "c7a0db119de569ea07eed5da4b68b8e0e1540a7fabd13c7b8bde9e0aad47003c",
+      "code": null,
+      "expected": "valid",
+      "native": "00000",
+      "prior": {
+        "body": "6c335c22c1d4e575ba60d47133d7c59d934f80b6ae8a7ee0b53e1cb05f4d18e0",
+        "code": null,
+        "status": "valid"
+      },
+      "registration": "d34e7630c686f8c860c26c77ec5e70aaca39bb2b417e51075a128b7ff719f4c1",
+      "section": "triggers",
+      "source": "5f50a91e96bd228faf3f6d2ac59e9a4af90cc15ff1abda81010f371345f1f927",
+      "status": "valid"
+    },
+    {
+      "body": "1b846b2e4e4e4ad182789cf1f97940c01201020bd7e96c227249442a7d1b4a71",
+      "canonical": "c324f07cd8c036a3501ae30faa13597c4727937662332c86b2e4bf54b2228932",
+      "code": "postgresql.42883",
+      "expected": "invalid",
+      "native": "42883",
+      "prior": {
+        "body": "0426d57ed3f62f574bdc9939dc8d35b19e0339b10cdc5b94e485bb0b04ef06af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "7e970b4dc427a80cf334403d77c626b9f956c3deeb20f13c5d8af937d469b3c3",
+      "section": "triggers",
+      "source": "3b397aefd46d9f0b41feb99530dcdb7bca43cf35d45927f17b8eb05681ed7c7f",
+      "status": "invalid"
+    },
+    {
+      "body": "0426d57ed3f62f574bdc9939dc8d35b19e0339b10cdc5b94e485bb0b04ef06af",
+      "canonical": "c2ff66c262da60aeb9a4f0041b282a3ef63d484385dcc032a420ab6ac2f9985e",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "22012",
+      "prior": {
+        "body": "0426d57ed3f62f574bdc9939dc8d35b19e0339b10cdc5b94e485bb0b04ef06af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "554de2abab02022f3ef87d674fdc01c6f84ac39b1dae25c0908d474440218aee",
+      "section": "triggers",
+      "source": "51c9bfeecf96edc3a0c7bdda2d6a6c7f3504668f0355fd40b7a1a4cb5f3bcf49",
+      "status": "unsupported"
+    },
+    {
+      "body": "0426d57ed3f62f574bdc9939dc8d35b19e0339b10cdc5b94e485bb0b04ef06af",
+      "canonical": "477f94b74ece88845df0169975beec129c06a14636913cc56769ea38b5915a6f",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "22012",
+      "prior": {
+        "body": "0426d57ed3f62f574bdc9939dc8d35b19e0339b10cdc5b94e485bb0b04ef06af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "ede8e588d2657a874c13d339a8b9a17995c9e9dc9ea3f6274ad2fac5497eb34b",
+      "section": "triggers",
+      "source": "1e9b74c078b0d6ae8ddc8a221fd397dad90cd9d87935b528d1ff3ece33ebce52",
+      "status": "unsupported"
+    },
+    {
+      "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+      "canonical": "0745d7644202220e4c2e86a7a792d91b6324de185e8076a21674646b2c6c1c8e",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "1e596a7365db67e7e3919a6c66b317666ee7a0c06b970ac3ba11a9be6b5d9d2f",
+      "section": "triggers",
+      "source": "640388b65a1216b616fcb05cb8c1d75071f024475f7910f1d6a11c8e06c151c5",
+      "status": "unsupported"
+    },
+    {
+      "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+      "canonical": "463c463847e1f0b44f855a21fa55eb4a206919c15af12696b85977e3b09031aa",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "00000",
+      "prior": {
+        "body": "8b1896716626853f9fa358c0db71e8f763cca183299ea524c80dfad3eecd29af",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "6409b7e45bf2ffd40773c4d17ee93aa754e1e8a7947aa155c81eccb62bf9b00a",
+      "section": "triggers",
+      "source": "34007ff6bf4430d98c1b396e5dbf327f1c516226e2983d8bf9122d36e37781d7",
+      "status": "unsupported"
+    },
+    {
+      "body": "7c82deb1d3d517bc1a1dd23c777d83e6b01fa2af8722cf472dfe47af76447943",
+      "canonical": "10c23b16504dc705bba58fa25ef9318f71423f880e32457ff77fcaec67072776",
+      "code": "function_signature",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "7c82deb1d3d517bc1a1dd23c777d83e6b01fa2af8722cf472dfe47af76447943",
+        "code": "function_signature",
+        "status": "unsupported"
+      },
+      "registration": "9bd844eeda45e54b978ca41634987d040be8ec54923eff766d5c9cc656adc9d9",
+      "section": "triggers",
+      "source": "28b0278178a55aef1d90b058236a1483729a9c5a0ff6ba63353b2df125958a0c",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "eb8929d6c4d1d28ce04985632dc4536a477b97a3c57ee0b72e90ef91c0a4a165",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "c9a1b9963b422c30dc2468e7f2c7e45b03e79d89f1088db221cd3d1f823504d7",
+      "section": "triggers",
+      "source": "e54b1a1699b925dfb7c60f5cfb6aeb2afdbd176aab9661cc7fdb2e74dfb2451e",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "1264d76d8eb5ed83201c854dbdcb48d62c1716fa54e6b2b5b764693182b24bca",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "3F000",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "e18563b8a9b765eb623a5584502d2d2c782e83f4032b67a7d4145a817989e366",
+      "section": "triggers",
+      "source": "cf029c8d1ff6196a02b43e7252609116890705df9427282c73ecf55566cb9d24",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "eed9933efb9d4dbd54683e69d70248588780a0231617ee329915edd9f714c3ad",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "f596ca49764142342dbc77c205a9c817e337c1d5ee8e317b469f334afc16655e",
+      "section": "triggers",
+      "source": "8d0d71c5cc652bdb306baeb5769059473771ff18c3a89b8506460bc383955904",
+      "status": "unsupported"
+    },
+    {
+      "body": "744f4c07c43755a0c57ed15857493b954f0039524cbd5a23d5ce668b316f1992",
+      "canonical": "0d5d5fb5a509968d6daa211c57f0c57edc2224327b3ecfed08bef0670abeee76",
+      "code": "cast_type",
+      "expected": "unsupported",
+      "native": "42704",
+      "prior": {
+        "body": "744f4c07c43755a0c57ed15857493b954f0039524cbd5a23d5ce668b316f1992",
+        "code": "cast_type",
+        "status": "unsupported"
+      },
+      "registration": "b87ff7ff52e6c03798afb4de7b88b41e82bcdee824cc66b6025ece8a5525e0e8",
+      "section": "triggers",
+      "source": "a47bf74d78e53afcaa506976cfde09fc6645f06d1f477a453b2faf3809814446",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "bde1610f843f2518eff9be6ebb4b00f90bb255e7f303b39b793cefe452208b1b",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42704",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "abbfa815ee7465df624b149925e6d6babb325e27168399f06ed6aeddde1b6b17",
+      "section": "triggers",
+      "source": "b8c9d9a2d6fe30e1067d9d96b75be9999f2bccc544ad1f80b24ecef683a7ac25",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "fa7c493ee18611a6e9d87bed5f15134e4f09fceee8efbff2f6c9838a26e399bd",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42703",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "6fa62108e06d3831317ea0354573034983bef3bf03a0c0a6154c9f232e8cd32a",
+      "section": "triggers",
+      "source": "0463271ab973446b93e9f3d68c9e95bc04f6541304c0e80468edf8fb00398685",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "670fad2c8cf9a840686ec48dcf837dea7abcb35c0187a0cec01046f91211f267",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "ac2f1b6516ed5e01eb21f096147a2c7ec1471f0a1545a0887a095857894dfb00",
+      "section": "triggers",
+      "source": "2f7ab006739a74d6398c9719ad8b0025d9122c6de3e5a0582e35693d110e58a7",
+      "status": "unsupported"
+    },
+    {
+      "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+      "canonical": "9ace0beb6d524a7271f876d22350a4789df07af9116262c354427a7801ee78cc",
+      "code": "plpgsql_expression",
+      "expected": "unsupported",
+      "native": "42883",
+      "prior": {
+        "body": "39b2ac24650df814722be067863525d364505e615d991963bab276c4b97aa444",
+        "code": "plpgsql_expression",
+        "status": "unsupported"
+      },
+      "registration": "c7705c2776687b0d9e968229e27b07f290923638ac82317d59e1bd9487b4b532",
+      "section": "triggers",
+      "source": "3341c85a0df77502c8f70c4859ea9f02806f42d2ac50ac7663e75c1929be0934",
+      "status": "unsupported"
+    }
+  ],
+  "driverSha256": "0308c8acb7d4bf391cf84a09f5a28e3f3ba682380ec957237078cd2f651e9f2c",
+  "inputsSha256": "c90166019bd7aedb315115cec966eb34c23bc926a23a1fbe0d953ddda2db52be",
+  "parserSha256": "46f18cdda2c78e1b7179316bc1ccfce7a09b5107787a72342c7ea12f924a6815",
+  "priorBinarySha256": "d981187c490e87c1f9f0746a2283457e06e873c4338934fd79b94a158538f616"
+}

@@ -296,6 +296,54 @@ def recovery (ctx : Context) (locals : Locals) (state : String)
   if h : ctx.needsReturn = false ∧ (next == .done) = true then return ⟨arm,valid.down,.inr h⟩
   none
 
+namespace MissingCallHandler
+
+/-- A declarative match determines the first action returned by choose.
+Consequently failure to select any arm excludes every matching action. -/
+theorem selected {state : String} {hs : PLHandlers} {a : PLProgram}
+    (hit : Selects state hs a) : (choose state hs).map (·.action) = some a := by
+  induction hit with
+  | last hit => simp [choose,hit]
+  | first hit => simp [choose,hit]
+  | later miss _ ih =>
+    simp [choose,miss]
+    cases h : choose _ _ <;> simp [h] at ih ⊢
+    exact ih
+
+/-- For a protected undefined-function error, pl_exec.c selects the first
+matching arm after aborting the subtransaction. A fault in that arm exits
+the block directly, without a second pass over its sibling alternatives. -/
+inductive Escapes (hs : PLHandlers) : String → Prop where
+  | unmatched (absent : ∀ a, ¬ Selects "42883" hs a) : Escapes hs "42883"
+  | rethrow (arm : Selects "42883" hs (.rethrow .done)) : Escapes hs "42883"
+  | divide (arm : Selects "42883" hs
+        (.returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done))
+      (fits : n ≤ 2147483647) : Escapes hs "22012"
+  | perform (arm : Selects "42883" hs
+        (.perform (.binary .div (.literal (.int n)) (.literal (.int 0))) next))
+      (fits : n ≤ 2147483647) : Escapes hs "22012"
+
+def certify? (hs : PLHandlers) : Option {code // Escapes hs code} :=
+  match found : choose "42883" hs with
+  | none => some ⟨"42883",.unmatched (by
+      intro a hit
+      have first := selected hit
+      simp [found] at first)⟩
+  | some arm =>
+    match shape : arm.action with
+    | .rethrow .done => some ⟨"42883",.rethrow (by rw [← shape]; exact arm.selected)⟩
+    | .returnValue (.binary .div (.literal (.int n)) (.literal (.int 0))) .done =>
+      if fits : n ≤ 2147483647 then
+        some ⟨"22012",.divide (n := n) (by rw [← shape]; exact arm.selected) fits⟩
+      else none
+    | .perform (.binary .div (.literal (.int n)) (.literal (.int 0))) next =>
+      if fits : n ≤ 2147483647 then
+        some ⟨"22012",.perform (n := n) (next := next) (by rw [← shape]; exact arm.selected) fits⟩
+      else none
+    | _ => none
+
+end MissingCallHandler
+
 private def handled (r : Routine) (b : PLProgram) : Option (Except SelectContract.Diagnostic String) := do
   guard ((RoutineContract.triggerKind? r).isNone && r.defaults.isEmpty && r.schema.isNone && r.properties.all
     (fun p => p matches .volatility "immutable" | .volatility "volatile" | .volatility "stable"))
@@ -323,6 +371,15 @@ private def handled (r : Routine) (b : PLProgram) : Option (Except SelectContrac
     locals := bindLocal locals decl ty
   let s : Scope := {self := some r.name, scalars := locals.map (·.name)}
   let state ← protectedError s fixed action
+  -- Only a top-level protected block with a proved first missing call
+  -- supplies this 42883. No enclosing exception handler can intercept it.
+  if state == "42883" && (action matches .perform (.call ..) _) && ds.isEmpty &&
+      r.arguments.isEmpty && r.properties.isEmpty && r.typeColumns.isEmpty && r.writtenTypes.isEmpty &&
+      (r.result matches .scalar _) && ctx.result == some .int32 then
+    if let some failure := MissingCallHandler.certify? hs then
+      return .error ⟨"postgresql." ++ failure.val, if failure.val == "22012" then
+        "The first matching exception handler divides by zero."
+        else "The protected undefined-function error leaves the exception block."⟩
   let arm ← choose state hs
   if let .assign n (.column none "sqlerrm" none) (.intoRows q _ targets _) := arm.action then
     -- A retry from the handler is outside the protected subtransaction.
@@ -1241,13 +1298,16 @@ private def temporaryView (r : Routine) (b : PLProgram) : Option Entry := do
   return ⟨"The caller permits temporary table and view creation and has an empty temporary namespace.",
     .ok "DROP IF EXISTS skips an absent table. The temporary table stores an integer series. Its temporary view supplies integer rows to the notice loop."⟩
 
-/-- Metadata expressions have no SQL range variables. The role of TG_OP
-and the bounds of the argument loop are fixed by the firing witness. -/
-private def insertPredicate : Nat → Advanced.Expr → Option Bool
+namespace MetadataInsert
+
+/-- No SQL range variables participate. The firing fixes the non-null
+metadata used by these predicates and the bounds of the argument loop. -/
+def predicate : Nat → Advanced.Expr → Option Bool
   | 0, _ => none
+  | _+1, .literal (.bool b) => some b
   | fuel+1, .binary .and a b => do
-    let x ← insertPredicate fuel a
-    let y ← insertPredicate fuel b
+    let x ← predicate fuel a
+    let y ← predicate fuel b
     return x && y
   | _+1, .binary op (.column none n none) (.literal (.text v)) => do
     let value ← [("tg_op","INSERT"),("tg_level","ROW"),("tg_when","BEFORE")].lookup n
@@ -1255,56 +1315,110 @@ private def insertPredicate : Nat → Advanced.Expr → Option Bool
     return (value == v) == (op == .eq)
   | _, _ => none
 
-private def insertFormat (variables : List Name) : Nat → Advanced.Expr → Bool
-  | 0, _ => false
-  | _+1, .column none n none => variables.contains n
-  | _+1, .literal (.text _) => true
-  | _+1, .cast (.column none "tg_relid" none) ⟨.named none "regclass",[]⟩ => true
-  | fuel+1, .concat a (.literal (.text _)) => insertFormat variables fuel a
-  | fuel+1, .call ["format"] (.literal (.text fmt) :: args) =>
-    let parts := fmt.splitOn "%s"
-    args.length < 100 && !parts.any (·.contains '%') && parts.length == args.length + 1 &&
-      args.all (insertFormat variables fuel)
-  | fuel+1, .caseExpr none choices none =>
-    !choices.isEmpty && choices.all (fun p => (insertPredicate 4 p.1).isSome &&
-      (p.2 matches .call ["format"] _) && insertFormat variables fuel p.2)
-  | _, _ => false
+/-- Both categories admit %s formatting. Only the first unifies with the
+element of text[] in array_append(anycompatiblearray, anycompatible).
+An unrecognized expression supplies no positive or negative evidence. -/
+inductive Element where
+  | compatible
+  | incompatible
 
-/-- A format argument may be a whole record, an integer or a regclass.
-Those values cannot be appended directly to text[] by anycompatible. -/
-private def insertText (vars : List Name) (e : Advanced.Expr) :=
-  insertFormat vars 8 e && match e with
-    | .column none n none => !["new","old","tg_nargs"].contains n
-    | .literal (.text _) | .call ["format"] _ | .caseExpr .. | .concat .. => true
-    | _ => false
-
-private def insertTrace (vars texts arrays : List Name) : Nat → PLProgram → Option Bool
+def element? (texts : List Name) : Nat → Advanced.Expr → Option Element
   | 0, _ => none
-  | fuel+1, b => do
+  | _+1, .column none n none => do
+    -- pl_exec.c installs the row descriptor for both records, even when
+    -- OLD has no value. TG_NARGS is int4 and TG_RELID is an OID.
+    if ["new","old","tg_nargs","tg_relid"].contains n then return .incompatible
+    guard (texts.contains n || ["tg_name","tg_when","tg_level","tg_op",
+      "tg_relname","tg_table_name","tg_table_schema"].contains n)
+    return .compatible
+  | _+1, .literal (.text _) => some .compatible
+  | fuel+1, .cast arg target => do
+    if arg == .column none "tg_relid" none && SelectContract.isRegclassTarget target then
+      return .incompatible
+    guard (target == ⟨.text,[]⟩ || target == ⟨.named (some "pg_catalog") "text",[]⟩)
+    let _ ← element? texts fuel arg
+    return .compatible
+  | fuel+1, .concat a (.literal (.text _)) => do
+    let _ ← element? texts fuel a
+    return .compatible
+  | fuel+1, .call path (.literal (.text fmt) :: args) => do
+    let parts := fmt.splitOn "%s"
+    guard (SelectContract.builtinName path == some "format" && args.length < 100 &&
+      !parts.any (·.contains '%') && parts.length == args.length + 1 &&
+      args.all fun arg => (element? texts fuel arg).isSome)
+    return .compatible
+  | fuel+1, .caseExpr none choices none => do
+    guard (!choices.isEmpty && choices.all fun (test,value) =>
+      (predicate 4 test).isSome && (value matches .call ..) && (element? texts fuel value).isSome)
+    return .compatible
+  | _, _ => none
+
+inductive Outcome where
+  | proceed
+  | returned
+  | mismatch
+
+/-- Only fallthrough reaches the continuation. An unknown operation
+blocks a verdict about any later statement on the same path. -/
+def run (texts arrays : List Name) : Nat → PLProgram → Option Outcome
+  | 0, _ => none
+  | fuel+1, b =>
     match b with
-    | .done => return false
-    | .returnValue (.column none "new" none) .done => return true
+    | .done => some .proceed
+    | .returnValue (.column none "new" none) _ => some .returned
     | .branch test yes no next =>
-      if ← insertTrace vars texts arrays fuel (if ← insertPredicate 4 test then yes else no) then return true
-      insertTrace vars texts arrays fuel next
+      match predicate 4 test with
+      | none => none
+      | some chosen =>
+        match run texts arrays fuel (if chosen then yes else no) with
+        | some .proceed => run texts arrays fuel next
+        | stopped => stopped
     | .forRange none _ false (.literal (.int 0))
         (.binary .sub (.column none "tg_nargs" none) (.literal (.int 1))) none _ next =>
-      insertTrace vars texts arrays fuel next
-    | .raiseMessage .notice _ args next =>
+      run texts arrays fuel next
+    | .raiseMessage .notice _ args next => do
       guard (args.all fun arg => match arg with
-        | .call ["array_to_string"] [.column none n none,.literal (.text _)] => arrays.contains n
-        | _ => insertFormat vars 8 arg)
-      insertTrace vars texts arrays fuel next
-    | .assign n (.cast (.literal (.text "{}")) ⟨.array .text,[]⟩) next =>
+        | .call path [.column none n none,.literal (.text _)] =>
+          SelectContract.builtinName path == some "array_to_string" && arrays.contains n
+        | _ => (element? texts 8 arg).isSome)
+      run texts arrays fuel next
+    | .assign n (.cast (.literal (.text "{}")) ⟨.array .text,[]⟩) next => do
       guard (arrays.contains n)
-      insertTrace vars texts arrays fuel next
-    | .assign n (.call ["array_append"] [.column none a none,e]) next =>
-      guard (arrays.contains n && a == n && insertText vars e)
-      insertTrace vars texts arrays fuel next
-    | .assign n e next | .selectInto [e] false [n] none next =>
-      guard (texts.contains n && insertFormat vars 8 e)
-      insertTrace vars texts arrays fuel next
+      run texts arrays fuel next
+    | .assign n (.call path [.column none a none,e]) next =>
+      if SelectContract.builtinName path == some "array_append" && arrays.contains n && a == n then
+        match element? texts 8 e with
+        | some .incompatible => some .mismatch
+        | some .compatible => run texts arrays fuel next
+        | none => none
+      else none
+    | .assign n e next | .selectInto [e] false [n] none next => do
+      guard (texts.contains n && (element? texts 8 e).isSome)
+      run texts arrays fuel next
     | _ => none
+
+/-- A known incompatible element fails at call resolution, before any
+later statement can return a row or raise a different error. -/
+theorem firstMismatch {path : List Name} {n : Name} {e : Advanced.Expr}
+    {texts arrays : List Name} (stock : SelectContract.builtinName path = some "array_append")
+    (array : arrays.contains n = true) (bad : element? texts 8 e = some .incompatible)
+    (fuel : Nat) (next : PLProgram) :
+    run texts arrays (fuel+1) (.assign n (.call path [.column none n none,e]) next) =
+      some .mismatch := by
+  simp [run,stock,bad]
+  simpa using array
+
+/-- The unchosen arm cannot affect the outcome. A return, a mismatch or
+a lack of evidence in the selected arm also excludes the continuation. -/
+theorem branchStops {texts arrays : List Name} {fuel : Nat} {test : Advanced.Expr}
+    {yes no : PLProgram} {chosen : Bool} {out : Option Outcome}
+    (selected : predicate 4 test = some chosen)
+    (arm : run texts arrays fuel (if chosen then yes else no) = out)
+    (stops : out ≠ some .proceed) (next : PLProgram) :
+    run texts arrays (fuel+1) (.branch test yes no next) = out := by
+  simp only [run,selected,arm]
+
+end MetadataInsert
 
 private def metadataInsert (b : PLProgram) : Option Entry := do
   let .declared ds body .done := b | none
@@ -1314,10 +1428,13 @@ private def metadataInsert (b : PLProgram) : Option Entry := do
   let texts := names.filter (fun n => ds.contains (scalarLocal n .text))
   let arrays := names.filter (fun n => ds.contains (scalarLocal n (.array .text)))
   guard (texts.length + arrays.length == ds.length)
-  let vars := ["new","old","tg_name","tg_when","tg_level","tg_op","tg_relname","tg_table_name",
-    "tg_table_schema","tg_nargs"] ++ texts
-  guard (← insertTrace vars texts arrays 32 body)
-  rowEntry "INSERT" ["i"] "integer" (.ok "The trigger metadata supplies an INSERT row with no trigger arguments. The executed path returns NEW.")
+  match ← MetadataInsert.run texts arrays 32 body with
+  | .proceed => none
+  | .returned =>
+    rowEntry "INSERT" ["i"] "integer" (.ok "The trigger metadata supplies an INSERT row with no trigger arguments. The executed path returns NEW.")
+  | .mismatch =>
+    rowEntry "INSERT" ["i"] "integer" (.error ⟨"postgresql.42883",
+      "The stock array_append function cannot combine text[] with this trigger expression."⟩)
 
 /-- Bind a COPY-progress projection in a plain INSERT trigger. No COPY is
 active in this backend, so non-STRICT INTO installs a typed null field. -/
@@ -1562,7 +1679,7 @@ private def invocationEntry (statement : Advanced.Statement) (reason : String) :
     | "plpgsql_expression" | "plpgsql_dynamic_sql" =>
       return ← lookupRow r b <|> rowResult b <|> depthFiring b <|> truncation b <|> metadataInsert b
     | "cte_row_sources" => copyProgress b
-    | "cast_type" => metadataInsert b
+    | "cast_type" | "function_signature" => metadataInsert b
     | "pg_scalar_operands" => return ← rowResult b
     | "plpgsql_assignment_cast" => return ← triggerArguments b
     | _ => none

@@ -26,6 +26,11 @@ FORMS = "8f1fad66ac8fa4d380bab4a3b0ada81f0a44df180c62d5ada9782caf6be5b08b"
 NATIVE = "23148eed818718c62f701f7395f540115f51fc51a0d4df4c8090e0a5769d6796"
 PRIOR = "f03a3e3d46a9f7ba7c0758c109aea8700105f001ecf07dfbac9f188705b4b631"
 RETAINED = "ecef2cecbc58ab2e31681d65a2a3a6b0e0d89c28175eaf514646aae78d6e6313"
+BEFORE_WRAPPERS = "f0d015b8462011f4cf25beaf1976fbb558acd38a1d6425a1fe46d8c1fc9c1447"
+WRAPPER_FORMS = "a99eb87bb15eb37b9c12fe48d759beac5e1c89f07042345311f6a46f25d824b4"
+WRAPPER_BEFORE = "7c41d8bc812392d58b15ea2ace80c87c3a7f610a97b470571af47ca50a8ca7ea"
+WRAPPER_HELD = "e2585d406e08938a4ddbfbe93c5705874fbf1a1f252c13dbd54e10dccc4b7852"
+WRAPPER_NATIVE = "5e71ebef9999f0b481ed66340c1fcf59c4c0ff8bde41ce035990391accad051e"
 PROFILE = "sqlean-pg16-supplied-absent-call-v0.1"
 TARGETS = {"offset": 406, "plain": 408, "view": 348}
 MISSING = (*TARGETS, "later")
@@ -158,7 +163,119 @@ def changed(key, pair):
                 and forbidden.isdisjoint(report), (key, report))
 
 
-def replay(binary, path, schema, forms, prior=False):
+def wrapper(pair, field="q2", callee_name="extractq2", label="ret1"):
+    expected = dict(callee=callee_name, schema="public", input="int8_tbl", inputSchema="public",
+                    fields=["q1", "q2"], argument="t", field=field, result=label, type="bigint")
+    for row, status, evidence in zip(pair, ("valid", "checked"),
+                                     ("declarative-derivation", "checker-acceptance"), strict=True):
+        require(row["status"] == status and row["evidence"] == evidence
+                and row["profile"] == "sqlean-pg16-routine-body-v0.1" and row["stage"] == "sql-body"
+                and row["externalConditions"] and row["compositeCall"] == expected
+                and row["outputColumns"] == row["outputCollations"] == []
+                and {"diagnostic", "missingFunction", "creationAssurance", "invocationAssurance",
+                     "outputRoutine", "outputRoutineRegistry", "outputCatalog"}.isdisjoint(row), row)
+
+
+def wrapper_inputs(schema, forms):
+    source = forms["offset"][0]
+    table, = [t for t in schema["tables"] if t["name"] == "int8_tbl"]
+    helper = forms["extractq2"][0]
+    installed = dict(schema, routineRegistry=dict(searchPath=["public"], definitions=[helper]))
+    twin = dict(installed, tables=[*schema["tables"], dict(table, name="wrapper_twin")])
+    # Check the nominal input, including the two-column counterexample. The
+    # same helper and caller text are used for the native installation below.
+    yield "same_shape", twin, source.replace("t int8_tbl", "t wrapper_twin")
+    yield "wrong_output", installed, source.replace("ret1 int8", "ret1 boolean")
+    yield "position", installed, source.replace("extractq2(t)", "extractq2($1)")
+    changed = helper.replace("extractq2", "project_field").replace("t.q2", "t.q1")
+    yield "renamed", dict(schema, routineRegistry=dict(searchPath=["public"], definitions=[changed])), (
+        source.replace("extractq2(t)", "project_field(t)").replace("ret1 int8", "value_out int8"))
+    # The field, stock routine, same function and qualified cases also run
+    # with the installed helper in the main native matrix.
+    for key in ("attribute", "builtin", "recursive", "qualified", "unbound", "system"):
+        yield key, installed, forms[key][0]
+    yield "nonzero", installed, source.replace("offset 0", "offset 1")
+    yield "extra", dict(installed, rawModeVariables=[]), source
+    for key, props in [("hidden", dict(exposeUnqualified=False)), ("namespace", dict(schema="private"))]:
+        yield key, dict(installed, tables=[dict(t, **props) if t == table else t for t in schema["tables"]]), source
+    for key, definitions in [
+        ("extra_helper", [helper, helper.replace("extractq2", "unrelated_project")]),
+        ("field_absent", [helper.replace("t.q2", "t.not_a_field")]),
+        ("expression", [helper.replace("t.q2", "t.q2 + 1")]),
+        ("callee_schema", [helper.replace("public.extractq2", "other.extractq2")]),
+    ]:
+        yield key, dict(schema, routineRegistry=dict(searchPath=["public"], definitions=definitions)), source
+    for key, name in [("field_collision", "q2"), ("stock_collision", "pg_column_size"),
+                      ("self_collision", "extractq2_2")]:
+        replacement = helper.replace("extractq2", name)
+        yield key, dict(schema, routineRegistry=dict(searchPath=["public"], definitions=[replacement])), (
+            source.replace("extractq2(t)", f"{name}(t)"))
+
+
+def native_wrapper(db, key, schema, definition):
+    # Do not execute recursive calls or negative mutations of the helper.
+    expected = {"same_shape": "42883", "wrong_output": "42P13", "position": "00000", "renamed": "00000"}
+    helper, = schema["routineRegistry"]["definitions"]
+    with db.transaction(force_rollback=True):
+        db.execute(helper)
+        try:
+            db.execute(definition)
+        except psycopg.Error as exc:
+            require(exc.sqlstate == expected[key], (key, str(exc)))
+            return [exc.sqlstate]
+        require(expected[key] == "00000", (key, definition))
+        function = "extractq2_2"
+        result = db.execute(f"SELECT * FROM public.{function}(ROW(19,43)::public.int8_tbl)")
+        columns = [(field.name, field.type_code) for field in result.description]
+        rows = result.fetchall()
+        require((columns, rows) == (([("value_out", 20)], [(19,)]) if key == "renamed" else
+                                    ([("ret1", 20)], [(43,)])), (key, columns, rows))
+        return ["00000", columns, rows]
+
+
+def wrapper_controls(binary, bins, path, schema, forms, before=False):
+    cases = list(wrapper_inputs(schema, forms))
+    path.write_text(json.dumps(schema))
+    batch = typed(binary, path, [text for _, _, text in cases])
+    all_forms = [[text, item["canonical"], item["ast"]] for (_, _, text), item in zip(cases, batch, strict=True)]
+    source_pin = fingerprint([cases, all_forms])
+    require(len(cases) == 21 and source_pin == WRAPPER_FORMS, ("wrapper syntax or input drift", source_pin))
+    reports, native, held = [], {}, []
+    for (key, obj, _), entry in zip(cases, all_forms, strict=True):
+        path.write_text(json.dumps(obj))
+        (_, pair), = inspect(binary, path, [entry], [0])
+        reports.append([key, pair])
+        if key not in ("position", "renamed"):
+            held.append(reports[-1])
+        if key in ("position", "renamed") and not before:
+            if key == "renamed":
+                wrapper(pair, "q1", "project_field", "value_out")
+            else:
+                wrapper(pair)
+        else:
+            reason = "function_signature" if key == "stock_collision" else "routine_signature"
+            require(pair[0]["status"] == "unsupported" and pair[0]["diagnostic"]["code"] == reason
+                    and all("compositeCall" not in row for row in pair), (key, pair))
+    require(fingerprint(held) == WRAPPER_HELD, ("changed wrapper boundaries", fingerprint(held)))
+    if before:
+        require(fingerprint(reports) == WRAPPER_BEFORE, ("changed wrapper baseline", fingerprint(reports)))
+    with local_cluster(bins) as db:
+        for table in ("int8_tbl", "wrapper_twin"):
+            db.execute(f"CREATE TABLE public.{table} (q1 bigint, q2 bigint)")
+        for (key, obj, _), entry in zip(cases, all_forms, strict=True):
+            if key in ("position", "renamed", "same_shape", "wrong_output"):
+                left, right = [native_wrapper(db, key, obj, text) for text in entry[:2]]
+                require(left == right, (key, left, right))
+                native[key] = left
+    require(fingerprint(native) == WRAPPER_NATIVE, ("wrapper observations changed", fingerprint(native)))
+    return dict(contexts=len(cases), retained=len(held), nativeChecks=2 * len(native),
+                native=native, nativeSha256=WRAPPER_NATIVE, formsSha256=source_pin,
+                priorSha256=WRAPPER_BEFORE, retainedSha256=WRAPPER_HELD,
+                reportsSha256=fingerprint(reports), typedChecks=2*len(cases), directAssuranceChecks=4*len(cases))
+
+
+def replay(binary, path, schema, forms, prior=False, before_wrappers=False):
+    history, opened = [], {}
     reports, retained, changes, groups = [], [], [], {}
     for mode, obj, keys, new in samples(schema, forms):
         path.write_text(json.dumps(obj))
@@ -169,6 +286,21 @@ def replay(binary, path, schema, forms, prior=False):
             doc = pair[0]
             counts[doc["status"]] += 1
             reports.append([mode, key, pair])
+            if mode == "open":
+                opened[key] = pair
+            # Both installed wrappers previously had the same exact reports
+            # as on the open table list. Reproduce all old pins using only
+            # these two prior reports, and compare live tier results separately.
+            if mode == "installedFunction":
+                if prior or before_wrappers:
+                    require(pair == opened[key], ("changed prior installed wrapper", key, pair))
+                else:
+                    wrapper(pair)
+                    changes.append([mode, key])
+                history.append([mode, key, opened[key]])
+                retained.append(history[-1])
+                continue
+            history.append(reports[-1])
             if key in new:
                 changes.append([mode, key])
                 if prior:
@@ -182,12 +314,13 @@ def replay(binary, path, schema, forms, prior=False):
                     require(doc["status"] == "valid" and doc["polymorphicView"]["stage"] == "created"
                             and [c["name"] for c in doc["viewColumns"]] == ["q1", "q2", "c3", "c4"], doc)
                 retained.append(reports[-1])
-    require(len(changes) == 8 and len(retained) == 27 and fingerprint(retained) == RETAINED,
+    added = 0 if prior or before_wrappers else 2
+    require(len(changes) == 8 + added and len(retained) == 27 and fingerprint(retained) == RETAINED,
             ("changed boundary evidence", fingerprint(retained)))
-    if prior:
-        require(fingerprint(reports) == PRIOR, ("changed prior reports", fingerprint(reports)))
+    require(fingerprint(history) == (PRIOR if prior else BEFORE_WRAPPERS),
+            ("changed historical reports", fingerprint(history)))
     return reports, dict(cohorts=groups, counts=sum(groups.values(), Counter()), contexts=len(reports),
-                         retained=len(retained), changed=changes, reportsSha256=fingerprint(reports),
+                         retained=len(retained) - added, changed=changes, reportsSha256=fingerprint(reports),
                          typedChecks=2*len(reports), directAssuranceChecks=4*len(reports))
 
 
@@ -359,7 +492,9 @@ def run(args, root):
         before, prior = replay(args.prior_binary, path, schema, forms, prior=True)
         old_sources, old_info = shadow_replay(args.prior_binary, path, schema, forms, shadows, prior=True)
         require(digest(args.prior_binary) == original, "changed prior binary")
-    after, result = replay(args.binary, path, schema, forms)
+    after, result = replay(args.binary, path, schema, forms, before_wrappers=args.before_wrappers)
+    result["wrapperControls"] = wrapper_controls(args.binary, args.local_bin, path, schema, forms, args.before_wrappers)
+    result["beforeWrappersSha256"] = BEFORE_WRAPPERS
     new_sources, info = shadow_replay(args.binary, path, schema, forms, shadows)
     if before is not None:
         diff = [[mode, key] for (mode, key, old), (_, _, new) in zip(before, after, strict=True) if old != new]
@@ -390,6 +525,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--prior-binary", type=Path)
+    parser.add_argument("--before-wrappers", action="store_true",
+                        help="check the preceding executable including its two unresolved installed wrappers")
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()

@@ -51,6 +51,27 @@ counts successful commands and identifies the first failure. A failed
 block rolls back all its copies. The [PostgreSQL replay](corpus/typed-coverage-v0.37/2026-12-31-utility-bodies/README.md)
 documents the snapshot assumptions and tested boundaries.
 
+### Calling a registered projection from a SQL wrapper
+
+Given `int8_tbl(q1 bigint, q2 bigint)` and an installed
+`public.extractq2(t int8_tbl)` whose SQL body selects `t.q2`,
+the validator can check a wrapper such as
+
+```sql
+CREATE FUNCTION project(t int8_tbl) RETURNS TABLE(ret1 bigint)
+LANGUAGE SQL AS $$ SELECT extractq2(t) OFFSET 0 $$;
+```
+
+The [wrapper certificate](../SQLean/SuppliedRowWrapper.lean) uses a
+public `routineRegistry` containing the single installed SQL definition.
+It resolves both arguments to the same named table row, checks the
+projection and matches its integer type to the wrapper's sole output.
+The call may use the argument name or `$1`. The optional offset must
+be literal zero. The `compositeCall` field identifies the chosen helper,
+row, field and output. This is a body judgment. Installing or invoking
+the wrapper requires separate evidence. Another table with identical
+columns has a different row type.
+
 ## Deferred invocation contracts
 
 For [polymorphic SQL entry](sql-entry-family.md), `polymorphicEntry`
@@ -450,6 +471,14 @@ In the implicit initial catalog, the [inline checks](../scripts/check_initial_pl
 
 The rules distinguish an unconditional bare RAISE or GET STACKED DIAGNOSTICS outside an exception handler (`0Z002`) from uses within a handler. The checker also follows the first matching handler for closed failures such as `PERFORM 1 / 0`. A bare rethrow outside a handler may be protected by a matching arm or excluded by a literal condition. The rule continues checking the other statements. A proven fallthrough at the end of a scalar function raises `2F005`. Conditional control flow can still leave completion unresolved. A query can reach relation lookup before the checker needs a more complex projection, grouping rule or MERGE binding. Restoring the relation in the caller's catalog can expose those remaining obligations. [Binding and invocation checks](../scripts/check_plpgsql_query_value_cli.py) · [Exception controls](../scripts/check_pl_handlers_cli.py)
 
+For a no-argument integer function whose first protected PERFORM
+calls a provably absent function, the [initial invocation checker](../SQLean/PLpgSQL/Initial.lean)
+can also establish which error escapes. No matching arm or a selected
+bare `RAISE` leaves `42883` in effect. A selected RETURN or PERFORM
+that divides an integer literal by zero raises `22012`. The remaining
+arms of that same block cannot catch the new error. Dynamic operands,
+unknown preceding operations and enclosing handlers need more evidence.
+
 ### SQL creation and the catalog snapshot
 
 If no schema or other execution context was supplied, the CLI can resolve certain SQL routine headers against the [initial type inventory](../SQLean/InitialCatalog/Types.lean). The lookup checks the creation namespace and declared types in order. An unresolved earlier type or modifier blocks a later negative conclusion. An explicit schema snapshot, even `{"tables":[]}`, leaves missing type and namespace information open. [Initial lookup rules](../SQLean/RoutineContract/InitialCatalog.lean)
@@ -634,6 +663,19 @@ private PostgreSQL 16.15 binary directory. The gate pins all 18 source and
 canonical hash pairs, checks symbolic tokens and output order, and compares 106
 native calls, including ten outside the stated premises. A further 72
 spelling-level guards cover AST mutations and supplied metadata.
+
+### Metadata on the first INSERT firing
+
+The initial trigger witness uses a BEFORE INSERT row trigger with
+no trigger arguments on a fresh `public.probe(i integer)` and a NEW
+row containing 2. The checker follows the selected branch and stops
+at a return, a proven failure or a statement it cannot establish.
+Calling the stock `array_append` with a `text[]` and a whole NEW or
+OLD record, an integer argument count or a relation OID fails lookup
+with `42883`. The same applies to a direct `regclass` value. An
+explicit conversion to text or a supported `format` call can supply
+the required element type. Registration is checked separately from
+the [first firing](../scripts/check_initial_pl_bodies_cli.py).
 
 ### Row triggers with supplied OLD and NEW values
 

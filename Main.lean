@@ -129,6 +129,7 @@ import SQLean.SuppliedWindowExpressions
 import SQLean.SuppliedRelation
 import SQLean.SuppliedAbsentCall
 import SQLean.SuppliedDefinitionCalls
+import SQLean.SuppliedRowWrapper
 import SQLean.SuppliedTargets
 import SQLean.SuppliedAggregateView
 import SQLean.SuppliedCompositeView
@@ -13691,6 +13692,9 @@ private def statementReport (options : Options) (level : Assurance.Level) (sourc
             return ← reportSuppliedSQL level options.postgresTyped facts [] c.proof.issue
               (reportTableAs level c.proof.body.tableAs profile facts [stage])
       unless reason == some "routine_signature" do return reply
+      if let some c := SuppliedRowWrapper.check? schema r then
+        return ← report level good (some []) none false (some []) profile SuppliedRowWrapper.conditions
+          (extraFields := c.fields contractSqlTypeName)
     if statement matches .materialization _ | .queryInto _ then
       if let some c := SuppliedTableAs.check? schema statement then
         return ← reportTableAs level c

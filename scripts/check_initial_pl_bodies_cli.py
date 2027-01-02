@@ -1777,26 +1777,13 @@ def check_controls(pg, binary):
         ("BEGIN RETURN missing(1); END", "42883"),
         ("BEGIN RETURN ('a' || 'b')::no_such_type; END", "42704"),
     ]
-    # Arm order and class matching matter. The handler executes outside the
-    # subtransaction it protected, so do not assume a rethrow or failing
-    # recovery was handled successfully.
-    handlers = [
-        ("undefined_function THEN RETURN 7; WHEN others THEN RETURN 8", "7"),
-        ("others THEN RETURN 5; WHEN undefined_function THEN RETURN 8", "5"),
-        ("SQLSTATE '42000' THEN RETURN 6", "6"),
-        ("division_by_zero THEN RETURN 9", "42883"),
-        ("others THEN RAISE", "42883"),
-        ("others THEN RETURN 1/0", "22012"),
-    ]
-    cases.extend((f"BEGIN PERFORM missing(1); RETURN 0; EXCEPTION WHEN {arm}; END", outcome)
-                 for arm, outcome in handlers)
     for body, expected in cases:
         source = f"CREATE FUNCTION test_first() RETURNS int LANGUAGE plpgsql AS $$ {body} $$"
         for sql in (source, canon(binary, source)):
             result = command(binary, sql, ["--assurance", "contract"])
             code = (result.get("diagnostic") or {}).get("code")
             if "EXCEPTION WHEN" in body:
-                require(result["status"] == ("unsupported" if len(expected) == 5 else "valid") and
+                require(result["status"] == "valid" and
                         result["creationAssurance"]["status"] == "valid", result)
             elif expected in ("42883", "42704"):
                 require(code == "postgresql." + expected, result)
@@ -1815,6 +1802,81 @@ def check_controls(pg, binary):
             require(static.get("diagnostic", {}).get("code") != "postgresql.42883", static)
             native(pg, sql, state)
     return len(cases) + 3
+
+
+def handler_cases():
+    # Protected PERFORM raises 42883. An error in the selected handler
+    # escapes instead of being offered to its siblings.
+    start = "BEGIN PERFORM missing(1); RETURN 0; EXCEPTION WHEN "
+    for arm, value in [
+        ("undefined_function THEN RETURN 7; WHEN others THEN RETURN 8", "7"),
+        ("others THEN RETURN 5; WHEN undefined_function THEN RETURN 8", "5"),
+        ("SQLSTATE '42000' THEN RETURN 6", "6"),
+        ("others THEN RETURN 4; WHEN undefined_function THEN RETURN 1/0", "4"),
+    ]:
+        yield start + arm + "; END", value, None, "valid"
+    for arm in [
+        "division_by_zero THEN RETURN 9",
+        "no_data_found THEN RETURN 2; WHEN division_by_zero THEN RETURN 3",
+        "others THEN RAISE",
+        "division_by_zero THEN RETURN 3; WHEN SQLSTATE '42883' THEN RAISE; WHEN others THEN RETURN 4",
+        "SQLSTATE '42000' THEN RAISE; WHEN undefined_function THEN RETURN 4",
+    ]:
+        yield start + arm + "; END", None, "42883", "invalid"
+    for arm in [
+        "others THEN RETURN 1/0",
+        "undefined_function THEN RETURN 1/0; WHEN division_by_zero THEN RETURN 4",
+        "others THEN RETURN 0/0; WHEN division_by_zero THEN RETURN 4",
+        "undefined_function OR division_by_zero THEN RETURN 3/0; WHEN others THEN RETURN 5",
+        "SQLSTATE '22000' THEN RETURN 5; WHEN SQLSTATE '42000' THEN RETURN 1/0",
+        "others THEN PERFORM 1/0; RETURN 7",
+    ]:
+        yield start + arm + "; END", None, "22012", "invalid"
+
+    # Keep dynamic operands, other RAISE forms, prefixes, and enclosing or
+    # nested exception handlers outside this proof, even for the same SQLSTATE.
+    for arm, value, state in [
+        ("RETURN 1/1", "1", None),
+        ("RETURN missing_again(2)", None, "42883"),
+        ("RAISE EXCEPTION 'failed'", None, "P0001"),
+        ("RAISE NOTICE 'here'; RAISE", None, "42883"),
+        ("RETURN 2147483648/0", None, "22012"),
+        ("RETURN 1/(length(sqlstate)-5)", None, "22012"),
+        ("BEGIN RETURN 1/0; EXCEPTION WHEN division_by_zero THEN RETURN 6; END", "6", None),
+    ]:
+        yield start + "others THEN " + arm + "; END", value, state, "unsupported"
+    for body, value, state in [
+        ("BEGIN BEGIN PERFORM missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END; "
+         "EXCEPTION WHEN others THEN RETURN 3; END", "3", None),
+        ("BEGIN PERFORM 1/0; PERFORM missing(1); RETURN 0; EXCEPTION WHEN undefined_function THEN RAISE; END",
+         None, "22012"),
+        ("BEGIN RETURN 8; PERFORM missing(1); EXCEPTION WHEN others THEN RAISE; END", "8", None),
+        ("BEGIN PERFORM missing(1/0); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
+        ("BEGIN PERFORM public.missing(1); RETURN 0; EXCEPTION WHEN others THEN RAISE; END", None, "42883"),
+    ]:
+        yield body, value, state, "unsupported"
+
+
+def handler_controls(pg, binary):
+    cases = list(handler_cases())
+    for body, value, state, status in cases:
+        source = f"CREATE FUNCTION test_first() RETURNS int LANGUAGE plpgsql AS $$ {body} $$"
+        code = "function_signature" if status == "unsupported" else "postgresql." + state if state else None
+        for sql in (source, canon(binary, source)):
+            report = command(binary, sql, ["--assurance", "contract"])
+            creation = report.pop("creationAssurance")
+            require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid"
+                    and report["stage"] == "plpgsql-body" and report["status"] == status
+                    and report.get("diagnostic", {}).get("code") == code, (sql, creation, report))
+            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=report), sql)
+            checked = command(binary, sql, ["--assurance", "checked"])
+            require(checked["creationAssurance"]["status"] == "checked" and checked["stage"] == "plpgsql-body"
+                    and checked["status"] == {"valid": "checked", "invalid": "rejected"}.get(status, status)
+                    and checked.get("diagnostic") == report.get("diagnostic")
+                    and checked.get("externalConditions") == report.get("externalConditions"), (sql, checked))
+            observed = native(pg, f"BEGIN; {sql}; SELECT 'created'; SELECT test_first(); ROLLBACK;", state)
+            require(observed == ("created" if state else "created\n" + value), (sql, observed))
+    return len(cases)
 
 
 def boundary_controls(pg, binary, inputs):
@@ -1948,35 +2010,87 @@ def witness_controls(pg, binary, inputs):
             for tier in ("contract", "checked"):
                 result = command(binary, sql, ["--assurance", tier])
                 require(result["status"] == "unsupported", (key, result))
-    # TG_NARGS is an integer, so stock array_append cannot unify it
-    # with text[]. TG_NAME can be coerced to text. Record expressions
-    # and the regclass cast still need additional typing evidence.
-    elements = [
-        ("tg_name", "valid", None, None),
-        ("tg_nargs", "invalid", "postgresql.42883", "42883"),
-        ("new", "unsupported", "plpgsql_expression", "42883"),
-        ("old", "unsupported", "plpgsql_expression", "42883"),
-        ("tg_relid::regclass", "unsupported", "cast_type", "42883"),
-    ]
-    for element, status, code, state in elements:
+    return len(cases) + len(mutations)
+
+
+def metadata_cases():
+    # Extra declarations, executed statements, first native SQLSTATE, and
+    # the diagnostic for any intentionally unproved case. All CREATEs succeed.
+    bad = "a:=array_append(a,new);"
+    good = "a:=array_append(a,old::text);"
+    for value in ("new", "old", "tg_relid", "tg_relid::regclass", "tg_relid::pg_catalog.regclass"):
+        yield "", f"a:=array_append(a,{value});", "42883", None
+    for value in ("new::text", "old::text", "new::pg_catalog.text", "tg_relid::regclass::text",
+                  "tg_relid::pg_catalog.regclass::pg_catalog.text", "format('%s',new)",
+                  "pg_catalog.format('%s',old)", "format('%s',tg_relid::pg_catalog.regclass)"):
+        yield "", f"a:=array_append(a,{value});", None, None
+    yield "", "a:=pg_catalog.array_append(a,new);", "42883", None
+    yield "", "a:=pg_catalog.array_append(a,tg_relid::pg_catalog.regclass);", "42883", None
+    yield "", "a:=pg_catalog.array_append(a,pg_catalog.format('%s',new));", None, None
+
+    # Only the arm reached on the specified firing participates. Early
+    # return and the first failure both prevent reaching the continuation.
+    yield "", f"IF tg_op='INSERT' THEN {bad} END IF;", "42883", None
+    yield "", f"IF tg_op='DELETE' THEN RETURN NEW; ELSE {bad} END IF;", "42883", None
+    yield "", f"IF tg_op='INSERT' THEN {good} END IF; {bad}", "42883", None
+    yield "", f"IF tg_op='DELETE' THEN {bad} END IF;", None, None
+    yield "", f"IF false THEN {bad} END IF;", None, None
+    yield "", f"IF tg_op='INSERT' THEN {good} ELSE {bad} END IF;", None, None
+    yield "", f"IF tg_op='INSERT' THEN RETURN NEW; END IF; {bad}", None, None
+    yield "", f"RETURN NEW; {bad}", None, None
+    yield "", f"FOR j IN 0..tg_nargs-1 LOOP {bad} END LOOP;", None, None
+    yield "", f"{bad} PERFORM 1/0;", "42883", None
+
+    # Earlier errors, unknown predicates, shadowed trigger locals, non-stock
+    # names and other field or destination shapes need their own evidence.
+    gap = "plpgsql_expression"
+    yield "", f"PERFORM 1/0; {bad}", "22012", gap
+    yield "", f"IF tg_op='INSERT' THEN PERFORM 1/0; END IF; {bad}", "22012", gap
+    yield "", f"IF new.i=1 THEN {bad} END IF;", None, gap
+    yield " tg_op text;", f"IF tg_op='INSERT' THEN {bad} END IF;", None, gap
+    yield " tg_relid text;", "a:=array_append(a,tg_relid::regclass);", "42883", "function_signature"
+    yield "", "a:=public.array_append(a,new);", "42883", gap
+    yield "", "a:=other.array_append(a,old);", "3F000", gap
+    yield "", "a:=array_append(a,public.format('%s',new));", "42883", gap
+    yield "", "a:=array_append(a,tg_relid::public.regclass);", "42704", "cast_type"
+    yield "", "a:=array_append(a,new::public.text);", "42704", gap
+    yield "", "a:=array_append(a,new.no_such_field);", "42703", gap
+    yield " b text[];", "a:=array_append(b,new);", "42883", gap
+    yield " b text;", "b:=array_append(a,new);", "42883", gap
+
+
+def metadata_controls(pg, binary):
+    # The first three cases already have scalar typing without a firing
+    # witness. A local named OLD hides the implicit record.
+    scalar = [("", "a:=array_append(a,tg_name);", None, None),
+              ("", "a:=array_append(a,tg_nargs);", "42883", None),
+              (" old text;", "a:=array_append(a,old);", None, None)]
+    cases = scalar + list(metadata_cases())
+    for extra, steps, state, gap in cases:
         source = ("CREATE FUNCTION tr() RETURNS trigger LANGUAGE plpgsql AS $$"
-                  f"DECLARE a text[]; BEGIN a:=array_append(a,{element}); RETURN NEW; END;$$")
+                  f"DECLARE a text[];{extra} BEGIN {steps} RETURN NEW; END;$$")
+        status = "unsupported" if gap else "invalid" if state else "valid"
+        code = gap or ("postgresql." + state if state else None)
         for sql in (source, canon(binary, source)):
             body = command(binary, sql, ["--assurance", "contract"])
             creation = body.pop("creationAssurance")
             require(creation["stage"] == "plpgsql-creation" and creation["status"] == "valid" and
                     body["stage"] == "plpgsql-body" and body["status"] == status and
-                    body.get("diagnostic", {}).get("code") == code, (element, body, creation))
-            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=body), element)
+                    body.get("diagnostic", {}).get("code") == code, (sql, body, creation))
+            if not gap and (extra, steps, state, gap) not in scalar:
+                require(any('Trigger t BEFORE INSERT FOR EACH ROW on a fresh public.probe("i" integer)' in line
+                            and "Each NEW field is 2." in line for line in body["externalConditions"]), (sql, body))
+            require(command(binary, sql, ["--postgres-typed"]) == dict(creation, bodyAssurance=body), sql)
             checked = command(binary, sql, ["--assurance", "checked"])
             require(checked["creationAssurance"]["status"] == "checked" and checked["stage"] == "plpgsql-body" and
                     checked["status"] == {"valid": "checked", "invalid": "rejected"}.get(status, status) and
-                    checked.get("diagnostic") == body.get("diagnostic"), (element, checked))
+                    checked.get("externalConditions") == body.get("externalConditions") and
+                    checked.get("diagnostic") == body.get("diagnostic"), (sql, checked))
             result = native(pg, f"BEGIN; {sql}; CREATE TABLE probe(i integer); "
                             "CREATE TRIGGER t BEFORE INSERT ON probe FOR EACH ROW EXECUTE FUNCTION tr(); "
-                            "SELECT 'firing'; INSERT INTO probe VALUES(1) RETURNING i; ROLLBACK;", state)
-            require(result == ("firing" if state else "firing\n1"), (element, result))
-    return len(cases) + len(mutations) + len(elements)
+                            "SELECT 'firing'; INSERT INTO probe VALUES(2) RETURNING i; ROLLBACK;", state)
+            require(result == ("firing" if state else "firing\n2"), (sql, result))
+    return len(cases)
 
 
 def specialization_controls(pg, binary, inputs, folder):
@@ -2098,6 +2212,8 @@ def main():
         controls = check_controls(pg, args.binary) + boundary_controls(pg, args.binary, inputs)
         controls += firing_controls(pg, args.binary, Path(folder), inputs)
         controls += witness_controls(pg, args.binary, inputs)
+        controls += metadata_controls(pg, args.binary)
+        controls += handler_controls(pg, args.binary)
         controls += specialization_controls(pg, args.binary, inputs, Path(folder))
     print(f"PostgreSQL 16.15 matched {len(inputs)} reviewed first uses and {controls} controls on both spellings.")
 
