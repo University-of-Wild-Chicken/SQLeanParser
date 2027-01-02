@@ -123,6 +123,10 @@ def environment(db, case):
 def compare(args, db, path, case, seen):
     i, line, forms, target, query, helper, ddl, search = case
     with db.transaction(force_rollback=True):
+        # PostgreSQL estimates a million rows for unnest2's two subscript
+        # generators. Avoid charging a cold LLVM load to the first spelling
+        # while keeping observe()'s three-second execution limit for both.
+        db.execute("SET LOCAL jit = off")
         ctx = environment(db, case)
         notices = []
 
@@ -137,7 +141,7 @@ def compare(args, db, path, case, seen):
         finally:
             if line == 566:
                 db.remove_notice_handler(notice)
-        require(native == other, (case, native, other))
+        require(native == other and native["sqlstate"] != "57014", (case, native, other))
         state = native["sqlstate"]
         labels = collations(db, forms[0], query) if state == "00000" else None
         if line == 439:
