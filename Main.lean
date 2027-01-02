@@ -147,6 +147,7 @@ import SQLean.SuppliedTempAggregateView
 import SQLean.SuppliedRelationInputs
 import SQLean.SuppliedGroupedInto
 import SQLean.SuppliedRowAggregates
+import SQLean.SuppliedJoinRecord
 import SQLean.SuppliedJoinScopes
 import SQLean.SuppliedNestedScopes
 import SQLean.SuppliedCompositeScopes
@@ -10318,6 +10319,14 @@ private def baseStatementReport (options : Options) (level : Assurance.Level) (s
                 | _ => false)
             if prior.exitCode == 3 && !namedRowCall && !boundRowAggregate then
               let reason := code.getD ""
+              if reason == "aggregate_representation" then
+                if let some c := SuppliedJoinRecord.check? schema q then
+                  let cols := c.result.columns
+                  return ← report level (if level == .declarative then "valid" else "checked")
+                    (some (cols.map contractColumnJson)) none true
+                    (some (cols.map (fun col => col.collation.map CollationId.label)))
+                    (some SuppliedJoinRecord.profileName) SuppliedJoinRecord.conditions
+                    (extraFields := [("joinRecord",c.result.json contractColumnJson)])
               if querySchema != schema && ["system_column","group_by"].contains reason then
                 if let .ok tables := Advanced.decodeCatalogJson querySchema then
                   let d : SelectContract.Diagnostic := ⟨reason,""⟩

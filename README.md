@@ -35,6 +35,11 @@ uses stored integer comparisons and complete column values. It
 decides 14 populated validations, with nine successes and five
 `23514` violations.
 
+The [grouped join replay](docs/corpus/typed-coverage-v0.37/2027-01-02-joined-records/README.md)
+checks the type and fields of an aliased join row in 18 generated
+INNER and RIGHT JOIN cases. The two upstream LEFT JOIN queries
+still defer because PostgreSQL 16.15 reports an internal error.
+
 The [cursor opening replay](docs/corpus/typed-coverage-v0.37/2027-01-02-cursor-openings/README.md)
 adds 53 conditional DECLARE judgments. Of 572 upstream non-SELECT
 statements mentioning one of nine supplied tables, 521 receive a

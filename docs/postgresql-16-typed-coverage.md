@@ -15,6 +15,16 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 grouped rows from nested joins
+
+The [whole-row comparison](corpus/typed-coverage-v0.37/2027-01-02-joined-records/README.md)
+checks an aliased inner join on the right of INNER or RIGHT JOIN.
+It derives the anonymous record's fields, the nullability of the
+group key and the bigint result of COUNT. Eighteen generated query
+and catalog pairs gain decisions. The original two LEFT JOIN queries
+still defer. PostgreSQL 16.15 raises `XX000` for both during Parse.
+The 557-query upstream counts are unchanged.
+
 ## January 2 SQL wrapper calls and PL/pgSQL first failures
 
 The [body comparison](corpus/typed-coverage-v0.37/2027-01-02-routine-bodies/README.md)

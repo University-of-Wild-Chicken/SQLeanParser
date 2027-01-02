@@ -1,0 +1,187 @@
+{
+  "backendLines": [
+    "948"
+  ],
+  "baselineOnly": true,
+  "binarySha256": "cb611d561ed3de64fefd2b6f86b641c534c3b1465e3027859847904105c1d4a9",
+  "catalogControls": {
+    "count": 7,
+    "positive": [
+      "empty-variables"
+    ],
+    "priorSha256": "3d553dcf27f18ca62080f5d150f9e6bac516d54436a81d49c7f3148d112c029f",
+    "reportsSha256": "5c69f56cafcaf48879ca4e708960503aed1676fcad883b3697b7faeccb2756a7",
+    "retained": [
+      "variables",
+      "wrong-path",
+      "stored",
+      "nonintegral",
+      "extra",
+      "missing"
+    ]
+  },
+  "contexts": {
+    "backend": 12,
+    "positive": 18,
+    "prior": 28
+  },
+  "directAssuranceChecks": 260,
+  "driverSha256": "76305e6cf46414d93bbb2f4f83519298c21d1bef885fb4cf7575f760f0d0c634",
+  "fixtureSha256": "426e69145b95ab27c49ede14006891a5558022023ed55c89b6ff8faa1d443fb3",
+  "formsSha256": "717b4dffe186f49d3ace78ee910cb29318b608e0bd4ef6c77e1a0de6b665fa2a",
+  "inputsSha256": "9e736adbf4537dd75ae334acb9ba599c96486c3ecc3bd3b01e09a49c42158d32",
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "labels": {
+    "closed": [
+      "left-count",
+      "left-star",
+      "full-count",
+      "full-star",
+      "inner-count",
+      "inner-star",
+      "right-count",
+      "right-star",
+      "derived-152",
+      "scalar-152",
+      "left-group",
+      "full-group",
+      "inner-group",
+      "right-group",
+      "derived-153",
+      "scalar-153",
+      "alias-hidden",
+      "ambiguous",
+      "shadowed",
+      "wrong-key",
+      "unknown-field",
+      "wrong-predicate",
+      "distinct",
+      "order",
+      "filter",
+      "duplicate-alias",
+      "shadowed-star"
+    ],
+    "mixed": [
+      "key-INNER",
+      "row-INNER",
+      "key-RIGHT",
+      "row-RIGHT"
+    ],
+    "tables": [
+      "left-count",
+      "left-star",
+      "full-count",
+      "full-star",
+      "inner-count",
+      "inner-star",
+      "right-count",
+      "right-star",
+      "derived-152",
+      "scalar-152",
+      "left-group",
+      "full-group",
+      "inner-group",
+      "right-group",
+      "derived-153",
+      "scalar-153",
+      "alias-hidden",
+      "ambiguous",
+      "shadowed",
+      "wrong-key",
+      "unknown-field",
+      "wrong-predicate",
+      "distinct",
+      "order",
+      "filter",
+      "duplicate-alias",
+      "shadowed-star"
+    ]
+  },
+  "nativeChecks": 62,
+  "nativeExamples": {
+    "inner-count": [
+      "00000",
+      [
+        [
+          "q2",
+          20,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      [
+        [
+          "1",
+          "4"
+        ]
+      ]
+    ],
+    "left-count": [
+      "XX000",
+      "unsupported join alias expression",
+      "var.c",
+      "add_nullingrels_if_needed"
+    ],
+    "left-group": [
+      "XX000",
+      "unsupported join alias expression",
+      "var.c",
+      "add_nullingrels_if_needed"
+    ],
+    "right-group": [
+      "00000",
+      [
+        [
+          "t23",
+          2249,
+          -1
+        ],
+        [
+          "count",
+          20,
+          -1
+        ]
+      ],
+      [
+        [
+          "(1,10,0)",
+          "4"
+        ],
+        [
+          "(2,1,0)",
+          "2"
+        ],
+        [
+          "(3,1,0)",
+          "2"
+        ],
+        [
+          "(4,,0)",
+          "2"
+        ],
+        [
+          "(,,0)",
+          "2"
+        ]
+      ]
+    ]
+  },
+  "nativeSha256": "d59283d4006fd2028fe243a6eeb7c0ed14f5299be34d97ca81a7cf8fcac9e9cc",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "cb611d561ed3de64fefd2b6f86b641c534c3b1465e3027859847904105c1d4a9",
+  "priorReportsSha256": "8e33de901bb9de2d964f1435d337ab4a01c1edadb27aa78ff936dc7ee9cdaa37",
+  "regressionCompared": true,
+  "reportsSha256": "8e33de901bb9de2d964f1435d337ab4a01c1edadb27aa78ff936dc7ee9cdaa37",
+  "serverVersion": 160015,
+  "sources": {
+    "152": 983,
+    "153": 989
+  },
+  "syntaxSha256": "266042069d7e48860862c8f21e14246f00214b796b164b93a0a75bc58716f2f6",
+  "typedForms": 130
+}
