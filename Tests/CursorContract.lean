@@ -28,6 +28,22 @@ private def conditional (text : String) : Option State := do
 def cursorContractTests : IO Unit := do
   let active : State := ⟨.active, false, []⟩
   let idle : State := ⟨.idle, false, []⟩
+  let readOnly : State := ⟨.active, true, []⟩
+  let tabs := openingTables ++
+    [{name := "counts",columns := [{name := "id",type := ⟨.int,[]⟩,nullable := some false}]}]
+  let ties := " ORDER BY id FETCH FIRST 2 ROWS WITH TIES"
+  let joined := "SELECT * FROM items JOIN counts USING (id)"
+  for body in ["SELECT * FROM items" ++ ties, joined, joined ++ ties] do
+    let query := "DECLARE d CURSOR FOR " ++ body
+    let cmd ← cursor query
+    let c ← expectOk query ((CursorContract.check .basicV37 tabs [] (some readOnly) cmd).mapError reprStr)
+    SQLean.Tests.assert (c.after.readOnly && c.after.cursors.any (fun e =>
+      e.position == .before && e.output.map (·.name) == ["id"])) query
+  for body in ["SELECT * FROM items" ++ ties ++ " FOR SHARE", joined ++ " FOR UPDATE",
+      "SELECT * FROM items ORDER BY (SELECT id FROM counts FOR UPDATE) FETCH FIRST 2 ROWS WITH TIES",
+      "SELECT * FROM items JOIN (SELECT * FROM counts FOR UPDATE) c USING (id)"] do
+    let .declare d ← cursor ("DECLARE d CURSOR FOR " ++ body) | throw (IO.userError body)
+    SQLean.Tests.assert (!readOnlyShape d.query) body
   for (mods,hold) in [("WITH HOLD",true),("WITHOUT HOLD",false)] do
     let query := "DECLARE d NO SCROLL CURSOR " ++ mods ++ " FOR SELECT id FROM items"
     let some unbound := conditional query | throw (IO.userError query)

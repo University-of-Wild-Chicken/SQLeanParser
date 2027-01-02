@@ -1,0 +1,85 @@
+{
+  "binarySha256": "d981187c490e87c1f9f0746a2283457e06e873c4338934fd79b94a158538f616",
+  "post": {
+    "drivers": {
+      "scripts/check_cursor_cardinality_cli.py": "545aff38a64be1a48bd0b745493431aac7ab857c767a19f8c79b39b02e3d3d7a",
+      "scripts/check_cursor_cli.py": "7070d175c41bb46fcef0958b7e639c246ac44303c28f2a245b4fa38ada035d82",
+      "scripts/check_cursor_declaration_cli.py": "c6279e5db6b0f60ecf5b8017dcbcdc9f7c5ad20b604734f016d7ef63cd1332db",
+      "scripts/check_cursor_dependencies_cli.py": "60f8d90cd0d25f90c79763e6fdb46c7f89f1402e55fa54b88a88fd5f268df632",
+      "scripts/check_cursor_ordinals_cli.py": "1b1105e2c53389079632fdad9ae383929c606058d03193c473b16e9c95d010be",
+      "scripts/check_cursor_portals_cli.py": "cf44b228401c9c380bd763481b3ad7d0c748698cc0f60ff2f0a2582093c12482",
+      "scripts/check_cursor_requirements_cli.py": "cd16c90a731e50c712806148792667ba3ca6e0eb728411345633616923203705",
+      "scripts/check_cursor_scan_effects_cli.py": "606c7b069529ca65a8ce3f401bbc1da75f856069f62b7207aa39ea2afc40805d",
+      "scripts/check_cursor_session_cli.py": "118fcae578a94bde2b97c4f076c7be2564508c632c28eed4197c0870902276da",
+      "scripts/check_fetch_cli.py": "ef46ff24510a918fab309c51019f6d06efd1a1da610779ccfe986b168e8f6502",
+      "scripts/check_fetch_ties_cli.py": "ecef3fd109cae05f9606bdaaa29cf76635a33b1f3ef735b20c945c0f9ced5d41",
+      "scripts/check_labelled_cursor_cli.py": "54a67a7acaa2577b7ad3d1ae014f3be45ca90d9dbe21d0a46d67cb0ce786d2ca",
+      "scripts/check_plpgsql_cursor_cli.py": "7010a5ed20b60cdcdaff7447ba1ba5e5f9befe1ad938eaa0f9f87ffe50016fc3",
+      "scripts/check_plpgsql_cursor_entry_cli.py": "7050c3c2d42ec17a6e68994bd40d552e60a53717bfe873913716ebfa8ccb660d",
+      "scripts/check_plpgsql_cursor_targets_cli.py": "07a90c5268cc41c648cc2083b929f3ee4fd7b18a44a9700fc2aa6e33606f2377",
+      "scripts/check_plpgsql_cursor_transfer_cli.py": "67e35404d9f2e862a8e2bdec3ef17ade2cb5c866b1a3061c8ff6e0ec336e422b",
+      "scripts/check_plpgsql_positioned_cli.py": "080acbd7a4c5606f6511f538f72f39dfe2e364d48130704c607c4db969394d71",
+      "scripts/check_plpgsql_positioned_returning_cli.py": "0255f44381310be461fd67d96e04a4d9880de38e4d6ed843759d19dce63dd764",
+      "scripts/check_plpgsql_refcursor_cli.py": "6e693624d1ee4e8c030aff73f86e2424d23ee85ddf70ac24f458ad4cd0eed1aa",
+      "scripts/check_polymorphic_helper_calls_cli.py": "77214f1b3513b48b0f7e0ecf3556128b483caa68337cd486c316a3b0f58528a3",
+      "scripts/check_regression_cursors_cli.py": "a9a10068409103290aa23a1bde295d314c61579bd9d1cd5329021f353b7e6676"
+    },
+    "reports": {
+      "fetch-ties.json": "f6c20c4bbcbb43749a6832415afc5ae11d1c3e4bd380a1e4f84f9d10b2830347",
+      "regression-cursors.json": "4035e5cf5853f46874982ae528a515cd3374ece3f20117f8493366fb2fce3b0e"
+    },
+    "rerun": []
+  },
+  "pre": {
+    "drivers": {
+      "scripts/check_assurance_cli.py": "582c5e79012ce8311168d892bc45209442968702af90a44b254901cdd7f89ec1",
+      "scripts/check_cursor_cardinality_cli.py": "545aff38a64be1a48bd0b745493431aac7ab857c767a19f8c79b39b02e3d3d7a",
+      "scripts/check_cursor_cli.py": "7070d175c41bb46fcef0958b7e639c246ac44303c28f2a245b4fa38ada035d82",
+      "scripts/check_cursor_declaration_cli.py": "c6279e5db6b0f60ecf5b8017dcbcdc9f7c5ad20b604734f016d7ef63cd1332db",
+      "scripts/check_cursor_dependencies_cli.py": "60f8d90cd0d25f90c79763e6fdb46c7f89f1402e55fa54b88a88fd5f268df632",
+      "scripts/check_cursor_ordinals_cli.py": "1b1105e2c53389079632fdad9ae383929c606058d03193c473b16e9c95d010be",
+      "scripts/check_cursor_portals_cli.py": "cf44b228401c9c380bd763481b3ad7d0c748698cc0f60ff2f0a2582093c12482",
+      "scripts/check_cursor_requirements_cli.py": "cd16c90a731e50c712806148792667ba3ca6e0eb728411345633616923203705",
+      "scripts/check_cursor_scan_effects_cli.py": "606c7b069529ca65a8ce3f401bbc1da75f856069f62b7207aa39ea2afc40805d",
+      "scripts/check_cursor_session_cli.py": "118fcae578a94bde2b97c4f076c7be2564508c632c28eed4197c0870902276da",
+      "scripts/check_fetch_cli.py": "ef46ff24510a918fab309c51019f6d06efd1a1da610779ccfe986b168e8f6502",
+      "scripts/check_fetch_ties_cli.py": "ecef3fd109cae05f9606bdaaa29cf76635a33b1f3ef735b20c945c0f9ced5d41",
+      "scripts/check_labelled_cursor_cli.py": "54a67a7acaa2577b7ad3d1ae014f3be45ca90d9dbe21d0a46d67cb0ce786d2ca",
+      "scripts/check_plpgsql_cursor_cli.py": "7010a5ed20b60cdcdaff7447ba1ba5e5f9befe1ad938eaa0f9f87ffe50016fc3",
+      "scripts/check_plpgsql_cursor_entry_cli.py": "7050c3c2d42ec17a6e68994bd40d552e60a53717bfe873913716ebfa8ccb660d",
+      "scripts/check_plpgsql_cursor_targets_cli.py": "07a90c5268cc41c648cc2083b929f3ee4fd7b18a44a9700fc2aa6e33606f2377",
+      "scripts/check_plpgsql_cursor_transfer_cli.py": "67e35404d9f2e862a8e2bdec3ef17ade2cb5c866b1a3061c8ff6e0ec336e422b",
+      "scripts/check_plpgsql_positioned_cli.py": "080acbd7a4c5606f6511f538f72f39dfe2e364d48130704c607c4db969394d71",
+      "scripts/check_plpgsql_positioned_returning_cli.py": "0255f44381310be461fd67d96e04a4d9880de38e4d6ed843759d19dce63dd764",
+      "scripts/check_plpgsql_refcursor_cli.py": "6e693624d1ee4e8c030aff73f86e2424d23ee85ddf70ac24f458ad4cd0eed1aa",
+      "scripts/check_polymorphic_helper_calls_cli.py": "77214f1b3513b48b0f7e0ecf3556128b483caa68337cd486c316a3b0f58528a3",
+      "scripts/check_postgresql_grammar_cli.py": "b0e7f0f0a8af4ea6fe296ee6d96dfa91fc7cb45343566d318d79df5f94ce50f9",
+      "scripts/check_regression_cursors_cli.py": "a9a10068409103290aa23a1bde295d314c61579bd9d1cd5329021f353b7e6676",
+      "scripts/check_sequence_production_pairs_cli.py": "a620545bd382e73bd81783c74494bff48100ee7b390dfbb0abde431ae205e3f6",
+      "scripts/check_source_lookup_cli.py": "26c46435ba15b5edaf9a15e8ed7e0d253e7c0fa7400de1738239fba7eac1a2c9",
+      "scripts/check_supplied_plan_inputs_cli.py": "3a62659972f2d754de23bb3b781aa9a1ba630994c25b03566daca94e958781fa",
+      "scripts/check_supplied_relation_cli.py": "0ddd09d0e88340268e0b0d96eded07ea10134c12283f76ca857a86ea038ad596",
+      "scripts/check_supplied_scopes_cli.py": "4f11e533c404167f856465af5d866ddce47dd27bcb335ffa8b1ed09e7e2080d6",
+      "scripts/check_table_source_lookup_cli.py": "d53553abc971e2eee6be087a09b414b111fb9d2831f30eb7a8e3a3006beaef25",
+      "scripts/check_transaction_cli.py": "99bf94439c5b3efc4bd324551d307213066cd0abbb99376dbc4e894d0702e3e8",
+      "scripts/check_transaction_control_cli.py": "1614fdf6f3f11349c2937d744a4b078e4d883401b086410bb87fee17540b7cb9"
+    },
+    "reports": {
+      "fetch-ties.json": "f6c20c4bbcbb43749a6832415afc5ae11d1c3e4bd380a1e4f84f9d10b2830347",
+      "regression-cursors.json": "4035e5cf5853f46874982ae528a515cd3374ece3f20117f8493366fb2fce3b0e",
+      "supplied-plan-inputs.json": "b973942c4d7fa10203d8a67882c824c4c8c7b86988c713c7705197972cf52730",
+      "supplied-relation.json": "af61d028859ba8dec63aa9465a695914010cfbfa9bc6cba3e0bbb52ebfca11b4"
+    },
+    "rerun": []
+  },
+  "priorBinarySha256": "75d3b335163902c5e6e7aa486733a50bf29c08d5b2d3726ac17569b2c51ee4b0",
+  "remainingLeanIntermediates": 0,
+  "removedLeanIntermediates": 19479,
+  "trust": {
+    "artifacts": 1771,
+    "inputInventorySha256": "32d8d8920ef912b25ce2a2b977ad007c140ee9c1b3e988f94542341e5098f07c",
+    "inputs": 1776,
+    "leanVersion": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "scope": "source-policy-and-compiled-axiom-dependencies"
+  }
+}

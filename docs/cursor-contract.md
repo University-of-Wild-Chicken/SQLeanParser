@@ -94,8 +94,8 @@ proves both directions between the reported requirements and the
 existence of a certificate in a live, well-formed state. A positive
 judgment is conditional. It includes no `outputCursorState`. If
 `readOnlyAdmitted` is false, the read-only case can still be undecided,
-for example when the query contains a join. Use `cursorState` to
-check a particular session.
+for example when a join takes a subquery as an input. Use
+`cursorState` to check a particular session.
 
 ### Session requirements
 
@@ -206,8 +206,16 @@ entries and requests that still depend on an unknown position.
 ### Execution assumptions
 
 The SELECT contract determines child query coverage. Read-only transactions
-use simple query forms where row-lock effects are visible. Top-level
-locking clauses on a single resolved ordinary table require a read-write
+use simple query forms where row-lock effects are visible. A single
+JOIN USING between two plain tables introduces no expression in its
+key list. FETCH WITH TIES can wrap an ordered query, including that
+join, when neither level has a locking clause. Both forms retain the
+checks on projection, sorting, filters, grouping and pagination.
+The [Lean rules](../SQLean/CursorContract/Spec.lean) exclude nested
+queries in these positions. A hidden lock can matter even when
+the outer SELECT has no locking clause.
+
+Top-level locking clauses on one ordinary table require a read-write
 transaction. A source-free SELECT can carry a locking clause without marking
 a relation. Complex locking targets, unnamed protocol portals, cursors
 opened by stored programs, savepoint rollback effects, planner rewrites,

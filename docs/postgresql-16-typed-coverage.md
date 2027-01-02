@@ -15,6 +15,16 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 read-only declarations
+
+The [read-only replay](corpus/typed-coverage-v0.37/2027-01-02-read-only-cursors/README.md)
+adds two concrete openings in an active read-only session. One
+query uses FETCH WITH TIES and one uses JOIN USING. With the nine
+tables and an empty public routine registry the checker opens 52
+of 55 declarations and rejects three, matching PostgreSQL 16.15.
+The two new cases already had conditional contracts without session
+state, so the shared-snapshot counts below stay unchanged.
+
 ## January 2 conditional cursor openings
 
 The [cursor replay](corpus/typed-coverage-v0.37/2027-01-02-cursor-openings/README.md)

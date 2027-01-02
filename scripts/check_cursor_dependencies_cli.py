@@ -308,13 +308,15 @@ def controls(args, path, db):
         rendered, rows = paired(args.binary, path, env, texts)
         if env == dict(tables=[table]) and not historical:
             if not args.before_openings:
-                from check_regression_cursors_cli import direct as check_opening, prior_opening
+                from check_regression_cursors_cli import direct as check_opening, prior_admission, prior_opening
                 # TABLESAMPLE and the sequence commands still defer. Restore
                 # only the seven independently checked conditional openings.
                 for i in (0, 1, 2, 3, 4, 6, 7):
                     for sql in (texts[i], rendered[i]):
                         check_opening(args.binary, path, sql, rows[i])
                     old = prior_opening(rows[i], "c", i == 1, None)
+                    if i == 4 and not args.before_read_only:
+                        old = prior_admission(old)
                     # digest uses the original Lean JSON field order.
                     rows[i] = dict(sorted(old.items()))
             require(digest(rows) == "78456cfc1e93ea53665c66a0a738333d2df633587a350b25649addacdc311cc7",
@@ -390,6 +392,7 @@ def main():
     versions.add_argument("--before-scans", action="store_true", help="before named cursor effects")
     versions.add_argument("--before-creations", action="store_true", help="before conditional sequence creation")
     versions.add_argument("--before-openings", action="store_true", help="before conditional cursor opening")
+    versions.add_argument("--before-read-only", action="store_true", help="before read-only FETCH WITH TIES")
     args = parser.parse_args()
     cursors, sequences = corpus()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db:

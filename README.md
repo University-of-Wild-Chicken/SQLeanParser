@@ -31,6 +31,9 @@ public routine registry. The latter leaves six constraint operations
 and one view over a standalone type undecided. An opening describes
 which sessions can bind the cursor. The caller still supplies the
 session to get a concrete successor.
+In an [active read-only session](docs/corpus/typed-coverage-v0.37/2027-01-02-read-only-cursors/README.md)
+with the empty public registry, all 55 declarations receive a
+decision, including the JOIN USING and FETCH WITH TIES queries.
 
 The [registered view replay](docs/corpus/typed-coverage-v0.37/2026-12-31-structured-views/README.md)
 certifies an upstream view that casts a table row to a previously

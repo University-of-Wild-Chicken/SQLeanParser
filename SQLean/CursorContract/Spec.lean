@@ -241,17 +241,48 @@ private def plainExpr : Advanced.Expr → Bool
   | .jsonAccess _ a b | .containment a b _ | .distinctFrom a b _ | .nullIf a b => plainExpr a && plainExpr b
   | _ => false
 
-/-- Small syntactically query-free expression fragment for read-only sessions.
-A row lock inside a nested subquery can be checked by the executor even
-when the top-level query has no row mark. -/
-def readOnlyShape (q : Advanced.Query) : Bool :=
-  q.ctes.isEmpty && q.orderBy.all (fun o => plainExpr o.expr) && q.limit.all plainExpr && q.offset.all plainExpr &&
+/-- A USING key list contributes no expressions. Both inputs must be
+ordinary tables, so neither can hide a nested query or a row lock. -/
+def tableUsing : Advanced.From → Advanced.From → Advanced.JoinCondition → Bool
+  | .table .., .table .., .using _ => true
+  | _, _, _ => false
+
+private def plainSource (q : Advanced.Query) : Advanced.From → Bool
+  | .table .. => true
+  | .join _ l r c => q.locking.isEmpty && tableUsing l r c
+  | _ => false
+
+/-- Query-free expressions are required in every clause, including the
+sort keys and pagination expressions of the ordered query. -/
+def readOnlyBase (q : Advanced.Query) : Bool :=
+  (q.ctes.isEmpty && q.orderBy.all (fun o => plainExpr o.expr) && q.limit.all plainExpr && q.offset.all plainExpr) &&
   match q.body with
-  | .select s => (s.source.all fun | .table .. => true | _ => false) &&
-      s.items.all (fun | .all .. => true | .expression e _ => plainExpr e) &&
-      s.whereClause.all plainExpr && s.having.all plainExpr && s.groupBy.all plainExpr && s.distinctOn.all plainExpr
+  | .select s => s.source.all (plainSource q) &&
+      (s.items.all (fun | .all .. => true | .expression e _ => plainExpr e) &&
+       s.whereClause.all plainExpr && s.having.all plainExpr && s.groupBy.all plainExpr && s.distinctOn.all plainExpr)
   | .values rows => rows.all (·.all plainExpr)
   | .namedWindows .. | .fetchWithTies _ | .set .. => false
+
+theorem readOnlyBase.join_tables {q : Advanced.Query} {s : Advanced.Select}
+    (body : q.body = .select s) (src : s.source = some (.join k l r c))
+    (safe : readOnlyBase q = true) : q.locking = [] ∧ tableUsing l r c = true := by
+  simp only [readOnlyBase,body,src,Option.all_some,plainSource,Bool.and_eq_true,List.isEmpty_iff] at safe
+  exact safe.2.1
+
+/-- FETCH WITH TIES wraps the ordered query, including its locking
+clauses. Only the bare wrapper may delegate to a lock-free base. -/
+def readOnlyShape (q : Advanced.Query) : Bool :=
+  match q.body with
+  | .fetchWithTies inner =>
+      (q.ctes.isEmpty && !q.recursive && q.orderBy.isEmpty && q.limit.isNone && q.offset.isNone && !q.offsetFirst) &&
+      ((q.locking.isEmpty && inner.locking.isEmpty) && readOnlyBase inner)
+  | _ => readOnlyBase q
+
+theorem readOnlyShape.ties_unlocked {q inner : Advanced.Query}
+    (body : q.body = .fetchWithTies inner) (safe : readOnlyShape q = true) :
+    (q.locking = [] ∧ inner.locking = []) ∧ readOnlyBase inner = true := by
+  simp only [readOnlyShape,body,Bool.and_eq_true,List.isEmpty_iff] at safe
+  exact safe.2
 
 def declaredScroll (d : CursorDeclaration) : Option Bool :=
   if d.options.contains .noScroll || topRowLock? d.query == some true then some false
