@@ -1043,6 +1043,43 @@ private def checkCursorArguments (fuel : Nat) (profile : Profile) (ctx : Context
   | none => throw (invalid "plpgsql_cursor_arguments" "Cursor arguments must assign each declared parameter exactly once")
   | some xs => return ⟨.assigned h (← checkActualValues fuel profile ctx locals xs).down⟩
 
+namespace BigintCapture
+
+private def width? (t : ScalarType) : Option {w : Width // t = w.base} :=
+  if small : t = .smallInt then some ⟨.int2,small⟩
+  else if regular : t = .int32 then some ⟨.int4,regular⟩
+  else none
+
+private def slot? (ctx : Context) (locals : Locals) (col : OutputColumn) (n : Name) :
+    Option (Slot ctx locals col n) := do
+  match binding : locals.find? (·.name == n) with
+  | none => none
+  | some dst =>
+    if writable : ctx.special n = false ∧ ctx.constantRows.contains n = false ∧ dst.constant = false then
+      if typed : col.type.base = .int64 ∧ dst.type.nullable = true then
+        let w ← width? dst.type.base
+        if cast : AssignmentContract.assignable (.column none col.name none) (some col.type) dst.type.base then
+          return ⟨dst,binding,writable.1,writable.2.1,writable.2.2,typed.1,w.val,w.property,cast,
+            (w.val.empty _).mpr typed.2⟩
+    none
+
+/-- The entire row descriptor has been checked by the caller. Failure
+leaves ordinary coercion, arity and mutability diagnostics unchanged. -/
+def certify? (ctx : Context) (locals : Locals) : (cols : List OutputColumn) → (targets : List Name) →
+    Option (PLift (Writes ctx locals cols targets))
+  | [c], [n] => do
+    if scope : eligible ctx then
+      return ⟨.one scope (← slot? ctx locals c n)⟩
+    none
+  | [c,d], [n,m] => do
+    if scope : eligible ctx then
+      if distinct : n ≠ m then
+        return ⟨.two scope distinct (← slot? ctx locals c n) (← slot? ctx locals d m)⟩
+    none
+  | _, _ => none
+
+end BigintCapture
+
 private def checkCursorAction (fuel : Nat) (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) (formals : List CursorSlot) :
     (a : PLCursorAction) → Except Failure (PLift (CursorActionValid profile ctx locals cols formals a))
   | .openCursor => do
@@ -1066,6 +1103,8 @@ private def checkCursorAction (fuel : Nat) (profile : Profile) (ctx : Context) (
     let motion ← checkMotion fuel profile ctx locals m
     if h : Int4Fetch.accepts ctx locals cols targets = true then
       return ⟨.fetchInt4 single motion.down h⟩
+    if let some writes := BigintCapture.certify? ctx locals cols targets then
+      return ⟨.fetchBigint single motion.down writes.down⟩
     return ⟨.fetch single motion.down (← checkRowTargets ctx locals true cols targets).down⟩
 
 private def conditionFailure (procedural : Bool) (expr : Advanced.Expr) : Failure :=
@@ -1540,6 +1579,9 @@ def checkProgram (profile : Profile) (ctx : Context) : (fuel : Nat) → (loops :
       let after ← checkRowAssignment ctx n row.val next
       return ⟨.intoRecord row.property dest after.property (← checkProgram profile after.val fuel loops locals next).down⟩
     simpleDestinations ctx targets
+    if ordinary : strict = false then
+      if let some writes := BigintCapture.certify? ctx locals row.val targets then
+        return ⟨.intoBigint row.property ordinary writes.down (← checkProgram profile ctx fuel loops locals next).down⟩
     let writes ← checkProjection ctx locals (!strict) row.val targets
     return ⟨.intoRows row.property writes.down (← checkProgram profile ctx fuel loops locals next).down⟩
   | fuel + 1, loops, locals, .qualifiedCursor l n cmd next => do

@@ -15,6 +15,15 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 PL/pgSQL assignments from bigint
+
+The [assignment comparison](corpus/typed-coverage-v0.37/2027-01-02-query-assignments/README.md)
+checks 15 upstream programs and 25 controls in two supplied catalogs.
+Ten control bodies gain decisions. The 15 upstream body judgments
+and all 40 registration judgments are unchanged. The remaining
+control assigns a possibly missing row to a NOT NULL destination.
+It raises `22004` on the empty test table.
+
 ## January 2 trigger images and nested handlers
 
 The [first-use comparison](corpus/typed-coverage-v0.37/2027-01-02-trigger-rows/README.md)

@@ -34,16 +34,24 @@ REGISTERED = "2cdf60003d365cb7f53218c1eab06835e031de81f8b8d4194737ffb257e85dd6"
 BOUNDARIES = "5eb8e78b4eba33339964e06eef222a8e7945ef87947daf9b9c9c83766f54c9dd"
 NEW = {337, 338, "no-formals", "refcursor", "count-column", "maximum", "minimum", "above", "below",
        "null", "no-row", "offset-count"}
-DEFER = {"not-null", "two-slots", "smallint", "into"}
+DEFER = {"not-null"}
+SMALL = ("maximum", "minimum", "above", "below", "null", "no-row")
+EXTRA = {"small-" + k for k in SMALL} | {"small-second"}
+ASSIGNMENTS = {"two-slots", "smallint", "into"} | EXTRA
+ASSIGNMENT_FORMS = "200d5de15c2fe5e9dd55208900c7917eda8bdd0e1ddecbbd97888f76e28aa7bd"
+ASSIGNMENT_NATIVE = "47b2c26130c70d524b4594d3bb621b196f7d64928a6f7afa1843cfa748dd1037"
+ASSIGNMENT_PRIOR = "f1243f5fad1a11ff269ee32d4182fde59fdaa3a717dd7c0aebed93a8b2716673"
+CASTS = [(21, "a", "f", 714, "20", 21), (23, "a", "f", 480, "20", 23)]
 CREATE_ERRORS = {334: "42601", 335: "42601", "constant": "22005", "many": "0A000"}
 BODY_ERRORS = {334: "plpgsql_cursor_arguments", 335: "plpgsql_cursor_arguments", 345: "postgresql.42702",
                "constant": "plpgsql_constant", "many": "plpgsql_cursor_multifetch", "unknown": "column_binding"}
 CALL_ERRORS = {336: "22012", 341: "55000", 345: "42702", "unknown": "42703", "not-null": "22004",
-               "above": "22003", "below": "22003"}
-SEED = {337: ("00000", 2), 338: ("00000", 3), "offset-count": ("22003", None)}
+               "above": "22003", "below": "22003", "small-above": "22003", "small-below": "22003",
+               "small-second": "22003"}
+SEED = {337: ("00000", 2), 338: ("00000", 3), "offset-count": ("22003", None), "small-no-row": ("00000", 1)}
 
 
-def samples():
+def samples(extended=False):
     fixtures = ROOT / "fixtures/statement_families/sources/postgres/src/test/regress/sql"
     rows = {}
     for label, (line, size) in SOURCES.items():
@@ -73,6 +81,14 @@ def samples():
     rows["refcursor"] = (head + "declare c1 refcursor; n int4;\nbegin open c1 for select count(*) from tenk1; "
                         "fetch c1 into n; " + tail)
     rows["into"] = head + "declare n int4;\nbegin select count(*) into n from tenk1; " + tail
+    if extended:
+        for k in SMALL:
+            rows["small-" + k] = (rows[k].replace("int4", "int2").replace("2147483647", "32767")
+                                  .replace("2147483648", "32768").replace("2147483649", "32769"))
+        # Only the second destination overflows. A check of the returned
+        # variable n alone would miss the error at FETCH.
+        rows["small-second"] = (rows["two-slots"].replace("m int4;", "m int2;")
+                                .replace("count(*), " + projection, "1::bigint, 32768::bigint"))
     return rows
 
 
@@ -81,16 +97,20 @@ def syntax(binary, path, rows):
     printed = typed(binary, path, [x["canonical"] for x in items])
     for label, a, b in zip(rows, items, printed, strict=True):
         require(a["ast"] == b["ast"] and a["canonical"] == b["canonical"], ("round trip", label))
-    forms = fingerprint([[k, rows[k], doc["canonical"], doc["ast"]] for k, doc in zip(rows, items, strict=True)])
-    require(forms == FORMS, ("Unreviewed PL/pgSQL or changed parser", forms))
+    forms = [[k, rows[k], doc["canonical"], doc["ast"]] for k, doc in zip(rows, items, strict=True)]
+    require(fingerprint([r for r in forms if r[0] not in EXTRA]) == FORMS, "Prior PL/pgSQL syntax changed")
+    if EXTRA.intersection(rows):
+        require(fingerprint(forms) == ASSIGNMENT_FORMS, ("Unreviewed assignment syntax", fingerprint(forms)))
     return [[a["static"], b["static"]] for a, b in zip(items, printed, strict=True)], [x["canonical"] for x in items]
 
 
 def catalog(db, schema, names):
     db.execute("SET search_path=public")
-    require(db.execute("""SELECT castcontext,castmethod FROM pg_cast
-        WHERE castsource='bigint'::regtype AND casttarget='integer'::regtype""").fetchall() == [("a", "f")],
-            "Expected PostgreSQL's assignment-only bigint to integer cast")
+    casts = db.execute("""SELECT c.casttarget,c.castcontext,c.castmethod,c.castfunc,p.proargtypes::text,p.prorettype
+        FROM pg_catalog.pg_cast c JOIN pg_catalog.pg_proc p ON p.oid=c.castfunc
+        WHERE c.castsource='bigint'::regtype AND c.casttarget IN ('smallint'::regtype,'integer'::regtype)
+          AND p.pronamespace='pg_catalog'::regnamespace ORDER BY c.casttarget""").fetchall()
+    require(casts == CASTS, ("Expected stock bigint assignment functions for int2 and int4", casts))
     for table in schema["tables"]:
         cols = ", ".join(c["name"] + " " + c["type"] for c in table["columns"])
         db.execute("CREATE TABLE " + table["name"] + "(" + cols + ")")
@@ -135,7 +155,7 @@ def invoke(db, label, name, sql, seed=False):
                 values = [list(row) for row in result.fetchall()]
             obs = ["00000", "00000", values]
     except psycopg.Error as exc:
-        if exc.sqlstate == "22003":
+        if exc.sqlstate in ("22003", "22004"):
             require(stage == "call" and "at FETCH" in (exc.diag.context or ""), (label, exc.diag.context))
         obs = [exc.sqlstate, None, None] if stage == "create" else ["00000", exc.sqlstate, None]
     require(db.execute("SELECT count(*) FROM pg_proc WHERE pronamespace='public'::regnamespace").fetchone() == (0,)
@@ -171,7 +191,8 @@ def reference(bins, schema, rows, printed, *, ordinary=False):
                 for q, reg in zip(pair, registration[label], strict=True):
                     require(invoke(db, label, name, q, True) == (reg, seeded), ("seeded", label))
             answers.append([label, first[1], seeded])
-    require(fingerprint(answers) == NATIVE, ("Changed first calls", fingerprint(answers), answers))
+    require(fingerprint([row for row in answers if row[0] not in EXTRA]) == NATIVE, "Prior first calls changed")
+    require(fingerprint(answers) == ASSIGNMENT_NATIVE, ("Changed first calls", fingerprint(answers), answers))
     return full, registration, answers
 
 
@@ -252,7 +273,8 @@ def boundaries(binary, root, closed, rows, printed):
     return receipts
 
 
-def replay(binary, root, rows, full, registration, prior=False, direct=True, reviewed=None, registration_prior=False):
+def replay(binary, root, rows, full, registration, prior=False, direct=True, reviewed=None,
+           registration_prior=False, assignment_prior=False):
     body_reports = {}
     receipts = []
     for mode, schema in (("closed", {k: full[k] for k in ("tables", "routineRegistry")}), ("full", full)):
@@ -275,12 +297,15 @@ def replay(binary, root, rows, full, registration, prior=False, direct=True, rev
                         expected = compiled(label, proc, full["languageRoutineState"])
                         require(creation["routineCompilation"] == expected and "outputRoutine" not in creation,
                                 ("compact signature", label, text, expected, creation))
-                if label in DEFER or (prior and label in NEW):
+                if label in DEFER or (prior and label in NEW) or (
+                        (prior or registration_prior or assignment_prior) and label in ASSIGNMENTS):
                     verify(body, "body", "unsupported", "plpgsql_query_assignment")
                 elif label in BODY_ERRORS:
                     verify(body, "body", "invalid", BODY_ERRORS[label])
                 else:
                     verify(body, "body", "valid", None)
+                    if label in ASSIGNMENTS:
+                        require(body == body_reports[337], ("unexpected assignment contract", mode, label, body))
                 require(body_reports.setdefault(label, body) == body, ("body drift", mode, label))
                 if direct:
                     require(split(assurance(binary, text, "contract", path), mode == "closed") == (creation, body),
@@ -293,7 +318,21 @@ def replay(binary, root, rows, full, registration, prior=False, direct=True, rev
     return receipts, body_reports
 
 
-def check_registration_change(now):
+def assignment_projection(now, before):
+    """Restore just the old assignment gap, including both renderings in both supplied environments."""
+    pending = dict(assurance="declarative", evidence="none", status="unsupported",
+                   profile="sqlean-pg16-routine-body-v0.1", stage="plpgsql-body",
+                   diagnostic=dict(code="plpgsql_query_assignment",
+                                   message="Query column needs another PL/pgSQL assignment conversion"))
+    prior = [[mode, k, c, pending if k in ASSIGNMENTS else b] for mode, k, c, b in now]
+    require(fingerprint(prior) == ASSIGNMENT_PRIOR, ("changed pre-assignment reports", fingerprint(prior)))
+    changed = Counter((a[0], a[1]) for a, b in zip(now, prior, strict=True) if a != b)
+    expected = Counter() if before else Counter({(m, k): 2 for m in ("closed", "full") for k in ASSIGNMENTS})
+    require(changed == expected, ("unexpected assignment changes", changed))
+    return prior
+
+
+def check_registration_change(now, assignment_prior):
     """The compact compiler and the full catalog must agree on the same stored definition."""
     closed = [entry for entry in now if entry[0] == "closed"]
     full = [entry for entry in now if entry[0] == "full"]
@@ -310,20 +349,22 @@ def check_registration_change(now):
         metadata = {k: v for k, v in creation.items() if k != "routineCompilation"}
         require(metadata == expected, ("changed compact registration", label, creation, expected))
         statuses[label] = creation["status"]
-    # Restore just the historical missing-catalog report. All bodies, full reports,
-    # order and multiplicities stay in both checks, even without a prior binary.
-    old = [[mode, key, previous(c) if mode == "closed" else c, b] for mode, key, c, b in now]
+    # Project the earlier 33 statements without losing either rendering,
+    # then restore the missing-catalog report for the pre-registration pins.
+    original = [row for row in assignment_prior if row[1] not in EXTRA]
+    require(fingerprint(original) == REGISTERED, ("changed registration reports", fingerprint(original)))
+    old = [[mode, key, previous(c) if mode == "closed" else c, b] for mode, key, c, b in original]
     require(fingerprint(old) == REGISTRATION_PRIOR, ("changed reports outside registration", fingerprint(old)))
     require(fingerprint([row for row in old if row[1] not in NEW]) == RETAINED, "Unrelated static changes")
-    require(fingerprint(now) == REGISTERED, ("changed PL/pgSQL registration reports", fingerprint(now)))
     return statuses
 
 
 def run(args, root):
-    binary, postgres = digest(args.binary), digest(args.local_bin / "postgres")
+    binary, postgres, driver = digest(args.binary), digest(args.local_bin / "postgres"), digest(Path(__file__))
+    previous_binary = digest(args.assignment_prior_binary) if args.assignment_prior_binary else None
     require(digest(INPUT) == INPUT_SHA, "Changed table inventory")
     closed = dict(json.loads(INPUT.read_bytes())["schema"], routineRegistry=dict(searchPath=["public"], definitions=[]))
-    rows = samples()
+    rows = samples(extended=True)
     path = root / "closed.json"
     path.write_text(json.dumps(closed))
     reviewed = syntax(args.binary, path, rows)
@@ -340,33 +381,47 @@ def run(args, root):
                 require(compiled(label, proc, ordinary["languageRoutineState"]) ==
                         compiled(label, original, full["languageRoutineState"]), ("role signature", label))
     if args.prior_binary:
-        before, _ = replay(args.prior_binary, root, rows, full, registration, prior=True, direct=False)
+        before, _ = replay(args.prior_binary, root, samples(), full, registration, prior=True, direct=False)
         require(fingerprint(before) == BEFORE, "Changed prior static reports")
     if args.registration_prior_binary:
-        prior, _ = replay(args.registration_prior_binary, root, rows, full, registration,
+        prior, _ = replay(args.registration_prior_binary, root, samples(), full, registration,
                           registration_prior=True, direct=False)
         require(fingerprint(prior) == REGISTRATION_PRIOR, "Changed reports before compact registration")
         boundaries(args.registration_prior_binary, root, closed, rows, reviewed[1])
-    now, bodies = replay(args.binary, root, rows, full, registration, reviewed=reviewed)
-    registrations = check_registration_change(now)
+    now, bodies = replay(args.binary, root, rows, full, registration, reviewed=reviewed,
+                         assignment_prior=args.before_assignments)
+    restored = assignment_projection(now, args.before_assignments)
+    if args.assignment_prior_binary:
+        prior, _ = replay(args.assignment_prior_binary, root, rows, full, registration,
+                          assignment_prior=True, direct=False)
+        require(prior == restored and previous_binary == digest(args.assignment_prior_binary),
+                "Live prior executable disagrees with the assignment projection")
+    registrations = check_registration_change(now, restored)
     held = boundaries(args.binary, root, closed, rows, reviewed[1])
-    require(binary == digest(args.binary) and postgres == digest(args.local_bin / "postgres"), "Changed executable")
+    require(binary == digest(args.binary) and postgres == digest(args.local_bin / "postgres")
+            and driver == digest(Path(__file__)), "Changed executable or driver")
     cases = {}
+    added = set() if args.before_assignments else ASSIGNMENTS
     for cohort, regression in (("regression", True), ("controls", False)):
         part = [row for row in answers if (row[0] in SOURCES) == regression]
         cases[cohort] = dict(statements=len(part), creation=Counter(c[0] for _, c, _ in part),
                              closedCreation=Counter(registrations[k] for k, _, _ in part),
                              firstUse=Counter(c[1] for _, c, _ in part if c[1]),
                              body=Counter(bodies[k]["status"] for k, _, _ in part),
-                             resolved=[k for k, _, _ in part if k in NEW])
+                             resolved=[k for k, _, _ in part if k in NEW or k in added])
     return dict(serverVersion=160015, postgresCommit=COMMIT, postgresSha256=postgres, binarySha256=binary,
-                driverSha256=digest(Path(__file__)), inventorySha256=INPUT_SHA, formsSha256=FORMS,
+                driverSha256=driver, inventorySha256=INPUT_SHA, formsSha256=ASSIGNMENT_FORMS,
+                assignmentPriorBinarySha256=previous_binary, assignmentPriorStaticSha256=ASSIGNMENT_PRIOR,
+                beforeAssignments=args.before_assignments, assignmentCasts=CASTS,
+                changedAssignments=[k for k in rows if k in added],
+                deferredAssignments=sorted(DEFER if added else DEFER | ASSIGNMENTS),
+                historical=dict(formsSha256=FORMS, nativeSha256=NATIVE, staticSha256=REGISTERED),
                 priorBinarySha256=digest(args.prior_binary) if args.prior_binary else None, priorStaticSha256=BEFORE,
                 registrationPriorBinarySha256=(digest(args.registration_prior_binary)
                                                if args.registration_prior_binary else None),
                 registrationPriorStaticSha256=REGISTRATION_PRIOR,
                 boundaryChecks=len(held), boundarySha256=BOUNDARIES,
-                retainedSha256=RETAINED, staticSha256=fingerprint(now), nativeSha256=NATIVE, outcomes=answers,
+                retainedSha256=RETAINED, staticSha256=fingerprint(now), nativeSha256=ASSIGNMENT_NATIVE, outcomes=answers,
                 ordinaryRole=dict(nativeSha256=fingerprint(calls), registrationAttempts=2*(len(rows)+len(SEED)),
                                   firstCalls=2*(len(rows)-len(CREATE_ERRORS)+len(SEED))),
                 registrationAttempts=2*(len(rows)+len(SEED)), firstCalls=2*(len(rows)-len(CREATE_ERRORS)+len(SEED)),
@@ -378,6 +433,8 @@ def main():
     parser.add_argument("--binary", type=Path, default=EXE)
     parser.add_argument("--prior-binary", type=Path, help="Checkpoint before scalar FETCH coverage")
     parser.add_argument("--registration-prior-binary", type=Path, help="Checkpoint after FETCH before compact registration")
+    parser.add_argument("--assignment-prior-binary", type=Path, help="Checkpoint before additional query assignments")
+    parser.add_argument("--before-assignments", action="store_true", help="Verify pre-assignment body deferrals")
     parser.add_argument("--local-bin", type=Path, required=True)
     parser.add_argument("--report-json", type=Path)
     args = parser.parse_args()

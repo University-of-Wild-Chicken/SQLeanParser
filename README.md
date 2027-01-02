@@ -27,6 +27,10 @@ The [trigger and handler replay](docs/corpus/typed-coverage-v0.37/2027-01-02-tri
 settles the remaining 15 first uses in this set. With the specified
 inputs, 27 succeed and 42 fail. A separate firing test changes
 `NEW.i` to check which branch runs.
+The [PL/pgSQL assignment replay](docs/corpus/typed-coverage-v0.37/2027-01-02-query-assignments/README.md)
+settles ten FETCH and SELECT INTO controls. A bigint count can
+be assigned to a smallint, with overflow checked at execution.
+
 The [installed helper replay](docs/corpus/typed-coverage-v0.37/2027-01-02-installed-helpers/README.md)
 also checks ten upstream EXPLAIN statements over a PL/pgSQL identity
 and a cursor limit returned by a stable SQL function.

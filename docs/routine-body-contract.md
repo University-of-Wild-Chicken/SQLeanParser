@@ -138,6 +138,12 @@ FOREACH assigns each array element to a writable variable. A positive SLICE assi
 
 Table-backed SELECT INTO, query FOR loops and RETURN QUERY derive the relation namespace, bind lexical PL variables and check query output types and NULL assignment against the destinations. [PL/pgSQL queries over tables](plpgsql-relational-queries.md)
 
+For bigint results, [FETCH and SELECT INTO](corpus/typed-coverage-v0.37/2027-01-02-query-assignments/README.md)
+can use assignment casts to smallint and integer. The proof checks
+one or two distinct nullable variables. The runtime conversion
+can raise `22003` for an out-of-range datum. A missing row supplies
+NULL, so a required variable needs a stronger premise.
+
 Bound PL cursors capture a checked query descriptor. FETCH, MOVE and FOR use that descriptor and the portal's execution-time position. [PL/pgSQL cursors](plpgsql-cursors.md)
 
 PL routines can return a concrete table row type or anonymous record, including SETOF and NULL. A caller-supplied descriptor for anonymous records must match the returned columns. [PL/pgSQL row variables and composite results](plpgsql-records.md)

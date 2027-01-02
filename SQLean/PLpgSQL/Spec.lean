@@ -2659,6 +2659,72 @@ theorem overflow (n : Int) : convert (some n) = .error "22003" ↔
 
 end Int4Fetch
 
+namespace BigintCapture
+
+/-- The source descriptor is bigint. Narrowing at a PL/pgSQL assignment
+uses the destination's range, independently of SQL implicit coercion. -/
+inductive Width where
+  | int2 | int4
+
+def Width.base : Width → ScalarType
+  | .int2 => .smallInt
+  | .int4 => .int32
+
+/-- Both a missing row and a SQL NULL supply a null datum. A non-null
+datum can overflow during execution even when the assignment is typed. -/
+def Width.store (w : Width) (nullable : Bool) : Option Int → Except String (Option Int)
+  | none => if nullable then .ok none else .error "22004"
+  | some n =>
+    match w with
+    | .int2 => if -32768 ≤ n ∧ n ≤ 32767 then .ok (some n) else .error "22003"
+    | .int4 => Int4Fetch.convert (some n)
+
+theorem Width.empty (w : Width) (nullable : Bool) :
+    w.store nullable none = .ok none ↔ nullable = true := by
+  cases nullable <;> simp [Width.store]
+
+theorem smallOverflow (nullable : Bool) (n : Int) :
+    Width.int2.store nullable (some n) = .error "22003" ↔ n < -32768 ∨ 32767 < n := by
+  simp only [Width.store]
+  split <;> simp <;> omega
+
+/-- Scalar destinations have independent positional bindings. A match
+against a deeper local cannot bypass a shadowing declaration. -/
+structure Slot (ctx : Context) (locals : Locals) (col : OutputColumn) (n : Name) where
+  dst : Local
+  binding : locals.find? (·.name == n) = some dst
+  scalar : ctx.special n = false
+  ordinary : ctx.constantRows.contains n = false
+  writable : dst.constant = false
+  source : col.type.base = .int64
+  width : Width
+  destination : dst.type.base = width.base
+  cast : AssignmentContract.assignable (.column none col.name none) (some col.type) dst.type.base = true
+  miss : width.store dst.type.nullable none = .ok none
+
+theorem Slot.nullable {ctx locals col n} (slot : Slot ctx locals col n) :
+    slot.dst.type.nullable = true :=
+  (slot.width.empty _).mp slot.miss
+
+/-- Limit this extension to scalar routine bodies with a supplied relation
+catalog. Aliases would require a separate check for repeated destinations. -/
+def eligible (ctx : Context) : Bool :=
+  !ctx.catalog.isEmpty && ctx.result.isSome && ctx.rowResult.isNone &&
+    !ctx.scalarAliasSeen && ctx.argumentAliases.isEmpty
+
+inductive Writes (ctx : Context) (locals : Locals) : List OutputColumn → List Name → Prop where
+  | one (scope : eligible ctx = true) (slot : Slot ctx locals c n) :
+      Writes ctx locals [c] [n]
+  | two (scope : eligible ctx = true) (distinct : n ≠ m)
+      (first : Slot ctx locals c n) (second : Slot ctx locals d m) :
+      Writes ctx locals [c,d] [n,m]
+
+theorem Writes.width {ctx locals cols targets} (h : Writes ctx locals cols targets) :
+    cols.length = targets.length := by
+  cases h <;> rfl
+
+end BigintCapture
+
 inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals) (cols : List OutputColumn) (formals : List CursorSlot := []) : PLCursorAction → Prop where
   | openCursor (empty : formals = []) : CursorActionValid profile ctx locals cols formals .openCursor
   | openWith (binding : CursorArguments profile ctx locals formals actuals) (present : actuals ≠ []) :
@@ -2671,6 +2737,9 @@ inductive CursorActionValid (profile : Profile) (ctx : Context) (locals : Locals
       (writes : RowTargets locals true cols targets) : CursorActionValid profile ctx locals cols formals (.fetch m targets)
   | fetchInt4 (single : PLCursorMotion.single m = true) (motion : MotionValid profile ctx locals m)
       (writes : Int4Fetch.accepts ctx locals cols targets = true) :
+      CursorActionValid profile ctx locals cols formals (.fetch m targets)
+  | fetchBigint (single : PLCursorMotion.single m = true) (motion : MotionValid profile ctx locals m)
+      (writes : BigintCapture.Writes ctx locals cols targets) :
       CursorActionValid profile ctx locals cols formals (.fetch m targets)
 
 /-- A procedural test uses assignment to Boolean, including the type input
@@ -3159,6 +3228,9 @@ inductive ValidProgram (profile : Profile) : Context → List (Option Name) → 
       (matchesType : column.type.base.unmodified = base) (rest : ValidProgram profile ctx loops locals next) :
       ValidProgram profile ctx loops locals (.returnRows q next)
   | intoRows (query : RowsValid profile ctx locals q cols) (writes : ProjectedTargets ctx locals (!strict) cols targets)
+      (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.intoRows q strict targets next)
+  | intoBigint (query : RowsValid profile ctx locals q cols) (ordinary : strict = false)
+      (writes : BigintCapture.Writes ctx locals cols targets)
       (rest : ValidProgram profile ctx loops locals next) : ValidProgram profile ctx loops locals (.intoRows q strict targets next)
   | openQuery (target : OpenTarget ctx locals n) (descriptor : RowsValid profile ctx locals q cols)
       (allowed : scrollAllowed scroll (CursorContract.topRowLock? q) = true)
