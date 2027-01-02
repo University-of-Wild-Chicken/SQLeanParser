@@ -15,9 +15,33 @@ private def step (s : State) (sql : String) := do
   let c ← expectOk sql ((CursorContract.check .basicV37 [] [] (some s) cmd).mapError reprStr)
   return (c.after, c.output)
 
+private def openingTables : Catalog :=
+  [{name := "items",columns := [{name := "id",type := ⟨.int,[]⟩,nullable := some false}]}]
+
+private def conditional (text : String) : Option State := do
+  let ctx : StatementContract.Context := {catalog := openingTables}
+  let parsed ← (StatementContract.parsePostgreSQL ctx text).toOption
+  let ⟨.cursor (.declare decl),_,evidence⟩ := parsed.typed | none
+  let plan : Opening.Plan .basicV37 openingTables [] decl := evidence
+  return plan.witness.after
+
 def cursorContractTests : IO Unit := do
   let active : State := ⟨.active, false, []⟩
   let idle : State := ⟨.idle, false, []⟩
+  for (mods,hold) in [("WITH HOLD",true),("WITHOUT HOLD",false)] do
+    let query := "DECLARE d NO SCROLL CURSOR " ++ mods ++ " FOR SELECT id FROM items"
+    let some unbound := conditional query | throw (IO.userError query)
+    let declaration ← cursor query
+    let live ← expectOk query ((CursorContract.check .basicV37 openingTables [] (some active) declaration).mapError reprStr)
+    SQLean.Tests.assert (live.after == unbound && live.output.isEmpty &&
+        unbound.cursors.any (fun e => e.position == .before && e.scrollable == some false &&
+          e.output.map (·.name) == ["id"]) &&
+        (finishTransaction unbound true).cursors.length == (if hold then 1 else 0) &&
+        (finishTransaction unbound false).cursors.isEmpty) query
+    let bound : StatementContract.Context := {catalog := openingTables,cursorState := some unbound}
+    match StatementContract.parsePostgreSQL bound query with
+    | .error (.typed (.contract (.invalid d))) => SQLean.Tests.assert (d.code == "cursor_duplicate") query
+    | _ => throw (IO.userError "conditional opening hid a duplicate name")
   let sql := "DECLARE U&\"cu\\0072\" BINARY ASENSITIVE SCROLL CURSOR WITH HOLD FOR SELECT 7 AS id"
   let cmd ← cursor sql
   SQLean.Tests.assert ((← cursor (renderPostgres (.cursor cmd))) == cmd) sql

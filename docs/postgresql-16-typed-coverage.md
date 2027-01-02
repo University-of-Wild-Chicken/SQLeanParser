@@ -15,6 +15,26 @@ the exact input context, including the supplied table and session state.
 `StatementContract.parse` also supports the SQL template parameter notation.
 [Public API](../SQLean/StatementContract.lean)
 
+## January 2 conditional cursor openings
+
+The [cursor replay](corpus/typed-coverage-v0.37/2027-01-02-cursor-openings/README.md)
+checks 55 vendored DECLARE statements against the nine-table snapshot.
+For 53, a [Lean certificate](cursor-contract.md#conditional-declarations)
+now relates the query descriptor and remaining session requirements
+to the exact effect of opening the cursor. One SELECT INTO is invalid.
+The remaining LIMIT call needs routine information. Closing the public
+routine registry with no definitions excludes that call.
+
+| Shared snapshot, no cursor state | Positive | Invalid | Unsupported | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Nine tables | 432 | 89 | 51 | 572 |
+| Nine tables with empty public routine registry | 445 | 120 | 7 | 572 |
+
+Both positive counts include the 53 conditional openings. The
+population consists of native-accepted non-SELECT statements matching
+a table name in the source text. It is separate from the initial
+catalog replay and the concrete cursor comparisons.
+
 ## January 1 constraint-owned indexes
 
 Two upstream [DROP INDEX statements](../fixtures/statement_families/sources/postgres/src/test/regress/sql/alter_table.sql#L293)

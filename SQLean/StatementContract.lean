@@ -739,6 +739,9 @@ private def analyze (ctx : Context) (fuel : Nat) (spelling : Option String) :
         (CursorContract.Session.needsBlock? ctx.profile ctx.catalog ctx.parameters fuel c).isSome then
       .error (invalid "postgresql.25P01" "A non-holdable cursor requires a transaction block")
     else CursorContract.Scan.check ctx.profile ctx.catalog ctx.parameters ctx.cursorState ctx.cursorPortals c fuel
+      (ctx.transactionState == .idle && ctx.transactionControl.isNone && ctx.sessionSettings.isNone &&
+       ctx.routineRegistry.all (fun r => r.searchPath == ["public"] && r.definitions.isEmpty &&
+         r.dropConditions.isNone))
   | .indexDefinition c => IndexDefinitionContract.check ctx.profile ctx.catalog ctx.indexState ctx.indexLayout c fuel
   | .createIndex c => IndexContract.check ctx.profile ctx.catalog ctx.indexState c fuel
   | .dropRoutine c => legacyRemoval ctx c fuel ctx.routineDropState

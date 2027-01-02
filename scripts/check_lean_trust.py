@@ -288,6 +288,7 @@ def check_specification_independence(root: Path) -> None:
             "SQLean.TransactionControl.Spec": set(),
             "SQLean.CursorContract.Spec": set(),
             "SQLean.CursorContract.Scan": {"SQLean.CursorContract.Spec"},
+            "SQLean.CursorContract.Opening": {"SQLean.CursorContract.Spec"},
             "SQLean.IndexDefinitionContract.Spec": {"SQLean.IndexContract.Spec","SQLean.DDLContract.Spec","SQLean.BaseTypeContract.Spec"},
             "SQLean.IndexContract.Spec": {"SQLean.DDLContract.Spec"},
             "SQLean.RoleContract.Spec": {"SQLean.SchemaContract.Spec", "SQLean.GucContract.Spec",

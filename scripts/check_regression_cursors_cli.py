@@ -22,6 +22,17 @@ from check_sql_polymorphic_families_cli import assurance
 FORMS = "673a090ef26f1c0a5a982964654704f08760deda9d77186aa8e2c54fda637c2b"
 NATIVE = "540b0dfa96755e8a25623519b9324105af7c74245756e9cc08056c45e0499ada"
 PRIOR_BINARY = "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130"
+OPENING_PRIOR = "311c483fa975172416388b3622710acd6d36e8b9092d3208229199d75112a747"
+CLOSED_IMPLICIT = "4a7d92d333c842d4328cbb7a5635c71f5d78cdce1582582ee10a440f0068849d"
+PRIOR_CONTROLS = "a212481eea6fbb8a9865eed2b7b3e52cdd8392dba6da362496541dc08d922ae0"
+READ_ONLY = {
+    "tables": "998117a9d2ceefd54dea7a678fc5896aeab220f45d8c8f2c4a117be22fe4d1d4",
+    "closed": "8599c532f66905f55fced55c9ff1cc55e36fdb345b9d7df96c0ef1aadec82bd6",
+}
+OPENING_PROFILE = "sqlean-pg16-cursor-opening-v0.1"
+OPENINGS = [i for i in range(55) if i not in (37, 51)]  # unresolved LIMIT and syntactically excluded INTO
+READ_ONLY_GAPS = {4, 35}  # FETCH WITH TIES and a JOIN need more evidence
+FOR_SHARE = 34
 PRIOR_REPORTS = {
     "none": "aa73b12da16da4d65cc8834544ff804a9acbc6fa096ae25f62cd25f534981bbc",
     "active": "d0d52256bb2df6ae676e375b803a9da10eab770b41c1a863d1a3e4f15b46f289",
@@ -68,7 +79,7 @@ def observe(db, query, phase):
     require(db.autocommit and not db.execute("SELECT name FROM pg_cursors").fetchall(), query)
     # An idle declaration must run as a standalone command. A valid
     # WITH HOLD cursor survives its implicit commit until we close it.
-    with db.transaction(force_rollback=True) if phase == "active" else nullcontext():
+    with db.transaction(force_rollback=True) if phase != "idle" else nullcontext():
         try:
             db.execute(query, prepare=False)
         except psycopg.Error as error:
@@ -145,6 +156,38 @@ def routine_reference(db, row):
     return answers
 
 
+def occupied_names(rows):
+    # Every distinct openable name gets its first declaration as the
+    # existing portal, both in the native backend and in cursorState.
+    first = {}
+    for i in OPENINGS:
+        name = rows[i]["name"]
+        first.setdefault(name, i)
+    require(len(first) == 35, "changed set of DECLARE names")
+    return first
+
+
+def duplicate_reference(db, rows, active):
+    import psycopg
+    first = occupied_names(active)
+    for spelling in ("sql", "canonical"):
+        with db.transaction(force_rollback=True):
+            for i in first.values():
+                db.execute(rows[i][spelling], prepare=False)
+            for i in OPENINGS:
+                try:
+                    with db.transaction():
+                        db.execute(rows[i][spelling], prepare=False)
+                    raise AssertionError(("duplicate accepted", i))
+                except psycopg.Error as error:
+                    require(error.sqlstate == "42P03", (spelling, i, error.sqlstate))
+                require({n for n, in db.execute("SELECT name FROM pg_cursors")} == first.keys(),
+                        ("lost portal after duplicate", spelling, i))
+    require(not db.execute("SELECT name FROM pg_cursors").fetchall(), "leaked portals")
+    return dict(occupiedNames=len(first), setupStatements=2 * len(first),
+                duplicateAttempts=2 * len(OPENINGS), sqlstate="42P03")
+
+
 def reference(bins, schema, rows):
     answers = {}
     with local_cluster(bins) as db:
@@ -152,7 +195,8 @@ def reference(bins, schema, rows):
             require(all(c["nullable"] for c in table["columns"]), table)
             cols = ", ".join(c["name"] + " " + c["type"] for c in table["columns"])
             db.execute("CREATE TABLE " + table["name"] + "(" + cols + ")")
-        for phase in PHASES:
+        for phase in (*PHASES, "readOnly"):
+            db.read_only = phase == "readOnly"
             results = []
             for row in rows:
                 one, two = [observe(db, row[key], phase) for key in ("sql", "canonical")]
@@ -160,8 +204,12 @@ def reference(bins, schema, rows):
                 results.append(one)
             require(not db.execute("SELECT name FROM pg_cursors").fetchall(), phase)
             answers[phase] = results
+        db.read_only = False
+        duplicates = duplicate_reference(db, rows, answers["active"])
+        for i, (rw, ro) in enumerate(zip(answers["active"], answers["readOnly"], strict=True)):
+            require(ro == ({"state": "25006"} if i == FOR_SHARE else rw), ("read-only observation", i, rw, ro))
         controls = routine_reference(db, rows[MISSING])
-    return answers, controls
+    return answers, controls, duplicates
 
 
 def normalize(result, text):
@@ -187,14 +235,14 @@ def direct(binary, path, text, result):
     return contract
 
 
-def check_open(phase, decl, obs, condition, result):
+def check_open(phase, decl, obs, condition, result, read_only=False):
     detail = phase, decl["name"], obs, condition, result
     require(result["status"] == "valid" and result["profile"] == PROFILE and result["catalogUnchanged"]
             and result["evidence"] == "declarative-derivation" and result["typePrecision"] == "exact"
             and result["outputColumns"] == [] and result["outputCollations"] == [], detail)
     state = result["outputCursorState"]
     portal, = state["cursors"]
-    require(state["transaction"] == phase and not state["readOnly"]
+    require(state["transaction"] == phase and state["readOnly"] == read_only
             and portal["position"] == "before" and portal["parameterTypes"] == ""
             and portal["committed"] == (phase == "idle"), detail)
     require(obs["name"] == decl["name"] == condition["unusedName"]
@@ -266,27 +314,116 @@ def check_exclusion(decl, result, name):
                      "outputCatalog", "typePrecision"} & result.keys(), result)
 
 
-def replay(binary, root, group, schema, rows, native, prior=False, compact_prior=False):
+def prior_opening(result, name, hold, scrollable):
+    """Check the symbolic operation before restoring its exact earlier report."""
+    expected = dict(kind="conditional-cursor-opening", command="declare", name=name, position="before",
+                    hold=hold, scrollable=scrollable, commit="hold" if hold else "close",
+                    otherPortals="preserve-order")
+    contract = result["staticContract"]
+    require(contract["kind"] == "cursor-transition" and contract["command"] == "declare"
+            and contract["requiresLiveSession"] and contract["unusedName"] == name
+            and contract["needsActiveTransaction"] == (not hold)
+            and isinstance(contract["readOnlyAdmitted"], bool) and contract["conditions"]
+            and len(contract["portalColumns"]) == len(contract["portalCollations"]), result)
+    require(result["externalConditions"] and result == dict(
+        assurance="declarative", status="valid", evidence="declarative-derivation", typePrecision="exact",
+        profile=OPENING_PROFILE, outputColumns=[], outputCollations=[], catalogUnchanged=True,
+        externalConditions=result["externalConditions"], cursorEffect=expected, staticContract=contract), result)
+    return dict(IMPLICIT, staticContract=contract)
+
+
+def previous(decl, result):
+    # An unspecified scroll mode remains unknown, except for a locking
+    # command, which does not admit a backward scan.
+    scroll = (False if "noScroll" in decl["options"] or decl["query"]["locking"]
+              else True if "scroll" in decl["options"] else None)
+    return prior_opening(result, decl["name"], bool(decl["hold"]), scroll)
+
+
+def concrete_controls(binary, root, schema, rows, native, group, base, active, check_tiers):
+    path = root / "controls.json"
+    state = dict(transaction="active", readOnly=True, cursors=[])
+    path.write_text(json.dumps(dict(schema, cursorState=state)))
+    reports = []
+    checks = 0
+    for i, (decl, result) in enumerate(roundtrip(binary, path, rows)):
+        obs = native["readOnly"][i]
+        require(decl == base[i][0] and "cursorEffect" not in result, ("read-only", i, result))
+        if i in OPENINGS:
+            condition = base[i][1]["staticContract"]
+            require(condition["readOnlyAdmitted"] == (i not in READ_ONLY_GAPS | {FOR_SHARE}), (i, condition))
+        if i in READ_ONLY_GAPS or i == FOR_SHARE:
+            status, code = (("invalid", "cursor_read_only") if i == FOR_SHARE
+                            else ("unsupported", "cursor_read_only_shape"))
+            require(result["status"] == status and result["diagnostic"]["code"] == code
+                    and "outputCursorState" not in result, (i, obs, result))
+        elif obs["state"] == "00000":
+            check_open("active", decl, obs, condition, result, read_only=True)
+        else:
+            check_failure(group == "closed", obs, result)
+        if check_tiers and i in READ_ONLY_GAPS | {FOR_SHARE, 29, 53}:
+            for key in ("sql", "canonical"):
+                direct(binary, path, rows[i][key], result)
+                checks += 2
+        reports.append(result)
+    require(fingerprint(reports) == READ_ONLY[group], ("read-only drift", group, fingerprint(reports)))
+
+    # Reuse the actual portals emitted for a concrete active transaction.
+    portals = []
+    for name, i in occupied_names(native["active"]).items():
+        portal, = active[i]["outputCursorState"]["cursors"]
+        require(base[i][0]["name"] == name, ("different bound portal", i, name))
+        portals.append(dict(portal, sql=rows[i]["sql"]))
+    state.update(readOnly=False, cursors=portals)
+    path.write_text(json.dumps(dict(schema, cursorState=state)))
+    occupied = []
+    for i, (decl, result) in zip(OPENINGS, roundtrip(binary, path, [rows[j] for j in OPENINGS]), strict=True):
+        require(decl == base[i][0] and result["status"] == "invalid" and result["evidence"] == "none"
+                and result["diagnostic"]["code"] == "cursor_duplicate"
+                and "cursorEffect" not in result and "outputCursorState" not in result, (i, result))
+        if check_tiers and i in (0, 29, FOR_SHARE):
+            for key in ("sql", "canonical"):
+                direct(binary, path, rows[i][key], result)
+                checks += 2
+        occupied.append(result)
+    require(fingerprint(occupied) == "3c621e9c36a798a266adab3b2f844821dd2aadd49eaf91ee0476ef05ea2958ff",
+            ("duplicate drift", group))
+    return dict(readOnly=dict(counts=Counter(r["status"] for r in reports), reportsSha256=fingerprint(reports),
+                              deferredOpenings=sorted(READ_ONLY_GAPS)),
+                duplicate=dict(count=len(occupied), reportsSha256=fingerprint(occupied)),
+                additionalDirectChecks=checks)
+
+
+def replay(binary, root, group, schema, rows, native, prior=False, compact_prior=False, opening_prior=False):
     path = root / "schema.json"
     path.write_text(json.dumps(schema))
     base = list(roundtrip(binary, path, rows))
     implicit = [r for _, r in base]
-    previous = implicit.copy()
+    current = not (prior or compact_prior or opening_prior)
+    restored = implicit.copy()
+    if current:
+        for i in OPENINGS:
+            decl, result = base[i]
+            restored[i] = previous(decl, result)
+            for key in ("sql", "canonical"):
+                direct(binary, path, rows[i][key], result)
     changed = group == "closed" and not (prior or compact_prior)
+    expected_prior = CLOSED_IMPLICIT if changed else PRIOR_REPORTS["none"]
+    require(fingerprint(restored) == expected_prior, ("changed opening baseline", group))
     decl, result = base[MISSING]
     require(native["active"][MISSING]["state"] == native["idle"][MISSING]["state"] == "42883", decl)
     if changed:
         check_exclusion(decl, result, "nochange")
-        previous[MISSING] = IMPLICIT
+        restored[MISSING] = IMPLICIT
     else:
         require(result == IMPLICIT, result)
     for key in ("sql", "canonical"):
         direct(binary, path, rows[MISSING][key], result)
     # The earlier implicit report had one deferral without a requirement,
     # plus 53 possible openings and one syntax exclusion. Preserve all 54.
-    require(fingerprint(previous) == PRIOR_REPORTS["none"], ("Implicit state changed", group))
+    require(fingerprint(restored) == PRIOR_REPORTS["none"], ("Implicit state changed", group))
     conditions = []
-    for result, answer in zip(previous, native["active"], strict=True):
+    for result, answer in zip(restored, native["active"], strict=True):
         contract = result.get("staticContract")
         if answer["state"] == "00000":
             require(result["status"] == "unsupported" and result["diagnostic"]["code"] == "cursor_environment"
@@ -298,10 +435,13 @@ def replay(binary, root, group, schema, rows, native, prior=False, compact_prior
             require(result["status"] == "unsupported" and not contract, result)
         conditions.append(contract)
     summary = dict(syntaxSha256=fingerprint([d for d, _ in base]), requirementsSha256=fingerprint(conditions),
-                   conditionalOpenings=sum(c is not None and "unusedName" in c for c in conditions),
+                   openingRequirements=sum(c is not None and "unusedName" in c for c in conditions),
+                   conditionalOpenings=sum("cursorEffect" in r for r in implicit),
+                   openingBaselineSha256=expected_prior,
                    implicit=dict(counts=Counter(r["status"] for r in implicit), reportsSha256=fingerprint(implicit),
                                  routineExclusions=int(changed), schemaSha256=fingerprint(schema)))
-    require(summary["conditionalOpenings"] == 53 and summary["requirementsSha256"] == REQUIREMENTS, summary)
+    require(summary["openingRequirements"] == 53 and summary["conditionalOpenings"] == (53 if current else 0)
+            and summary["requirementsSha256"] == REQUIREMENTS, summary)
     for phase in PHASES:
         env = dict(schema, cursorState=dict(transaction=phase, readOnly=False, cursors=[]))
         path.write_text(json.dumps(env))
@@ -309,15 +449,17 @@ def replay(binary, root, group, schema, rows, native, prior=False, compact_prior
         for row, (decl, result), (original, _), condition, obs in zip(
                 rows, roundtrip(binary, path, rows), base, conditions, native[phase], strict=True):
             require(decl == original, ("cursor syntax", row["sql"]))
-            if not (prior or compact_prior) or obs["state"] == "42883":
+            if current or obs["state"] == "42883":
                 forms = [direct(binary, path, row[key], result) for key in ("sql", "canonical")]
             if obs["state"] == "00000":
                 check_open(phase, decl, obs, condition, result)
-                if not (prior or compact_prior):
+                if current:
                     check_close(binary, root / "close.json", env, forms[1]["outputCursorState"], decl["name"])
             else:
                 check_failure(group == "closed" and not prior, obs, result)
             results.append(result)
+        if phase == "active" and (current or opening_prior):
+            summary.update(concrete_controls(binary, root, schema, rows, native, group, base, results, current))
         if prior or group == "tables":
             require(fingerprint(results) == PRIOR_REPORTS[phase], ("Baseline changed", phase, group))
         else:
@@ -329,7 +471,7 @@ def replay(binary, root, group, schema, rows, native, prior=False, compact_prior
     return summary
 
 
-def routine_controls(binary, root, closed, row, prior=None):
+def routine_controls(binary, root, closed, row, prior=None, opening_prior=None):
     path = root / "controls.json"
     active = dict(transaction="active", readOnly=False, cursors=[])
     path.write_text(json.dumps(dict(closed, cursorState=active)))
@@ -346,7 +488,10 @@ def routine_controls(binary, root, closed, row, prior=None):
         (decl, result), = roundtrip(binary, path, [case])
         for key in ("sql", "canonical"):
             direct(binary, path, case[key], result)
-        if missing:
+        old_result = result
+        if label == "builtin":
+            old_result = previous(decl, result)
+        elif missing:
             check_exclusion(decl, result, missing)
         else:
             status = "unsupported" if code in ("cursor_environment", "function_signature") else "invalid"
@@ -355,7 +500,10 @@ def routine_controls(binary, root, closed, row, prior=None):
                     and "outputCursorState" not in result, (label, result))
         if prior:
             (old, before), = roundtrip(prior, path, [case])
-            require(old == decl and before == (IMPLICIT if missing else result), (label, before, result))
+            require(old == decl and before == (IMPLICIT if missing else old_result), (label, before, result))
+        if opening_prior:
+            (old, before), = roundtrip(opening_prior, path, [case])
+            require(old == decl and before == old_result, ("prior control", label, before, result))
         results[label] = result
 
     query = row["sql"]
@@ -375,9 +523,57 @@ def routine_controls(binary, root, closed, row, prior=None):
     check("failed", dict(closed, cursorState=dict(active, transaction="failed")), query,
           "cursor_failed_transaction")
     check("damaged", dict(closed, cursorState=dict(active, transaction="bad")), query, "environment.cursorState")
-    return dict(cases=len(results), reportsSha256=fingerprint(results), typedForms=2 * len(results),
+    old = dict(results, builtin=dict(IMPLICIT, staticContract=results["builtin"]["staticContract"]))
+    require(fingerprint(old) == PRIOR_CONTROLS, "changed earlier routine controls")
+    return dict(cases=len(results), reportsSha256=fingerprint(results), priorReportsSha256=PRIOR_CONTROLS,
+                typedForms=2 * len(results),
                 directAssuranceChecks=4 * len(results) + 1,
-                diagnostics={k: r["diagnostic"]["code"] for k, r in results.items()})
+                diagnostics={k: r.get("diagnostic", {}).get("code") for k, r in results.items()})
+
+
+def opening_controls(binary, root, schema, row, registry, opening_prior):
+    # Vary the supplied context for a single ordinary declaration. A real
+    # cursorState or cursorPortals input must always take precedence.
+    path = root / "controls.json"
+    active = dict(active=True, readOnly=False, cursors=[])
+    cases = {
+        "variables": dict(schema, rawModeVariables=[]),
+        "both": dict(schema, rawModeVariables=[], routineRegistry=registry),
+        "registry-extra": dict(schema, routineRegistry=dict(registry, extra=True)),
+        "registry-partial": dict(schema, routineRegistry=dict(definitions=[])),
+        "empty": dict(tables=[]),
+        "unknown": dict(schema, extra=True),
+        "registered": dict(schema, routineRegistry=dict(registry, definitions=[FUNCTION])),
+        "path": dict(schema, routineRegistry=dict(registry, searchPath=["other"])),
+        "nonempty": dict(schema, rawModeVariables=["x"]),
+        "fresh": dict(schema, cursorPortals=active),
+        "occupied": dict(schema, cursorPortals=dict(active, cursors=[dict(name="c1", scrollable=False)])),
+        "idle": dict(schema, cursorPortals=dict(active, active=False)),
+        "failed": dict(schema, cursorState=dict(transaction="failed", readOnly=False, cursors=[])),
+        "malformed": dict(schema, cursorState={}),
+    }
+    results, before = {}, {}
+    for label, env in cases.items():
+        path.write_text(json.dumps(env))
+        (decl, result), = roundtrip(binary, path, [row])
+        for key in ("sql", "canonical"):
+            direct(binary, path, row[key], result)
+        require(decl["name"] == "c1", decl)
+        results[label] = result
+        if label in ("variables", "both"):
+            before[label] = previous(decl, result)
+        else:
+            require("cursorEffect" not in result, (label, result))
+            before[label] = result
+        if opening_prior:
+            (old, prior), = roundtrip(opening_prior, path, [row])
+            require(old == decl and prior == before[label], ("prior context", label, prior, result))
+    require(results["variables"] == results["both"] and
+            fingerprint(before) == "9017c75cc9fa845bd8abd975b82892445dbd3c646eac0be1de1dd7cfee4ad7f2",
+            ("opening contexts", fingerprint(before)))
+    return dict(cases=len(results), reportsSha256=fingerprint(results), priorReportsSha256=fingerprint(before),
+                typedForms=2 * len(results), directAssuranceChecks=4 * len(results),
+                outcomes={k: [r["status"], r.get("diagnostic", {}).get("code")] for k, r in results.items()})
 
 
 def run(args, root):
@@ -385,40 +581,54 @@ def run(args, root):
     require(digest(INPUT) == INPUT_SHA, "Changed table inventory")
     schema = json.loads(INPUT.read_bytes())["schema"]
     rows = select(args.vendored_report, schema)
-    native, routine_native = reference(args.local_bin, schema, rows)
+    native, routine_native, duplicates = reference(args.local_bin, schema, rows)
     # Compare known scrollability in check_open. A planner choice made
     # for an unspecified cursor must not become a cross-host fingerprint.
-    pinned = deepcopy(native)
+    pinned = {phase: deepcopy(native[phase]) for phase in PHASES}
     for results in pinned.values():
         for obs in results:
             obs.pop("scroll", None)
     require(fingerprint(pinned) == NATIVE, ("cursor observation changed", fingerprint(pinned)))
-    if args.prior_binary:
-        require(digest(args.prior_binary) == PRIOR_BINARY, "Wrong prior executable")
+    prior_sha = digest(args.prior_binary) if args.prior_binary else None
+    require(prior_sha in (None, PRIOR_BINARY, OPENING_PRIOR), ("Wrong prior executable", prior_sha))
+    opening_prior = args.prior_binary if prior_sha == OPENING_PRIOR else None
     previous = digest(args.compact_prior_binary) if args.compact_prior_binary else None
     registry = dict(searchPath=["public"], definitions=[])
     report = {}
     closed = dict(schema, routineRegistry=registry)
     for group, data in (("tables", schema), ("closed", closed)):
-        if args.prior_binary:
+        if prior_sha == PRIOR_BINARY:
             replay(args.prior_binary, root, group, data, rows, native, prior=True)
         if args.compact_prior_binary:
             replay(args.compact_prior_binary, root, group, data, rows, native, compact_prior=True)
         report[group] = replay(args.binary, root, group, data, rows, native)
-        print(group, report[group]["active"]["counts"], report[group]["idle"]["counts"], flush=True)
-    controls = routine_controls(args.binary, root, closed, rows[MISSING], args.compact_prior_binary)
+        current = report[group]
+        if opening_prior:
+            before = replay(opening_prior, root, group, data, rows, native, opening_prior=True)
+            require(before["implicit"]["reportsSha256"] == current["openingBaselineSha256"]
+                    and all(before[k] == current[k] for k in (*PHASES, "readOnly", "duplicate", "syntaxSha256")),
+                    ("prior replay", group))
+        print(group, current["conditionalOpenings"], "conditional openings",
+              {k: current[k]["counts"] for k in (*PHASES, "readOnly")}, flush=True)
+    controls = routine_controls(args.binary, root, closed, rows[MISSING], args.compact_prior_binary, opening_prior)
     controls.update(native=routine_native, nativeChecks=16 + 2 * len(ALTERNATIVES))
+    contexts = opening_controls(args.binary, root, schema, rows[0], registry, opening_prior)
     require(binary == digest(args.binary) and pg == digest(args.local_bin / "postgres")
-            and (not previous or previous == digest(args.compact_prior_binary)), "Binary changed")
+            and (not previous or previous == digest(args.compact_prior_binary))
+            and (not prior_sha or prior_sha == digest(args.prior_binary)), "Binary changed")
     size = len(rows)
     opened = sum(a["state"] == "00000" for phase in PHASES for a in native[phase])
     return dict(serverVersion=160015, postgresCommit=COMMIT, binarySha256=binary, postgresSha256=pg,
                 driverSha256=digest(Path(__file__)), inventorySha256=INPUT_SHA, formsSha256=FORMS,
                 priorBinarySha256=PRIOR_BINARY, priorReportsSha256=PRIOR_REPORTS, retainedSha256=RETAINED,
-                statements=size, nativeSha256=NATIVE, nativeChecks=4 * size,
-                nativeStates={phase: Counter(a["state"] for a in native[phase]) for phase in PHASES},
-                typedForms=12 * size, directAssuranceChecks=16 * size + 8, closeAssuranceChecks=4 * opened,
-                compactPriorBinarySha256=previous, routineControls=controls,
+                openingPriorSha256=OPENING_PRIOR, replayedPriorSha256=prior_sha, openingIndices=OPENINGS,
+                statements=size, nativeSha256=NATIVE, nativeChecks=6 * size + duplicates["duplicateAttempts"],
+                nativeStates={phase: Counter(a["state"] for a in data) for phase, data in native.items()},
+                nativeDuplicate=duplicates, typedForms=16 * size + 4 * len(OPENINGS),
+                directAssuranceChecks=16 * size + 8 + 8 * len(OPENINGS)
+                    + sum(v["additionalDirectChecks"] for v in report.values()),
+                closeAssuranceChecks=4 * opened,
+                compactPriorBinarySha256=previous, routineControls=controls, openingControls=contexts,
                 index=[[i, *r["locations"][0][:2], sha(r["sql"]), native["active"][i]["state"],
                         native["idle"][i]["state"]] for i, r in enumerate(rows)], **report)
 

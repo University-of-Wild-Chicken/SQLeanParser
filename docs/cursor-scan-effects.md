@@ -50,8 +50,9 @@ also retains its previous handling. The conditional profile accepts
 only the table snapshot and optional empty raw-mode variable list
 with no parameter declarations. Omitting the schema selects the fresh
 database profile, where all three named operations fail with `34000`
-if the cursor does not exist. CLOSE ALL and DECLARE keep their previous
-rules.
+if the cursor does not exist. CLOSE ALL keeps its previous rule.
+With a nonempty table snapshot, DECLARE can instead derive a
+[conditional opening](cursor-contract.md#conditional-declarations).
 
 ## PostgreSQL 16.15 comparison
 

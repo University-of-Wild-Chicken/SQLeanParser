@@ -1,0 +1,756 @@
+{
+  "binarySha256": "75d3b335163902c5e6e7aa486733a50bf29c08d5b2d3726ac17569b2c51ee4b0",
+  "closeAssuranceChecks": 224,
+  "closed": {
+    "active": {
+      "counts": {
+        "invalid": 2,
+        "valid": 53
+      },
+      "reportsSha256": "d7f87f85b2c730b882e481f544b1bfcd8c63c6038fd0aa68286ec2197825f56e",
+      "schemaSha256": "c189604054ef4b326b6fbc2e3439615795463da0175548eae77f00f8abff1f10"
+    },
+    "additionalDirectChecks": 32,
+    "conditionalOpenings": 53,
+    "duplicate": {
+      "count": 53,
+      "reportsSha256": "3c621e9c36a798a266adab3b2f844821dd2aadd49eaf91ee0476ef05ea2958ff"
+    },
+    "idle": {
+      "counts": {
+        "invalid": 52,
+        "valid": 3
+      },
+      "reportsSha256": "97db8d987507ac6e998cdcb69bb0745912c2a12ffa51bdfe6c85054da2dc21d7",
+      "schemaSha256": "a74b361b632953fb1946a7594588d4281200edf7ef0a9d248ea1ae45d7b1589c"
+    },
+    "implicit": {
+      "counts": {
+        "invalid": 2,
+        "valid": 53
+      },
+      "reportsSha256": "cfb3ccf10478c01836cc176c3a7217bf1d292ff53dd8ff70a131e6103abd3182",
+      "routineExclusions": 1,
+      "schemaSha256": "45c22f0b9c7c1df8d7bf28ac89f1ecbb3ec2390fa700fe0ba3cadeb5629f9a67"
+    },
+    "openingBaselineSha256": "4a7d92d333c842d4328cbb7a5635c71f5d78cdce1582582ee10a440f0068849d",
+    "openingRequirements": 53,
+    "readOnly": {
+      "counts": {
+        "invalid": 3,
+        "unsupported": 2,
+        "valid": 50
+      },
+      "deferredOpenings": [
+        4,
+        35
+      ],
+      "reportsSha256": "8599c532f66905f55fced55c9ff1cc55e36fdb345b9d7df96c0ef1aadec82bd6"
+    },
+    "requirementsSha256": "f507084ef9b8f4d6d49b730de63f8dc8f1f49f3ad8e06fda97c102e425ad23df",
+    "syntaxSha256": "0413d93acb870b270eed5c56586a4f31071a65595d03dfb84568d11c43ae0a27"
+  },
+  "compactPriorBinarySha256": null,
+  "directAssuranceChecks": 1376,
+  "driverSha256": "85709f8037b3510c2bfd847d332f690806397b88b271fa6122fb8c8e5c6a0478",
+  "formsSha256": "673a090ef26f1c0a5a982964654704f08760deda9d77186aa8e2c54fda637c2b",
+  "index": [
+    [
+      0,
+      "src/test/regress/sql/limit.sql",
+      42,
+      "1a7dfa3681105fc187c6df8b5b051e35cd2149ec66225b75d7003fb448b9a8f6",
+      "00000",
+      "25P01"
+    ],
+    [
+      1,
+      "src/test/regress/sql/limit.sql",
+      50,
+      "99abea03e69510da3a0835b714b3851bc62903d97a1ceaadc6336c439c373857",
+      "00000",
+      "25P01"
+    ],
+    [
+      2,
+      "src/test/regress/sql/limit.sql",
+      58,
+      "7751209535d4a21266d327f649e25e491f823c13a0c6ba5c53225b5c4815f29e",
+      "00000",
+      "25P01"
+    ],
+    [
+      3,
+      "src/test/regress/sql/limit.sql",
+      66,
+      "efbc1ff9705e56f515bc8e7ddd412cc739d570508e66f8c23c6156e978807060",
+      "00000",
+      "25P01"
+    ],
+    [
+      4,
+      "src/test/regress/sql/limit.sql",
+      74,
+      "b83ea9c84da8ac437a942654dff47c8479183cac0c5919612b248b8cb2e3a23b",
+      "00000",
+      "25P01"
+    ],
+    [
+      5,
+      "src/test/regress/sql/portals.sql",
+      7,
+      "13d628b3dab31653fafd8b42cd4de604e76421bc3c06e90f91633424761f6f98",
+      "00000",
+      "25P01"
+    ],
+    [
+      6,
+      "src/test/regress/sql/portals.sql",
+      9,
+      "da79253ed8ed6c0b3be4aaf163c858620b0eec55115398a55fe8946070ed90fb",
+      "00000",
+      "25P01"
+    ],
+    [
+      7,
+      "src/test/regress/sql/portals.sql",
+      11,
+      "7c2059c77a5a07ef989f289556cb913477018c5aaebb16bed4150667bee40c88",
+      "00000",
+      "25P01"
+    ],
+    [
+      8,
+      "src/test/regress/sql/portals.sql",
+      13,
+      "83f478696aa3ad09727896b97a08c9ae8f18b4b574fb556bb4db5d5e338a63e3",
+      "00000",
+      "25P01"
+    ],
+    [
+      9,
+      "src/test/regress/sql/portals.sql",
+      15,
+      "6958dd59332b5080dbc753f96708587330b50a99d17614e06bec618314151cba",
+      "00000",
+      "25P01"
+    ],
+    [
+      10,
+      "src/test/regress/sql/portals.sql",
+      17,
+      "099109326dd411ad56cdc3b983b251c81b299a3fda9f8e8f91dbd979fe26bfa4",
+      "00000",
+      "25P01"
+    ],
+    [
+      11,
+      "src/test/regress/sql/portals.sql",
+      19,
+      "4f535f6cc3d695f5df87a07585103c7b451e2b17b11a3f49b385174ac2520259",
+      "00000",
+      "25P01"
+    ],
+    [
+      12,
+      "src/test/regress/sql/portals.sql",
+      21,
+      "1ebd4a92af839103e8e01515f149216ae88a19fe08b6c5d49a05f380e4f5ead6",
+      "00000",
+      "25P01"
+    ],
+    [
+      13,
+      "src/test/regress/sql/portals.sql",
+      23,
+      "e6a241eac47fd964d1e788cb8a2e1b328dfa902c235b8bc6cc4a432f91fc572d",
+      "00000",
+      "25P01"
+    ],
+    [
+      14,
+      "src/test/regress/sql/portals.sql",
+      25,
+      "93d0b880b9346eb89e4308ab0bc96ff78d857e401f7d7845f671ddcf5ab4f2da",
+      "00000",
+      "25P01"
+    ],
+    [
+      15,
+      "src/test/regress/sql/portals.sql",
+      27,
+      "f683b520b124089d8bd000c66dce145bbbfbd7874a1051ffc26f4b316457f2b9",
+      "00000",
+      "25P01"
+    ],
+    [
+      16,
+      "src/test/regress/sql/portals.sql",
+      29,
+      "85743d19ddfcece4262f56efba80c5e5729b6919995884a1c3d94884706d6a2d",
+      "00000",
+      "25P01"
+    ],
+    [
+      17,
+      "src/test/regress/sql/portals.sql",
+      31,
+      "6c67542d55da0e63f49ac0b4c96acf07e1530dad3ed8fef6e034c710b8c59e98",
+      "00000",
+      "25P01"
+    ],
+    [
+      18,
+      "src/test/regress/sql/portals.sql",
+      33,
+      "5a88fe8343fa0c976d5290dc870cafd994abf8a14fc835d452fa55cdb6ab7338",
+      "00000",
+      "25P01"
+    ],
+    [
+      19,
+      "src/test/regress/sql/portals.sql",
+      35,
+      "f3b3980c98ecc57b738da8f196281838db64a035396a61e33e9ed2e67585e0c3",
+      "00000",
+      "25P01"
+    ],
+    [
+      20,
+      "src/test/regress/sql/portals.sql",
+      37,
+      "852d455ac2332a9870953c58ad083fba80f3358d8c3519c2b9dd4ffe864f970e",
+      "00000",
+      "25P01"
+    ],
+    [
+      21,
+      "src/test/regress/sql/portals.sql",
+      39,
+      "f519566b071ce53241a77f93f6902f6cf0290673d04dfb68bc8b9de8a6df507a",
+      "00000",
+      "25P01"
+    ],
+    [
+      22,
+      "src/test/regress/sql/portals.sql",
+      41,
+      "aaffbe8649e0f143dba622fbe036c8cc9d86b818327ab11412f4392f75ad8aa4",
+      "00000",
+      "25P01"
+    ],
+    [
+      23,
+      "src/test/regress/sql/portals.sql",
+      43,
+      "362bf1b249864ca316c8929f7e838c61fe1cd4a6e5fa8caab48c21c1f81b7a37",
+      "00000",
+      "25P01"
+    ],
+    [
+      24,
+      "src/test/regress/sql/portals.sql",
+      45,
+      "025b1cb93fe052133e0bc95a02b30c442c55140f43a99324decb3c99511fe083",
+      "00000",
+      "25P01"
+    ],
+    [
+      25,
+      "src/test/regress/sql/portals.sql",
+      47,
+      "e8beacb3043c7f71691b29ad6f81485a7e738ea37d9017fd3d4ee432bf62c929",
+      "00000",
+      "25P01"
+    ],
+    [
+      26,
+      "src/test/regress/sql/portals.sql",
+      49,
+      "8d2d85d14f76053a9f3bac5b8045a03d03649d8dcb74d4f872e6c380333be326",
+      "00000",
+      "25P01"
+    ],
+    [
+      27,
+      "src/test/regress/sql/portals.sql",
+      51,
+      "c1e0e2e30cf82cac110735fda4eb525ea2d726a5ce6976ec66f81c15f2cfb888",
+      "00000",
+      "25P01"
+    ],
+    [
+      28,
+      "src/test/regress/sql/portals.sql",
+      185,
+      "94149739e4cde556e257540437b27ef8e3825a2d076102599d8da0a64e4b4f82",
+      "00000",
+      "25P01"
+    ],
+    [
+      29,
+      "src/test/regress/sql/portals.sql",
+      214,
+      "97196cf6900b421b021634d49be00ce7442a48021d0f9927050167bf2f349fd8",
+      "00000",
+      "00000"
+    ],
+    [
+      30,
+      "src/test/regress/sql/portals.sql",
+      234,
+      "53e6cb6b98df164cda29e84ac985f193098b266caf0bebbcf5c775b3d9a6462c",
+      "00000",
+      "00000"
+    ],
+    [
+      31,
+      "src/test/regress/sql/portals.sql",
+      258,
+      "d949f4b66d59b164861934e252e60a9003faa9485cc3406b44817f2f66f50569",
+      "00000",
+      "00000"
+    ],
+    [
+      32,
+      "src/test/regress/sql/portals.sql",
+      329,
+      "079f274512a6188f01e0ff41108a4f9d5952f6094b836907a0b5847487c726be",
+      "00000",
+      "25P01"
+    ],
+    [
+      33,
+      "src/test/regress/sql/portals.sql",
+      478,
+      "74755c4da437c34157489d4d7acf5ed479956a98099bc00e2fb07b627e69b3b7",
+      "00000",
+      "25P01"
+    ],
+    [
+      34,
+      "src/test/regress/sql/portals.sql",
+      482,
+      "47c1ac8bc133e4ae2b13fa7665842d34dcc03a4bf6dd284fbbb2251fc78fb99b",
+      "00000",
+      "25P01"
+    ],
+    [
+      35,
+      "src/test/regress/sql/portals.sql",
+      486,
+      "064dc4d397c9752b08b9ebd5bc109e53869ad423c5c84c7b9885e3273ff65df7",
+      "00000",
+      "25P01"
+    ],
+    [
+      36,
+      "src/test/regress/sql/portals.sql",
+      516,
+      "3732f4b4d6049467175b34ea529a3dd04830ad7482909f9fec40e15a263cdcba",
+      "00000",
+      "25P01"
+    ],
+    [
+      37,
+      "src/test/regress/sql/portals.sql",
+      563,
+      "d0b2f744e0b94ec6aa119fbabdf4fa9c0b2e170d1cd73b3d499b63df5f5749b0",
+      "42883",
+      "42883"
+    ],
+    [
+      38,
+      "src/test/regress/sql/portals_p2.sql",
+      7,
+      "533ba75c464d5507b353d79688966a7da3483d5a809cb0268c07c424d40c0d26",
+      "00000",
+      "25P01"
+    ],
+    [
+      39,
+      "src/test/regress/sql/portals_p2.sql",
+      10,
+      "c4c829d997d30f0797034df41f68db45df3e8222b48010e7efd445f8cd617dcb",
+      "00000",
+      "25P01"
+    ],
+    [
+      40,
+      "src/test/regress/sql/portals_p2.sql",
+      13,
+      "3097ea06c94da13c940fc8e646d4dc1ccba620c55f8b55815874103026a5185e",
+      "00000",
+      "25P01"
+    ],
+    [
+      41,
+      "src/test/regress/sql/portals_p2.sql",
+      16,
+      "d3d868317b43c963e07bdf0d2640f0ba341655c8f3cc2abfdfbe7ad2da967cf8",
+      "00000",
+      "25P01"
+    ],
+    [
+      42,
+      "src/test/regress/sql/portals_p2.sql",
+      19,
+      "81e622e1cdbfce2e5bc1285fb736c1af7d4f9707f349205c708c05cdfc96b908",
+      "00000",
+      "25P01"
+    ],
+    [
+      43,
+      "src/test/regress/sql/portals_p2.sql",
+      22,
+      "7b1f27b877e29a818dea1d62ebf364ec72d0f0dc4198c5cc163bf727eff4cadb",
+      "00000",
+      "25P01"
+    ],
+    [
+      44,
+      "src/test/regress/sql/portals_p2.sql",
+      25,
+      "2692c176d60d66d5e35e995fe6d7f12d1b65bdf1056a1b6d69642318332571e3",
+      "00000",
+      "25P01"
+    ],
+    [
+      45,
+      "src/test/regress/sql/portals_p2.sql",
+      28,
+      "f7a9f3a4eedacc5cebacf728c49e65892c9667bffe2fdb3c386052d716f2f20e",
+      "00000",
+      "25P01"
+    ],
+    [
+      46,
+      "src/test/regress/sql/portals_p2.sql",
+      31,
+      "7e26126e6938ee4015c53d1fc5b5537c9490c6d70291f4f92ccfb3cb5c85a3e4",
+      "00000",
+      "25P01"
+    ],
+    [
+      47,
+      "src/test/regress/sql/portals_p2.sql",
+      34,
+      "4e5a2a65f5963733ce46e6ec790d1fd5b2dcb17016a8750645d3e34b98259cb5",
+      "00000",
+      "25P01"
+    ],
+    [
+      48,
+      "src/test/regress/sql/portals_p2.sql",
+      37,
+      "5c5935aabfba75086955a48d5354fbedb46b810d0cf089f91e9676ba739b925e",
+      "00000",
+      "25P01"
+    ],
+    [
+      49,
+      "src/test/regress/sql/portals_p2.sql",
+      40,
+      "ac9e9384b546872b6e7d5b341cd653066aa2b29797b8f396732f1244795a2005",
+      "00000",
+      "25P01"
+    ],
+    [
+      50,
+      "src/test/regress/sql/portals_p2.sql",
+      43,
+      "79a9b2a83fdfb8f87c1c4268fa422040a9c07b843ecdece7854bf24bf75d6dc8",
+      "00000",
+      "25P01"
+    ],
+    [
+      51,
+      "src/test/regress/sql/select_into.sql",
+      113,
+      "3719a2e49b3763eb8dcc820ffa3ecb381d8d4f6d56805dd76bf99596187347cc",
+      "42601",
+      "42601"
+    ],
+    [
+      52,
+      "src/test/regress/sql/transactions.sql",
+      277,
+      "b854476ea0b91abfdc51233bdb11beb98c3bc9b6114f90a898f6ca1d0285c4ee",
+      "00000",
+      "25P01"
+    ],
+    [
+      53,
+      "src/test/regress/sql/transactions.sql",
+      285,
+      "e8091fde242594dc3fcba3f03cee81352bcb7ce41fe81d5c932e5a6932256601",
+      "00000",
+      "25P01"
+    ],
+    [
+      54,
+      "src/test/regress/sql/transactions.sql",
+      427,
+      "ad6d8488b70bb7a3f88540b5f9ab5c1a60e84574bc94d1a65e5e4934ad6a178d",
+      "00000",
+      "25P01"
+    ]
+  ],
+  "inventorySha256": "dd70207ef6bd6ea9619d3526370d9a0cd0d310871deefb38d7d3f397958bf79c",
+  "nativeChecks": 436,
+  "nativeDuplicate": {
+    "duplicateAttempts": 106,
+    "occupiedNames": 35,
+    "setupStatements": 70,
+    "sqlstate": "42P03"
+  },
+  "nativeSha256": "540b0dfa96755e8a25623519b9324105af7c74245756e9cc08056c45e0499ada",
+  "nativeStates": {
+    "active": {
+      "00000": 53,
+      "42601": 1,
+      "42883": 1
+    },
+    "idle": {
+      "00000": 3,
+      "25P01": 50,
+      "42601": 1,
+      "42883": 1
+    },
+    "readOnly": {
+      "00000": 52,
+      "25006": 1,
+      "42601": 1,
+      "42883": 1
+    }
+  },
+  "openingControls": {
+    "cases": 14,
+    "directAssuranceChecks": 56,
+    "outcomes": {
+      "both": [
+        "valid",
+        null
+      ],
+      "empty": [
+        "invalid",
+        "cursor.missing_relation"
+      ],
+      "failed": [
+        "invalid",
+        "cursor_failed_transaction"
+      ],
+      "fresh": [
+        "valid",
+        null
+      ],
+      "idle": [
+        "invalid",
+        "postgresql.25P01"
+      ],
+      "malformed": [
+        "invalid",
+        "environment.cursorState"
+      ],
+      "nonempty": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "occupied": [
+        "invalid",
+        "postgresql.42P03"
+      ],
+      "path": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "registered": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "registry-extra": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "registry-partial": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "unknown": [
+        "unsupported",
+        "cursor_environment"
+      ],
+      "variables": [
+        "valid",
+        null
+      ]
+    },
+    "priorReportsSha256": "9017c75cc9fa845bd8abd975b82892445dbd3c646eac0be1de1dd7cfee4ad7f2",
+    "reportsSha256": "2afa178b3542bf96b654939b7f74c87538766c4a10abf011df49379f2a227d14",
+    "typedForms": 28
+  },
+  "openingIndices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    52,
+    53,
+    54
+  ],
+  "openingPriorSha256": "311c483fa975172416388b3622710acd6d36e8b9092d3208229199d75112a747",
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "8ddc54704e278345ebf40581a67bf82507cafea6c783632e052c82def5fa5130",
+  "priorReportsSha256": {
+    "active": "d0d52256bb2df6ae676e375b803a9da10eab770b41c1a863d1a3e4f15b46f289",
+    "idle": "1bdfb669d5d8d74a8993d613ce7aa5c9d063e00172c6d901eedd3887c856a50a",
+    "none": "aa73b12da16da4d65cc8834544ff804a9acbc6fa096ae25f62cd25f534981bbc"
+  },
+  "replayedPriorSha256": "311c483fa975172416388b3622710acd6d36e8b9092d3208229199d75112a747",
+  "retainedSha256": {
+    "active": "309c03bb68da9e7e9c86afb3ac9de56a10f430c68af7cd93eead19d9ae6be655",
+    "idle": "194acea3fc046afe79e6a3a2b447516c4597ff2b3347766c827d0eed0db5756e"
+  },
+  "routineControls": {
+    "cases": 16,
+    "diagnostics": {
+      "bigint": "cursor_environment",
+      "builtin": null,
+      "damaged": "environment.cursorState",
+      "different-path": "cursor_environment",
+      "duplicate": "cursor_duplicate",
+      "existing-portal": "function_signature",
+      "extra": "cursor_environment",
+      "failed": "cursor_failed_transaction",
+      "missing-table": "cursor_environment",
+      "missing_limit": "cursor.missing_routine",
+      "nochange": "cursor.missing_routine",
+      "parameter": "cursor_environment",
+      "qualified": "cursor_environment",
+      "registered": "cursor_environment",
+      "registered-active": "function_signature",
+      "text": "cursor_environment"
+    },
+    "directAssuranceChecks": 65,
+    "native": {
+      "empty": {
+        "active": "42883",
+        "duplicate": "42883",
+        "failed": "25P02",
+        "idle": "42883"
+      },
+      "installed": {
+        "active": "00000",
+        "duplicate": "42P03",
+        "failed": "25P02",
+        "idle": "25P01"
+      }
+    },
+    "nativeChecks": 20,
+    "priorReportsSha256": "a212481eea6fbb8a9865eed2b7b3e52cdd8392dba6da362496541dc08d922ae0",
+    "reportsSha256": "d418bc58eda6b186c15268c6ebc610713e3d9398242be3eaaaa1dd31bea2e652",
+    "typedForms": 32
+  },
+  "serverVersion": 160015,
+  "statements": 55,
+  "tables": {
+    "active": {
+      "counts": {
+        "invalid": 1,
+        "unsupported": 1,
+        "valid": 53
+      },
+      "reportsSha256": "d0d52256bb2df6ae676e375b803a9da10eab770b41c1a863d1a3e4f15b46f289",
+      "schemaSha256": "d5d2f7023936a9eb453844dfe5605285202b971eab2bbd8f4690d6030d55ffe1"
+    },
+    "additionalDirectChecks": 32,
+    "conditionalOpenings": 53,
+    "duplicate": {
+      "count": 53,
+      "reportsSha256": "3c621e9c36a798a266adab3b2f844821dd2aadd49eaf91ee0476ef05ea2958ff"
+    },
+    "idle": {
+      "counts": {
+        "invalid": 51,
+        "unsupported": 1,
+        "valid": 3
+      },
+      "reportsSha256": "1bdfb669d5d8d74a8993d613ce7aa5c9d063e00172c6d901eedd3887c856a50a",
+      "schemaSha256": "660b73e333220420fd2ae5bc588bd1e74f62e7df5e7018be0720bdbbd658d353"
+    },
+    "implicit": {
+      "counts": {
+        "invalid": 1,
+        "unsupported": 1,
+        "valid": 53
+      },
+      "reportsSha256": "7caf0d999076e6dd9662ac375172a691f61874247e21627636d0fb197c655384",
+      "routineExclusions": 0,
+      "schemaSha256": "ba531a2bb0896c2889333b0b03e8538a93cb006306df2158faac25de7e5161d5"
+    },
+    "openingBaselineSha256": "aa73b12da16da4d65cc8834544ff804a9acbc6fa096ae25f62cd25f534981bbc",
+    "openingRequirements": 53,
+    "readOnly": {
+      "counts": {
+        "invalid": 2,
+        "unsupported": 3,
+        "valid": 50
+      },
+      "deferredOpenings": [
+        4,
+        35
+      ],
+      "reportsSha256": "998117a9d2ceefd54dea7a678fc5896aeab220f45d8c8f2c4a117be22fe4d1d4"
+    },
+    "requirementsSha256": "f507084ef9b8f4d6d49b730de63f8dc8f1f49f3ad8e06fda97c102e425ad23df",
+    "syntaxSha256": "0413d93acb870b270eed5c56586a4f31071a65595d03dfb84568d11c43ae0a27"
+  },
+  "typedForms": 1092
+}

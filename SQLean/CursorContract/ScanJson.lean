@@ -1,5 +1,6 @@
 import SQLean.CursorContract.Scan
 import SQLean.CursorContract.Portals
+import SQLean.CursorContract.OpeningJson
 
 namespace SQLean.CursorContract.Scan
 open Advanced SelectContract
@@ -48,16 +49,19 @@ def Plan.json (plan : Plan p tabs params cmd) : Json :=
     ("otherPortals","preserve-order-and-revalidate")] ++ operation)
 
 /-- Complete states and portal inventories retain their earlier evidence.
-Only the named operations with neither input use the conditional proof. -/
+With neither supplied, DECLARE proves a conditional opening, while a
+named scan or close requires an existing binding. -/
 def Evidence (p : Profile) (tabs : Catalog) (params : SelectContract.ParameterEnv)
     (state : Option State) (inventory : Option Portals.Inventory) (cmd : CursorCommand) : Type :=
   match state,inventory,cmd with
+  | none,none,.declare d => Opening.Plan p tabs params d
   | none,none,.fetch move d n => Plan p tabs params (.fetch move d n)
   | none,none,.close (some n) => Plan p tabs params (.close (some n))
   | s,i,c => Portals.Evidence p tabs params s i c
 
 def check (p : Profile) (tabs : Catalog) (params : SelectContract.ParameterEnv)
-    (state : Option State) (inventory : Option Portals.Inventory) (cmd : CursorCommand) (fuel : Nat) :
+    (state : Option State) (inventory : Option Portals.Inventory) (cmd : CursorCommand) (fuel : Nat)
+    (allowOpening := true) :
     Except Failure (Evidence p tabs params state inventory cmd) :=
   if fuel == 0 then .error exhausted else
   let effect := fun c => match check? p tabs params fuel c with
@@ -68,7 +72,10 @@ def check (p : Profile) (tabs : Catalog) (params : SelectContract.ParameterEnv)
   | none,none,.close (some n) => effect (.close (some n))
   | some s,i,c => Portals.check p tabs params (some s) i c fuel
   | none,some i,c => Portals.check p tabs params none (some i) c fuel
-  | none,none,.declare d => Portals.check p tabs params none none (.declare d) fuel
+  | none,none,.declare d =>
+    match if allowOpening then Opening.plan? p tabs params fuel d else none with
+    | some plan => .ok plan
+    | none => .error (unsupported "cursor_environment" "Supply a cursor registry for this command")
   | none,none,.close none => Portals.check p tabs params none none (.close none) fuel
 
 end SQLean.CursorContract.Scan

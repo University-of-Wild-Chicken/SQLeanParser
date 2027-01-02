@@ -70,6 +70,33 @@ effect proves what happens given a matching ready portal and the
 required position and scrollability. Only a concrete registry can
 supply the resulting cursor state.
 
+### Conditional declarations
+
+With a nonempty table snapshot and no session input, the
+`sqlean-pg16-cursor-opening-v0.1` profile checks a parameter-free
+DECLARE and its embedded query. The snapshot may also contain an
+empty `rawModeVariables` list and an explicitly empty public routine
+registry. An unresolved helper or a supplied session cannot be
+discarded to get an opening.
+
+For example, given a table `items(id integer)`,
+`DECLARE d NO SCROLL CURSOR FOR SELECT id FROM items` has no result
+columns of its own. Its `staticContract` describes the one-column portal,
+requires an unused name `d` and an active transaction, and admits a
+read-only session. Its `cursorEffect` starts before the first row and
+preserves the other portals in order. A `WITH HOLD` declaration may
+also run on its own. A successful commit keeps that portal, while a
+rollback removes a portal created in the aborted transaction.
+
+The [Lean plan](../SQLean/CursorContract/Opening.lean) constructs a
+certificate for each matching session. [`Plan.report_exact`](../SQLean/CursorContract/OpeningJson.lean)
+proves both directions between the reported requirements and the
+existence of a certificate in a live, well-formed state. A positive
+judgment is conditional. It includes no `outputCursorState`. If
+`readOnlyAdmitted` is false, the read-only case can still be undecided,
+for example when the query contains a join. Use `cursorState` to
+check a particular session.
+
 ### Session requirements
 
 Without `cursorState`, a [Lean derivation](../SQLean/CursorContract/Requirements.lean)

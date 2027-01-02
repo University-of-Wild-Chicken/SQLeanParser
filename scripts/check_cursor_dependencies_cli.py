@@ -303,8 +303,22 @@ def controls(args, path, db):
 
     table = dict(name="t", columns=[dict(name="x", type="int", nullable=False)])
     key = dict(table, name="other", primaryKey=["x"], namedKeys={"t": ["x"]})
+    historical = args.baseline or args.before_moves or args.before_scans or args.before_creations
     for env in (dict(tables=[table]), dict(tables=[key]), dict(EMPTY, extra=True)):
-        _, rows = paired(args.binary, path, env, texts)
+        rendered, rows = paired(args.binary, path, env, texts)
+        if env == dict(tables=[table]) and not historical:
+            if not args.before_openings:
+                from check_regression_cursors_cli import direct as check_opening, prior_opening
+                # TABLESAMPLE and the sequence commands still defer. Restore
+                # only the seven independently checked conditional openings.
+                for i in (0, 1, 2, 3, 4, 6, 7):
+                    for sql in (texts[i], rendered[i]):
+                        check_opening(args.binary, path, sql, rows[i])
+                    old = prior_opening(rows[i], "c", i == 1, None)
+                    # digest uses the original Lean JSON field order.
+                    rows[i] = dict(sorted(old.items()))
+            require(digest(rows) == "78456cfc1e93ea53665c66a0a738333d2df633587a350b25649addacdc311cc7",
+                    "changed supplied-table controls")
         require(all(r["status"] == "unsupported" and "refutation" not in r for r in rows), (env, rows))
     # The initial catalog now resolves both compound cursor sources at range-table lookup.
     _, initial = paired(args.binary, path, None, texts)
@@ -375,6 +389,7 @@ def main():
     versions.add_argument("--before-moves", action="store_true", help="before the three sequence SET SCHEMA decisions")
     versions.add_argument("--before-scans", action="store_true", help="before named cursor effects")
     versions.add_argument("--before-creations", action="store_true", help="before conditional sequence creation")
+    versions.add_argument("--before-openings", action="store_true", help="before conditional cursor opening")
     args = parser.parse_args()
     cursors, sequences = corpus()
     with TemporaryDirectory() as tmp, local_cluster(args.local_bin) as db:

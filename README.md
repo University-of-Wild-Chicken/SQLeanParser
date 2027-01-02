@@ -23,12 +23,14 @@ The [direct DROP INDEX checks](docs/corpus/typed-coverage-v0.37/2027-01-01-const
 also reject removal of a UNIQUE constraint’s backing index before and
 after the rename.
 
-The [cursor LIMIT replay](docs/corpus/typed-coverage-v0.37/2026-12-31-cursor-limits/README.md) brings
-static decisions to 512 of 572 upstream non-SELECT statements with
-nine supplied tables and an explicitly empty public routine registry.
-Tables alone yield 468 decisions. Of the 60 deferred with the empty
-registry, 53 are cursor declarations with exact opening requirements,
-six are constraint operations and one is a view over a standalone type.
+The [cursor opening replay](docs/corpus/typed-coverage-v0.37/2027-01-02-cursor-openings/README.md)
+adds 53 conditional DECLARE judgments. Of 572 upstream non-SELECT
+statements mentioning one of nine supplied tables, 521 receive a
+static decision with tables alone and 565 with an explicitly empty
+public routine registry. The latter leaves six constraint operations
+and one view over a standalone type undecided. An opening describes
+which sessions can bind the cursor. The caller still supplies the
+session to get a concrete successor.
 
 The [registered view replay](docs/corpus/typed-coverage-v0.37/2026-12-31-structured-views/README.md)
 certifies an upstream view that casts a table row to a previously

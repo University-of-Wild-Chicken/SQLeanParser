@@ -1567,6 +1567,15 @@ private def reportCursor (supplied : Bool) (level : Assurance.Level) (profile : 
             (externalConditions := conditions) (extraFields := extra)
         return ← report level (if level == .declarative then "valid" else "checked") (some []) none true
           (some []) name conditions (extraFields := extra)
+      if let .declare decl := cmd then
+        if supplied && CursorContract.Opening.tableInput metadata then
+          if let some plan := CursorContract.Opening.plan? profile catalog params fuel decl then
+            let req := CursorContract.Requirements.opening plan.definition
+            return ← report level (if level == .declarative then "valid" else "checked")
+              (some []) none true (some []) (some CursorContract.Opening.profileName)
+              CursorContract.Opening.conditions
+              (extraFields := [("staticContract",req.val.report contractColumnJson),
+                ("cursorEffect",CursorContract.Opening.effect decl)])
       if let some contract := CursorContract.Requirements.derive? profile catalog params fuel cmd then
         let fields := [("staticContract",contract.val.report contractColumnJson)]
         if let .impossible code := contract.val then
