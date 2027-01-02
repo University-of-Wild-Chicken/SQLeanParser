@@ -183,6 +183,43 @@ The [native comparison](corpus/typed-coverage-v0.37/2026-12-31-alter-checks/READ
 includes a dropped column before the target and two populated heaps
 with identical metadata but different validation results.
 
+### Validating a stored CHECK
+
+To carry a definition through subsequent commands, include the optional
+array `relationAlterState.relationships.int4Checks`. Start with `[]` to
+track a fresh addition. Feed each successful `outputRelationAlterState`
+into the next command. For an existing constraint, the catalog provider
+must supply the complete expression from `pg_constraint.conbin` bound to
+its actual `pg_attribute` slot. For example, this entry represents
+`CHECK (b > 10)` on `public.attmp3`.
+
+```json
+{
+  "table": {"schema": "public", "name": "attmp3"},
+  "constraintName": "b_greater_than_ten",
+  "column": "b",
+  "attnum": 2,
+  "operatorOid": 521,
+  "columnFirst": true,
+  "constant": 10
+}
+```
+
+The six stock int4 comparison operator OIDs are 96 (`=`), 518 (`<>`),
+97 (`<`), 523 (`<=`), 521 (`>`) and 525 (`>=`). Set `columnFirst` to
+`false` if the constant is on the left. Omission leaves a constraint's
+definition unknown. A name or validation flag never supplies an operator.
+
+On an independent permanent heap with local CHECKs, no indexes and
+stock scalar operators, `VALIDATE CONSTRAINT` requires both the bound
+definition and the complete `int4Values` column for a populated,
+unvalidated CHECK. A false comparison gives `23514`. Otherwise the
+selected flag becomes true. Validation of an already validated CHECK
+leaves the state unchanged. RENAME carries the definition with its
+constraint. DROP removes only that link. A dependent column drop or type
+change stays outside this rule. If rows change between commands, refresh
+the complete affected value inventories and the table's occupancy flag.
+
 ## Named integer UNIQUE constraints
 
 ```sql

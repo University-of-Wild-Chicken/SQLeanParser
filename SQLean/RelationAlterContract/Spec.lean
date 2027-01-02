@@ -176,6 +176,20 @@ structure Int4Values where
   values : List (Option Int)
   deriving Repr, BEq, DecidableEq, Inhabited
 
+/-- The provider binds one local CHECK to its complete pg_constraint.conbin
+expression. Only a stock int4 operator over a live attribute and one signed
+int4 constant is represented. Names identify catalog slots, never expressions.
+Omission of a slot leaves its expression unknown. -/
+structure Int4Check where
+  table : TypeId
+  constraintName : Name
+  column : Name
+  attnum : Nat
+  operatorOid : Nat
+  columnFirst : Bool
+  constant : Int
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- A local immediate UNIQUE constraint and its internally owned B-tree.
 The catalog provider joins conindid, conkey, indkey and pg_depend by OID.
 The index uses the stock int4_ops class and default ordering. A reference
@@ -204,6 +218,7 @@ structure Relationships where
   settings : Option (List HeapSettings) := none
   int4Values : Option (List Int4Values) := none
   uniqueIndexes : Option (List UniqueIndex) := none
+  int4Checks : Option (List Int4Check) := none
   deriving Repr, BEq, DecidableEq, Inhabited
 
 structure State where
@@ -319,7 +334,37 @@ def legal (s : State) (l : Relationships) (j : UniqueIndex) : Bool := Id.run do
 
 end UniqueIndex
 
+namespace Int4Check
+
+def comparison? (d : Int4Check) : Option DDLContract.TableStorage.Int4Comparison := do
+  let op : ComparisonOp ← match d.operatorOid with
+    | 96 => some .eq | 518 => some .ne | 97 => some .lt
+    | 523 => some .le | 521 => some .gt | 525 => some .ge
+    | _ => none
+  return ⟨d.column,op,d.columnFirst,d.constant⟩
+
+def data? (d : Int4Check) (l : Relationships) : Option Int4Values :=
+  l.int4Values.bind fun rows => rows.find? (fun v => v.table == d.table && v.column == d.column)
+
+/-- Cross-check the constraint identity, flags, pg_attribute slot and
+expression. Validated CHECKs must agree with any known complete column. -/
+def legal (s : State) (l : Relationships) (d : Int4Check) : Bool := Id.run do
+  let some r := s.relations.find? (·.id == d.table) | return false
+  let some t := l.tables.find? (·.id == d.table) | return false
+  let some c := r.constraints.find? (·.name == d.constraintName) | return false
+  let some col := r.columns.find? (·.name == d.column) | return false
+  let some p := d.comparison? | return false
+  return r.kind == "r" && r.accessMethod == some "heap" &&
+    DDLContract.exactName c.name && c.kind == "c" && c.independent && !c.deferrable && !c.deferred &&
+    DDLContract.userColumn col.name && int4Field t col && col.ordinal == d.attnum &&
+    -2147483648 ≤ d.constant && d.constant ≤ 2147483647 &&
+    (!c.validated || (d.data? l).all (fun vs => p.passes vs.values))
+
+end Int4Check
+
 def Relationships.legal (s : State) (l : Relationships) : Bool :=
+  l.int4Checks.all (fun ds => (ds.map (fun d => (d.table,d.constraintName))).Nodup &&
+    ds.all (Int4Check.legal s l)) &&
   l.uniqueIndexes.all (fun links =>
     (links.map (·.index)).Nodup && (links.map (fun j => (j.table,j.constraintName))).Nodup &&
     links.all (UniqueIndex.legal s l)) &&
@@ -770,6 +815,46 @@ structure CheckCondition where
   validated : Bool
   deriving Repr, BEq, DecidableEq
 
+def CheckCondition.link (b : CheckCondition) : Int4Check :=
+  ⟨b.table,b.name,b.comparison.column,b.attnum,b.comparison.operatorOid,
+    b.comparison.columnFirst,b.comparison.constant⟩
+
+theorem CheckCondition.link_comparison (b : CheckCondition) :
+    b.link.comparison? = some b.comparison := by
+  rcases b with ⟨t,n,⟨col,op,first,k⟩,num,v⟩
+  cases op <;> rfl
+
+/-- Both immediate installation and later validation scan exactly the
+supplied projected column. SQL NULL never witnesses a violation. -/
+def checkRows (p : DDLContract.TableStorage.Int4Comparison) (vs : List (Option Int)) : Eval Unit :=
+  if p.passes vs then .ok () else .error (.rejected "23514")
+
+theorem checkRows_ok (p : DDLContract.TableStorage.Int4Comparison) (vs : List (Option Int)) :
+    checkRows p vs = .ok () ↔ ∀ v ∈ vs, p.eval v ≠ some false := by
+  rw [← DDLContract.TableStorage.Int4Comparison.passes_iff]
+  cases h : p.passes vs <;> simp [checkRows,h]
+
+theorem checkRows_violation (p : DDLContract.TableStorage.Int4Comparison) (vs : List (Option Int)) :
+    checkRows p vs = .error (.rejected "23514") ↔ ∃ v ∈ vs, p.eval v = some false := by
+  rw [← DDLContract.TableStorage.Int4Comparison.violated_iff]
+  cases h : p.passes vs <;> simp [checkRows,h]
+
+private def storedCheck? (s : State) (r : Relation) (n : Name) : Option Int4Check := do
+  let ds ← s.relationships.bind (·.int4Checks)
+  ds.find? (fun d => d.table == r.id && d.constraintName == n)
+
+private def validationGap {α} : Eval α := outside "constraint validation scan"
+
+private def validateRows (s : State) (r : Relation) (c : Check) : Eval Unit := do
+  unless c.kind == "c" && c.independent do validationGap
+  let some l := s.relationships | validationGap
+  unless l.environment.any (·.stockScalars) do validationGap
+  let .ok _ := plainHeap s r true | validationGap
+  let some d := storedCheck? s r c.name | validationGap
+  let some p := d.comparison? | validationGap
+  let some values := d.data? l | validationGap
+  checkRows p values.values
+
 private def checkGap {α} : Eval α := outside "constraint analysis and data scan"
 
 private def bindCheck (s : State) (r : Relation) (rule : TableRule) : Eval CheckCondition := do
@@ -793,7 +878,7 @@ private def addCheck (s : State) (r : Relation) (rule : TableRule) : Eval Relati
   if bound.validated && !r.empty then
     let some values := (s.relationships.bind (·.int4Values)).bind fun rows =>
       rows.find? (fun v => v.table == r.id && v.column == bound.comparison.column) | checkGap
-    unless bound.comparison.passes values.values do err "23514"
+    checkRows bound.comparison values.values
   let added : Check := ⟨bound.name,"c",bound.validated,false,false,true⟩
   return {r with constraints := [added]}
 
@@ -894,7 +979,7 @@ private def alterStep (s : State) (r : Relation) (cmd : RelationAlterStep) : Eva
   | .validateConstraint n =>
     let some c := r.constraints.find? (·.name == n) | err "42704"
     unless c.kind == "c" || c.kind == "f" do err "42809"
-    unless c.validated || (r.empty && c.independent) do outside "constraint validation scan"
+    unless c.validated || (r.empty && c.independent) do validateRows s r c
     return {r with constraints := r.constraints.map fun x => if x.name == n then {x with validated := true} else x}
   | .dropConstraint n guarded _ =>
     let some c := r.constraints.find? (·.name == n) | if guarded then return r else err "42704"
@@ -1202,6 +1287,16 @@ def evaluate (s : State) (cmd : RelationAlteration) : Eval State := do
     let next ← alterStep s r step
     let mut links := s.relationships
     if let some l := links then
+      match step with
+      | .constraint (.check rule) =>
+        if let some defs := l.int4Checks then
+          let bound ← bindCheck s r rule
+          links := some {l with int4Checks := some (defs ++ [bound.link])}
+      | .dropConstraint n .. =>
+        if let some defs := l.int4Checks then
+          let kept := defs.filter (fun d => d.table != r.id || d.constraintName != n)
+          links := some {l with int4Checks := some kept}
+      | _ => pure ()
       if let some t := l.tables.find? (·.id == r.id) then
         if let .legacy (.dropColumn n ..) := step then
           -- Dropped attributes leave attnum holes in pg_attribute.
@@ -1236,6 +1331,13 @@ structure Certificate (s : State) (cmd : RelationAlteration) where
 and expression binding as the successful transition. -/
 def Certificate.checkCondition? {s cmd} (cert : Certificate s cmd) : Option CheckCondition := do
   let .relation guarded _ name steps := cmd.target | none
+  if let [.validateConstraint n] := (match steps with | [.logged true,a] => [a] | _ => steps) then
+    let .ok (some r) := findRelation s name guarded | none
+    let c ← r.constraints.find? (·.name == n)
+    guard (!c.validated && !r.empty)
+    let d ← storedCheck? s r n
+    let p ← d.comparison?
+    return ⟨r.id,n,p,d.attnum,true⟩
   let rule ← match steps with
     | [.constraint (.check rule)] | [.logged true,.constraint (.check rule)] => some rule
     | _ => none

@@ -33,11 +33,20 @@ def key (p : Change) (j : UniqueIndex) : UniqueIndex :=
     {j with constraintName := p.fresh, index := p.destination}
   else j
 
+def checkLink (p : Change) (d : Int4Check) : Int4Check :=
+  if d.table = p.table ∧ d.constraintName = p.old then {d with constraintName := p.fresh} else d
+
+theorem checkLink_preserves (p : Change) (d : Int4Check) :
+    (p.checkLink d).comparison? = d.comparison? ∧
+    (p.checkLink d).attnum = d.attnum ∧ (p.checkLink d).table = d.table := by
+  unfold checkLink
+  split <;> exact ⟨rfl,rfl,rfl⟩
+
 def links (p : Change) (l : Relationships) : Relationships :=
   if p.indexed then
     {l with indexes := l.indexes.map fun i => {i with id := p.move i.id},
             uniqueIndexes := l.uniqueIndexes.map (·.map p.key)}
-  else l
+  else {l with int4Checks := l.int4Checks.map (·.map p.checkLink)}
 
 def apply (p : Change) (s : State) : State :=
   {s with relations := s.relations.map p.relation, relationships := s.relationships.map p.links}

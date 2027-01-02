@@ -232,4 +232,35 @@ private def indexResult (s : State) (sql : String) : String :=
     (inspectRename? after sql matches some (.error "42704"))
   | _ => false
 
+-- Tracking a CHECK is opt-in. A nonempty table and a constraint flag
+-- alone do not identify the expression, even with all row data present.
+private def tracking (s : State) (defs : List Int4Check := []) : State :=
+  {s with superuser := true, relationships := s.relationships.map fun l =>
+    {l with int4Checks := some defs}}
+
+private def nonnegative : Int4Check := ⟨item,"nonnegative","n",2,525,true,0⟩
+private def validate := "ALTER TABLE item VALIDATE CONSTRAINT nonnegative"
+
+#guard deferred (withCheck good false) validate
+#guard deferred (tracking (withCheck bad false)) validate
+#guard deferred (tracking (withCheck good false) [{nonnegative with attnum := 1}]) validate
+#guard deferred (tracking (withCheck bad true) [nonnegative]) validate
+
+#guard (successor? (tracking (snapshot false)) (add ++ " NOT VALID")).any fun s =>
+  s == tracking (withCheck (snapshot false) false) [nonnegative] && deferred s validate
+
+#guard (successor? (tracking good) (add ++ " NOT VALID")).any fun s =>
+  let expected := tracking (withCheck good true) [nonnegative]
+  successor? s validate == some expected && successor? expected validate == some expected
+
+#guard (successor? (tracking bad) (add ++ " NOT VALID")).any fun s =>
+  let sql := "ALTER TABLE item RENAME CONSTRAINT nonnegative TO moved"
+  s == tracking (withCheck bad false) [nonnegative] && refused s validate "23514" &&
+    (publicRename? s sql).any fun renamed =>
+      (renamed.relationships.bind (·.int4Checks)) == some [{nonnegative with constraintName := "moved"}] &&
+      refused renamed validate "42704" &&
+      refused renamed "ALTER TABLE item VALIDATE CONSTRAINT moved" "23514" &&
+      deferred renamed "ALTER TABLE item DROP COLUMN n CASCADE" &&
+      successor? renamed "ALTER TABLE item DROP CONSTRAINT moved" == some (tracking bad)
+
 end SQLean.Tests.RelationChecks.UniqueConstraints

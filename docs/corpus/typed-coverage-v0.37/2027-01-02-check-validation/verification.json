@@ -1,0 +1,105 @@
+{
+  "binarySha256": "cb611d561ed3de64fefd2b6f86b641c534c3b1465e3027859847904105c1d4a9",
+  "post": {
+    "drivers": {
+      "scripts/check_alter_int4_check_cli.py": "d9514ece74d95336d1fe8b4700afd1e47613b27d574a91cbabcf85ba0cdda595",
+      "scripts/check_alter_unique_cli.py": "b8d255e8cf53da0e7126981c07a3aaf90a8a4ced7eee47a33d28a08516083524",
+      "scripts/check_closed_relation_alter_cli.py": "30a365ca9e60c7cf9df75e8bfd71fb864b1dcc3985d4d216055b8b228d1d0d67",
+      "scripts/check_constraint_index_drop_cli.py": "29ea5e85c6fdd5d6dfb92cfea1b4fd5fdbbb11b0d789f0667219e254f2c3f3ac",
+      "scripts/check_constraint_rename_cli.py": "624cb7e5ae642e20c15f1f16d42b9a49bc0df0142329712fed017cb854b5a3f7",
+      "scripts/check_regression_cursors_cli.py": "3b2b6e147208af26dd4e2ea367fb3062bcc05a584cdabde27efe1ed3d0dddb68",
+      "scripts/check_regression_tables_cli.py": "333a33ed7177537fd361851aa4e37f1df077063093b0d0720cb23262389b8cf5",
+      "scripts/check_table_constraint_indexes_cli.py": "8a58a49f5d0e0418967486a84d6c0da7574cc367dc3807427a38d15d6c2d00df",
+      "scripts/check_validate_int4_cli.py": "0ee06d782c82ae44471d055af0bc41b6a3104ee6a823192206fa7e9d45073173"
+    },
+    "reports": {
+      "alter-int4-check.json": "89337071385f39bad20f0e9846bce0fc2e721d8adc10c0ffcdbebb561624f1b9",
+      "alter-unique.json": "9cde5d9e4d2ff59afc18ad9f4a4791c37bc22762e9b2e518c274706c1649d099",
+      "constraint-index-drop.json": "250451b3383131a77be56a17f5aca8c3dc1bfe55737ef6038c54379b551efee4",
+      "constraint-rename.json": "6fce2d987d20163594ad1ad395b3365215d4f69eefc135f1fd673a45ec632592",
+      "regression-cursors.json": "9d6aeda7127793991d2b3fa127c929d1c30ff103d67e3fee22a0d91e89f83b6d",
+      "regression-tables.json": "49da29b4cb549976f4cf79dd6097ba7ec442a0d84a80b98bbdedb71ec083654c",
+      "validate-int4.json": "d49d7220b8dc23b375ca1c52d4857ec9444b645fb88c962284f68c2f225a8422"
+    },
+    "rerun": []
+  },
+  "pre": {
+    "drivers": {
+      "scripts/check_alter_int4_check_cli.py": "d9514ece74d95336d1fe8b4700afd1e47613b27d574a91cbabcf85ba0cdda595",
+      "scripts/check_alter_unique_cli.py": "b8d255e8cf53da0e7126981c07a3aaf90a8a4ced7eee47a33d28a08516083524",
+      "scripts/check_assurance_cli.py": "582c5e79012ce8311168d892bc45209442968702af90a44b254901cdd7f89ec1",
+      "scripts/check_closed_drop_cli.py": "b72e9418d31ec5c33c5ae324e83fa3d2a60957af80415cc12494ab1eddbb7e54",
+      "scripts/check_closed_relation_alter_cli.py": "30a365ca9e60c7cf9df75e8bfd71fb864b1dcc3985d4d216055b8b228d1d0d67",
+      "scripts/check_closed_type_drop_cli.py": "8a25692642015e2213f569251301752d29d1afed9d2657020d40cabf7520a281",
+      "scripts/check_column_index_production_pairs_cli.py": "19ab162fa17b6a75da3ffd6939e98e8c443229a6a25b59ac628107ada7bd1eaa",
+      "scripts/check_constraint_index_drop_cli.py": "29ea5e85c6fdd5d6dfb92cfea1b4fd5fdbbb11b0d789f0667219e254f2c3f3ac",
+      "scripts/check_constraint_rename_cli.py": "624cb7e5ae642e20c15f1f16d42b9a49bc0df0142329712fed017cb854b5a3f7",
+      "scripts/check_drop_authority_cli.py": "cc191503c31bbcb6016f067a459368b6ccfeaadccf477330f289856857a808af",
+      "scripts/check_drop_graph_reuse_cli.py": "6698594095113fe9f7ed1c9c39438a99c8ac26695c1050e24ad026d8de5b6427",
+      "scripts/check_drop_lookup_cli.py": "8bc4121b6a5eeaefa199270401959cc0a311ac92a65e3bd7812f3c144f0da8ce",
+      "scripts/check_fresh_static_replay.py": "434def4004a1a3f11dd1a05f2e06f74db07a55b1065874a332969c9a81d0c271",
+      "scripts/check_index_definitions_cli.py": "c646f3c24fea21bff288758fb21eab36e3fc517fcacbda7fad5056cdcf7caea4",
+      "scripts/check_initial_database_options_cli.py": "bc697dc500a7fa6c72eaabe9e40ff964d3a99b2bd98db235bb1ab3e8bc11e961",
+      "scripts/check_initial_setting_domains_cli.py": "9fbd4bf7e8dd01f96f916ba61ae4b3e19c33a5a7a5a2623e48dc44ec9bcf5117",
+      "scripts/check_object_drop_catalog_cli.py": "3761bf93d68a7203e3754d41735e6be70449c2d9f59a64110e6d5d97eaa201a0",
+      "scripts/check_object_removal_effects_cli.py": "9a26549d5ebfa8936487aa2d5c0a304babf3167ea58ac21f4b6492f4987582f3",
+      "scripts/check_operator_drop_lookup_cli.py": "f2312f164f3a762afef8c4e5e67ea3924c4917931c087c7c0b8882b5eeca36e1",
+      "scripts/check_polymorphic_helper_calls_cli.py": "77214f1b3513b48b0f7e0ecf3556128b483caa68337cd486c316a3b0f58528a3",
+      "scripts/check_postgresql_grammar_cli.py": "b0e7f0f0a8af4ea6fe296ee6d96dfa91fc7cb45343566d318d79df5f94ce50f9",
+      "scripts/check_qualified_drop_cli.py": "e0627ec3ba21f2a055ac6c8513e829a19197c37bab13eb037657c7ccf195fdc6",
+      "scripts/check_regression_cursors_cli.py": "3b2b6e147208af26dd4e2ea367fb3062bcc05a584cdabde27efe1ed3d0dddb68",
+      "scripts/check_regression_tables_cli.py": "333a33ed7177537fd361851aa4e37f1df077063093b0d0720cb23262389b8cf5",
+      "scripts/check_relation_alterations_cli.py": "7fe47e3b18cc22e024ad1b07f186f11a4891a4716b388465e39e9132185cc719",
+      "scripts/check_relation_lookup_cli.py": "4355c55b6ca179b6b2e299adafee8ae388ad60faeed651f14dd7a352d20d23bc",
+      "scripts/check_relation_owner_lookup_cli.py": "c5729420a2bc128927abb63cbd80973dc616961007571bbdab5fd294bdef292e",
+      "scripts/check_relation_production_pairs_cli.py": "308d3772a406f5ca74facee4d5ce970bd50c87170af71290b6069b1e3b02cb37",
+      "scripts/check_relation_settings_cli.py": "2f252b5578e177aaa71da9119663623ae046ba9d721b25154fc797f1595fa952",
+      "scripts/check_removal_production_pairs_cli.py": "657fe7a8e2e23b4c4f63eed420307fa7d92bf449c0897c1afcba3ee12b213fe6",
+      "scripts/check_rename_cli.py": "15c2eb789e21a355c5d32ddf40a4fd6b94e9527d9626b1238ea8d45aee7dd079",
+      "scripts/check_rename_lookup_cli.py": "eee142e670eda71a4cefe2e10572e6bc1e9f80156d3fb3423901df6c7435d09d",
+      "scripts/check_role_removal_effects_cli.py": "03fef4b8601d7dff6f6cdc4821aff16acb5804cbe51255f5c1f5df431d56b9ea",
+      "scripts/check_routine_drop_actions_cli.py": "4273d99a55636c3d20938367aad65dce989003af4908ab447f19c19d7dc0f734",
+      "scripts/check_routine_drop_catalog_cli.py": "6182aa085b480afea5c326fb1b135902e9c38fb481956e7a85ab556afc6f03fc",
+      "scripts/check_routine_drop_registry_cli.py": "3743777aab43eff7dc73947c5c6a089532dddafa8295fede7487615ccf8429c4",
+      "scripts/check_routine_removal_effects_cli.py": "0ad5fc03cbb66a711e7f4aaf6f99efcae194917062107a5062077f686dfa1396",
+      "scripts/check_supplied_index_names_cli.py": "40e479abda4495d40c278f1140d7849eb318bb4f301fb30b5e5b57a9279b82a7",
+      "scripts/check_supplied_indexes_cli.py": "ad321de37e8ec46b8a8564486bd59a859e85873ac196456d3d87b4d1a4821613",
+      "scripts/check_supplied_table_creation_cli.py": "6dacc3b724b25e53e0d1266ff211b009f530b89b41a2385ca57312b238726ebb",
+      "scripts/check_table_constraint_indexes_cli.py": "8a58a49f5d0e0418967486a84d6c0da7574cc367dc3807427a38d15d6c2d00df",
+      "scripts/check_table_production_pairs_cli.py": "deb3a6f549c0771309800bef0bf10cd638802403bbe789e37933b46e863a09b1",
+      "scripts/check_validate_int4_cli.py": "0ee06d782c82ae44471d055af0bc41b6a3104ee6a823192206fa7e9d45073173",
+      "scripts/check_written_aggregate_drops_cli.py": "cf4634a497e60359bb95180889cae9c5e523a76f9cde2ba491840c9aec18d62d"
+    },
+    "reports": {
+      "alter-int4-check.json": "89337071385f39bad20f0e9846bce0fc2e721d8adc10c0ffcdbebb561624f1b9",
+      "alter-unique.json": "9cde5d9e4d2ff59afc18ad9f4a4791c37bc22762e9b2e518c274706c1649d099",
+      "constraint-index-drop.json": "250451b3383131a77be56a17f5aca8c3dc1bfe55737ef6038c54379b551efee4",
+      "constraint-rename.json": "6fce2d987d20163594ad1ad395b3365215d4f69eefc135f1fd673a45ec632592",
+      "fresh-static-replay.json": "1916fa541b611d5a4fbd1434d07129f235011841e9e2f291dd3f2bedb0a4e261",
+      "regression-cursors.json": "9d6aeda7127793991d2b3fa127c929d1c30ff103d67e3fee22a0d91e89f83b6d",
+      "regression-tables.json": "49da29b4cb549976f4cf79dd6097ba7ec442a0d84a80b98bbdedb71ec083654c",
+      "supplied-index-names.json": "ab1b1f69c652910d30c3bfa28f6885f2adcf49c4b307211b76838f672c787b16",
+      "supplied-indexes.json": "ddfa367a5439db4b7a0b5f39b2487460e56a7883be9c904c5ee3c19a4d2f9334",
+      "supplied-table-creation.json": "a7bf8b16721bbe9f3289d0246facba354c6ecde2d6aef9b343ab141006fc2e81",
+      "validate-int4.json": "d49d7220b8dc23b375ca1c52d4857ec9444b645fb88c962284f68c2f225a8422"
+    },
+    "rerun": []
+  },
+  "priorBinarySha256": "43cf994a8e17fb96cd92f50acc37857cee954c3c36848901b09a767488a6743f",
+  "proofRecheck": {
+    "scripts/check_relation_alterations_cli.py": "7fe47e3b18cc22e024ad1b07f186f11a4891a4716b388465e39e9132185cc719"
+  },
+  "remainingLeanIntermediates": 0,
+  "removalPasses": [
+    19545,
+    3840
+  ],
+  "removedLeanIntermediates": 23385,
+  "trust": {
+    "artifacts": 1777,
+    "inputInventorySha256": "6fcd573afd47e9cd51e24d96fb592594bd69b25535ff6e5f6462212cfe7b8dcc",
+    "inputs": 1782,
+    "leanVersion": "Lean (version 4.34.0, x86_64-unknown-linux-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)",
+    "scope": "source-policy-and-compiled-axiom-dependencies"
+  }
+}

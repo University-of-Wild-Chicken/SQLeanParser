@@ -1,0 +1,140 @@
+{
+  "binarySha256": "cb611d561ed3de64fefd2b6f86b641c534c3b1465e3027859847904105c1d4a9",
+  "changed": [
+    "388",
+    "389",
+    "390",
+    "392",
+    "393",
+    "add",
+    "rename",
+    "absent",
+    "renamed_failure",
+    "drop",
+    "reuse",
+    "different_predicate",
+    "drop_reused",
+    "drop_attribute",
+    "side_rename",
+    "side_validate",
+    "side_drop",
+    "hole_add",
+    "hole_validate",
+    "eq",
+    "ne",
+    "lt",
+    "le",
+    "gt",
+    "ge",
+    "signed",
+    "unknown",
+    "empty",
+    "drop_column",
+    "change_type",
+    "no_definition",
+    "no_values",
+    "other_values",
+    "other_definition",
+    "other_table",
+    "unknown_operator",
+    "wrong_attnum",
+    "wrong_type",
+    "bad_name",
+    "underflow",
+    "overflow",
+    "duplicate",
+    "contradiction",
+    "not_independent",
+    "wrong_kind",
+    "deferrable",
+    "children",
+    "no_owner",
+    "not_stock"
+  ],
+  "cohorts": {
+    "compact": {
+      "unsupported": 2
+    },
+    "controls": {
+      "invalid": 1,
+      "unsupported": 21
+    },
+    "legacy": {
+      "invalid": 2,
+      "unsupported": 14,
+      "valid": 12
+    },
+    "populatedValidation": {
+      "invalid": 5,
+      "valid": 9
+    },
+    "transport": {
+      "invalid": 2,
+      "valid": 12
+    }
+  },
+  "columnProbes": 4,
+  "contexts": 80,
+  "counts": {
+    "invalid": 10,
+    "unsupported": 37,
+    "valid": 33
+  },
+  "directAssuranceChecks": 320,
+  "driverSha256": "0ee06d782c82ae44471d055af0bc41b6a3104ee6a823192206fa7e9d45073173",
+  "fixtureTypedChecks": 9,
+  "formsSha256": "25e8141017963a68a9adeba7e39b367caf141de0c2e1d4297a09f38c567960b7",
+  "nativeChecks": 56,
+  "nativeSha256": "861b8dc9139e5d9a926348b2d5e92c4530b9f3ee701308c37269a2b4bca45563",
+  "nativeStates": {
+    "00000": 21,
+    "23514": 6,
+    "42704": 1
+  },
+  "postgresCommit": "f0595c3d839debdb140903621c1b44a4f4d86256",
+  "postgresSha256": "201d8daff9a5bd9df70b820471b965c39f5a776d677f395232c477d051270722",
+  "priorBinarySha256": "43cf994a8e17fb96cd92f50acc37857cee954c3c36848901b09a767488a6743f",
+  "priorCohorts": {
+    "compact": {
+      "unsupported": 2
+    },
+    "controls": {
+      "invalid": 22
+    },
+    "legacy": {
+      "invalid": 2,
+      "unsupported": 14,
+      "valid": 12
+    },
+    "populatedValidation": {
+      "invalid": 14
+    },
+    "transport": {
+      "invalid": 12,
+      "unsupported": 2
+    }
+  },
+  "priorCounts": {
+    "invalid": 50,
+    "unsupported": 18,
+    "valid": 12
+  },
+  "priorSha256": "d662e9a9853753b18d592015375cfed5a2dbe54b54e79c042ffadb35a8bcbbc7",
+  "reportsSha256": "d71197eb5d9cde672c735e23221b103c5b069a348d0c72ecb8df810135929d36",
+  "retained": 31,
+  "retainedSha256": "2d2182327d0a2477b21ac390c7b152500e6567fd5e9f157ae030273b5966d409",
+  "serverVersion": 160015,
+  "sourceLines": [
+    341,
+    354,
+    355,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393
+  ],
+  "sourcesSha256": "1fb5758b9964fd9bda5ee37c6da0d2298b0b600dccacff22cd095263f4b1ed8e",
+  "typedChecks": 160
+}

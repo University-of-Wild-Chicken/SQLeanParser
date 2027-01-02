@@ -30,6 +30,10 @@ statement and catalog pairs, with 12 successes and nine rejections.
 The [direct DROP INDEX checks](docs/corpus/typed-coverage-v0.37/2027-01-01-constraint-index-drop/README.md)
 also reject removal of a UNIQUE constraint’s backing index before and
 after the rename.
+The [CHECK validation replay](docs/corpus/typed-coverage-v0.37/2027-01-02-check-validation/README.md)
+uses stored integer comparisons and complete column values. It
+decides 14 populated validations, with nine successes and five
+`23514` violations.
 
 The [cursor opening replay](docs/corpus/typed-coverage-v0.37/2027-01-02-cursor-openings/README.md)
 adds 53 conditional DECLARE judgments. Of 572 upstream non-SELECT

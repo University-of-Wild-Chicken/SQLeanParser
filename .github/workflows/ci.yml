@@ -856,6 +856,7 @@ jobs:
           python3 scripts/check_supplied_parallel_workers_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/supplied-parallel-workers.json
           python3 scripts/check_alter_int4_check_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/alter-int4-check.json
           python3 scripts/check_alter_unique_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/alter-unique.json
+          python3 scripts/check_validate_int4_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/validate-int4.json
           python3 scripts/check_constraint_rename_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/constraint-rename.json
           python3 scripts/check_constraint_index_drop_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/constraint-index-drop.json
           python3 scripts/check_closed_targets_cli.py --local-bin /usr/lib/postgresql/16/bin --report-json .lake/closed-targets.json

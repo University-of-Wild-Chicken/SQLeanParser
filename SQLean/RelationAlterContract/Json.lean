@@ -18,6 +18,7 @@ deriving instance Lean.FromJson, Lean.ToJson for ColumnStatistics
 deriving instance Lean.FromJson, Lean.ToJson for HeapColumnSettings
 deriving instance Lean.FromJson, Lean.ToJson for HeapSettings
 deriving instance Lean.FromJson, Lean.ToJson for Int4Values
+deriving instance Lean.FromJson, Lean.ToJson for Int4Check
 deriving instance Lean.FromJson, Lean.ToJson for UniqueIndex
 deriving instance Lean.FromJson for Relationships
 
@@ -38,7 +39,8 @@ instance : Lean.ToJson Relationships where
     l.statistics.toList.map (fun rows => ("statistics",toJson rows)) ++
     l.settings.toList.map (fun heaps => ("settings",toJson heaps)) ++
     l.int4Values.toList.map (fun rows => ("int4Values",toJson rows)) ++
-    l.uniqueIndexes.toList.map (fun keys => ("uniqueIndexes",toJson keys))
+    l.uniqueIndexes.toList.map (fun keys => ("uniqueIndexes",toJson keys)) ++
+    l.int4Checks.toList.map (fun ds => ("int4Checks",toJson ds))
 
 deriving instance Lean.FromJson, Lean.ToJson for State
 

@@ -29,6 +29,16 @@ Five protected calls propagate `42883` and six raise `22012` in a
 selected exception handler. All 69 registration judgments stay
 unchanged. Twenty-five first uses still defer.
 
+## January 2 populated CHECK validation
+
+The [validation replay](corpus/typed-coverage-v0.37/2027-01-02-check-validation/README.md)
+checks 14 populated validations against PostgreSQL 16.15. Nine
+succeed and five fail with `23514`. The provider supplies the bound
+int4 comparison and complete column values. The same 14 statements
+in their earlier catalog states without the expressions still defer.
+The cases include the same upstream statement before and after a
+DELETE. They count statement and catalog pairs.
+
 ## January 2 installed helpers in EXPLAIN and DECLARE
 
 The [installed helper comparison](corpus/typed-coverage-v0.37/2027-01-02-installed-helpers/README.md)
